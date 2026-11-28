@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   REGISTER_VERSION_SPINE_SQL,
+  REGISTER_BOUNDED_WINDOW_SQL,
+  classify_bounded_window_receipt,
   SELECT_UNREGISTERED_BILLS_SQL,
   plan_admission_cycle,
   validate_target_agreement,
@@ -151,5 +153,35 @@ describe("genome version admission driver contract", () => {
     expect(worker_yaml).toContain("GENOME_VERSION_ADMISSION_ENABLED");
     const flag_index = worker_yaml.indexOf("GENOME_VERSION_ADMISSION_ENABLED");
     expect(worker_yaml.slice(flag_index, flag_index + 120)).toContain('value: "false"');
+  });
+});
+
+describe("opt-in bounded admission window", () => {
+  const empty = {status:"processed",enqueued:0,sweep_complete:false,idle_sweep:false,sweep_had_failure:false};
+  it("does not back off on intermediate empty windows or a failed sweep", () => {
+    expect(classify_bounded_window_receipt(empty)).toBe("continue");
+    expect(classify_bounded_window_receipt({...empty,sweep_complete:true,sweep_had_failure:true})).toBe("continue");
+    expect(classify_bounded_window_receipt({...empty,sweep_complete:true})).toBe("continue");
+    expect(classify_bounded_window_receipt({...empty,sweep_complete:true,idle_sweep:true})).toBe("idle");
+    expect(classify_bounded_window_receipt({...empty,enqueued:2})).toBe("work");
+  });
+  it("fails closed for missing or malformed receipts and target mismatch", () => {
+    expect(classify_bounded_window_receipt({status:"target_mismatch"})).toBe("stand_down");
+    expect(classify_bounded_window_receipt({status:"checkpoint_unavailable"})).toBe("stand_down");
+    for (const bad of [null, {}, {...empty,enqueued:-1}, {...empty,idle_sweep:true}]) {
+      expect(()=>classify_bounded_window_receipt(bad)).toThrow();
+    }
+  });
+  it("checks identity before the opt-in window and returns before legacy selection", () => {
+    expect(REGISTER_BOUNDED_WINDOW_SQL).toContain("public.civic_genome_admission_window_v1");
+    const cycle = driver.slice(driver.indexOf("async function run_admission_cycle"));
+    const gate = cycle.indexOf('if (plan.action === "stand_down")');
+    const window = cycle.indexOf('if (background_feature_enabled("GENOME_VERSION_ADMISSION_BOUNDED_ENABLED"))');
+    const legacy = cycle.indexOf(">(SELECT_UNREGISTERED_BILLS_SQL");
+    expect(gate).toBeGreaterThanOrEqual(0);
+    expect(window).toBeGreaterThan(gate);
+    expect(legacy).toBeGreaterThan(window);
+    expect(cycle.slice(window,legacy)).toContain("return;");
+    expect(cycle).toContain("if (!continue_sweep) backoff?.record(did_work)");
   });
 });
