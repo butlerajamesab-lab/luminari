@@ -425,7 +425,8 @@ export function start_genome_version_admission_driver(): void {
     batch_size: bounded_batch_size(),
   });
   backoff = create_idle_backoff("genome_version_admission", delay, {
-    watch_tables: ["public.docket_bill_detail_derived_work_v1", "public.docket_bill_detail_cache", "public.civic_genome_bill", "public.civic_genome_rosetta_generation_target"],
+    watch_tables: ["public.docket_bill_detail_derived_work_v1", "public.civic_genome_bill", "public.civic_genome_rosetta_generation_target",
+      ...(background_feature_enabled("GENOME_VERSION_ADMISSION_BOUNDED_ENABLED") ? ["public.docket_bill_detail_cache"] : [])],
   });
   void run_admission_cycle();
   timer = setInterval(() => {
