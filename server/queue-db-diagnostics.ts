@@ -29,6 +29,7 @@ function normalize_error_message(error: unknown): string {
 
 function queue_managed_label(label: string): boolean {
   return [
+    "genome_version_admission_window_",
     "rosetta_generation_activation_",
     "rosetta_generation_upgrade_",
     "prism_rosetta_queue_",
