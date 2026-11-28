@@ -9,6 +9,7 @@ create table public.civic_genome_admission_checkpoint_v1 (
   sweep_no bigint not null default 0 check (sweep_no >= 0),
   revision bigint not null default 0 check (revision >= 0),
   sweep_had_progress boolean not null default false,
+  sweep_had_failure boolean not null default false,
   updated_at timestamptz not null default now()
 );
 insert into public.civic_genome_admission_checkpoint_v1(singleton) values (true);
@@ -54,7 +55,10 @@ declare
   v_documents bigint := 0;
   v_enqueued bigint := 0;
   v_progress boolean;
+  v_had_failure boolean;
   v_idle boolean;
+  v_candidate_documents bigint;
+  v_candidate_enqueued bigint;
 begin
   -- Lock identity first; prevent local target changes during registration.
   perform 1 from public.civic_genome_rosetta_generation_target
@@ -153,8 +157,13 @@ from summary
       if v_receipt is null or jsonb_typeof(v_receipt) <> 'object' then
         raise exception using errcode='P0001',message='invalid_registration_receipt';
       end if;
-      v_documents := v_documents + coalesce((v_receipt->>'registered_document_count')::bigint,0);
-      v_enqueued := v_enqueued + coalesce((v_receipt->>'queued_or_refreshed_count')::bigint,0);
+      v_candidate_documents := coalesce((v_receipt->>'registered_document_count')::bigint,0);
+      v_candidate_enqueued := coalesce((v_receipt->>'queued_or_refreshed_count')::bigint,0);
+      if v_candidate_documents < 0 or v_candidate_enqueued < 0 then
+        raise exception using errcode='P0001',message='invalid_registration_counts';
+      end if;
+      v_documents := v_documents + v_candidate_documents;
+      v_enqueued := v_enqueued + v_candidate_enqueued;
       v_registered := v_registered + 1;
     exception when others then
       -- PostgreSQL subtransaction rolls back this candidate's writes only.
@@ -166,13 +175,15 @@ from summary
     end;
   end loop;
   v_progress := v_checkpoint.sweep_had_progress or v_enqueued>0;
-  v_idle := v_window.sweep_complete and not v_progress;
+  v_had_failure := v_checkpoint.sweep_had_failure or v_failed>0;
+  v_idle := v_window.sweep_complete and not v_progress and not v_had_failure;
   -- Cursor, registration writes and failure receipts commit atomically.
   update public.civic_genome_admission_checkpoint_v1
     set cursor_bill_id=v_window.next_cursor,
         sweep_no=sweep_no+case when v_window.sweep_complete then 1 else 0 end,
         revision=revision+1,
         sweep_had_progress=case when v_window.sweep_complete then false else v_progress end,
+        sweep_had_failure=case when v_window.sweep_complete then false else v_had_failure end,
         updated_at=now()
     where singleton;
   return jsonb_build_object(
@@ -180,7 +191,8 @@ from summary
     'window_count',v_window.window_count,'selected',v_window.candidate_count,
     'registered_bills',v_registered,'registered_documents',v_documents,
     'enqueued',v_enqueued,'failed',v_failed,'next_cursor',v_window.next_cursor,
-    'sweep_complete',v_window.sweep_complete,'idle_sweep',v_idle);
+    'sweep_complete',v_window.sweep_complete,'idle_sweep',v_idle,
+    'sweep_had_failure',v_had_failure);
 end;
 $function$;
 revoke all on function public.civic_genome_admission_window_v1(text,text,bigint,integer,integer) from public,anon,authenticated;
