@@ -27,10 +27,10 @@ create table public.civic_genome_admission_failure_receipt_v1 (
 );
 alter table public.civic_genome_admission_checkpoint_v1 enable row level security;
 alter table public.civic_genome_admission_failure_receipt_v1 enable row level security;
-revoke all on public.civic_genome_admission_checkpoint_v1, public.civic_genome_admission_failure_receipt_v1 from public, anon, authenticated;
-grant select, update on public.civic_genome_admission_checkpoint_v1 to service_role;
-grant select, insert on public.civic_genome_admission_failure_receipt_v1 to service_role;
-grant usage on sequence public.civic_genome_admission_failure_receipt_v1_receipt_id_seq to service_role;
+revoke all on public.civic_genome_admission_checkpoint_v1, public.civic_genome_admission_failure_receipt_v1 from public, anon, authenticated, service_role;
+revoke all on sequence public.civic_genome_admission_failure_receipt_v1_receipt_id_seq from public, anon, authenticated, service_role;
+-- Direct database owner connection only. Do not expand service-role privileges
+-- or circumvent the existing generation target quarantine.
 
 create function public.civic_genome_admission_window_v1(
   p_rule_set_version text,
@@ -195,5 +195,4 @@ from summary
     'sweep_had_failure',v_had_failure);
 end;
 $function$;
-revoke all on function public.civic_genome_admission_window_v1(text,text,bigint,integer,integer) from public,anon,authenticated;
-grant execute on function public.civic_genome_admission_window_v1(text,text,bigint,integer,integer) to service_role;
+revoke all on function public.civic_genome_admission_window_v1(text,text,bigint,integer,integer) from public,anon,authenticated,service_role;
