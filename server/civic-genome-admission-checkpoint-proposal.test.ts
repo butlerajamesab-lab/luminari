@@ -107,7 +107,7 @@ describe("durable Genome admission checkpoint proposal", () => {
         has_function_privilege('authenticated','public.civic_genome_admission_window_v1(text,text,bigint,integer,integer)','execute') authenticated,
         has_function_privilege('service_role','public.civic_genome_admission_window_v1(text,text,bigint,integer,integer)','execute') service_role
       `);
-      expect(acl.rows[0]).toEqual({anon:false,authenticated:false,service_role:true});
+      expect(acl.rows[0]).toEqual({anon:false,authenticated:false,service_role:false});
     } finally {
       await db.close();
     }
