@@ -123,6 +123,27 @@ export const SELECT_UNREGISTERED_BILLS_SQL = `
 export const REGISTER_VERSION_SPINE_SQL =
   "select public.register_docket_legislative_version_spine($1::int, true) as receipt";
 
+export const REGISTER_BOUNDED_WINDOW_SQL =
+  "select public.civic_genome_admission_window_v1($1::text,$2::text,$3::bigint,$4::int,$5::int) as receipt";
+
+export type bounded_window_backoff = "work" | "idle" | "continue" | "stand_down";
+
+export function classify_bounded_window_receipt(receipt: unknown): bounded_window_backoff {
+  if (!receipt || typeof receipt !== "object") throw new Error("bounded_admission_receipt_missing");
+  const r = receipt as Record<string, unknown>;
+  if (r.status === "target_mismatch" || r.status === "checkpoint_unavailable") return "stand_down";
+  if (r.status !== "processed" ||
+      typeof r.enqueued !== "number" || !Number.isSafeInteger(r.enqueued) || r.enqueued < 0 ||
+      typeof r.sweep_complete !== "boolean" || typeof r.idle_sweep !== "boolean" ||
+      typeof r.sweep_had_failure !== "boolean" ||
+      (r.idle_sweep && (!r.sweep_complete || r.sweep_had_failure || r.enqueued > 0))) {
+    throw new Error("bounded_admission_receipt_invalid");
+  }
+  if (r.enqueued > 0) return "work";
+  if (r.idle_sweep) return "idle";
+  return "continue";
+}
+
 function epoch_ms(value: unknown): number | null {
   if (value instanceof Date) return value.getTime();
   if (typeof value === "string") {
@@ -291,6 +312,7 @@ async function run_admission_cycle(): Promise<void> {
   if (running || stopped) return;
   running = true;
   let did_work = false;
+  let continue_sweep = false;
   const cycle_started_ms = Date.now();
   const timing = { target_ms: 0, live_target_ms: 0, select_ms: 0, register_ms: 0, register_max_ms: 0 };
   try {
@@ -308,6 +330,26 @@ async function run_admission_cycle(): Promise<void> {
           ? { detail: last_live_target_error }
           : {}),
       });
+      return;
+    }
+    if (background_feature_enabled("GENOME_VERSION_ADMISSION_BOUNDED_ENABLED")) {
+      if (stopped || !admitted) return;
+      const { rows } = await query_with_diagnostics<{ receipt: unknown }>(
+        REGISTER_BOUNDED_WINDOW_SQL,
+        [admitted.rule_set_version, admitted.rule_manifest_hash,
+          admitted.promoted_epoch_ms, Math.min(bounded_batch_size(), 5), 500],
+        { label: "genome_version_admission_window_claim",
+          pool_acquire_timeout_ms: 1_000, query_timeout_ms: DOOR_QUERY_TIMEOUT_MS },
+      );
+      const receipt = rows[0]?.receipt;
+      const disposition = classify_bounded_window_receipt(receipt);
+      did_work = disposition === "work";
+      continue_sweep = disposition === "continue";
+      // No fallback to the unbounded selector, including on SQL failure.
+      // An intermediate empty window is not an idle sweep and must not
+      // nudge downstream workers as though a registration occurred.
+      console.log("[GenomeVersionAdmission] bounded_window", { disposition, receipt,
+        cycle_ms: Date.now() - cycle_started_ms });
       return;
     }
     phase_started_ms = Date.now();
@@ -369,7 +411,7 @@ async function run_admission_cycle(): Promise<void> {
       error_code: error_code(error),
     });
   } finally {
-    backoff?.record(did_work);
+    if (!continue_sweep) backoff?.record(did_work);
     running = false;
   }
 }
@@ -383,7 +425,7 @@ export function start_genome_version_admission_driver(): void {
     batch_size: bounded_batch_size(),
   });
   backoff = create_idle_backoff("genome_version_admission", delay, {
-    watch_tables: ["public.docket_bill_detail_derived_work_v1", "public.civic_genome_bill", "public.civic_genome_rosetta_generation_target"],
+    watch_tables: ["public.docket_bill_detail_derived_work_v1", "public.docket_bill_detail_cache", "public.civic_genome_bill", "public.civic_genome_rosetta_generation_target"],
   });
   void run_admission_cycle();
   timer = setInterval(() => {
