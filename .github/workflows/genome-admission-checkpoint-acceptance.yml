@@ -1,0 +1,40 @@
+name: Genome admission checkpoint acceptance
+on:
+  pull_request:
+    paths:
+      - 'supabase/proposals/20261128_civic_genome_admission_checkpoint.proposal.sql'
+      - 'server/civic-genome-bounded-admission-candidate.ts'
+      - 'scripts/test-genome-admission-checkpoint-concurrency.mjs'
+      - '.github/workflows/genome-admission-checkpoint-acceptance.yml'
+permissions:
+  contents: read
+jobs:
+  checkpoint-postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: fixture_only
+          POSTGRES_DB: genome_admission_fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d genome_admission_fixture"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: fixture_only
+      PGDATABASE: genome_admission_fixture
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: sudo apt-get update -qq && sudo apt-get install -y postgresql-client
+      - run: node scripts/test-genome-admission-checkpoint-concurrency.mjs
