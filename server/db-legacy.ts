@@ -4,7 +4,7 @@ import { compareDateOccurred, normalizeDateForSort, isPreModernDate } from "./da
 import { runPhoenixDetection, emitPhoenixSignal } from "./engines/phoenix-detector";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
-import { create_database_pool, get_database_host_label } from "./pg-config";
+import { create_database_pool, get_database_host_label, resolve_canonical_pool_idle_timeout_millis } from "./pg-config";
 import { get_database_pool_lease_guard_snapshot } from "./database-pool-lease-guard";
 import { create_receiver_bound_lazy_proxy } from "./lazy-receiver-bound-proxy";
 import { describe_case_metadata_changes } from "./case-metadata-correction";
@@ -69,13 +69,13 @@ function initializePool(): Pool {
   // dyno. max=25 gives real headroom for the 5-15 parallel queries a single
   // page load fires (civic-map bounds/preview/docket/auth). connection_timeout
   // dropped from 10s→5s so a stuck pool fails fast instead of holding the
-  // request open. idle_timeout dropped from 30s→10s so idle sockets recycle
-  // faster and stop hogging pooler slots.
+  // request open. Web idle lifetime remains 10s. The worker retains idle
+  // transaction-pooler clients across its minute-scale polling intervals.
   pgPool = create_database_pool({
     label: "DB",
     connection_timeout_millis: 5000,
     max: 25,
-    idle_timeout_millis: 10000,
+    idle_timeout_millis: resolve_canonical_pool_idle_timeout_millis(),
     query_timeout_millis: 8000,
     client_lease_timeout_millis: 60_000,
     application_name: "luminari-render",
