@@ -239,6 +239,20 @@ $bench$;
 -- Restore only the synthetic registered queue rows changed by the empty-case test.
 UPDATE ingestion_fixture_queue SET queue_state='eligible' WHERE bill_version_id>75001;
 VACUUM ANALYZE ingestion_fixture_queue;
+-- Compare the original SQL with and without the two proposed indexes under
+-- identical fixture data, maintenance and warm-up rules. Repeat the indexed
+-- phase before and after the no-index phase to expose ordering effects.
+VACUUM ANALYZE ingestion_fixture_version;
+SELECT pg_temp.ingestion_fixture_benchmark_run('index_only_before',false);
+DROP INDEX ingestion_fixture_registered;
+DROP INDEX ingestion_fixture_stale;
+VACUUM ANALYZE ingestion_fixture_version;
+VACUUM ANALYZE ingestion_fixture_queue;
+SELECT pg_temp.ingestion_fixture_benchmark_run('baseline_no_membership',false);
+CREATE INDEX ingestion_fixture_registered ON ingestion_fixture_version(bill_version_id) WHERE processing_state='registered';
+CREATE INDEX ingestion_fixture_stale ON ingestion_fixture_queue(locked_at,queue_id) WHERE queue_state='eligible' AND locked_at IS NOT NULL;
+VACUUM ANALYZE ingestion_fixture_version;
+VACUUM ANALYZE ingestion_fixture_queue;
 SELECT pg_temp.ingestion_fixture_benchmark_run('same_indexes',false);
 -- Experimental order index, fixture only. No third production migration.
 CREATE INDEX ingestion_fixture_ordered ON ingestion_fixture_queue(created_at,queue_id)
