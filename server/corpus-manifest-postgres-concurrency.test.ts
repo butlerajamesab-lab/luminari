@@ -58,7 +58,10 @@ it.skipIf(!test_url)("verifies 517 physical artifacts, retained copies and concu
     expect(original).toMatchObject({ storage_objects:517,active_manifest_artifacts:608,new_or_changed_artifacts:0 });
     expect((await pool.query("select count(*)::int n from manifest_write_audit")).rows[0].n).toBe(517);
     await pool.query("truncate manifest_write_audit");
-    await pool.query(readFileSync("supabase/proposals/20261129_corpus_manifest_observation_receipts.proposal.sql", "utf8"));
+    // Exercise the actual two production migrations, not merely the proposal.
+    await pool.query(readFileSync("supabase/migrations/20261129184939_corpus_observation_reader_contract.sql", "utf8"));
+    expect((await pool.query("select md5(pg_get_functiondef('public.sync_luminari_corpus_source_manifest_v2()'::regprocedure)) as hash")).rows[0].hash).toBe("0957f39fd538cc287fe90632a0d1e3d3");
+    await pool.query(readFileSync("supabase/migrations/20261129190342_corpus_manifest_change_only_writer.sql", "utf8"));
     const a = await pool.connect();
     const b = await pool.connect();
     try {
