@@ -6,7 +6,8 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vites
 // connection. PGlite verifies transactions, but not independent-session blocking.
 const connection = vi.hoisted(() => ({ database: null as any }));
 vi.mock("drizzle-orm/node-postgres", () => ({ drizzle: () => connection.database }));
-vi.mock("./pg-config", () => ({
+vi.mock("./pg-config", async (importOriginal) => ({
+  ...await importOriginal<typeof import("./pg-config")>(),
   create_database_pool: () => ({}),
   get_database_host_label: () => "isolated-case-metadata-test",
 }));
