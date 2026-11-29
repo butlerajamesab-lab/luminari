@@ -107,6 +107,8 @@ begin
     jurisdiction_hint,semantic_family,generation_label,storage_created_at,storage_updated_at,
     observed_at,metadata,storage_state,storage_missing_observed_at
   )
+  select incoming.*
+  from (
   select
     o.bucket_id||'/'||o.name,
     o.bucket_id,
@@ -154,7 +156,7 @@ begin
       'storage_state','active'
     ),
     'active',
-    null
+    null::timestamptz
   from observed_objects o
   left join lateral (
     select s.state_code
@@ -180,6 +182,29 @@ begin
     limit 1
   ) state_match on true
   where o.bucket_id in ('State Enriched Registry bucket','Everything backbone related','Batch')
+  ) as incoming (
+    artifact_key,bucket_id,object_name,transport_etag,byte_size,mimetype,artifact_role,
+    jurisdiction_hint,semantic_family,generation_label,storage_created_at,storage_updated_at,
+    observed_at,metadata,storage_state,storage_missing_observed_at
+  )
+  -- Do not submit unchanged rows to ON CONFLICT at all. Its WHERE guard
+  -- is still required for races against another writer.
+  where not exists (
+    select 1 from public.luminari_corpus_source_artifact_v1 existing
+    where existing.artifact_key=incoming.artifact_key
+      and not (existing.transport_etag is distinct from incoming.transport_etag
+     or existing.byte_size is distinct from incoming.byte_size
+     or existing.mimetype is distinct from incoming.mimetype
+     or existing.artifact_role is distinct from incoming.artifact_role
+     or existing.jurisdiction_hint is distinct from incoming.jurisdiction_hint
+     or existing.semantic_family is distinct from incoming.semantic_family
+     or existing.generation_label is distinct from incoming.generation_label
+     or existing.storage_created_at is distinct from incoming.storage_created_at
+     or existing.storage_updated_at is distinct from incoming.storage_updated_at
+     or existing.metadata is distinct from ((existing.metadata-'storage_missing_observed_at'-'storage_resolution')||incoming.metadata)
+     or existing.storage_state is distinct from 'active'
+     or existing.storage_missing_observed_at is not null)
+  )
   on conflict(artifact_key) do update set
     transport_etag=excluded.transport_etag,
     byte_size=excluded.byte_size,
