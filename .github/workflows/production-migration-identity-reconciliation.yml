@@ -1,0 +1,97 @@
+name: Production migration identity reconciliation
+on:
+  pull_request:
+    paths:
+      - 'supabase/verification/production_live_migration_inventory_20261128.tsv'
+      - 'supabase/verification/production_unrecorded_repository_migrations_20261128.tsv'
+      - 'supabase/verification/applied/**'
+      - 'supabase/migrations/**'
+      - 'supabase/verification/20261129_production_catalog_comparison.readonly.sql'
+      - 'supabase/verification/production_catalog_comparison_baseline_20261129.json'
+      - 'scripts/compare-production-replay-catalog-20261129.py'
+      - 'supabase/proposals/20261129_genome_parity_backfill_cte.proposal.sql'
+      - 'supabase/verification/20261129_genome_parity_backfill_cte.verify.sql'
+      - 'scripts/stage-production-migration-identities-20261128.py'
+      - '.github/workflows/production-migration-identity-reconciliation.yml'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/stage-production-migration-identities-20261128.py --output "$RUNNER_TEMP/production-migrations"
+      - run: test "$(find "$RUNNER_TEMP/production-migrations" -maxdepth 1 -type f -name '*.sql' | wc -l)" -eq 647
+  staged-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.116.0
+      - name: Stage captured identities in a disposable project
+        run: |
+          python3 scripts/stage-production-migration-identities-20261128.py --output "$RUNNER_TEMP/production-identity-replay/supabase/migrations"
+          cp supabase/config.toml "$RUNNER_TEMP/production-identity-replay/supabase/config.toml"
+      - name: Replay production-identity set only
+        working-directory: ${{ runner.temp }}/production-identity-replay
+        run: |
+          supabase db start
+          supabase db reset --local --no-seed --debug
+      - name: Stage three live-observed but unrecorded amendment dependencies (disposable only)
+        run: |
+          for name in 20261121110000_no_bare_amendment_v1.sql 20261121113000_hold_bare_amendment_queue_v1.sql 20261122120000_docket_amendment_base_evidence_v1.sql; do
+            cp "supabase/migrations/$name" "$RUNNER_TEMP/production-identity-replay/supabase/migrations/$name"
+          done
+          test "$(find "$RUNNER_TEMP/production-identity-replay/supabase/migrations" -maxdepth 1 -type f -name '*.sql' | wc -l)" -eq 650
+      - name: Replay with the observed amendment dependencies in chronological order
+        working-directory: ${{ runner.temp }}/production-identity-replay
+        run: supabase db reset --local --no-seed --debug
+      - name: Compare original and forward-only CTE backfill in disposable database
+        run: >-
+          psql postgresql://postgres:postgres@127.0.0.1:54322/postgres
+          --set=ON_ERROR_STOP=1
+          --file=supabase/verification/20261129_genome_parity_backfill_cte.verify.sql
+      - name: Lint isolated replay
+        working-directory: ${{ runner.temp }}/production-identity-replay
+        run: supabase db lint --local --schema public --level error --fail-on error
+  observed-dependency-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.116.0
+      - name: Stage recorded identities plus observed dependencies (not deployment approval)
+        run: |
+          python3 scripts/stage-production-migration-identities-20261128.py --output "$RUNNER_TEMP/observed-dependencies/supabase/migrations"
+          cp supabase/config.toml "$RUNNER_TEMP/observed-dependencies/supabase/config.toml"
+          for name in 20261120203000_gateb_k1_alerting_substrate.sql 20261120210000_gateb_k2_signal_publications.sql 20261121110000_no_bare_amendment_v1.sql 20261121113000_hold_bare_amendment_queue_v1.sql 20261122120000_docket_amendment_base_evidence_v1.sql 20261123200000_docket_activation_claim_order_index.sql 20261124060000_signal_function_public_execute_lockdown.sql 20261124070000_docket_bill_sponsor_v1.sql 20261124080000_docket_roll_call_v1.sql 20261124090000_docket_bill_supplement_v1.sql 20261124100000_tribal_leadership_snapshot_v1.sql 20261124110000_native_nation_site_capture_v1.sql 20261125080000_civic_genome_bill_source_bill_id_index.sql 20261125090000_genome_history_existing_lookup_lateral.sql 20261125120000_tribal_government_offices_v1.sql; do
+            cp "supabase/migrations/$name" "$RUNNER_TEMP/observed-dependencies/supabase/migrations/$name"
+          done
+          test "$(find "$RUNNER_TEMP/observed-dependencies/supabase/migrations" -maxdepth 1 -type f -name '*.sql' | wc -l)" -eq 662
+      - name: Rebuild observed dependency set
+        working-directory: ${{ runner.temp }}/observed-dependencies
+        run: |
+          supabase db start
+          supabase db reset --local --no-seed --debug
+      - name: Compare observed-dependency catalog before forward correction
+        run: |
+          (printf 'select coalesce(jsonb_agg(to_jsonb(c)), '\''[]'\''::jsonb) from (\n'; sed '$s/;[[:space:]]*$//' supabase/verification/20261129_production_catalog_comparison.readonly.sql; printf '\n) c;\n') | psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 -X -qAt > "$RUNNER_TEMP/replay-catalog.json"
+          python3 scripts/compare-production-replay-catalog-20261129.py "$RUNNER_TEMP/replay-catalog.json" "$RUNNER_TEMP/catalog-difference-report.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: targeted-production-catalog-differences
+          path: ${{ runner.temp }}/catalog-difference-report.json
+          if-no-files-found: error
+      - name: Verify backfill equivalence
+        run: >-
+          psql postgresql://postgres:postgres@127.0.0.1:54322/postgres
+          --set=ON_ERROR_STOP=1
+          --file=supabase/verification/20261129_genome_parity_backfill_cte.verify.sql
+      - name: Lint observed dependency replay
+        working-directory: ${{ runner.temp }}/observed-dependencies
+        run: supabase db lint --local --schema public --level error --fail-on error

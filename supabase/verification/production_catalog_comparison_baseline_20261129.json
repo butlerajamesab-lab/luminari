@@ -1,0 +1,4339 @@
+[
+  {
+    "kind": "function",
+    "identity": "public.civic_genome_admission_window_v1(text,text,bigint,integer,integer)",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "EXECUTE",
+          false
+        ]
+      ],
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, public"
+      ],
+      "definition_md5": "213e5098b55b3e5057d2f3cd98d440b5",
+      "security_definer": false
+    }
+  },
+  {
+    "kind": "function",
+    "identity": "public.civic_genome_bill_version_no_bare_amendment_v1()",
+    "evidence": {
+      "acl": [
+        [
+          "PUBLIC",
+          "postgres",
+          "EXECUTE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "EXECUTE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "EXECUTE",
+          false
+        ]
+      ],
+      "owner": "postgres",
+      "config": [
+        "search_path=\"\""
+      ],
+      "definition_md5": "ddeb72fdf29dd4b1855f2c7d950bb122",
+      "security_definer": false
+    }
+  },
+  {
+    "kind": "function",
+    "identity": "public.civic_genome_normalized_source_history_v3_unscoped(integer)",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "EXECUTE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "EXECUTE",
+          false
+        ]
+      ],
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, public, extensions, pg_temp"
+      ],
+      "definition_md5": "44f51779e1f6bb4b4d41ec4d3614fdb2",
+      "security_definer": true
+    }
+  },
+  {
+    "kind": "function",
+    "identity": "public.civic_genome_one_intake_path_guard_v1()",
+    "evidence": {
+      "acl": [
+        [
+          "PUBLIC",
+          "postgres",
+          "EXECUTE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "EXECUTE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "EXECUTE",
+          false
+        ]
+      ],
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, public"
+      ],
+      "definition_md5": "b5477eb41b3b539f45c2a0634beee8e5",
+      "security_definer": false
+    }
+  },
+  {
+    "kind": "function",
+    "identity": "public.civic_genome_version_queue_parity_backfill_v1(integer,integer,integer)",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "EXECUTE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "EXECUTE",
+          false
+        ]
+      ],
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, public"
+      ],
+      "definition_md5": "a16de14b13b3042bb15136f9174a18ed",
+      "security_definer": true
+    }
+  },
+  {
+    "kind": "function",
+    "identity": "public.docket_amendment_base_evidence_v1(integer)",
+    "evidence": {
+      "acl": [
+        [
+          "PUBLIC",
+          "postgres",
+          "EXECUTE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "EXECUTE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "EXECUTE",
+          false
+        ]
+      ],
+      "owner": "postgres",
+      "config": [
+        "search_path=\"\""
+      ],
+      "definition_md5": "08d3ade324bb4caea80bbf4e7658de93",
+      "security_definer": false
+    }
+  },
+  {
+    "kind": "function",
+    "identity": "public.docket_amendment_base_receipt_append_only()",
+    "evidence": {
+      "acl": [
+        [
+          "PUBLIC",
+          "postgres",
+          "EXECUTE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "EXECUTE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "EXECUTE",
+          false
+        ]
+      ],
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, public"
+      ],
+      "definition_md5": "d1f50338ec3f46a8cda8ddde9453b6be",
+      "security_definer": false
+    }
+  },
+  {
+    "kind": "function",
+    "identity": "public.hold_deliberated_eligible_versions_v1(integer)",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "EXECUTE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "EXECUTE",
+          false
+        ]
+      ],
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, public"
+      ],
+      "definition_md5": "c21cf5151b865c073b5a8a1cc6c312ca",
+      "security_definer": true
+    }
+  },
+  {
+    "kind": "function",
+    "identity": "public.process_docket_bill_detail_derived_work_v1(integer,timestamp with time zone)",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "EXECUTE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "EXECUTE",
+          false
+        ]
+      ],
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, public, extensions, pg_temp"
+      ],
+      "definition_md5": "71e1aa6b5c5c8478fa0ddd5a96428cea",
+      "security_definer": true
+    }
+  },
+  {
+    "kind": "function",
+    "identity": "public.process_live_signal_through_gate(integer,text,text,text,text,text,numeric,text,timestamp with time zone,text,text,text,text,jsonb,jsonb,jsonb)",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "EXECUTE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "EXECUTE",
+          false
+        ]
+      ],
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, public"
+      ],
+      "definition_md5": "d978e30ffef19be917a4ba1532ba0f83",
+      "security_definer": false
+    }
+  },
+  {
+    "kind": "function",
+    "identity": "public.process_live_signal_through_gate(text,text,text,text,text,text,numeric,text,timestamp with time zone,text,text,text,text,jsonb,jsonb,jsonb)",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "EXECUTE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "EXECUTE",
+          false
+        ]
+      ],
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, public"
+      ],
+      "definition_md5": "151d95c90135f2b2de32dc80d1316df0",
+      "security_definer": true
+    }
+  },
+  {
+    "kind": "function",
+    "identity": "public.register_docket_legislative_version_spine(integer,boolean)",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "EXECUTE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "EXECUTE",
+          false
+        ]
+      ],
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, public, extensions"
+      ],
+      "definition_md5": "e8e33e853cb5115acc4404bd6e6f8196",
+      "security_definer": true
+    }
+  },
+  {
+    "kind": "function",
+    "identity": "public.release_budget_headroom_holds_v1(integer,integer,integer)",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "EXECUTE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "EXECUTE",
+          false
+        ]
+      ],
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, public"
+      ],
+      "definition_md5": "c70281ba35ba283971b01163e5fc3399",
+      "security_definer": true
+    }
+  },
+  {
+    "kind": "function",
+    "identity": "public.run_signal_promotion_batch_v1(integer,text)",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "EXECUTE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "EXECUTE",
+          false
+        ]
+      ],
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, public"
+      ],
+      "definition_md5": "03ce3eff8b47d09321be4847d42ebaa9",
+      "security_definer": true
+    }
+  },
+  {
+    "kind": "function",
+    "identity": "public.version_queue_admission_policy_v1()",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "EXECUTE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "EXECUTE",
+          false
+        ]
+      ],
+      "owner": "postgres",
+      "config": [
+        "search_path=pg_catalog, public"
+      ],
+      "definition_md5": "4f39521251570e3289674795e82cfae7",
+      "security_definer": true
+    }
+  },
+  {
+    "kind": "relation",
+    "identity": "public.alert_delivery_log",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "UPDATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "UPDATE",
+          false
+        ]
+      ],
+      "rls": false,
+      "kind": "r",
+      "owner": "postgres",
+      "columns": [
+        [
+          "id",
+          "integer",
+          true,
+          "",
+          "",
+          "nextval('alert_delivery_log_id_seq'::regclass)"
+        ],
+        [
+          "alert_id_adl",
+          "integer",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "channel_adl",
+          "character varying(64)",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "recipient_adl",
+          "character varying(256)",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "status_adl",
+          "character varying(64)",
+          false,
+          "",
+          "",
+          "'pending'::character varying"
+        ],
+        [
+          "error_message_adl",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "sent_at_adl",
+          "bigint",
+          false,
+          "",
+          "",
+          null
+        ]
+      ],
+      "indexes": [
+        [
+          "CREATE INDEX idx_adl_alert ON public.alert_delivery_log USING btree (alert_id_adl)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX alert_delivery_log_pkey ON public.alert_delivery_log USING btree (id)",
+          true,
+          true
+        ]
+      ],
+      "policies": null,
+      "triggers": null,
+      "force_rls": false,
+      "constraints": [
+        "PRIMARY KEY (id)"
+      ]
+    }
+  },
+  {
+    "kind": "relation",
+    "identity": "public.alert_events",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "UPDATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "UPDATE",
+          false
+        ]
+      ],
+      "rls": false,
+      "kind": "r",
+      "owner": "postgres",
+      "columns": [
+        [
+          "id",
+          "integer",
+          true,
+          "",
+          "",
+          "nextval('alert_events_id_seq'::regclass)"
+        ],
+        [
+          "subscription_id_ae",
+          "integer",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "alert_type_ae",
+          "character varying(128)",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "trigger_source_ae",
+          "character varying(128)",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "trigger_id_ae",
+          "integer",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "risk_score_ae",
+          "integer",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "risk_level_ae",
+          "character varying(64)",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "severity_ae",
+          "character varying(64)",
+          false,
+          "",
+          "",
+          "'info'::character varying"
+        ],
+        [
+          "message_ae",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "metadata_ae",
+          "jsonb",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "created_at_ae",
+          "bigint",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "sent_at_ae",
+          "bigint",
+          false,
+          "",
+          "",
+          null
+        ]
+      ],
+      "indexes": [
+        [
+          "CREATE INDEX idx_ae_severity ON public.alert_events USING btree (severity_ae)",
+          true,
+          true
+        ],
+        [
+          "CREATE INDEX idx_ae_sub ON public.alert_events USING btree (subscription_id_ae)",
+          true,
+          true
+        ],
+        [
+          "CREATE INDEX idx_ae_type ON public.alert_events USING btree (alert_type_ae)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX alert_events_pkey ON public.alert_events USING btree (id)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX idx_ae_governed_candidate_unique ON public.alert_events USING btree (subscription_id_ae, ((metadata_ae ->> 'signalId'::text))) WHERE ((alert_type_ae)::text = 'governed_candidate'::text)",
+          true,
+          true
+        ]
+      ],
+      "policies": null,
+      "triggers": null,
+      "force_rls": false,
+      "constraints": [
+        "PRIMARY KEY (id)"
+      ]
+    }
+  },
+  {
+    "kind": "relation",
+    "identity": "public.alert_subscriptions",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "UPDATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "UPDATE",
+          false
+        ]
+      ],
+      "rls": false,
+      "kind": "r",
+      "owner": "postgres",
+      "columns": [
+        [
+          "id",
+          "integer",
+          true,
+          "",
+          "",
+          "nextval('alert_subscriptions_id_seq'::regclass)"
+        ],
+        [
+          "user_id_as",
+          "character varying(128)",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "subscription_type_as",
+          "character varying(64)",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "target_scope_as",
+          "character varying(128)",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "target_id_as",
+          "integer",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "jurisdiction_as",
+          "character varying(256)",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "industry_as",
+          "character varying(256)",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "claim_type_as",
+          "character varying(256)",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "risk_threshold_as",
+          "character varying(64)",
+          false,
+          "",
+          "",
+          "'high'::character varying"
+        ],
+        [
+          "alert_frequency_as",
+          "character varying(64)",
+          false,
+          "",
+          "",
+          "'immediate'::character varying"
+        ],
+        [
+          "is_paused_as",
+          "smallint",
+          false,
+          "",
+          "",
+          "0"
+        ],
+        [
+          "notification_channels_as",
+          "jsonb",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "created_at_as",
+          "bigint",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "updated_at_as",
+          "bigint",
+          true,
+          "",
+          "",
+          null
+        ]
+      ],
+      "indexes": [
+        [
+          "CREATE INDEX idx_as_type ON public.alert_subscriptions USING btree (subscription_type_as)",
+          true,
+          true
+        ],
+        [
+          "CREATE INDEX idx_as_user ON public.alert_subscriptions USING btree (user_id_as)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX alert_subscriptions_pkey ON public.alert_subscriptions USING btree (id)",
+          true,
+          true
+        ]
+      ],
+      "policies": null,
+      "triggers": null,
+      "force_rls": false,
+      "constraints": [
+        "PRIMARY KEY (id)"
+      ]
+    }
+  },
+  {
+    "kind": "relation",
+    "identity": "public.civic_genome_bill",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "UPDATE",
+          false
+        ],
+        [
+          "authenticated",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "UPDATE",
+          false
+        ]
+      ],
+      "rls": true,
+      "kind": "r",
+      "owner": "postgres",
+      "columns": [
+        [
+          "genome_bill_id",
+          "uuid",
+          true,
+          "",
+          "",
+          "gen_random_uuid()"
+        ],
+        [
+          "family_id",
+          "uuid",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "bill_id",
+          "uuid",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "state_code",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "session_key",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "source_bill_number",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "source_bill_title",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "source_bill_url",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "bill_status",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "introduced_at",
+          "timestamp with time zone",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "last_action_at",
+          "timestamp with time zone",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "enacted_at",
+          "timestamp with time zone",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "rosetta_extraction_run_id",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "structural_dna_hash",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "structural_dna_json",
+          "jsonb",
+          true,
+          "",
+          "",
+          "'{}'::jsonb"
+        ],
+        [
+          "procedural_lifecycle_json",
+          "jsonb",
+          true,
+          "",
+          "",
+          "'{}'::jsonb"
+        ],
+        [
+          "jurisdiction_lineage_json",
+          "jsonb",
+          true,
+          "",
+          "",
+          "'{}'::jsonb"
+        ],
+        [
+          "constitutional_dependency_json",
+          "jsonb",
+          true,
+          "",
+          "",
+          "'{}'::jsonb"
+        ],
+        [
+          "fiscal_effects_json",
+          "jsonb",
+          true,
+          "",
+          "",
+          "'{}'::jsonb"
+        ],
+        [
+          "enforcement_graph_json",
+          "jsonb",
+          true,
+          "",
+          "",
+          "'{}'::jsonb"
+        ],
+        [
+          "downstream_impact_graph_json",
+          "jsonb",
+          true,
+          "",
+          "",
+          "'{}'::jsonb"
+        ],
+        [
+          "current_state_position",
+          "text",
+          false,
+          "",
+          "",
+          "'introduced'::text"
+        ],
+        [
+          "created_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          "now()"
+        ],
+        [
+          "updated_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          "now()"
+        ],
+        [
+          "effective_at",
+          "timestamp with time zone",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "last_observed_at",
+          "timestamp with time zone",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "lifecycle_temporal_contract",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ]
+      ],
+      "indexes": [
+        [
+          "CREATE INDEX idx_civic_genome_bill_family_id ON public.civic_genome_bill USING btree (family_id)",
+          true,
+          true
+        ],
+        [
+          "CREATE INDEX idx_civic_genome_bill_source_bill_id ON public.civic_genome_bill USING btree (((structural_dna_json ->> 'source_bill_id'::text)))",
+          true,
+          true
+        ],
+        [
+          "CREATE INDEX idx_civic_genome_bill_state_code ON public.civic_genome_bill USING btree (state_code)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX civic_genome_bill_bill_id_key ON public.civic_genome_bill USING btree (bill_id)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX civic_genome_bill_genome_bill_id_bill_id_family_id_key ON public.civic_genome_bill USING btree (genome_bill_id, bill_id, family_id)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX civic_genome_bill_pkey ON public.civic_genome_bill USING btree (genome_bill_id)",
+          true,
+          true
+        ]
+      ],
+      "policies": [
+        [
+          "civic_genome_bill_authenticated_read",
+          "r",
+          true,
+          [
+            "authenticated"
+          ],
+          "true",
+          null
+        ],
+        [
+          "civic_genome_bill_service_role_all",
+          "*",
+          true,
+          [
+            "service_role"
+          ],
+          "true",
+          "true"
+        ]
+      ],
+      "triggers": [
+        [
+          "CREATE TRIGGER civic_genome_bill_lifecycle_event_time_v3 AFTER INSERT OR UPDATE OF structural_dna_json ON public.civic_genome_bill FOR EACH ROW EXECUTE FUNCTION sync_civic_genome_lifecycle_from_bill_v3()",
+          "O"
+        ],
+        [
+          "CREATE TRIGGER civic_genome_legislative_version_spine_registration_insert AFTER INSERT ON public.civic_genome_bill FOR EACH ROW EXECUTE FUNCTION try_register_docket_legislative_version_spine_from_genome()",
+          "O"
+        ],
+        [
+          "CREATE TRIGGER civic_genome_legislative_version_spine_registration_update AFTER UPDATE OF structural_dna_json ON public.civic_genome_bill FOR EACH ROW WHEN ((old.structural_dna_json IS DISTINCT FROM new.structural_dna_json)) EXECUTE FUNCTION try_register_docket_legislative_version_spine_from_genome()",
+          "O"
+        ],
+        [
+          "CREATE TRIGGER zz_civic_genome_block_bill_rosetta_payload_v1 BEFORE INSERT OR UPDATE ON public.civic_genome_bill FOR EACH ROW EXECUTE FUNCTION civic_genome_block_bill_rosetta_payload_v1()",
+          "O"
+        ]
+      ],
+      "force_rls": false,
+      "constraints": [
+        "FOREIGN KEY (family_id) REFERENCES civic_genome_family(family_id) ON DELETE CASCADE",
+        "PRIMARY KEY (genome_bill_id)",
+        "UNIQUE (bill_id)",
+        "UNIQUE (genome_bill_id, bill_id, family_id)"
+      ]
+    }
+  },
+  {
+    "kind": "relation",
+    "identity": "public.civic_genome_bill_version",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "UPDATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "UPDATE",
+          false
+        ]
+      ],
+      "rls": true,
+      "kind": "r",
+      "owner": "postgres",
+      "columns": [
+        [
+          "bill_version_id",
+          "uuid",
+          true,
+          "",
+          "",
+          "gen_random_uuid()"
+        ],
+        [
+          "genome_bill_id",
+          "uuid",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "source_document_key",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "source_bill_id",
+          "integer",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "document_family",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "version_type",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "provider_sequence",
+          "integer",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "stage_rank",
+          "integer",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "chamber",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "predecessor_bill_version_id",
+          "uuid",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "base_bill_version_id",
+          "uuid",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "version_fingerprint",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "rosetta_source_document_id",
+          "bigint",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "rosetta_extraction_run_id",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "assembly_run_id",
+          "uuid",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "prism_verification_run_id",
+          "uuid",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "processing_state",
+          "text",
+          true,
+          "",
+          "",
+          "'registered'::text"
+        ],
+        [
+          "failure_code",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "receipt_json",
+          "jsonb",
+          true,
+          "",
+          "",
+          "'{}'::jsonb"
+        ],
+        [
+          "created_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          "now()"
+        ],
+        [
+          "updated_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          "now()"
+        ]
+      ],
+      "indexes": [
+        [
+          "CREATE INDEX idx_civic_genome_bill_version_assembly ON public.civic_genome_bill_version USING btree (assembly_run_id) WHERE (assembly_run_id IS NOT NULL)",
+          true,
+          true
+        ],
+        [
+          "CREATE INDEX idx_civic_genome_bill_version_bill ON public.civic_genome_bill_version USING btree (genome_bill_id, stage_rank, provider_sequence)",
+          true,
+          true
+        ],
+        [
+          "CREATE INDEX idx_civic_genome_bill_version_predecessor ON public.civic_genome_bill_version USING btree (predecessor_bill_version_id)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX civic_genome_bill_version_fingerprint_unique ON public.civic_genome_bill_version USING btree (version_fingerprint)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX civic_genome_bill_version_pkey ON public.civic_genome_bill_version USING btree (bill_version_id)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX civic_genome_bill_version_source_unique ON public.civic_genome_bill_version USING btree (genome_bill_id, source_document_key)",
+          true,
+          true
+        ]
+      ],
+      "policies": null,
+      "triggers": [
+        [
+          "CREATE TRIGGER civic_genome_bill_version_enqueue_prism_v22 AFTER INSERT OR UPDATE OF assembly_run_id ON public.civic_genome_bill_version FOR EACH ROW WHEN ((new.assembly_run_id IS NOT NULL)) EXECUTE FUNCTION enqueue_civic_genome_bill_version_prism_v22()",
+          "O"
+        ],
+        [
+          "CREATE TRIGGER civic_genome_bill_version_lineage_guard BEFORE INSERT OR UPDATE OF predecessor_bill_version_id, base_bill_version_id, genome_bill_id ON public.civic_genome_bill_version FOR EACH ROW EXECUTE FUNCTION guard_civic_genome_bill_version_lineage()",
+          "O"
+        ],
+        [
+          "CREATE CONSTRAINT TRIGGER civic_genome_bill_version_no_bare_amendment_v1 AFTER INSERT OR UPDATE OF base_bill_version_id, document_family ON public.civic_genome_bill_version DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION civic_genome_bill_version_no_bare_amendment_v1()",
+          "O"
+        ],
+        [
+          "CREATE TRIGGER civic_genome_bill_version_prism_late_binding BEFORE INSERT OR UPDATE OF assembly_run_id ON public.civic_genome_bill_version FOR EACH ROW EXECUTE FUNCTION reconcile_civic_genome_bill_version_prism_completion()",
+          "O"
+        ],
+        [
+          "CREATE TRIGGER civic_genome_bill_version_terminal_state_guard BEFORE UPDATE OF processing_state ON public.civic_genome_bill_version FOR EACH ROW EXECUTE FUNCTION guard_civic_genome_bill_version_terminal_state()",
+          "O"
+        ],
+        [
+          "CREATE TRIGGER civic_genome_guard_rosetta_generation_upgrade_version_v1 BEFORE UPDATE OF receipt_json ON public.civic_genome_bill_version FOR EACH ROW EXECUTE FUNCTION civic_genome_guard_rosetta_generation_upgrade_version_v1()",
+          "O"
+        ],
+        [
+          "CREATE TRIGGER enqueue_docket_current_authoritative_version_v1 AFTER INSERT OR UPDATE OF version_fingerprint, provider_sequence, stage_rank, predecessor_bill_version_id ON public.civic_genome_bill_version FOR EACH ROW EXECUTE FUNCTION enqueue_docket_current_authoritative_version_v1()",
+          "O"
+        ],
+        [
+          "CREATE TRIGGER wake_civic_genome_amendments_for_base_v1 AFTER UPDATE OF receipt_json ON public.civic_genome_bill_version FOR EACH ROW EXECUTE FUNCTION wake_civic_genome_amendments_for_base_v1()",
+          "O"
+        ],
+        [
+          "CREATE TRIGGER zz_civic_genome_block_bill_version_rosetta_receipt_v1 BEFORE INSERT OR UPDATE ON public.civic_genome_bill_version FOR EACH ROW EXECUTE FUNCTION civic_genome_block_bill_version_rosetta_receipt_v1()",
+          "O"
+        ]
+      ],
+      "force_rls": false,
+      "constraints": [
+        "CHECK (((chamber IS NULL) OR (((char_length(chamber) >= 1) AND (char_length(chamber) <= 32)) AND (chamber = upper(chamber)) AND (chamber ~ '^[A-Z0-9 _/-]+$'::text))))",
+        "CHECK ((document_family = ANY (ARRAY['text'::text, 'amendment'::text])))",
+        "CHECK ((processing_state = ANY (ARRAY['registered'::text, 'source_ingested'::text, 'extracted'::text, 'assembled'::text, 'verification_partial'::text, 'verified_with_findings'::text, 'verified'::text, 'failed'::text])))",
+        "CHECK ((provider_sequence > 0))",
+        "CHECK ((stage_rank >= 0))",
+        "CHECK ((version_fingerprint ~ '^[0-9a-f]{64}$'::text))",
+        "FOREIGN KEY (assembly_run_id) REFERENCES civic_genome_assembly_run(assembly_run_id)",
+        "FOREIGN KEY (base_bill_version_id) REFERENCES civic_genome_bill_version(bill_version_id)",
+        "FOREIGN KEY (genome_bill_id) REFERENCES civic_genome_bill(genome_bill_id) ON DELETE CASCADE",
+        "FOREIGN KEY (predecessor_bill_version_id) REFERENCES civic_genome_bill_version(bill_version_id)",
+        "FOREIGN KEY (prism_verification_run_id) REFERENCES civic_genome_prism_verification_run(verification_run_id)",
+        "FOREIGN KEY (source_document_key) REFERENCES docket_bill_source_document(source_document_key)",
+        "PRIMARY KEY (bill_version_id)",
+        "TRIGGER DEFERRABLE INITIALLY DEFERRED",
+        "UNIQUE (genome_bill_id, source_document_key)",
+        "UNIQUE (version_fingerprint)"
+      ]
+    }
+  },
+  {
+    "kind": "relation",
+    "identity": "public.civic_genome_legislative_version_queue",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "UPDATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "UPDATE",
+          false
+        ]
+      ],
+      "rls": true,
+      "kind": "r",
+      "owner": "postgres",
+      "columns": [
+        [
+          "queue_id",
+          "uuid",
+          true,
+          "",
+          "",
+          "gen_random_uuid()"
+        ],
+        [
+          "bill_version_id",
+          "uuid",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "queue_state",
+          "text",
+          true,
+          "",
+          "",
+          "'eligible'::text"
+        ],
+        [
+          "priority",
+          "integer",
+          true,
+          "",
+          "",
+          "1000000"
+        ],
+        [
+          "attempt_count",
+          "integer",
+          true,
+          "",
+          "",
+          "0"
+        ],
+        [
+          "next_attempt_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          "now()"
+        ],
+        [
+          "locked_at",
+          "timestamp with time zone",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "locked_by",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "completed_at",
+          "timestamp with time zone",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "last_failure_class",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "last_error_code",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "created_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          "now()"
+        ],
+        [
+          "updated_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          "now()"
+        ],
+        [
+          "current_result_checked_at",
+          "timestamp with time zone",
+          false,
+          "",
+          "",
+          null
+        ]
+      ],
+      "indexes": [
+        [
+          "CREATE INDEX idx_legislative_version_current_result_hold_observation ON public.civic_genome_legislative_version_queue USING btree (current_result_checked_at NULLS FIRST, updated_at, queue_id) WHERE ((queue_state = 'degraded'::text) AND (last_failure_class = 'awaiting_current_result'::text))",
+          true,
+          true
+        ],
+        [
+          "CREATE INDEX idx_legislative_version_queue_claim ON public.civic_genome_legislative_version_queue USING btree (queue_state, next_attempt_at, priority, created_at)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX civic_genome_legislative_version_queue_bill_version_id_key ON public.civic_genome_legislative_version_queue USING btree (bill_version_id)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX civic_genome_legislative_version_queue_pkey ON public.civic_genome_legislative_version_queue USING btree (queue_id)",
+          true,
+          true
+        ]
+      ],
+      "policies": null,
+      "triggers": [
+        [
+          "CREATE TRIGGER preserve_legislative_version_queue_state_v1 BEFORE UPDATE ON public.civic_genome_legislative_version_queue FOR EACH ROW EXECUTE FUNCTION preserve_legislative_version_queue_state_v1()",
+          "O"
+        ],
+        [
+          "CREATE TRIGGER zz_version_queue_admission_policy_v1 BEFORE INSERT OR UPDATE OF queue_state ON public.civic_genome_legislative_version_queue FOR EACH ROW EXECUTE FUNCTION version_queue_admission_policy_v1()",
+          "O"
+        ]
+      ],
+      "force_rls": false,
+      "constraints": [
+        "CHECK ((attempt_count >= 0))",
+        "CHECK ((queue_state = ANY (ARRAY['eligible'::text, 'submitted'::text, 'completed'::text, 'degraded'::text, 'permanent_failure'::text, 'held'::text])))",
+        "FOREIGN KEY (bill_version_id) REFERENCES civic_genome_bill_version(bill_version_id) ON DELETE CASCADE",
+        "PRIMARY KEY (queue_id)",
+        "UNIQUE (bill_version_id)"
+      ]
+    }
+  },
+  {
+    "kind": "relation",
+    "identity": "public.docket_amendment_base_receipt",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "UPDATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "SELECT",
+          false
+        ]
+      ],
+      "rls": true,
+      "kind": "r",
+      "owner": "postgres",
+      "columns": [
+        [
+          "receipt_id",
+          "bigint",
+          true,
+          "a",
+          "",
+          null
+        ],
+        [
+          "source_document_key",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "previous_base_key",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "new_base_key",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "status",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "method",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "reason",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "evidence",
+          "jsonb",
+          true,
+          "",
+          "",
+          "'{}'::jsonb"
+        ],
+        [
+          "recorded_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          "now()"
+        ]
+      ],
+      "indexes": [
+        [
+          "CREATE UNIQUE INDEX docket_amendment_base_receipt_pkey ON public.docket_amendment_base_receipt USING btree (receipt_id)",
+          true,
+          true
+        ]
+      ],
+      "policies": null,
+      "triggers": [
+        [
+          "CREATE TRIGGER docket_amendment_base_receipt_append_only BEFORE DELETE OR UPDATE ON public.docket_amendment_base_receipt FOR EACH ROW EXECUTE FUNCTION docket_amendment_base_receipt_append_only()",
+          "O"
+        ],
+        [
+          "CREATE TRIGGER docket_amendment_base_receipt_no_truncate BEFORE TRUNCATE ON public.docket_amendment_base_receipt FOR EACH STATEMENT EXECUTE FUNCTION docket_amendment_base_receipt_append_only()",
+          "O"
+        ]
+      ],
+      "force_rls": false,
+      "constraints": [
+        "PRIMARY KEY (receipt_id)"
+      ]
+    }
+  },
+  {
+    "kind": "relation",
+    "identity": "public.docket_bill_processing_queue",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "UPDATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "UPDATE",
+          false
+        ]
+      ],
+      "rls": true,
+      "kind": "r",
+      "owner": "postgres",
+      "columns": [
+        [
+          "queue_id",
+          "uuid",
+          true,
+          "",
+          "",
+          "gen_random_uuid()"
+        ],
+        [
+          "source_bill_id",
+          "integer",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "summary_fingerprint",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "summary_json",
+          "jsonb",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "observed_change_hash",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "queue_state",
+          "text",
+          true,
+          "",
+          "",
+          "'eligible'::text"
+        ],
+        [
+          "attempt_count",
+          "integer",
+          true,
+          "",
+          "",
+          "0"
+        ],
+        [
+          "next_attempt_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          "now()"
+        ],
+        [
+          "locked_at",
+          "timestamp with time zone",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "locked_by",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "completed_at",
+          "timestamp with time zone",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "last_failure_class",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "last_error_code",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "receipt_json",
+          "jsonb",
+          true,
+          "",
+          "",
+          "'{}'::jsonb"
+        ],
+        [
+          "created_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          "now()"
+        ],
+        [
+          "updated_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          "now()"
+        ]
+      ],
+      "indexes": [
+        [
+          "CREATE INDEX idx_docket_bill_processing_queue_claim ON public.docket_bill_processing_queue USING btree (queue_state, next_attempt_at, created_at)",
+          true,
+          true
+        ],
+        [
+          "CREATE INDEX idx_docket_bill_processing_queue_claim_order ON public.docket_bill_processing_queue USING btree (created_at, queue_id) WHERE (queue_state = ANY (ARRAY['eligible'::text, 'degraded'::text, 'submitted'::text]))",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX docket_bill_processing_generation_unique ON public.docket_bill_processing_queue USING btree (source_bill_id, summary_fingerprint)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX docket_bill_processing_queue_pkey ON public.docket_bill_processing_queue USING btree (queue_id)",
+          true,
+          true
+        ]
+      ],
+      "policies": null,
+      "triggers": [
+        [
+          "CREATE TRIGGER docket_bill_processing_queue_refresh_activation AFTER UPDATE OF queue_state ON public.docket_bill_processing_queue FOR EACH ROW WHEN ((old.queue_state IS DISTINCT FROM new.queue_state)) EXECUTE FUNCTION refresh_docket_activation_for_queue()",
+          "O"
+        ]
+      ],
+      "force_rls": true,
+      "constraints": [
+        "CHECK ((attempt_count >= 0))",
+        "CHECK ((queue_state = ANY (ARRAY['eligible'::text, 'submitted'::text, 'completed'::text, 'source_unavailable'::text, 'degraded'::text, 'permanent_failure'::text, 'retired'::text])))",
+        "CHECK ((summary_fingerprint ~ '^[0-9a-f]{64}$'::text))",
+        "PRIMARY KEY (queue_id)",
+        "UNIQUE (source_bill_id, summary_fingerprint)"
+      ]
+    }
+  },
+  {
+    "kind": "relation",
+    "identity": "public.docket_bill_sponsor_v1",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "UPDATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "UPDATE",
+          false
+        ]
+      ],
+      "rls": true,
+      "kind": "r",
+      "owner": "postgres",
+      "columns": [
+        [
+          "source_bill_id",
+          "integer",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "people_id",
+          "integer",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "state_code",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "sponsor_order",
+          "integer",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "sponsor_type_id",
+          "integer",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "sponsor_type",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "committee_sponsor",
+          "boolean",
+          true,
+          "",
+          "",
+          "false"
+        ],
+        [
+          "committee_id",
+          "integer",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "name",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "first_name",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "last_name",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "role",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "party",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "district",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "official_page_url",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "ballotpedia",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "votesmart_id",
+          "integer",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "knowwho_pid",
+          "integer",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "ftm_eid",
+          "integer",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "bioguide_id",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "person_hash",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "docket_fetched_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "docket_source",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "recorded_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          "now()"
+        ]
+      ],
+      "indexes": [
+        [
+          "CREATE INDEX idx_docket_bill_sponsor_v1_people ON public.docket_bill_sponsor_v1 USING btree (people_id)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX docket_bill_sponsor_v1_pkey ON public.docket_bill_sponsor_v1 USING btree (source_bill_id, people_id)",
+          true,
+          true
+        ]
+      ],
+      "policies": null,
+      "triggers": null,
+      "force_rls": false,
+      "constraints": [
+        "CHECK ((people_id > 0))",
+        "PRIMARY KEY (source_bill_id, people_id)"
+      ]
+    }
+  },
+  {
+    "kind": "relation",
+    "identity": "public.docket_bill_supplement_v1",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "UPDATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "UPDATE",
+          false
+        ]
+      ],
+      "rls": true,
+      "kind": "r",
+      "owner": "postgres",
+      "columns": [
+        [
+          "supplement_id",
+          "bigint",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "source_bill_id",
+          "integer",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "state_code",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "supplement_type",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "supplement_type_id",
+          "integer",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "title",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "description",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "supplement_date",
+          "date",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "mime",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "legiscan_url",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "state_link",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "supplement_hash",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "supplement_size",
+          "bigint",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "docket_fetched_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "docket_source",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "recorded_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          "now()"
+        ]
+      ],
+      "indexes": [
+        [
+          "CREATE INDEX idx_docket_bill_supplement_v1_bill ON public.docket_bill_supplement_v1 USING btree (source_bill_id)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX docket_bill_supplement_v1_pkey ON public.docket_bill_supplement_v1 USING btree (supplement_id)",
+          true,
+          true
+        ]
+      ],
+      "policies": null,
+      "triggers": null,
+      "force_rls": false,
+      "constraints": [
+        "CHECK ((supplement_id > 0))",
+        "PRIMARY KEY (supplement_id)"
+      ]
+    }
+  },
+  {
+    "kind": "relation",
+    "identity": "public.docket_roll_call_v1",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "UPDATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "UPDATE",
+          false
+        ]
+      ],
+      "rls": true,
+      "kind": "r",
+      "owner": "postgres",
+      "columns": [
+        [
+          "roll_call_id",
+          "bigint",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "source_bill_id",
+          "integer",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "state_code",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "chamber",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "chamber_id",
+          "integer",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "vote_date",
+          "date",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "description",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "yea",
+          "integer",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "nay",
+          "integer",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "nv",
+          "integer",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "absent",
+          "integer",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "total",
+          "integer",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "passed",
+          "boolean",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "legiscan_url",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "state_link",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "vote_archive_sha256",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "vote_member_sha256",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "docket_fetched_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "docket_source",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "recorded_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          "now()"
+        ]
+      ],
+      "indexes": [
+        [
+          "CREATE INDEX idx_docket_roll_call_v1_bill ON public.docket_roll_call_v1 USING btree (source_bill_id)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX docket_roll_call_v1_pkey ON public.docket_roll_call_v1 USING btree (roll_call_id)",
+          true,
+          true
+        ]
+      ],
+      "policies": null,
+      "triggers": null,
+      "force_rls": false,
+      "constraints": [
+        "CHECK ((roll_call_id > 0))",
+        "PRIMARY KEY (roll_call_id)"
+      ]
+    }
+  },
+  {
+    "kind": "relation",
+    "identity": "public.docket_roll_call_vote_v1",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "UPDATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "UPDATE",
+          false
+        ]
+      ],
+      "rls": true,
+      "kind": "r",
+      "owner": "postgres",
+      "columns": [
+        [
+          "roll_call_id",
+          "bigint",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "people_id",
+          "integer",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "vote_id",
+          "integer",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "vote_text",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "archive_sha256",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "member_path",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "member_sha256",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "recorded_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          "now()"
+        ]
+      ],
+      "indexes": [
+        [
+          "CREATE INDEX idx_docket_roll_call_vote_v1_people ON public.docket_roll_call_vote_v1 USING btree (people_id)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX docket_roll_call_vote_v1_pkey ON public.docket_roll_call_vote_v1 USING btree (roll_call_id, member_sha256, people_id)",
+          true,
+          true
+        ]
+      ],
+      "policies": null,
+      "triggers": null,
+      "force_rls": false,
+      "constraints": [
+        "CHECK ((people_id > 0))",
+        "PRIMARY KEY (roll_call_id, member_sha256, people_id)"
+      ]
+    }
+  },
+  {
+    "kind": "relation",
+    "identity": "public.native_nation_registry_v1",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "UPDATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "SELECT",
+          false
+        ]
+      ],
+      "rls": true,
+      "kind": "r",
+      "owner": "postgres",
+      "columns": [
+        [
+          "nation_key",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "nation_name",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "federal_status",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "website_url",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "registry_source",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "registry_source_ref",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "recorded_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          "now()"
+        ]
+      ],
+      "indexes": [
+        [
+          "CREATE UNIQUE INDEX native_nation_registry_v1_pkey ON public.native_nation_registry_v1 USING btree (nation_key)",
+          true,
+          true
+        ]
+      ],
+      "policies": null,
+      "triggers": null,
+      "force_rls": false,
+      "constraints": [
+        "CHECK ((federal_status = ANY (ARRAY['federally_recognized'::text, 'not_federally_recognized'::text])))",
+        "PRIMARY KEY (nation_key)"
+      ]
+    }
+  },
+  {
+    "kind": "relation",
+    "identity": "public.native_nation_site_capture_v1",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "UPDATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "SELECT",
+          false
+        ]
+      ],
+      "rls": true,
+      "kind": "r",
+      "owner": "postgres",
+      "columns": [
+        [
+          "capture_id",
+          "bigint",
+          true,
+          "a",
+          "",
+          null
+        ],
+        [
+          "nation_key",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "requested_url",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "final_url",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "page_role",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "link_text",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "http_status",
+          "integer",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "content_type",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "body_gzip",
+          "bytea",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "body_bytes",
+          "integer",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "body_sha256",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "robots_allowed",
+          "boolean",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "error_code",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "captured_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          "now()"
+        ]
+      ],
+      "indexes": [
+        [
+          "CREATE INDEX idx_native_nation_site_capture_v1_nation ON public.native_nation_site_capture_v1 USING btree (nation_key, captured_at DESC)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX native_nation_site_capture_v1_pkey ON public.native_nation_site_capture_v1 USING btree (capture_id)",
+          true,
+          true
+        ]
+      ],
+      "policies": null,
+      "triggers": null,
+      "force_rls": false,
+      "constraints": [
+        "CHECK ((page_role = ANY (ARRAY['home'::text, 'linked'::text])))",
+        "FOREIGN KEY (nation_key) REFERENCES native_nation_registry_v1(nation_key)",
+        "PRIMARY KEY (capture_id)"
+      ]
+    }
+  },
+  {
+    "kind": "relation",
+    "identity": "public.signal_publications",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "UPDATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "UPDATE",
+          false
+        ]
+      ],
+      "rls": false,
+      "kind": "r",
+      "owner": "postgres",
+      "columns": [
+        [
+          "id",
+          "integer",
+          true,
+          "",
+          "",
+          "nextval('signal_publications_id_seq'::regclass)"
+        ],
+        [
+          "live_data_signal_id",
+          "uuid",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "signal_hash",
+          "character varying(64)",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "published_at",
+          "bigint",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "published_by",
+          "character varying(64)",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "unpublished_at",
+          "bigint",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "governance_seq_no",
+          "bigint",
+          false,
+          "",
+          "",
+          null
+        ]
+      ],
+      "indexes": [
+        [
+          "CREATE INDEX idx_sp_published_at ON public.signal_publications USING btree (published_at DESC)",
+          true,
+          true
+        ],
+        [
+          "CREATE INDEX idx_sp_signal ON public.signal_publications USING btree (live_data_signal_id)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX idx_sp_one_active_per_signal ON public.signal_publications USING btree (live_data_signal_id) WHERE (unpublished_at IS NULL)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX signal_publications_pkey ON public.signal_publications USING btree (id)",
+          true,
+          true
+        ]
+      ],
+      "policies": null,
+      "triggers": null,
+      "force_rls": false,
+      "constraints": [
+        "PRIMARY KEY (id)"
+      ]
+    }
+  },
+  {
+    "kind": "relation",
+    "identity": "public.tribal_leadership_snapshot_v1",
+    "evidence": {
+      "acl": [
+        [
+          "postgres",
+          "postgres",
+          "DELETE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "MAINTAIN",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "REFERENCES",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "SELECT",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRIGGER",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "TRUNCATE",
+          false
+        ],
+        [
+          "postgres",
+          "postgres",
+          "UPDATE",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "INSERT",
+          false
+        ],
+        [
+          "service_role",
+          "postgres",
+          "SELECT",
+          false
+        ]
+      ],
+      "rls": true,
+      "kind": "r",
+      "owner": "postgres",
+      "columns": [
+        [
+          "snapshot_id",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "tribe_full_name",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "bia_global_id",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "leader_full_name",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "title",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "date_elected",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "next_election",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "record",
+          "jsonb",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "source",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "source_file_sha256",
+          "text",
+          false,
+          "",
+          "",
+          null
+        ],
+        [
+          "captured_date",
+          "text",
+          true,
+          "",
+          "",
+          null
+        ],
+        [
+          "recorded_at",
+          "timestamp with time zone",
+          true,
+          "",
+          "",
+          "now()"
+        ]
+      ],
+      "indexes": [
+        [
+          "CREATE INDEX idx_tribal_leadership_snapshot_v1_tribe ON public.tribal_leadership_snapshot_v1 USING btree (tribe_full_name, captured_date DESC)",
+          true,
+          true
+        ],
+        [
+          "CREATE UNIQUE INDEX tribal_leadership_snapshot_v1_pkey ON public.tribal_leadership_snapshot_v1 USING btree (snapshot_id, tribe_full_name)",
+          true,
+          true
+        ]
+      ],
+      "policies": null,
+      "triggers": null,
+      "force_rls": false,
+      "constraints": [
+        "PRIMARY KEY (snapshot_id, tribe_full_name)"
+      ]
+    }
+  }
+]

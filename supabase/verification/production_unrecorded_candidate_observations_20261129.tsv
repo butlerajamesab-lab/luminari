@@ -1,0 +1,18 @@
+version	catalog_observation	evidence_and_limits
+20261121110000	observed	Enabled deferred no-bare-amendment trigger; full spine fingerprint and historical execution remain open
+20261121113000	observed	Live held-state check constraint; 158953 provider-budget holds; historical amendment-hold operation not proven
+20261122120000	observed	Amendment base evidence function and receipt table present; full definition comparison open
+20261127100000	absent	All eight tribal_council_gate tables absent
+20261120203000	observed	All three alert tables present; RLS disabled; anon/authenticated SELECT and INSERT denied; full schema/ACL comparison open
+20261120210000	observed	signal_publications present; RLS disabled; anon/authenticated SELECT and INSERT denied; full schema/ACL comparison open
+20261123190000	absent	Certification receipt table absent
+20261123200000	observed	Valid partial claim-order index, exact keys and predicate match
+20261124060000	observed	Both target function overload ACLs deny anon/authenticated and permit service_role; two target search paths match
+20261124070000	observed	docket_bill_sponsor_v1 present with RLS enabled
+20261124080000	observed	Both roll-call tables present with RLS enabled
+20261124090000	observed	docket_bill_supplement_v1 present with RLS enabled
+20261124100000	observed	Snapshot table RLS enabled; 1204 live rows
+20261124110000	observed	Both native-nation tables RLS enabled; 605 registry and 2511 capture rows
+20261125080000	observed	Valid expression index on structural_dna_json source_bill_id
+20261125090000	observed	Live history function ends with exact candidate lateral join
+20261125120000	observed	602 tribal government offices, 581 linked, one BIA locator source; original projection transaction not established
