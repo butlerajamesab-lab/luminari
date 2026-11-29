@@ -5,8 +5,8 @@ import { describe, expect, it } from "vitest";
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
 const route = read("server/routes/docket.ts");
 const page = read("client/src/pages/DocketRoom.tsx");
-const migration = read("supabase/migrations/20261118090000_docket_corpus_indexed_public_read.sql");
-const orderingMigration = read("supabase/migrations/20261119010000_docket_history_session_ordering.sql");
+const migration = read("supabase/migrations/20261118155957_20261118090000_docket_corpus_indexed_public_read.sql");
+const orderingMigration = read("supabase/migrations/20261119052619_docket_history_session_ordering.sql");
 
 const searchRoute = route.slice(
   route.indexOf('docket_router.get("/search"'),

@@ -40,13 +40,46 @@ jobs:
         with:
           version: 2.116.0
 
+      - name: Stage active identities and observed dependencies for disposable behavior tests
+        run: |
+          python3 scripts/stage-production-migration-identities-20261128.py --include-forward --output "$RUNNER_TEMP/fresh-observed-replay/supabase/migrations"
+          cp supabase/config.toml "$RUNNER_TEMP/fresh-observed-replay/supabase/config.toml"
+          python3 - <<'PY'
+          import csv, os, shutil
+          from pathlib import Path
+          verification = Path("supabase/verification")
+          with (verification / "production_unrecorded_candidate_observations_20261129.tsv").open() as f:
+              observed = {r["version"] for r in csv.DictReader(f, delimiter="\t") if r["catalog_observation"] == "observed"}
+          with (verification / "production_unrecorded_repository_migrations_20261128.tsv").open() as f:
+              files = [r["filename"] for r in csv.DictReader(f, delimiter="\t") if r["version"] in observed]
+          assert len(observed) == len(files) == 15
+          destination = Path(os.environ["RUNNER_TEMP"]) / "fresh-observed-replay/supabase/migrations"
+          for filename in files:
+              shutil.copyfile(verification / "held_migrations" / filename, destination / filename)
+          with (verification / "forward_migration_candidates.tsv").open() as f:
+              forward = list(csv.DictReader(f, delimiter="\t"))
+          assert len(list(destination.glob("*.sql"))) == 662 + len(forward)
+          PY
+
       - name: Start isolated Supabase database
+        working-directory: ${{ runner.temp }}/fresh-observed-replay
         run: supabase db start
 
-      - name: Replay every migration from zero
+      - name: Replay observed dependencies from zero (not production deployment)
+        working-directory: ${{ runner.temp }}/fresh-observed-replay
         run: supabase db reset --local --no-seed --debug
 
-      - name: Lint replayed database
+      - name: Verify original backfill and forward-only candidate equivalence
+        run: >-
+          psql postgresql://postgres:postgres@127.0.0.1:54322/postgres
+          --set=ON_ERROR_STOP=1
+          --file=supabase/verification/20261129_genome_parity_backfill_cte.verify.sql
+
+      - name: Verify forward amendment index after fresh replay
+        run: psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 --file=supabase/verification/20261129_amendment_candidate_index.verify.sql
+
+      - name: Lint replayed database with tested forward candidate
+        working-directory: ${{ runner.temp }}/fresh-observed-replay
         run: supabase db lint --local --schema public --level error --fail-on error
 
       - name: Verify Prism 2.4 receipt projection and bounded replay

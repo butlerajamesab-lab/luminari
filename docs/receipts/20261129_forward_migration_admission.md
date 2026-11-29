@@ -1,0 +1,3 @@
+# Forward migration admission
+
+Frozen baseline: 647 recorded identities and 21 preserved held files. New identities must be later than the baseline and explicitly pinned by filename and Git blob in the forward manifest; unknown, duplicate, overlapping, missing or changed files fail closed. The 647/650/662 historical lanes remain unchanged. Full fresh replay includes pinned forward candidates and verifies the actual amendment index definition and validity. The manifest is a repository classification, not an applied production receipt or authorization to deploy. After merge, verify the live ledger and index before declaring it installed. No production SQL run in this change.

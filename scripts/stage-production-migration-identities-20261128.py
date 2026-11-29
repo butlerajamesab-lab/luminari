@@ -11,6 +11,7 @@ import hashlib
 import re
 import shutil
 from pathlib import Path
+from forward_migration_inventory import read_forward
 
 ROOT = Path(__file__).resolve().parents[1]
 INVENTORY = ROOT / "supabase/verification/production_live_migration_inventory_20261128.tsv"
@@ -30,6 +31,7 @@ def git_blob_sha(body):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--include-forward", action="store_true", help="Stage pinned forward migrations for disposable replay")
     args = parser.parse_args()
     output = args.output.resolve()
     if output == ROOT or ROOT in output.parents:
@@ -57,11 +59,15 @@ def main():
     recovered = [r for r in live if r["prior_classification"] == "recovered_identity"]
     if len(recovered) != 5:
         raise SystemExit("unexpected recovery count")
-    expected_local = (set(live_by_id) - {r["version"] for r in recovered}) | set(pending_by_id)
+    forward = read_forward(ROOT, set(live_by_id), set(pending_by_id))
+    expected_local = set(live_by_id) | set(forward)
     if set(local) != expected_local:
         raise SystemExit(f"local identity drift: missing={sorted(expected_local-set(local))}, extra={sorted(set(local)-expected_local)}")
+    held = ROOT / "supabase/verification/held_migrations"
+    if {p.name for p in held.glob("*.sql")} != {r["filename"] for r in pending}:
+        raise SystemExit("held file conservation failure")
     for row in pending:
-        source = local[row["version"]]
+        source = held / row["filename"]
         if source.name != row["filename"] or git_blob_sha(source.read_bytes()) != row["pinned_git_blob"]:
             raise SystemExit(f"pending SQL changed: {source}")
         alias = row["production_alias"]
@@ -78,9 +84,13 @@ def main():
         if row["prior_classification"] == "recovered_identity":
             if row["statement_count"] != "1" or hashlib.md5(source.read_bytes()).hexdigest() != row["joined_statement_md5"]:
                 raise SystemExit(f"recovered SQL hash mismatch: {source}")
+            if source.read_bytes() != local[row["version"]].read_bytes():
+                raise SystemExit(f"active recovery differs from archive: {source}")
         elif source != local[row["version"]]:
             raise SystemExit(f"source path mismatch: {source}")
-        copies.append((source, filename))
+        copies.append((local[row["version"]], filename))
+    if args.include_forward:
+        copies.extend((local[version], filename) for version, (filename, _) in sorted(forward.items()))
     output.mkdir(parents=True)
     for source, filename in copies:
         shutil.copyfile(source, output / filename)
@@ -88,6 +98,8 @@ def main():
         raise SystemExit("staged directory conservation failure")
     print("PRODUCTION_IDENTITY_STAGE=PASS")
     print(f"STAGED_IDENTITIES={len(copies)}")
+    print(f"PINNED_FORWARD_IDENTITIES={len(forward)}")
+    print(f"FORWARD_IDENTITIES_STAGED={len(forward) if args.include_forward else 0}")
     print(f"RECOVERED_EXACT_SQL={len(recovered)}")
     print(f"ALTERNATE_IDENTITIES_EXCLUDED={sum(bool(r['production_alias']) for r in pending)}")
     print(f"UNRECORDED_CANDIDATES_EXCLUDED={sum(not r['production_alias'] for r in pending)}")

@@ -160,7 +160,7 @@ jobs:
                      )
               from generate_series(1, 212765) as bill_id
             `);
-            await client.query(readFileSync("supabase/migrations/20261118090000_docket_corpus_indexed_public_read.sql", "utf8"));
+            await client.query(readFileSync("supabase/migrations/20261118155957_20261118090000_docket_corpus_indexed_public_read.sql", "utf8"));
             await client.query("analyze docket_bill_detail_cache");
             await client.query("set plan_cache_mode = force_generic_plan");
             await client.query(`prepare docket_title_branch(text, text, text, integer, integer, boolean) as ${branch}`);

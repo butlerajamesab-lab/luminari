@@ -4,6 +4,7 @@ import csv
 import hashlib
 from collections import defaultdict
 from pathlib import Path
+from forward_migration_inventory import read_forward
 
 PRODUCTION_RECEIPTS = (
     Path("supabase/verification/production_migration_receipts_20260829.tsv"),
@@ -1045,7 +1046,23 @@ for row in receipt_rows:
     production_hashes[row["executable_md5"]] = (row["version"], row["name"])
 
 local_by_version: dict[str, list[Path]] = defaultdict(list)
-for path in sorted(Path("supabase/migrations").glob("*.sql")):
+# Preserve the historic receipt/byte contract across active and held files.
+# Recovered identities are separately verified by the live-inventory audit.
+with Path("supabase/verification/production_live_migration_inventory_20261128.tsv").open(encoding="utf-8", newline="") as inventory_file:
+    baseline_rows = list(csv.DictReader(inventory_file, delimiter="\t"))
+    recovered_versions = {r["version"] for r in baseline_rows if r["prior_classification"] == "recovered_identity"}
+with Path("supabase/verification/production_unrecorded_repository_migrations_20261128.tsv").open(encoding="utf-8", newline="") as held_file:
+    held_versions = {r["version"] for r in csv.DictReader(held_file, delimiter="\t")}
+forward = read_forward(Path.cwd(), {r["version"] for r in baseline_rows}, held_versions)
+if set(forward) & (set(APPROVED_REPOSITORY_ONLY) | production_versions):
+    raise SystemExit("forward identity collides with historical receipt")
+# Preserve the historical audit and additionally verify pinned future files.
+APPROVED_REPOSITORY_ONLY.update(forward)
+if len(recovered_versions) != 5:
+    raise SystemExit("recovered production identity inventory incomplete")
+historical_paths = [p for p in Path("supabase/migrations").glob("*.sql") if p.name.split("_", 1)[0] not in recovered_versions]
+historical_paths += list(Path("supabase/verification/held_migrations").glob("*.sql"))
+for path in sorted(historical_paths):
     version = path.name.split("_", 1)[0]
     if len(version) == 14 and version.isdigit():
         local_by_version[version].append(path)

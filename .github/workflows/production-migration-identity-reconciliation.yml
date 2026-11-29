@@ -6,12 +6,15 @@ on:
       - 'supabase/verification/production_unrecorded_repository_migrations_20261128.tsv'
       - 'supabase/verification/applied/**'
       - 'supabase/migrations/**'
+      - 'supabase/verification/held_migrations/**'
       - 'supabase/verification/20261129_production_catalog_comparison.readonly.sql'
       - 'supabase/verification/production_catalog_comparison_baseline_20261129.json'
       - 'scripts/compare-production-replay-catalog-20261129.py'
       - 'supabase/proposals/20261129_genome_parity_backfill_cte.proposal.sql'
       - 'supabase/verification/20261129_genome_parity_backfill_cte.verify.sql'
       - 'scripts/stage-production-migration-identities-20261128.py'
+      - 'scripts/forward_migration_inventory.py'
+      - 'supabase/verification/forward_migration_candidates.tsv'
       - '.github/workflows/production-migration-identity-reconciliation.yml'
 permissions:
   contents: read
@@ -23,6 +26,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 scripts/stage-production-migration-identities-20261128.py --output "$RUNNER_TEMP/production-migrations"
       - run: test "$(find "$RUNNER_TEMP/production-migrations" -maxdepth 1 -type f -name '*.sql' | wc -l)" -eq 647
+      - run: python3 scripts/test_forward_migration_inventory.py
   staged-replay:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -43,7 +47,7 @@ jobs:
       - name: Stage three live-observed but unrecorded amendment dependencies (disposable only)
         run: |
           for name in 20261121110000_no_bare_amendment_v1.sql 20261121113000_hold_bare_amendment_queue_v1.sql 20261122120000_docket_amendment_base_evidence_v1.sql; do
-            cp "supabase/migrations/$name" "$RUNNER_TEMP/production-identity-replay/supabase/migrations/$name"
+            cp "supabase/verification/held_migrations/$name" "$RUNNER_TEMP/production-identity-replay/supabase/migrations/$name"
           done
           test "$(find "$RUNNER_TEMP/production-identity-replay/supabase/migrations" -maxdepth 1 -type f -name '*.sql' | wc -l)" -eq 650
       - name: Replay with the observed amendment dependencies in chronological order
@@ -70,7 +74,7 @@ jobs:
           python3 scripts/stage-production-migration-identities-20261128.py --output "$RUNNER_TEMP/observed-dependencies/supabase/migrations"
           cp supabase/config.toml "$RUNNER_TEMP/observed-dependencies/supabase/config.toml"
           for name in 20261120203000_gateb_k1_alerting_substrate.sql 20261120210000_gateb_k2_signal_publications.sql 20261121110000_no_bare_amendment_v1.sql 20261121113000_hold_bare_amendment_queue_v1.sql 20261122120000_docket_amendment_base_evidence_v1.sql 20261123200000_docket_activation_claim_order_index.sql 20261124060000_signal_function_public_execute_lockdown.sql 20261124070000_docket_bill_sponsor_v1.sql 20261124080000_docket_roll_call_v1.sql 20261124090000_docket_bill_supplement_v1.sql 20261124100000_tribal_leadership_snapshot_v1.sql 20261124110000_native_nation_site_capture_v1.sql 20261125080000_civic_genome_bill_source_bill_id_index.sql 20261125090000_genome_history_existing_lookup_lateral.sql 20261125120000_tribal_government_offices_v1.sql; do
-            cp "supabase/migrations/$name" "$RUNNER_TEMP/observed-dependencies/supabase/migrations/$name"
+            cp "supabase/verification/held_migrations/$name" "$RUNNER_TEMP/observed-dependencies/supabase/migrations/$name"
           done
           test "$(find "$RUNNER_TEMP/observed-dependencies/supabase/migrations" -maxdepth 1 -type f -name '*.sql' | wc -l)" -eq 662
       - name: Rebuild observed dependency set
