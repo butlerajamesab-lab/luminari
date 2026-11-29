@@ -15,7 +15,7 @@ const fixture = JSON.parse(readFileSync(
   "utf8",
 ));
 const migration = readFileSync(new URL(
-  "../supabase/migrations/20261124080000_docket_roll_call_v1.sql",
+  "../supabase/verification/held_migrations/20261124080000_docket_roll_call_v1.sql",
   import.meta.url,
 ), "utf8");
 const bill_id = fixture.cache_row.bill_id;

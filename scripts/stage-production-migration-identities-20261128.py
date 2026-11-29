@@ -57,11 +57,14 @@ def main():
     recovered = [r for r in live if r["prior_classification"] == "recovered_identity"]
     if len(recovered) != 5:
         raise SystemExit("unexpected recovery count")
-    expected_local = (set(live_by_id) - {r["version"] for r in recovered}) | set(pending_by_id)
+    expected_local = set(live_by_id)
     if set(local) != expected_local:
         raise SystemExit(f"local identity drift: missing={sorted(expected_local-set(local))}, extra={sorted(set(local)-expected_local)}")
+    held = ROOT / "supabase/verification/held_migrations"
+    if {p.name for p in held.glob("*.sql")} != {r["filename"] for r in pending}:
+        raise SystemExit("held file conservation failure")
     for row in pending:
-        source = local[row["version"]]
+        source = held / row["filename"]
         if source.name != row["filename"] or git_blob_sha(source.read_bytes()) != row["pinned_git_blob"]:
             raise SystemExit(f"pending SQL changed: {source}")
         alias = row["production_alias"]
@@ -78,9 +81,11 @@ def main():
         if row["prior_classification"] == "recovered_identity":
             if row["statement_count"] != "1" or hashlib.md5(source.read_bytes()).hexdigest() != row["joined_statement_md5"]:
                 raise SystemExit(f"recovered SQL hash mismatch: {source}")
+            if source.read_bytes() != local[row["version"]].read_bytes():
+                raise SystemExit(f"active recovery differs from archive: {source}")
         elif source != local[row["version"]]:
             raise SystemExit(f"source path mismatch: {source}")
-        copies.append((source, filename))
+        copies.append((local[row["version"]], filename))
     output.mkdir(parents=True)
     for source, filename in copies:
         shutil.copyfile(source, output / filename)

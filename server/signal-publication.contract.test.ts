@@ -26,7 +26,7 @@ const read = (rel: string) => readFileSync(new URL(rel, import.meta.url), "utf8"
 
 const schema = read("../drizzle/schema.ts");
 const migration = read(
-  "../supabase/migrations/20261120210000_gateb_k2_signal_publications.sql",
+  "../supabase/verification/held_migrations/20261120210000_gateb_k2_signal_publications.sql",
 );
 const parityScript = read("../scripts/audit-supabase-migration-ledger-parity.py");
 const governanceLog = read("./governance-log.ts");
