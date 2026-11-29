@@ -6,6 +6,8 @@ on:
       - 'supabase/verification/production_unrecorded_repository_migrations_20261128.tsv'
       - 'supabase/verification/applied/**'
       - 'supabase/migrations/**'
+      - 'supabase/proposals/20261129_genome_parity_backfill_cte.proposal.sql'
+      - 'supabase/verification/20261129_genome_parity_backfill_cte.verify.sql'
       - 'scripts/stage-production-migration-identities-20261128.py'
       - '.github/workflows/production-migration-identity-reconciliation.yml'
 permissions:
@@ -35,6 +37,11 @@ jobs:
         run: |
           supabase db start
           supabase db reset --local --no-seed --debug
+      - name: Compare original and forward-only CTE backfill in disposable database
+        run: >-
+          psql postgresql://postgres:postgres@127.0.0.1:54322/postgres
+          --set=ON_ERROR_STOP=1
+          --file=supabase/verification/20261129_genome_parity_backfill_cte.verify.sql
       - name: Lint isolated replay
         working-directory: ${{ runner.temp }}/production-identity-replay
         run: supabase db lint --local --schema public --level error --fail-on error
