@@ -66,7 +66,7 @@ try:
         if line.strip() == "A_READY":
             break
         lines.append(line.strip())
-    assert ids("\n".join(lines)) == [1,2], lines
+    assert sorted(ids("\n".join(lines))) == [1,2], lines
     # A still holds row locks; B must skip both and acquire only the next two.
     b = run(sql("worker_b", 2))
     assert sorted(ids(b)) == [3,5], b
