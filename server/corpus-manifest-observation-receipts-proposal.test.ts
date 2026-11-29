@@ -36,15 +36,21 @@ it("records physical observation once without rewriting unchanged manifest rows"
     expect(await sync()).toMatchObject({storage_objects:3,new_or_changed_artifacts:0,newly_missing_artifacts:0});
     expect(await state()).toEqual(baseline);
     expect((await db.query("select count(*)::int n from manifest_write_audit")).rows[0]!.n).toBe(0);
-    expect((await db.query("select physical_artifact_keys from public.luminari_corpus_manifest_observation_v1")).rows).toEqual([{physical_artifact_keys:[key("a.docx"),key("b.docx"),key("c.docx")]}]);
+    expect((await db.query("select m.physical_artifact_keys from public.luminari_corpus_manifest_observation_v1 o join public.luminari_corpus_manifest_membership_v1 m using(membership_hash)")).rows).toEqual([{physical_artifact_keys:[key("a.docx"),key("b.docx"),key("c.docx")]}]);
     expect((await db.query("select bool_and(public.luminari_corpus_effective_observed_at_v1(a.artifact_key,a.observed_at)=o.observed_at) matches from public.luminari_corpus_source_artifact_v1 a cross join public.luminari_corpus_manifest_observation_v1 o")).rows[0]!.matches).toBe(true);
+    await sync();
+    expect((await db.query("select count(*)::int n from public.luminari_corpus_manifest_membership_v1")).rows[0]!.n).toBe(1);
+    expect((await db.query("select count(*)::int n from public.luminari_corpus_manifest_observation_v1")).rows[0]!.n).toBe(2);
+    expect((await db.query("select count(*)::int n from manifest_write_audit")).rows[0]!.n).toBe(0);
     await db.exec("begin");
     await db.exec("delete from storage.objects where name='a.docx'");
     await sync();
     expect((await db.query("select storage_state,metadata->>'storage_resolution' as resolution from public.luminari_corpus_source_artifact_v1 where object_name='a.docx'")).rows[0]).toEqual({storage_state:"active",resolution:"retained_exact_copy"});
-    expect((await db.query("select count(*)::int n from public.luminari_corpus_manifest_observation_v1")).rows[0]!.n).toBe(2);
+    expect((await db.query("select count(*)::int n from public.luminari_corpus_manifest_observation_v1")).rows[0]!.n).toBe(3);
+    expect((await db.query("select count(*)::int n from public.luminari_corpus_manifest_membership_v1")).rows[0]!.n).toBe(2);
     await db.exec("rollback");
-    expect((await db.query("select count(*)::int n from public.luminari_corpus_manifest_observation_v1")).rows[0]!.n).toBe(1);
+    expect((await db.query("select count(*)::int n from public.luminari_corpus_manifest_observation_v1")).rows[0]!.n).toBe(2);
+    expect((await db.query("select count(*)::int n from public.luminari_corpus_manifest_membership_v1")).rows[0]!.n).toBe(1);
     await db.exec("delete from storage.objects where name='c.docx'");
     expect(await sync()).toMatchObject({newly_missing_artifacts:1});
     expect((await db.query("select storage_state from public.luminari_corpus_source_artifact_v1 where object_name='c.docx'")).rows[0]).toEqual({storage_state:"missing"});
@@ -54,6 +60,7 @@ it("records physical observation once without rewriting unchanged manifest rows"
     await db.exec("truncate manifest_write_audit");
     await sync();
     expect((await db.query("select count(*)::int n from manifest_write_audit")).rows[0]!.n).toBe(0);
+    expect((await db.query("select has_table_privilege('anon','public.luminari_corpus_manifest_membership_v1','SELECT') anon,has_table_privilege('authenticated','public.luminari_corpus_manifest_membership_v1','SELECT') authenticated,has_table_privilege('service_role','public.luminari_corpus_manifest_membership_v1','INSERT') service_insert,has_table_privilege('service_role','public.luminari_corpus_manifest_membership_v1','SELECT') service_read")).rows[0]).toEqual({anon:false,authenticated:false,service_insert:false,service_read:true});
     expect((await db.query("select has_table_privilege('anon','public.luminari_corpus_manifest_observation_v1','SELECT') anon,has_table_privilege('authenticated','public.luminari_corpus_manifest_observation_v1','SELECT') authenticated,has_table_privilege('service_role','public.luminari_corpus_manifest_observation_v1','SELECT') service_read,has_table_privilege('service_role','public.luminari_corpus_manifest_observation_v1','INSERT') service_insert,has_function_privilege('anon','public.luminari_corpus_effective_observed_at_v1(text,timestamptz)','EXECUTE') anon_reader")).rows[0]).toEqual({anon:false,authenticated:false,service_read:true,service_insert:false,anon_reader:false});
   } finally {
     await db.close();
