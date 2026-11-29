@@ -23,7 +23,15 @@ describe("Docket Radar live contract", () => {
   it("projects radar facts without overwriting cached provider payloads", () => {
     const routes = read("server/routes/docket.ts");
     expect(routes).toContain("enrich_bills_with_radar");
-    expect(routes).toContain("public.docket_bill_velocity");
+    // Canonical lifecycle source semantics are exercised against the original
+    // velocity view by docket-radar-bounded-lifecycle-proposal.test.ts.
+    // The route must use the bounded implementation, not the global view.
+    expect(routes).toContain("public.civic_genome_lifecycle_event_v2");
+    expect(routes).toContain("public.civic_genome_lifecycle_source_revision_v3");
+    expect(routes).toMatch(/where genome_bill_id=g\.genome_bill_id\s+order by observed_at desc, created_at desc, source_revision_id desc\s+limit 1/);
+    expect(routes).toMatch(/event\.source_bill_id=any\(\$1::integer\[\]\) and event\.event_type<>'source_tombstone'/);
+    expect(routes).not.toContain("from public.docket_bill_velocity");
+    expect(routes).toContain("read_bounded_radar_rows(bill_ids");
     expect(routes).toContain("public.docket_bill_next_floor_event");
     expect(routes).toContain("from requested");
     expect(routes).toContain("enrichment_unavailable");
