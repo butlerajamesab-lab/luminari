@@ -6,6 +6,9 @@ on:
       - 'supabase/verification/production_unrecorded_repository_migrations_20261128.tsv'
       - 'supabase/verification/applied/**'
       - 'supabase/migrations/**'
+      - 'supabase/verification/20261129_production_catalog_comparison.readonly.sql'
+      - 'supabase/verification/production_catalog_comparison_baseline_20261129.json'
+      - 'scripts/compare-production-replay-catalog-20261129.py'
       - 'supabase/proposals/20261129_genome_parity_backfill_cte.proposal.sql'
       - 'supabase/verification/20261129_genome_parity_backfill_cte.verify.sql'
       - 'scripts/stage-production-migration-identities-20261128.py'
@@ -75,6 +78,15 @@ jobs:
         run: |
           supabase db start
           supabase db reset --local --no-seed --debug
+      - name: Compare observed-dependency catalog before forward correction
+        run: |
+          (printf 'select coalesce(jsonb_agg(to_jsonb(c)), '\''[]'\''::jsonb) from (\n'; sed '$s/;[[:space:]]*$//' supabase/verification/20261129_production_catalog_comparison.readonly.sql; printf '\n) c;\n') | psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 -X -qAt > "$RUNNER_TEMP/replay-catalog.json"
+          python3 scripts/compare-production-replay-catalog-20261129.py "$RUNNER_TEMP/replay-catalog.json" "$RUNNER_TEMP/catalog-difference-report.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: targeted-production-catalog-differences
+          path: ${{ runner.temp }}/catalog-difference-report.json
+          if-no-files-found: error
       - name: Verify backfill equivalence
         run: >-
           psql postgresql://postgres:postgres@127.0.0.1:54322/postgres
