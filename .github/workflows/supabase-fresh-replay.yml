@@ -78,6 +78,9 @@ jobs:
       - name: Verify forward amendment index after fresh replay
         run: psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 --file=supabase/verification/20261129_amendment_candidate_index.verify.sql
 
+      - name: Verify installed Viewfinder replacement and concurrent refresh
+        run: psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 --file=supabase/verification/20261129_viewfinder_forward_install.verify.sql
+
       - name: Lint replayed database with tested forward candidate
         working-directory: ${{ runner.temp }}/fresh-observed-replay
         run: supabase db lint --local --schema public --level error --fail-on error
