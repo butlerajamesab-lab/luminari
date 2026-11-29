@@ -1,5 +1,5 @@
 import type { NextFunction, Request, RequestHandler, Response } from "express";
-import { createContext, resolve_user_for_procedure } from "./context";
+import { createContext, resolve_user_for_procedure, handoff_admitted_invite_gate_context } from "./context";
 
 /**
  * Invite-only gate for the whole API while Lighthouse is being built.
@@ -80,6 +80,7 @@ export const invite_only_gate: RequestHandler = async (
     if (!invite_only_roles().has(String(user.role))) {
       return res.status(403).json({ ok: false, error: "invite_only_not_invited" });
     }
+    handoff_admitted_invite_gate_context(ctx);
     return next();
   } catch (error) {
     console.warn("[SECURITY] invite_only_gate_failed", {
