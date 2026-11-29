@@ -5,6 +5,17 @@ import csv
 import hashlib
 import re
 from pathlib import Path
+from datetime import datetime
+
+def valid_migration_timestamp(version: str) -> bool:
+    """Require a real calendar timestamp for newly admitted identities only."""
+    if not re.fullmatch(r"[0-9]{14}", version):
+        return False
+    try:
+        datetime.strptime(version, "%Y%m%d%H%M%S")
+    except ValueError:
+        return False
+    return True
 
 def read_forward(root: Path, baseline: set[str], held: set[str]) -> dict[str, tuple[str, str]]:
     path = root / "supabase/verification/forward_migration_candidates.tsv"
@@ -16,7 +27,7 @@ def read_forward(root: Path, baseline: set[str], held: set[str]) -> dict[str, tu
     result = {}
     for row in rows:
         version, name, blob = row["version"], row["filename"], row["pinned_git_blob"]
-        if (not re.fullmatch(r"\d{14}", version) or version <= max(baseline)
+        if (not valid_migration_timestamp(version) or version <= max(baseline)
             or version in baseline or version in held or version in result
             or not re.fullmatch(version + r"_[A-Za-z0-9_-]+\.sql", name)
             or not re.fullmatch(r"[0-9a-f]{40}", blob)):
