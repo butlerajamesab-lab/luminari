@@ -10,9 +10,15 @@ DECLARE
   last_time timestamptz := '2026-11-29 00:05:00+00';
   relation_name text;
 BEGIN
-  IF md5(pg_get_functiondef('public.sync_luminari_corpus_source_manifest_v2()'::regprocedure))
-     <> '0957f39fd538cc287fe90632a0d1e3d3' THEN
-    RAISE EXCEPTION 'Phase 1 altered the manifest writer';
+  -- Fresh replay includes the whole forward chain. The exact old writer
+  -- must remain installed until the explicit phase 3 migration is present.
+  IF NOT EXISTS (SELECT 1 FROM supabase_migrations.schema_migrations WHERE version='20261129190342') THEN
+    IF md5(pg_get_functiondef('public.sync_luminari_corpus_source_manifest_v2()'::regprocedure))
+       <> '0957f39fd538cc287fe90632a0d1e3d3' THEN
+      RAISE EXCEPTION 'Phase 1 altered the manifest writer';
+    END IF;
+  ELSIF position('insert into public.luminari_corpus_manifest_observation_v1' in pg_get_functiondef('public.sync_luminari_corpus_source_manifest_v2()'::regprocedure))=0 THEN
+    RAISE EXCEPTION 'Phase 3 did not install observation writer';
   END IF;
   FOREACH relation_name IN ARRAY ARRAY[
     'public.luminari_corpus_manifest_membership_v1','public.luminari_corpus_manifest_observation_v1'
