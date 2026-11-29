@@ -4,6 +4,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 const original = readFileSync("supabase/verification/docket_radar_original_20261129.sql","utf8").trim().replace(/;$/, "");
 const candidate = readFileSync("supabase/proposals/20261129_docket_radar_bounded_lifecycle.proposal.sql","utf8").trim().replace(/;$/, "");
+const route = readFileSync("server/routes/docket.ts","utf8");
+const runtime = route.match(/`(with requested\(source_bill_id\)[\s\S]*?)`,\s*\[batch\]/)![1];
 let db: PGlite;
 beforeAll(async () => {
  db = new PGlite();
@@ -35,6 +37,7 @@ beforeAll(async () => {
 },30000);
 afterAll(async()=>{await db?.close()});
 describe("Docket bounded canonical lifecycle radar",()=>{
+ it("executes exactly the independently tested proposal in the route",()=>{expect(runtime).toEqual(candidate)});
  it("compares all output fields, preserves latest revision, duplicate event keys, tombstones and quarantine",async()=>{
   const ids=[1,2,3,4,1];
   const r=await db.query<{old_only:number,new_only:number,original_rows:number,candidate_rows:number}>(`

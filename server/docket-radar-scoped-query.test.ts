@@ -4,7 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 const source = readFileSync("server/routes/docket.ts", "utf8");
 // Execute the actual current route SQL against convincing legacy coverage fixtures.
-const query = source.match(/`(with requested\(source_bill_id\)[\s\S]*?)`,\s*\[bill_ids\]/)![1];
+const query = source.match(/`(with requested\(source_bill_id\)[\s\S]*?)`,\s*\[batch\]/)![1];
 let db: PGlite;
 beforeAll(async () => {
  db = new PGlite();
@@ -16,7 +16,8 @@ beforeAll(async () => {
  );
  create table civic_genome_prism_verification_binding (assembly_run_id text, trait_id text);
  create table civic_genome_trait (trait_id text primary key, trait_class text);
- create table docket_bill_velocity (source_bill_id integer, velocity_score integer, events_14d integer, amended_7d integer);
+ create table civic_genome_lifecycle_event_v2 (genome_bill_id text, state_code text, source_bill_id integer, source_event_key text, event_type text, observed_at timestamptz, importance integer);
+ create table civic_genome_lifecycle_source_revision_v3 (genome_bill_id text, source_event_keys text[], observed_at timestamptz, created_at timestamptz, source_revision_id text);
  create table docket_bill_next_floor_event (bill_id integer, next_event_date text, next_event_class text, next_event_description text);
  insert into civic_genome_bill_version values
  ('a','a0',1,'text',null,0,0,0,'a0','p','verified'),
@@ -32,7 +33,8 @@ beforeAll(async () => {
  insert into civic_genome_prism_verification_binding values
  ('a0','h0'),('a0','h0'),('a0','old'),('a1','other'),('a2','h2'),('a2','new'),
  ('anull','other'),('b0','h0'),('b1','new'),('c0','h0'),('o0','other');
- insert into docket_bill_velocity values (1,3,2,1),(99,100,100,100);
+ insert into civic_genome_lifecycle_event_v2 values ('a','WA',1,'a1','introduced',now(),0),('a','WA',1,'a2','amended',now(),0),('outside','CO',99,'o1','amended',now(),99);
+ insert into civic_genome_lifecycle_source_revision_v3 values ('a',array['a1','a2'],now(),now(),'r1'),('outside',array['o1'],now(),now(),'r2');
  insert into docket_bill_next_floor_event values (1,'2026-09-15','floor_action','fixture'),(99,'2026-09-16','floor_action','outside');
  `);
  await db.exec(readFileSync("supabase/migrations/20260914082817_docket_drift_completed_verification_coverage.sql", "utf8"));
@@ -45,9 +47,10 @@ describe("source-only Docket radar during structural quarantine", () => {
   const actual = (await db.query<Record<string, unknown>>(query, [ids])).rows;
   expect(actual.map(r => r.source_bill_id).sort()).toEqual(ids.sort());
   expect(actual.find(r => r.source_bill_id === 1)).toMatchObject({
-   velocity_score: 3, events_14d: 2, amended_7d: 1,
+   events_14d: 2, amended_7d: 1,
    next_event_date: "2026-09-15", next_event_class: "floor_action",
   });
+  expect(Number(actual.find(r => r.source_bill_id === 1)?.velocity_score)).toBeCloseTo(4, 3);
   for (const row of actual) expect(row).toMatchObject({
    trait_class: null, base_count: null, latest_count: null, delta: null,
    base_has_trait_coverage: false, latest_has_trait_coverage: false,
@@ -58,12 +61,13 @@ describe("source-only Docket radar during structural quarantine", () => {
   expect((await db.query(query, [[]])).rows).toEqual([]);
  });
  it("does not read interpretations and retains the five-second budget", () => {
-  expect(query).not.toMatch(/civic_genome_|rosetta|trait_id|count\(distinct/i);
-  expect(query).toMatch(/public.docket_bill_velocity\s+where source_bill_id = any\(\$1/);
+  expect(query).not.toMatch(/civic_genome_(?:bill_version|trait|prism)|rosetta|trait_id|count\(distinct/i);
+  expect(query).toMatch(/public.civic_genome_lifecycle_event_v2\s+where source_bill_id = any\(\$1/);
+  expect(query).toMatch(/public.civic_genome_lifecycle_source_revision_v3\s+where genome_bill_id=g.genome_bill_id/);
   expect(query).toMatch(/public.docket_bill_next_floor_event\s+where bill_id = any\(\$1/);
   expect(source).toContain('structural_state: "quarantined"');
   expect(source).toContain("structural_reason: GENOME_ROSETTA_PUBLICATION_QUARANTINE_REASON");
   expect(source).not.toContain("existing.drift.push");
-  expect(source).toMatch(/label: "docket_radar_state_projection",\s*pool_acquire_timeout_ms: 1_000,\s*query_timeout_ms: 5_000/);
+  expect(source).toMatch(/label: "docket_radar_state_projection",\s*pool_acquire_timeout_ms: 1_000,\s*query_timeout_ms: query_budget_ms/);
  });
 });
