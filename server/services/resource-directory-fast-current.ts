@@ -591,7 +591,8 @@ export async function get_publishable_resource_directory_detail(
         `
       select artifact_key,bucket_id,object_name,artifact_role,jurisdiction_hint,semantic_family,generation_label,
              exact_duplicate_of,content_sha256,extracted_text_sha256,extraction_status,byte_size,mimetype,
-             storage_created_at,storage_updated_at,observed_at,storage_state,
+             storage_created_at,storage_updated_at,
+              public.luminari_corpus_effective_observed_at_v1(artifact_key,observed_at) as observed_at,storage_state,
              (select b.public from storage.buckets b where b.id=a.bucket_id) as bucket_public,
              exists(select 1 from storage.objects o where o.bucket_id=a.bucket_id and o.name=a.object_name) as object_present,
              exists(select 1 from storage.objects o where o.bucket_id=a.bucket_id and o.name=a.object_name and o.updated_at=a.storage_updated_at) as storage_version_matches,
