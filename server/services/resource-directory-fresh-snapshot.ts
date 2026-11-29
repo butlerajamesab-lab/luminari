@@ -333,7 +333,8 @@ export async function getPublishableResourceDirectoryDetail(resourceEntityId: st
     pool.query(`
       select artifact_key,bucket_id,object_name,artifact_role,jurisdiction_hint,semantic_family,generation_label,
              exact_duplicate_of,content_sha256,extracted_text_sha256,extraction_status,byte_size,mimetype,
-             storage_created_at,storage_updated_at,observed_at
+             storage_created_at,storage_updated_at,
+              public.luminari_corpus_effective_observed_at_v1(artifact_key,observed_at) as observed_at
         from public.luminari_corpus_source_artifact_v1
        where artifact_key in (select jsonb_array_elements_text($1::jsonb))
        order by bucket_id,object_name
