@@ -12,6 +12,8 @@ import { createContext, resolve_user_for_procedure, handoff_admitted_invite_gate
  * Left open: liveness checks, the invite redemption route, the OAuth stub,
  * the Stripe webhook (signature-verified on its own), and the tRPC session
  * lookup (auth.me) plus logout, so the sign-in page can work.
+ * The exact Atlas transport POST endpoints delegate authentication to their
+ * existing scoped bridge-token handlers; they never require a human session.
  * Turning the env off restores the previous behavior exactly.
  */
 const OPEN_PATHS = new Set([
@@ -19,6 +21,18 @@ const OPEN_PATHS = new Set([
   "/api/runtime-build",
   "/api/stripe/webhook",
 ]);
+const ATLAS_BRIDGE_POST_PATHS = new Set([
+  "/api/atlas-domain3/receipt",
+  "/api/atlas-domain3/retirement",
+  "/api/atlas-domain3/streams",
+]);
+
+// Exact method and raw path only: no prefix or header-based bypass. The
+// receiving router must independently authenticate the scoped bridge token.
+export function is_atlas_bridge_transport(method: string, pathname: string): boolean {
+  return method === "POST" && ATLAS_BRIDGE_POST_PATHS.has(pathname);
+}
+
 const OPEN_PREFIXES = ["/api/invites/", "/api/oauth/"];
 // Invite onboarding needs these before the invite grants a role:
 // InviteLanding validates the token, bootstrap creates the signed-in profile.
@@ -72,7 +86,7 @@ export const invite_only_gate: RequestHandler = async (
   if (!invite_only_enabled()) return next();
   const pathname = req.originalUrl.split("?", 1)[0];
   try {
-    if (is_open_path(pathname)) return next();
+    if (is_open_path(pathname) || is_atlas_bridge_transport(req.method, pathname)) return next();
     res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
     const ctx = await createContext({ req, res } as any);
     const user = await resolve_user_for_procedure(ctx);
