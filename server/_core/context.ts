@@ -379,7 +379,23 @@ export async function require_resolved_user(ctx: TrpcContext): Promise<RuntimeUs
   return user;
 }
 
+// A successful invite gate can hand off its verified context to the tRPC
+// adapter on the very same Express request. Never reuse across requests,
+// never cache a rejection, and consume the handoff only once.
+const admittedInviteGateContexts = new WeakMap<ExpressContextInput["req"], TrpcContext>();
+
+export function handoff_admitted_invite_gate_context(ctx: TrpcContext): void {
+  if (ctx.user && ctx.auth.auth_status === "authenticated_profile_resolved") {
+    admittedInviteGateContexts.set(ctx.req, ctx);
+  }
+}
+
 export async function createContext(opts: ExpressContextInput): Promise<TrpcContext> {
+  const admitted = admittedInviteGateContexts.get(opts.req);
+  if (admitted) {
+    admittedInviteGateContexts.delete(opts.req);
+    if (admitted.res === opts.res) return admitted;
+  }
   let user: RuntimeUser | null = null;
   let auth = createUnauthenticatedAuth();
   const phases: ContextLookupPhase[] = [];
