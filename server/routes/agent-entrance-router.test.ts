@@ -20,7 +20,7 @@ beforeEach(() => {
   state.query.mockReset();
   state.query.mockImplementation(async (_sql: string, params: unknown[]) => {
     state.inserts.push(params);
-    return { rows: [], rowCount: 1 };
+    return { rows: [] };
   });
 });
 

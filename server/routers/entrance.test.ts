@@ -52,22 +52,22 @@ beforeEach(() => {
         updated_at: now,
       };
       state.profiles.set(user_id, row);
-      return { rows: [row], rowCount: 1 };
+      return { rows: [row] };
     }
     if (sql.includes("from public.entrance_profiles")) {
       const row = state.profiles.get(params[0] as number);
-      return { rows: row ? [row] : [], rowCount: row ? 1 : 0 };
+      return { rows: row ? [row] : [] };
     }
     if (sql.includes("v_lighthouse_workflow_accountability_catalog_v1")) {
       if (sql.includes("civic_object_uid::text = $1")) {
         const agency = state.known_agencies.get(params[0] as string);
-        return { rows: agency ? [agency] : [], rowCount: agency ? 1 : 0 };
+        return { rows: agency ? [agency] : [] };
       }
       const needle = String(params[0]).replace(/%/g, "").toLowerCase();
       const rows = [...state.known_agencies.values()].filter((agency) =>
         agency.display_name.toLowerCase().includes(needle),
       );
-      return { rows, rowCount: rows.length };
+      return { rows };
     }
     throw new Error(`Unexpected SQL in entrance test: ${sql.slice(0, 80)}`);
   });
