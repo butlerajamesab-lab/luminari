@@ -41,6 +41,16 @@ export function resolve_database_client_lease_timeout_millis(
     : configured;
 }
 
+/** Keep the canonical transaction-pooler client alive across the observed
+ * 60-second worker pulse and 120-second admission interval. This changes only
+ * idle client lifetime, not pool size, lease guard, query timeout or web policy.
+ */
+export function resolve_canonical_pool_idle_timeout_millis(
+  environment: { LIGHTHOUSE_RUNTIME_ROLE?: string } = process.env,
+): number {
+  return environment.LIGHTHOUSE_RUNTIME_ROLE === "worker" ? 150_000 : 10_000;
+}
+
 export function get_database_url(): string | undefined {
   return process.env.DATABASE_URL?.trim() || undefined;
 }
