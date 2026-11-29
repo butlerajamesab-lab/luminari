@@ -40,7 +40,7 @@ describe("invite-only gate with actual Atlas transport router", () => {
       if (sql.includes("require_signal_bridge_token_v1") && args[0] !== accepted) {
         throw Object.assign(new Error("signal_bridge_authentication_failed"), { code: "28000" });
       }
-      return { rows: [receipt], rowCount: 1 };
+      return { rows: [receipt] };
     });
     const app = express();
     app.use(express.json());
