@@ -25,7 +25,7 @@ begin
    where l.month_start = date_trunc('month', current_timestamp at time zone 'UTC')::date;
   v_headroom_ok := v_used < (p_monthly_cap - p_headroom);
 
-  with parity_pick as materialized (
+  with parity_pick(bill_version_id, cls, priority, queue_state) as materialized (
   select c.bill_version_id, c.cls, c.priority,
          case when c.cls = 'current' and v_headroom_ok then 'eligible' else 'held' end
     from (
