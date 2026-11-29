@@ -126,15 +126,18 @@ export const CLAIM_INGESTION_JOBS_SQL = `
   with candidate as (
     select queue.queue_id
       from public.civic_genome_legislative_version_queue queue
-      join public.civic_genome_bill_version version
-        on version.bill_version_id = queue.bill_version_id
+      join (
+        select version.bill_version_id
+        from public.civic_genome_bill_version version
+        where version.processing_state = 'registered'
+        offset 0
+      ) version on version.bill_version_id = queue.bill_version_id
      where queue.queue_state = 'eligible'
        and queue.next_attempt_at <= now()
        and (
          queue.locked_at is null
          or queue.locked_at < now() - make_interval(mins => ${LEASE_STALE_AFTER_MINUTES})
        )
-       and version.processing_state = 'registered'
      order by queue.created_at, queue.queue_id
      for update of queue skip locked
      limit $1::int
