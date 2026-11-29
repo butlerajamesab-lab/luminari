@@ -1,6 +1,7 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DbTimeoutDiagnosticError } from "../db";
-import { __testing } from "./context";
+import { __testing, createContext } from "./context";
+import { invite_only_gate } from "./invite-only-gate";
 
 const { resolveProfileFromSupabaseAuthUser } = __testing;
 
@@ -204,5 +205,86 @@ describe("resolveProfileFromSupabaseAuthUser", () => {
 
       expect(phases[0].status).toBe("failed");
     });
+  });
+});
+
+describe("invite gate request-scoped context handoff", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    __testing.clearSupabaseAuthUserCache();
+    vi.stubEnv("LIGHTHOUSE_INVITE_ONLY", "true");
+    vi.stubEnv("LIGHTHOUSE_INVITE_ONLY_ROLES", "admin");
+    vi.stubEnv("LIGHTHOUSE_SUPABASE_URL", "https://example.invalid");
+    vi.stubEnv("LIGHTHOUSE_SUPABASE_SERVICE_ROLE_KEY", "test-key");
+    vi.stubGlobal("fetch", vi.fn(async () => ({
+      ok: true,
+      json: async () => ({ id: makeUser().open_id, email: makeUser().email }),
+    })));
+    mockGetByOpenId.mockResolvedValue(makeUser({ role: "admin" }));
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+    __testing.clearSupabaseAuthUserCache();
+  });
+
+  function request(path = "/api/trpc/auth.me,cases.list") {
+    const req = { originalUrl: path, method: "GET", headers: {
+      authorization: "Bearer test-session",
+    } } as any;
+    const res = { setHeader: vi.fn(), status: vi.fn(), json: vi.fn() } as any;
+    res.status.mockReturnValue(res);
+    return { req, res, next: vi.fn() };
+  }
+
+  it("resolves an admitted request once across the gate and tRPC adapter", async () => {
+    const { req, res, next } = request();
+    await invite_only_gate(req, res, next);
+    expect(next).toHaveBeenCalledTimes(1);
+    const ctx = await createContext({ req, res });
+    expect(ctx.user?.role).toBe("admin");
+    expect(ctx.auth.auth_status).toBe("authenticated_profile_resolved");
+    expect(mockGetByOpenId).toHaveBeenCalledTimes(1);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    // Handoff is single-use, not a general cache of authorization decisions.
+    await createContext({ req, res });
+    expect(mockGetByOpenId).toHaveBeenCalledTimes(2);
+  });
+
+  it("rechecks profile roles on a different request, even with the same token", async () => {
+    const first = request();
+    await invite_only_gate(first.req, first.res, first.next);
+    expect(first.next).toHaveBeenCalledTimes(1);
+    mockGetByOpenId.mockResolvedValue(makeUser({ role: "user" }));
+    const second = request();
+    await invite_only_gate(second.req, second.res, second.next);
+    expect(second.next).not.toHaveBeenCalled();
+    expect(second.res.status).toHaveBeenCalledWith(403);
+    expect(mockGetByOpenId).toHaveBeenCalledTimes(2);
+    const downstream = await createContext(second);
+    expect(downstream.user?.role).toBe("user");
+    expect(mockGetByOpenId).toHaveBeenCalledTimes(3);
+  });
+
+  it("does not transfer an admitted context to another response", async () => {
+    const { req, res, next } = request();
+    await invite_only_gate(req, res, next);
+    mockGetByOpenId.mockResolvedValue(makeUser({ role: "user" }));
+    const other = request();
+    const ctx = await createContext({ req, res: other.res });
+    expect(ctx.user?.role).toBe("user");
+    expect(mockGetByOpenId).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps open onboarding and unauthenticated rejection unchanged", async () => {
+    const open = request("/api/trpc/auth.me");
+    await invite_only_gate(open.req, open.res, open.next);
+    expect(open.next).toHaveBeenCalledTimes(1);
+    expect(mockGetByOpenId).not.toHaveBeenCalled();
+    const denied = request();
+    denied.req.headers = {};
+    await invite_only_gate(denied.req, denied.res, denied.next);
+    expect(denied.next).not.toHaveBeenCalled();
+    expect(denied.res.status).toHaveBeenCalledWith(401);
   });
 });
