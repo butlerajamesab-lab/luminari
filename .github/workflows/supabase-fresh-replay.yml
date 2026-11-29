@@ -2,7 +2,7 @@ name: Supabase Fresh Replay
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, perf/promote-amendment-candidate-index]
     paths:
       - ".github/workflows/supabase-fresh-replay.yml"
       - "supabase/config.toml"

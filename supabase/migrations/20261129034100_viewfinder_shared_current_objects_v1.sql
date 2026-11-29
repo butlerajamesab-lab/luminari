@@ -382,6 +382,7 @@ $viewfinder_sql$;
   new_oid oid;
   old_acl aclitem[];
   old_comment text;
+  service_grants text;
 BEGIN
   PERFORM set_config('search_path','public,pg_catalog',true);
   PERFORM set_config('lock_timeout','1500ms',true);
@@ -392,7 +393,13 @@ BEGIN
   IF current_user <> 'postgres' OR EXISTS (
     SELECT 1 FROM pg_class WHERE oid IN (old_oid,old_view_oid)
       AND (pg_get_userbyid(relowner)<>'postgres' OR reloptions IS NOT NULL
-        OR relacl IS DISTINCT FROM ARRAY['postgres=arwdDxtm/postgres','service_role=arwdDxtm/postgres']::aclitem[])
+        OR relacl IS NULL
+        OR NOT (
+          (relacl @> ARRAY['postgres=arwdDxtm/postgres','service_role=arwdDxtm/postgres']::aclitem[]
+           AND relacl <@ ARRAY['postgres=arwdDxtm/postgres','service_role=arwdDxtm/postgres']::aclitem[])
+          OR (relacl @> ARRAY['postgres=arwdDxtm/postgres','service_role=rDxtm/postgres']::aclitem[]
+           AND relacl <@ ARRAY['postgres=arwdDxtm/postgres','service_role=rDxtm/postgres']::aclitem[])
+        ))
   ) OR EXISTS (
     SELECT 1 FROM pg_attribute WHERE attrelid IN (old_oid,old_view_oid) AND attacl IS NOT NULL
   ) THEN
@@ -411,11 +418,20 @@ BEGIN
     RAISE EXCEPTION 'Viewfinder stage or rollback object already exists';
   END IF;
   SELECT relacl,obj_description(oid,'pg_class') INTO old_acl,old_comment FROM pg_class WHERE oid=old_oid;
+  IF EXISTS (SELECT 1 FROM pg_class WHERE oid=old_view_oid AND NOT (relacl @> old_acl AND relacl <@ old_acl))
+    OR has_table_privilege('anon',old_oid,'SELECT') OR has_table_privilege('authenticated',old_oid,'SELECT')
+    OR has_table_privilege('anon',old_view_oid,'SELECT') OR has_table_privilege('authenticated',old_view_oid,'SELECT') THEN
+    RAISE EXCEPTION 'Viewfinder existing access boundary changed';
+  END IF;
+  SELECT string_agg(privilege_type, ', ' ORDER BY privilege_type) INTO service_grants
+  FROM aclexplode(old_acl) WHERE grantee='service_role'::regrole AND grantor='postgres'::regrole AND NOT is_grantable;
+  IF service_grants IS NULL THEN RAISE EXCEPTION 'Missing expected service grants'; END IF;
   EXECUTE 'CREATE MATERIALIZED VIEW public.mv_anomaly_viewfinder_shared_stage AS ' || candidate_sql;
   REVOKE ALL ON TABLE public.mv_anomaly_viewfinder_shared_stage FROM PUBLIC, anon, authenticated, service_role;
-  GRANT ALL ON TABLE public.mv_anomaly_viewfinder_shared_stage TO service_role;
+  -- Copy only the privileges from the explicitly allowed existing ACL variant.
+  EXECUTE 'GRANT ' || service_grants || ' ON TABLE public.mv_anomaly_viewfinder_shared_stage TO service_role';
   new_oid := 'public.mv_anomaly_viewfinder_shared_stage'::regclass;
-  IF (SELECT relacl FROM pg_class WHERE oid=new_oid) IS DISTINCT FROM old_acl THEN
+  IF NOT EXISTS (SELECT 1 FROM pg_class WHERE oid=new_oid AND relacl @> old_acl AND relacl <@ old_acl) THEN
     RAISE EXCEPTION 'New cache ACL differs';
   END IF;
   CREATE UNIQUE INDEX mv_anomaly_viewfinder_shared_stage_code_idx ON public.mv_anomaly_viewfinder_shared_stage (jurisdiction_code);
@@ -437,7 +453,10 @@ BEGIN
   ALTER INDEX public.mv_anomaly_viewfinder_shared_stage_name_idx RENAME TO mv_anomaly_viewfinder_live_v1_jurisdiction_name_idx;
   EXECUTE 'COMMENT ON MATERIALIZED VIEW public.mv_anomaly_viewfinder_live_v1 IS ' || quote_literal(old_comment);
   EXECUTE 'CREATE OR REPLACE VIEW public.v_anomaly_viewfinder_live_v1 AS ' || candidate_sql;
-  IF (SELECT relacl FROM pg_class WHERE oid=old_view_oid) IS DISTINCT FROM old_acl
+  IF NOT EXISTS (SELECT 1 FROM pg_class WHERE oid=old_view_oid AND relacl @> old_acl AND relacl <@ old_acl)
+    OR NOT EXISTS (SELECT 1 FROM pg_class WHERE oid=new_oid AND relacl @> old_acl AND relacl <@ old_acl)
+    OR has_table_privilege('anon',old_view_oid,'SELECT')
+    OR has_table_privilege('authenticated',old_view_oid,'SELECT')
     OR has_table_privilege('anon','public.mv_anomaly_viewfinder_live_v1','SELECT')
     OR has_table_privilege('authenticated','public.mv_anomaly_viewfinder_live_v1','SELECT')
     OR has_table_privilege('service_role','public.mv_anomaly_viewfinder_pre_shared_20261129','SELECT') THEN

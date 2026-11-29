@@ -8,6 +8,11 @@ BEGIN
     OR EXISTS (SELECT * FROM public.mv_anomaly_viewfinder_pre_shared_20261129 EXCEPT ALL SELECT * FROM public.mv_anomaly_viewfinder_live_v1) THEN
     RAISE EXCEPTION 'Viewfinder installation or exact output check failed';
   END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_class m JOIN pg_class v ON v.oid='public.v_anomaly_viewfinder_live_v1'::regclass
+    WHERE m.oid='public.mv_anomaly_viewfinder_live_v1'::regclass
+    AND m.relacl @> v.relacl AND m.relacl <@ v.relacl
+  ) THEN RAISE EXCEPTION 'Viewfinder cache privileges differ from preserved live view'; END IF;
   IF NOT EXISTS (SELECT 1 FROM pg_index WHERE indexrelid='public.mv_anomaly_viewfinder_live_v1_jurisdiction_code_idx'::regclass AND indrelid='public.mv_anomaly_viewfinder_live_v1'::regclass AND indisvalid AND indisunique)
     OR NOT EXISTS (SELECT 1 FROM pg_index WHERE indexrelid='public.mv_anomaly_viewfinder_live_v1_jurisdiction_name_idx'::regclass AND indrelid='public.mv_anomaly_viewfinder_live_v1'::regclass AND indisvalid)
     OR NOT has_table_privilege('service_role','public.mv_anomaly_viewfinder_live_v1','SELECT')
