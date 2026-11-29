@@ -22,7 +22,8 @@ function local_test_url(value: string | undefined) {
 }
 const test_url = local_test_url(selected_url);
 const connection = vi.hoisted(() => ({ pool: null as Pool | null }));
-vi.mock("./pg-config", () => ({
+vi.mock("./pg-config", async (importOriginal) => ({
+  ...await importOriginal<typeof import("./pg-config")>(),
   create_database_pool: () => {
     if (!connection.pool) throw new Error("Isolated test pool has not been initialized");
     return connection.pool;
