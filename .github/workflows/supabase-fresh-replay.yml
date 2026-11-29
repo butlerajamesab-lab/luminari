@@ -84,6 +84,9 @@ jobs:
       - name: Verify ingestion membership and lease indexes against a large completed backlog
         run: psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 --file=supabase/verification/20261129_ingestion_membership.verify.sql
 
+      - name: Verify concurrent original ingestion claims and rollback
+        run: python3 supabase/verification/20261129_ingestion_concurrency.py
+
       - name: Lint replayed database with tested forward candidate
         working-directory: ${{ runner.temp }}/fresh-observed-replay
         run: supabase db lint --local --schema public --level error --fail-on error
