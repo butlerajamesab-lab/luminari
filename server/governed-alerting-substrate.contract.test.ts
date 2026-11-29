@@ -21,7 +21,7 @@ const read = (rel: string) =>
 
 const schema = read("../drizzle/schema.ts");
 const migration = read(
-  "../supabase/migrations/20261120203000_gateb_k1_alerting_substrate.sql",
+  "../supabase/verification/held_migrations/20261120203000_gateb_k1_alerting_substrate.sql",
 );
 const systemRouter = read("./_core/systemRouter.ts");
 const routers = read("./routers.ts");
