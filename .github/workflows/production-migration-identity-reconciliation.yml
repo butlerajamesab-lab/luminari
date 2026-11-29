@@ -37,6 +37,15 @@ jobs:
         run: |
           supabase db start
           supabase db reset --local --no-seed --debug
+      - name: Stage three live-observed but unrecorded amendment dependencies (disposable only)
+        run: |
+          for name in 20261121110000_no_bare_amendment_v1.sql 20261121113000_hold_bare_amendment_queue_v1.sql 20261122120000_docket_amendment_base_evidence_v1.sql; do
+            cp "supabase/migrations/$name" "$RUNNER_TEMP/production-identity-replay/supabase/migrations/$name"
+          done
+          test "$(find "$RUNNER_TEMP/production-identity-replay/supabase/migrations" -maxdepth 1 -type f -name '*.sql' | wc -l)" -eq 650
+      - name: Replay with the observed amendment dependencies in chronological order
+        working-directory: ${{ runner.temp }}/production-identity-replay
+        run: supabase db reset --local --no-seed --debug
       - name: Compare original and forward-only CTE backfill in disposable database
         run: >-
           psql postgresql://postgres:postgres@127.0.0.1:54322/postgres
