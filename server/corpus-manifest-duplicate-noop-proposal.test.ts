@@ -43,5 +43,36 @@ it("preserves manifest and retained-copy behavior while eliminating duplicate-li
     await sync();
     expect((await db.query("select content_sha256,exact_duplicate_of from luminari_corpus_source_artifact_v1 where object_name='c.docx'")).rows[0]).toEqual({content_sha256:null,exact_duplicate_of:null});
     expect((await db.query("select has_function_privilege('anon','sync_luminari_corpus_source_manifest_v2()','execute') anon,has_function_privilege('authenticated','sync_luminari_corpus_source_manifest_v2()','execute') authenticated,has_function_privilege('service_role','sync_luminari_corpus_source_manifest_v2()','execute') service_role")).rows[0]).toEqual({anon:false,authenticated:false,service_role:true});
+    // Compare the new guard against the already installed duplicate-noop implementation.
+    // Keep each branch in a transaction so missing-observation timestamps share now().
+    await db.exec("begin");
+    await db.exec("delete from storage.objects where name='d.docx'");
+    const baselineReceipt=(await sync()).rows[0]!.receipt as Record<string,unknown>;
+    const baselineState=await state();
+    await db.exec("rollback");
+    await db.exec(readFileSync("supabase/migrations/20261129100300_corpus_resolver_physical_missing_v1.sql","utf8"));
+    expect((await db.query("select oid::text,proacl::text,proowner::text,proconfig::text from pg_proc where oid='public.sync_luminari_corpus_source_manifest_v2()'::regprocedure")).rows).toEqual(originalIdentity);
+    await db.exec("begin");
+    await db.exec("delete from storage.objects where name='d.docx'");
+    const candidateReceipt=(await sync()).rows[0]!.receipt as Record<string,unknown>;
+    const candidateState=await state();
+    const stableReceipt=({synced_at,...receipt}:Record<string,unknown>)=>receipt;
+    const stableState=(rows:unknown[])=>rows.map(row=>{
+      const record=(row as {record:Record<string,unknown>}).record;
+      const {storage_missing_observed_at,...rest}=record;
+      const {storage_missing_observed_at:missing_meta,...metadata}=rest.metadata as Record<string,unknown>;
+      return {...rest,metadata};
+    });
+    expect(stableReceipt(candidateReceipt)).toEqual(stableReceipt(baselineReceipt));
+    expect(stableState(candidateState)).toEqual(stableState(baselineState));
+    expect(candidateReceipt.newly_missing_artifacts).toBe(1);
+    expect((await db.query("select object_name,storage_state,storage_missing_observed_at is not null as observed_missing from luminari_corpus_source_artifact_v1 where object_name in ('a.docx','d.docx') order by object_name")).rows).toEqual([
+      {object_name:"a.docx",storage_state:"active",observed_missing:false},
+      {object_name:"d.docx",storage_state:"missing",observed_missing:true}
+    ]);
+    expect((await db.query("select retained_artifact_key from resolve_luminari_corpus_storage_artifact_v1($1)",[key("a.docx")])).rows[0]).toEqual({retained_artifact_key:key("b.docx")});
+    expect((await db.query("select count(*)::int n from resolve_luminari_corpus_storage_artifact_v1($1)",[key("d.docx")])).rows[0]).toEqual({n:0});
+    expect((await sync()).rows[0]!.receipt).toMatchObject({newly_missing_artifacts:0});
+    await db.exec("rollback");
   } finally { await db.close(); }
 }, 30000);
