@@ -1,0 +1,20 @@
+name: Production migration identity reconciliation
+on:
+  pull_request:
+    paths:
+      - 'supabase/verification/production_live_migration_inventory_20261128.tsv'
+      - 'supabase/verification/production_unrecorded_repository_migrations_20261128.tsv'
+      - 'supabase/verification/applied/**'
+      - 'supabase/migrations/**'
+      - 'scripts/stage-production-migration-identities-20261128.py'
+      - '.github/workflows/production-migration-identity-reconciliation.yml'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/stage-production-migration-identities-20261128.py --output "$RUNNER_TEMP/production-migrations"
+      - run: test "$(find "$RUNNER_TEMP/production-migrations" -maxdepth 1 -type f -name '*.sql' | wc -l)" -eq 647
