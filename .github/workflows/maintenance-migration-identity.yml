@@ -1,0 +1,29 @@
+name: Generate maintenance migration identity (temporary)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/maintenance-migration-identity.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.116.0
+      - name: Generate local migration identity (no remote access)
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/migration-identity/supabase/migrations"
+          cp supabase/config.toml "$RUNNER_TEMP/migration-identity/supabase/config.toml"
+          cd "$RUNNER_TEMP/migration-identity"
+          supabase migration new --help
+          supabase migration new genome_version_autovacuum_scale_factor
+          find supabase/migrations -maxdepth 1 -type f -printf '%f\n'
