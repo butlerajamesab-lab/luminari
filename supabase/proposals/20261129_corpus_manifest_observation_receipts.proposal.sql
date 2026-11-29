@@ -2,29 +2,46 @@
 -- Record physical membership once per successful scan, rather than changing
 -- all manifest rows merely to refresh a timestamp. All artifact changes remain
 -- in the authoritative manifest. Preserve receipt membership and time together.
+-- Store an identical membership only once. The observation ledger is append-only
+-- and contains a timestamp and hash, not a fresh copy of every artifact key.
+CREATE TABLE public.luminari_corpus_manifest_membership_v1 (
+  membership_hash text PRIMARY KEY CHECK (membership_hash ~ '^[0-9a-f]{64}$'),
+  physical_artifact_keys text[] NOT NULL,
+  CHECK (array_position(physical_artifact_keys, NULL) IS NULL),
+  CHECK (membership_hash = encode(sha256(convert_to(to_jsonb(physical_artifact_keys)::text,'UTF8')),'hex'))
+);
 CREATE TABLE public.luminari_corpus_manifest_observation_v1 (
   observation_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   observed_at timestamptz NOT NULL,
-  physical_artifact_keys text[] NOT NULL,
-  CHECK (array_position(physical_artifact_keys, NULL) IS NULL)
+  membership_hash text NOT NULL REFERENCES public.luminari_corpus_manifest_membership_v1(membership_hash)
 );
+ALTER TABLE public.luminari_corpus_manifest_membership_v1 ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.luminari_corpus_manifest_observation_v1 ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.luminari_corpus_manifest_membership_v1 FROM PUBLIC, anon, authenticated, service_role;
 REVOKE ALL ON public.luminari_corpus_manifest_observation_v1 FROM PUBLIC, anon, authenticated, service_role;
-GRANT SELECT ON public.luminari_corpus_manifest_observation_v1 TO service_role;
+GRANT SELECT ON public.luminari_corpus_manifest_membership_v1,public.luminari_corpus_manifest_observation_v1 TO service_role;
+CREATE POLICY manifest_membership_service_read ON public.luminari_corpus_manifest_membership_v1
+  FOR SELECT TO service_role USING (true);
 CREATE POLICY manifest_observation_service_read ON public.luminari_corpus_manifest_observation_v1
   FOR SELECT TO service_role USING (true);
-CREATE INDEX manifest_observation_membership_idx ON public.luminari_corpus_manifest_observation_v1
+CREATE INDEX manifest_membership_keys_idx ON public.luminari_corpus_manifest_membership_v1
   USING gin (physical_artifact_keys);
-CREATE INDEX manifest_observation_time_idx ON public.luminari_corpus_manifest_observation_v1 (observed_at DESC);
+CREATE INDEX manifest_observation_membership_time_idx ON public.luminari_corpus_manifest_observation_v1
+  (membership_hash, observed_at DESC);
 
 CREATE FUNCTION public.luminari_corpus_effective_observed_at_v1(p_artifact_key text,p_row_observed_at timestamptz)
 RETURNS timestamptz LANGUAGE sql STABLE SECURITY INVOKER
 SET search_path = pg_catalog, public, pg_temp
 AS $observed$
   SELECT greatest(p_row_observed_at, (
-    SELECT o.observed_at FROM public.luminari_corpus_manifest_observation_v1 o
-    WHERE o.physical_artifact_keys @> ARRAY[p_artifact_key]
-    ORDER BY o.observed_at DESC LIMIT 1
+    SELECT max(latest.observed_at)
+    FROM public.luminari_corpus_manifest_membership_v1 m
+    CROSS JOIN LATERAL (
+      SELECT o.observed_at FROM public.luminari_corpus_manifest_observation_v1 o
+      WHERE o.membership_hash=m.membership_hash
+      ORDER BY o.observed_at DESC LIMIT 1
+    ) latest
+    WHERE m.physical_artifact_keys @> ARRAY[p_artifact_key]
   ));
 $observed$;
 REVOKE ALL ON FUNCTION public.luminari_corpus_effective_observed_at_v1(text,timestamptz) FROM PUBLIC, anon, authenticated;
@@ -58,6 +75,8 @@ declare
   v_missing integer:=0;
   v_active_manifest integer:=0;
   v_pending integer:=0;
+  v_membership_keys text[];
+  v_membership_hash text;
 begin
   select count(*)::int
   into v_storage_objects
@@ -204,9 +223,19 @@ begin
      or current_artifact.storage_missing_observed_at is not null
   returning artifact_key
   )
-  insert into public.luminari_corpus_manifest_observation_v1(observed_at,physical_artifact_keys)
-  select now(),coalesce(array_agg(o.bucket_id||'/'||o.name order by o.bucket_id,o.name),ARRAY[]::text[])
-  from observed_objects o;
+  select coalesce(array_agg(o.bucket_id||'/'||o.name order by o.bucket_id,o.name),ARRAY[]::text[])
+  into v_membership_keys from observed_objects o;
+
+  v_membership_hash:=encode(sha256(convert_to(to_jsonb(v_membership_keys)::text,'UTF8')),'hex');
+  insert into public.luminari_corpus_manifest_membership_v1(membership_hash,physical_artifact_keys)
+    values(v_membership_hash,v_membership_keys) on conflict(membership_hash) do nothing;
+  -- A collision or mismatched stored membership must never yield a receipt.
+  if not exists (
+    select 1 from public.luminari_corpus_manifest_membership_v1 m
+    where m.membership_hash=v_membership_hash and m.physical_artifact_keys=v_membership_keys
+  ) then raise exception 'Corpus observation membership identity mismatch'; end if;
+  insert into public.luminari_corpus_manifest_observation_v1(observed_at,membership_hash)
+    values(now(),v_membership_hash);
 
   with missing as (
     update public.luminari_corpus_source_artifact_v1 a
