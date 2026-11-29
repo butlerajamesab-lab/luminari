@@ -18,6 +18,7 @@ import {
   type civic_genome_projection_result,
 } from "../civic-genome-projection";
 import { query_with_diagnostics } from "../db";
+import { read_bounded_radar_rows } from "../docket-radar-batch";
 import { accept_docket_bill_detail } from "../docket-bill-detail-acceptance";
 import {
   background_workers_allowed,
@@ -181,11 +182,12 @@ const enrich_bills_with_radar = async (
   const bill_ids = bills.map(bill => bill.bill_id).filter(Number.isSafeInteger);
   if (bill_ids.length === 0) return [];
 
-  let result;
+  let radar_rows: docket_radar_database_row[];
   try {
-    // Preserve source velocity/calendar while structural interpretation is unavailable.
-    // NULL comparison counts and explicit quarantine do not claim zero drift.
-    result = await query_with_diagnostics<docket_radar_database_row>(
+    // Keep source-only radar and the structural quarantine. Bound the
+    // total request as well as each SQL statement; never retry the broad view.
+    radar_rows = await read_bounded_radar_rows(bill_ids, async (batch, query_budget_ms) => {
+      const result = await query_with_diagnostics<docket_radar_database_row>(
     `with requested(source_bill_id) as (
        select unnest($1::integer[])
      )
@@ -198,19 +200,42 @@ const enrich_bills_with_radar = async (
             null::bigint as delta,
             false as base_has_trait_coverage, false as latest_has_trait_coverage
        from requested
-       left join (select * from public.docket_bill_velocity
-                  where source_bill_id = any($1::integer[])) velocity
+       left join (with requested_genomes as materialized (
+  select distinct genome_bill_id from public.civic_genome_lifecycle_event_v2
+  where source_bill_id = any($1::integer[])
+), current_revision as materialized (
+  select g.genome_bill_id, r.source_event_keys
+  from requested_genomes g
+  cross join lateral (
+    select source_event_keys from public.civic_genome_lifecycle_source_revision_v3
+    where genome_bill_id=g.genome_bill_id
+    order by observed_at desc, created_at desc, source_revision_id desc
+    limit 1
+  ) r
+)
+select event.state_code,event.source_bill_id,
+ count(*) filter (where event.observed_at > now()-interval '14 days') as events_14d,
+ count(*) filter (where event.event_type='amended' and event.observed_at > now()-interval '7 days') as amended_7d,
+ round(coalesce(sum((greatest(event.importance,0)+1)::numeric * exp((-extract(epoch from now()-event.observed_at))/86400.0/7.0)) filter (where event.observed_at > now()-interval '14 days'),0::numeric),4)
+   + 2.0 * count(*) filter (where event.event_type='amended' and event.observed_at > now()-interval '7 days') as velocity_score
+from current_revision revision
+cross join lateral unnest(revision.source_event_keys) source_key(source_key)
+join public.civic_genome_lifecycle_event_v2 event on event.genome_bill_id=revision.genome_bill_id and event.source_event_key=source_key.source_key
+where event.source_bill_id=any($1::integer[]) and event.event_type<>'source_tombstone'
+group by event.state_code,event.source_bill_id) velocity
          on velocity.source_bill_id = requested.source_bill_id
        left join (select * from public.docket_bill_next_floor_event
                   where bill_id = any($1::integer[])) next_event
          on next_event.bill_id = requested.source_bill_id`,
-    [bill_ids],
+    [batch],
     {
       label: "docket_radar_state_projection",
       pool_acquire_timeout_ms: 1_000,
-      query_timeout_ms: 5_000,
+      query_timeout_ms: query_budget_ms,
     },
-    );
+      );
+      return result.rows;
+    });
   } catch (error) {
     console.error("[DocketRadar] enrichment_unavailable", { error: serialize_error(error) });
     return bills.map(bill => ({ ...bill, radar: unavailable_radar() }));
@@ -230,7 +255,7 @@ const enrich_bills_with_radar = async (
     structural_reason: string;
   }>();
 
-  for (const row of result.rows) {
+  for (const row of radar_rows) {
     const existing = radar_by_bill.get(row.source_bill_id) ?? {
       velocity_score: finite_number(row.velocity_score),
       events_14d: finite_number(row.events_14d),
