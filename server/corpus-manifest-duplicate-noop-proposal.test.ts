@@ -19,11 +19,13 @@ it("preserves manifest and retained-copy behavior while eliminating duplicate-li
     await sync();
     const state=async()=>(await db.query("select to_jsonb(a)-'observed_at' as record from luminari_corpus_source_artifact_v1 a order by artifact_key")).rows;
     const before=await state();
+    const originalIdentity=(await db.query("select oid::text,proacl::text,proowner::text,proconfig::text from pg_proc where oid=\'public.sync_luminari_corpus_source_manifest_v2()\'::regprocedure")).rows;
     await db.exec("create table duplicate_write_audit(key text,old_link text,new_link text); create function audit_duplicate_write() returns trigger language plpgsql as $$begin insert into duplicate_write_audit values(new.artifact_key,old.exact_duplicate_of,new.exact_duplicate_of); return new; end$$; create trigger audit_duplicate_write after update of exact_duplicate_of on luminari_corpus_source_artifact_v1 for each row execute function audit_duplicate_write();");
     await sync();
     expect(Number((await db.query("select count(*) n from duplicate_write_audit")).rows[0]!.n)).toBe(7);
     await db.exec("truncate duplicate_write_audit");
-    await db.exec(readFileSync("supabase/proposals/20261128_corpus_manifest_duplicate_noop.proposal.sql","utf8"));
+    await db.exec(readFileSync("supabase/migrations/20261129045800_corpus_manifest_duplicate_noop_v1.sql","utf8"));
+    expect((await db.query("select oid::text,proacl::text,proowner::text,proconfig::text from pg_proc where oid=\'public.sync_luminari_corpus_source_manifest_v2()\'::regprocedure")).rows).toEqual(originalIdentity);
     await sync();
     expect(await state()).toEqual(before);
     expect(Number((await db.query("select count(*) n from duplicate_write_audit")).rows[0]!.n)).toBe(0);
