@@ -1153,6 +1153,37 @@
       }
     }
 
+    // The invite-only gate requires the signed-in session on every /api
+    // call. The host app attaches it to its own fetches, but this page is
+    // standalone, so read the Supabase session the host app stores for
+    // this origin and attach it under the same header name the app uses.
+    // Signed out, no header is sent and the gate's answer stands.
+    function sessionHeaders(extra) {
+      const headers = Object.assign({}, extra || {});
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (!key || !/^sb-.*-auth-token$/.test(key)) continue;
+          const raw = localStorage.getItem(key);
+          if (!raw) continue;
+          const parsed = JSON.parse(raw);
+          const token =
+            (parsed && parsed.access_token) ||
+            (parsed &&
+              parsed.currentSession &&
+              parsed.currentSession.access_token);
+          if (token) {
+            headers["x-lighthouse-supabase-session"] = token;
+            break;
+          }
+        }
+      } catch (error) {
+        // Storage unavailable: send the request without the header,
+        // exactly as this page did before.
+      }
+      return headers;
+    }
+
     function setStatus(message, isError = false) {
       document.getElementById("statusText").textContent = message;
       document.getElementById("status").classList.toggle("error", isError);
@@ -1498,7 +1529,7 @@
             ? `&category=${encodeURIComponent(activeCategory)}`
             : "") +
           "&limit=2000",
-          { cache: "no-store", headers: { Accept: "application/json" } }
+          { cache: "no-store", headers: sessionHeaders({ Accept: "application/json" }) }
         );
         const payload = await response.json();
         if (sequence !== exactRequestSequence) return;
@@ -1583,7 +1614,11 @@
 
       try {
         const response = await fetch(
-          `/api/civic-map/detail/${encodeURIComponent(resourceEntityId)}`
+          `/api/civic-map/detail/${encodeURIComponent(resourceEntityId)}`,
+          {
+            cache: "no-store",
+            headers: sessionHeaders({ Accept: "application/json" }),
+          }
         );
         const payload = await response.json();
         if (!response.ok || !payload.ok) {
@@ -1681,7 +1716,7 @@
         );
         const response = await fetch(
           `/api/trpc/vaFacilities.facility?input=${input}`,
-          { cache: "no-store", headers: { Accept: "application/json" } }
+          { cache: "no-store", headers: sessionHeaders({ Accept: "application/json" }) }
         );
         const payload = await response.json();
         const data = payload?.result?.data?.json;
@@ -1735,7 +1770,7 @@
       try {
         const response = await fetch("/api/civic-map/coverage", {
           cache: "no-store",
-          headers: { Accept: "application/json" },
+          headers: sessionHeaders({ Accept: "application/json" }),
         });
         const payload = await response.json();
         if (!response.ok || !payload.ok || !payload.coverage) {
