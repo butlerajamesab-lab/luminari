@@ -1,0 +1,4 @@
+# Regular expressions for pg_restore errors that are accepted as harmless.
+# Each line needs a comment above it saying why. Starts empty on purpose:
+# the first real restore shows which errors occur, and each one is reviewed
+# with Alexander before it is listed here.

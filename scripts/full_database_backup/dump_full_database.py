@@ -50,6 +50,25 @@ def list_tables(cursor):
     return cursor.fetchall()
 
 
+def list_extension_tables(cursor):
+    """Tables owned by an extension (e.g. PostGIS spatial_ref_sys). pg_dump writes
+    only their user-added rows (extension config filter), so their dump-file
+    count is not comparable with a full count; they are compared after restore."""
+    cursor.execute(
+        """
+        select n.nspname || '.' || c.relname
+          from pg_depend d
+          join pg_class c on c.oid = d.objid
+          join pg_namespace n on n.oid = c.relnamespace
+         where d.classid = 'pg_class'::regclass
+           and d.refclassid = 'pg_extension'::regclass
+           and d.deptype = 'e'
+           and c.relkind in ('r', 'p')
+        """
+    )
+    return sorted(row[0] for row in cursor.fetchall())
+
+
 def count_dump_rows(dump_dir):
     """Map 'schema.table' -> rows written in the dump's COPY data file."""
     listing = subprocess.run(
@@ -131,6 +150,7 @@ def main():
         print(f"pg_dump finished in {dump_seconds}s", flush=True)
 
         tables = list_tables(cursor)
+        extension_tables = list_extension_tables(cursor)
         source_counts = {}
         count_started = time.monotonic()
         for schema, table in tables:
@@ -147,7 +167,8 @@ def main():
     mismatches = {
         name: {"source": rows, "dump": dump_counts.get(name)}
         for name, rows in source_counts.items()
-        if dump_counts.get(name, 0 if rows == 0 else None) != rows
+        if name not in extension_tables
+        and dump_counts.get(name, 0 if rows == 0 else None) != rows
     }
     pieces = split_large_files(dump_dir, args.piece_mb * 1024 * 1024)
 
@@ -162,6 +183,7 @@ def main():
         "total_rows": sum(source_counts.values()),
         "dump_bytes": sum(p["bytes"] for p in pieces),
         "source_row_counts": source_counts,
+        "extension_tables": extension_tables,
         "dump_row_counts": dump_counts,
         "source_vs_dump_mismatches": mismatches,
         "files": pieces,

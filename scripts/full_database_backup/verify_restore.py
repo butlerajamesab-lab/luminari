@@ -5,12 +5,18 @@ check the whole-file sha256, pg_restore into the scratch database, then count
 every table there and compare with the source counts taken in the dump's
 snapshot. Writes restore_report.json and exits non-zero on any mismatch.
 
+Any pg_restore error fails the check (a restore that loads every row but
+misses an index, constraint or function is not a complete restore), unless
+the error matches a pattern in expected_restore_errors.txt next to this
+script, where each accepted pattern carries the reason it is harmless.
+
 Usage: python verify_restore.py --backup DIR --scratch-url URL [--jobs 2]
 """
 import argparse
 import hashlib
 import json
 import pathlib
+import re
 import subprocess
 import sys
 import time
@@ -27,7 +33,23 @@ def sha256_of(path):
     return digest.hexdigest()
 
 
+def read_expected_errors():
+    path = pathlib.Path(__file__).with_name("expected_restore_errors.txt")
+    if not path.exists():
+        return []
+    patterns = []
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            patterns.append(re.compile(line))
+    return patterns
+
+
 def check_and_rejoin(dump_dir, files):
+    expected = [part["name"] for entry in files for part in entry.get("parts") or [entry]]
+    missing = [name for name in expected if not (dump_dir / name).exists()]
+    if missing:
+        return [f"missing file: {name}" for name in missing]
     problems = []
     for entry in files:
         parts = entry.get("parts")
@@ -73,6 +95,8 @@ def main():
     )
     restore_seconds = round(time.monotonic() - restore_started)
     restore_errors = [line for line in restore.stderr.splitlines() if "error:" in line]
+    expected_patterns = read_expected_errors()
+    unexpected_errors = [line for line in restore_errors if not any(p.search(line) for p in expected_patterns)]
 
     restored_counts = {}
     with psycopg.connect(args.scratch_url, autocommit=True) as connection:
@@ -99,15 +123,23 @@ def main():
         "restore_seconds": restore_seconds,
         "restore_exit_code": restore.returncode,
         "restore_error_count": len(restore_errors),
+        "unexpected_restore_error_count": len(unexpected_errors),
         "restore_errors": restore_errors[:200],
         "mismatches": mismatches,
     }
     (backup / "restore_report.json").write_text(json.dumps(report, indent=2, sort_keys=True))
     print(json.dumps({k: v for k, v in report.items() if k not in ("restore_errors", "mismatches")}, indent=2))
-    if restore_errors:
-        print("pg_restore errors (first 50):\n" + "\n".join(restore_errors[:50]), file=sys.stderr)
+    failed = False
+    if unexpected_errors:
+        print("unexpected pg_restore errors (first 50):\n" + "\n".join(unexpected_errors[:50]), file=sys.stderr)
+        failed = True
+    if restore.returncode != 0 and not restore_errors:
+        print(f"pg_restore exited {restore.returncode}:\n{restore.stderr[-4000:]}", file=sys.stderr)
+        failed = True
     if mismatches:
         print(f"row count mismatches: {json.dumps(mismatches, indent=2)}", file=sys.stderr)
+        failed = True
+    if failed:
         sys.exit(1)
 
 
