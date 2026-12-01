@@ -1,0 +1,140 @@
+name: Full database backup (quarterly, with restore test)
+
+# Full pg_dump of the Lighthouse Supabase database, pinned to one snapshot,
+# stored off-platform in Google Drive, then restored into a scratch database
+# and checked table by table against the source row counts.
+# Setup: ops/full_database_backup/README.md
+
+on:
+  schedule:
+    # 09:17 UTC on the 1st of Jan, Apr, Jul, Oct (01:17 Pacific, off-peak)
+    - cron: '17 9 1 1,4,7,10 *'
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: 'pg_dump / pg_restore parallel workers (keep low on Small compute)'
+        default: '2'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: full_database_backup
+  cancel-in-progress: false
+
+env:
+  backup_jobs: ${{ github.event.inputs.jobs || '2' }}
+  drive_remote: luminari_drive
+  drive_folder: ${{ vars.LUMINARI_BACKUP_DRIVE_FOLDER || 'luminari_database_backups' }}
+  scratch_image: supabase/postgres:17.6.1.104
+
+jobs:
+  dump_and_store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    outputs:
+      stamp: ${{ steps.stamp.outputs.stamp }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free runner disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h "$RUNNER_TEMP"
+      - name: Install Postgres 17 client, psycopg, rclone
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -q && sudo apt-get install -y -q postgresql-client-17 rclone
+          echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
+          pip install --quiet "psycopg[binary]==3.2.3"
+      - name: Write rclone config
+        env:
+          rclone_config: ${{ secrets.LUMINARI_BACKUP_RCLONE_CONFIG }}
+        run: |
+          test -n "$rclone_config" || { echo "LUMINARI_BACKUP_RCLONE_CONFIG secret is missing"; exit 1; }
+          mkdir -p ~/.config/rclone && printf '%s\n' "$rclone_config" > ~/.config/rclone/rclone.conf
+      - id: stamp
+        run: echo "stamp=$(date -u +%Y-%m-%dT%H-%M-%SZ)" >> "$GITHUB_OUTPUT"
+      - name: Dump (one snapshot) and count rows
+        env:
+          LUMINARI_BACKUP_DATABASE_URL: ${{ secrets.LUMINARI_BACKUP_DATABASE_URL }}
+        run: |
+          pg_dump --version
+          python3 scripts/full_database_backup/dump_full_database.py --output "$RUNNER_TEMP/backup" --jobs "$backup_jobs"
+          du -sh "$RUNNER_TEMP/backup"
+      - name: Copy to Google Drive and check every file
+        run: |
+          target="$drive_remote:$drive_folder/${{ steps.stamp.outputs.stamp }}"
+          rclone copy "$RUNNER_TEMP/backup" "$target" --transfers 4 --drive-chunk-size 128M
+          rclone check "$RUNNER_TEMP/backup" "$target" --one-way
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backup_manifest_${{ steps.stamp.outputs.stamp }}
+          path: ${{ runner.temp }}/backup/manifest.json
+          retention-days: 90
+
+  restore_test:
+    needs: dump_and_store
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free runner disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h "$RUNNER_TEMP"
+      - name: Install Postgres 17 client, psycopg, rclone
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -q && sudo apt-get install -y -q postgresql-client-17 rclone
+          echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
+          pip install --quiet "psycopg[binary]==3.2.3"
+      - name: Write rclone config
+        env:
+          rclone_config: ${{ secrets.LUMINARI_BACKUP_RCLONE_CONFIG }}
+        run: mkdir -p ~/.config/rclone && printf '%s\n' "$rclone_config" > ~/.config/rclone/rclone.conf
+      - name: Start scratch database (same Supabase Postgres build as production)
+        run: |
+          docker run -d --name scratch -p 54329:5432 -e POSTGRES_PASSWORD=postgres "$scratch_image" \
+            || docker run -d --name scratch -p 54329:5432 -e POSTGRES_PASSWORD=postgres postgres:17
+          for i in $(seq 1 60); do pg_isready -h 127.0.0.1 -p 54329 -U postgres && break; sleep 2; done
+          psql "postgresql://postgres:postgres@127.0.0.1:54329/postgres" -c "create database restore_check"
+      - name: Fetch the stored copy back from Google Drive
+        run: |
+          rclone copy "$drive_remote:$drive_folder/${{ needs.dump_and_store.outputs.stamp }}" "$RUNNER_TEMP/backup" --transfers 4
+          du -sh "$RUNNER_TEMP/backup"
+      - name: Restore and compare row counts table by table
+        run: |
+          python3 scripts/full_database_backup/verify_restore.py --backup "$RUNNER_TEMP/backup" \
+            --scratch-url "postgresql://postgres:postgres@127.0.0.1:54329/restore_check" --jobs "$backup_jobs"
+      - name: Store the restore report next to the backup
+        if: always()
+        run: |
+          test -f "$RUNNER_TEMP/backup/restore_report.json" && \
+            rclone copyto "$RUNNER_TEMP/backup/restore_report.json" \
+              "$drive_remote:$drive_folder/${{ needs.dump_and_store.outputs.stamp }}/restore_report.json" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: restore_report_${{ needs.dump_and_store.outputs.stamp }}
+          path: ${{ runner.temp }}/backup/restore_report.json
+          retention-days: 90
+          if-no-files-found: ignore
+
+  alert_on_failure:
+    needs: [dump_and_store, restore_test]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open an issue (GitHub emails the repo owner)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/issues \
+            -f title="Full database backup failed ($(date -u +%Y-%m-%d))" \
+            -f body="The quarterly full database backup or its restore test failed. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Dump job: ${{ needs.dump_and_store.result }}. Restore test: ${{ needs.restore_test.result }}."
