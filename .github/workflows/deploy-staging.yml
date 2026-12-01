@@ -7,6 +7,18 @@ name: CI — Build check (main)
 on:
   push:
     branches: [main]
+    paths:
+      - '**'
+      - '!docs/**'
+      - '!receipts/**'
+      - '!reports/**'
+      # docs that tests and code read stay in scope
+      - 'docs/FRESH_ATOMIC_CORPUS_*.md'
+      - 'docs/LEGAL_EXPLORER_*.md'
+      - 'docs/README_CURRENT_EXPLORERS.md'
+      - 'docs/UNBOUNDED_DISCOVERY_CONTRACT.md'
+      - 'docs/constitutional/**'
+      - 'docs/continuity/**'
   workflow_dispatch:
 
 concurrency:
