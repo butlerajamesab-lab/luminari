@@ -13,8 +13,11 @@ export type live_generation_target = {
   identity_valid: unknown;
   engine_identity_valid: unknown;
   read_identity_valid: unknown;
+  contract?: unknown;
   installed_ruleset_sha256?: unknown;
   read_contract_sha256?: unknown;
+  read_contract_configured?: unknown;
+  installed_read_contract_sha256?: unknown;
 };
 
 export type platform_target_read =
@@ -48,7 +51,14 @@ export async function read_rosetta_platform_current_target(): Promise<platform_t
       signal: controller.signal,
     });
     if (!response.ok) return { ok: false, reason: `http_${response.status}` };
-    return decode_rosetta_platform_target(await response.json());
+    const decoded = decode_rosetta_platform_target(await response.json());
+    if (!decoded.ok) return decoded;
+    try {
+      observe_rosetta_platform_target(decoded.target);
+    } catch {
+      return { ok: false, reason: "rosetta_platform_target_identity_unattested" };
+    }
+    return decoded;
   } catch {
     return { ok: false, reason: controller.signal.aborted ? "platform_target_timeout" : "platform_target_read_failed" };
   } finally {
@@ -62,6 +72,7 @@ export type platform_target_observation = {
   ruleset_sha256: string;
   installed_ruleset_sha256: string;
   read_contract_sha256: string;
+  installed_read_contract_sha256: string;
   selected_at: string;
 };
 
@@ -69,12 +80,16 @@ export type platform_target_observation = {
  * an extraction, an assembly, or publication. The identity is opaque. */
 export function observe_rosetta_platform_target(target: live_generation_target): platform_target_observation {
   const { ruleset_version, ruleset_sha256, installed_ruleset_sha256, read_contract_sha256, selected_at } = target;
-  if (target.identity_valid !== true || target.engine_identity_valid !== true || target.read_identity_valid !== true
+  if (target.contract !== "rosetta-rule-runtime-target-v1"
+    || target.identity_valid !== true || target.engine_identity_valid !== true || target.read_identity_valid !== true
+    || target.read_contract_configured !== true
     || typeof ruleset_version !== "string" || !ruleset_version.trim()
     || typeof ruleset_sha256 !== "string" || !HASH.test(ruleset_sha256)
     || typeof installed_ruleset_sha256 !== "string" || !HASH.test(installed_ruleset_sha256)
     || installed_ruleset_sha256.toLowerCase() !== ruleset_sha256.toLowerCase()
     || typeof read_contract_sha256 !== "string" || !HASH.test(read_contract_sha256)
+    || typeof target.installed_read_contract_sha256 !== "string" || !HASH.test(target.installed_read_contract_sha256)
+    || target.installed_read_contract_sha256.toLowerCase() !== read_contract_sha256.toLowerCase()
     || typeof selected_at !== "string" || !Number.isFinite(Date.parse(selected_at))) {
     throw new Error("rosetta_platform_target_identity_unattested");
   }
@@ -84,6 +99,7 @@ export function observe_rosetta_platform_target(target: live_generation_target):
     ruleset_sha256: ruleset_sha256.toLowerCase(),
     installed_ruleset_sha256: installed_ruleset_sha256.toLowerCase(),
     read_contract_sha256: read_contract_sha256.toLowerCase(),
+    installed_read_contract_sha256: target.installed_read_contract_sha256.toLowerCase(),
     selected_at,
   };
 }
