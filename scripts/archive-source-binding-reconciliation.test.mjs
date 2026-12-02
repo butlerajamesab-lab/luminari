@@ -93,3 +93,10 @@ test("queries read only bounded metadata; source content body not returned",()=>
   assert.doesNotMatch(PAGE_SQL+" "+MATCH_SQL,/\b(update|delete|insert|truncate|alter|drop)\b/i);
   assert.doesNotMatch(MATCH_SQL,/source_text/);
 });
+
+test("receipt may name the provider locator but never without fallback proof",()=>{
+  const providerReceipt={...expected,source_url:provider_url};
+  assert.equal(classify_binding(providerReceipt,[fallback]).status,"recorded_verified_provider_copy");
+  assert.equal(classify_binding(providerReceipt,[{...fallback,fetch_mode:"official_source"}]).reason,"source_locator_provenance_unverified");
+  assert.equal(classify_binding({...expected,source_url:"https://unrelated.example.gov"},[fallback]).reason,"docket_or_receipt_disagreement");
+});
