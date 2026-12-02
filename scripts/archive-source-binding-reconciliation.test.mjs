@@ -1,4 +1,4 @@
-import { test } from "node:test";
+import { test } from "vitest";
 import assert from "node:assert/strict";
 import { classify_binding, make_report, parse_args, validate_expected, PAGE_SQL, MATCH_SQL } from "./archive-source-binding-reconciliation.mjs";
 
