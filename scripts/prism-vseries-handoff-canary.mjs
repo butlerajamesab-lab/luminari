@@ -3,6 +3,8 @@
 // ROSETTA_CANARY_DATABASE_URL and LIGHTHOUSE_CANARY_DATABASE_URL.
 // Exit 0 = evidence collected, 1 = evidence unavailable. Inspect `status` for readiness.
 import pg from "pg";
+import { pathToFileURL } from "node:url";
+import { resolve } from "node:path";
 
 const rosettaSql = `
   with platform as materialized (select public.rosetta_current_target_v1() as identity)
@@ -102,7 +104,7 @@ const cohortSql = `
 
 // This is an identity-linked inventory, not proof of exact extraction-run or
 // output digest parity. Decomposition rows do not expose the Genome run ID.
-function cohortInputs(target) {
+export function cohortInputs(target) {
   return (target?.recent_results ?? []).filter(row =>
     row.source_key && row.source_document_id && row.source_identity_hash &&
     row.source_content_hash === row.stored_content_hash &&
@@ -131,7 +133,7 @@ async function readSnapshot(envKey, query, params = [], all = false) {
   }
 }
 
-function report(target, lighthouse, cohort = []) {
+export function report(target, lighthouse, cohort = []) {
   if (!target?.ruleset_version || !target.ruleset_sha256 || !target.read_contract_sha256) {
     return { status: "ROSETTA_TARGET_UNAVAILABLE", lighthouse_global_counts: lighthouse };
   }
@@ -199,6 +201,8 @@ function report(target, lighthouse, cohort = []) {
   };
 }
 
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+
 try {
   const [target, lighthouse] = await Promise.all([
     readSnapshot("ROSETTA_CANARY_DATABASE_URL", rosettaSql),
@@ -217,4 +221,5 @@ try {
       .filter(key => !process.env[key]?.trim()),
   }));
   process.exitCode = 1;
+}
 }
