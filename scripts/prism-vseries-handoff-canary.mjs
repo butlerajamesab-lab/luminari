@@ -7,17 +7,26 @@ import pg from "pg";
 const rosettaSql = `
   select t.ruleset_version, t.selected_at, e.enabled, e.ruleset_sha256,
          e.unit_reader_function, e.read_contract_sha256,
+         public.rosetta_current_target_v1() as platform_identity,
          coalesce(sample.results, '[]'::jsonb) as recent_results
     from rosetta_rule_runtime.current_execution_target t
     left join rosetta_rule_runtime.engine_registry e using (ruleset_version)
     left join lateral (
       select jsonb_agg(to_jsonb(d) order by d.created_at desc, d.source_content_id) as results
         from (
-          select source_content_id, source_content_hash, ruleset_sha256, outcome,
-                 reason, unit_count, section_count, layer_counts, created_at
-            from rosetta_rule_out.decomposition
-           where ruleset_version = t.ruleset_version
-           order by created_at desc, source_content_id
+          select d.source_content_id, d.source_content_hash, d.ruleset_sha256, d.outcome,
+                 d.reason, d.unit_count, d.section_count, d.layer_counts, d.created_at,
+                 (select count(*)::int from rosetta_rule_out.decomposition_unit u
+                    where u.source_content_id=d.source_content_id and u.ruleset_version=d.ruleset_version) as actual_units,
+                 (select count(*)::int from rosetta_rule_out.decomposition_unit u
+                    where u.source_content_id=d.source_content_id and u.ruleset_version=d.ruleset_version
+                      and exists (select 1 from rosetta_rule_out.markup_event m
+                        where m.source_content_id=u.source_content_id and m.ruleset_version=u.ruleset_version
+                          and m.kind='delete' and m.status='proven'
+                          and m.raw_start<u.raw_end and m.raw_end>u.raw_start)) as deletion_marked_units
+            from rosetta_rule_out.decomposition d
+           where d.ruleset_version = t.ruleset_version
+           order by d.created_at desc, d.source_content_id
            limit 100
         ) d
     ) sample on true
@@ -62,11 +71,24 @@ function report(target, lighthouse) {
   const blockers = [];
   if (matching.length !== target.recent_results.length) blockers.push("ROSETTA_RULESET_HASH_MISMATCH");
   if (!decomposed.length) blockers.push("NO_SELECTED_RULESET_DECOMPOSITIONS");
-  // Rosetta #401 documents the deletion-aware reader defect. A new selection
-  // still requires independent reader and canonical handoff evidence.
-  if (["rosetta-rule-ref-v17", "rosetta-rule-ref-v18"].includes(target.ruleset_version)) {
-    blockers.push("ROSETTA_DELETION_AWARE_READER_P1");
+  // Never infer an old defect merely from a producer name, nor infer a
+  // passing reader from its fingerprint. Independent marked-document proof
+  // is still required; this inventory only establishes whether it is exercised.
+  const identity = target.platform_identity;
+  const sha = x => typeof x === "string" && /^[a-f0-9]{64}$/.test(x);
+  if (identity?.contract !== "rosetta-rule-runtime-target-v1" ||
+      identity.identity_valid !== true || identity.engine_identity_valid !== true ||
+      identity.read_identity_valid !== true || identity.read_contract_configured !== true ||
+      identity.ruleset_version !== target.ruleset_version ||
+      !sha(identity.ruleset_sha256) || identity.ruleset_sha256 !== target.ruleset_sha256 ||
+      identity.installed_ruleset_sha256 !== identity.ruleset_sha256 ||
+      !sha(identity.read_contract_sha256) || identity.read_contract_sha256 !== target.read_contract_sha256 ||
+      identity.installed_read_contract_sha256 !== identity.read_contract_sha256) {
+    blockers.push("ROSETTA_PLATFORM_IDENTITY_UNATTESTED");
   }
+  const deletionMarkedUnits = decomposed.reduce((n, row) => n + row.deletion_marked_units, 0);
+  if (decomposed.some(row => row.actual_units !== row.unit_count)) blockers.push("ROSETTA_UNIT_COUNT_MISMATCH");
+  blockers.push(deletionMarkedUnits === 0 ? "ROSETTA_DELETION_READER_UNEXERCISED" : "ROSETTA_DELETION_READER_INDEPENDENT_PROOF_REQUIRED");
   if (!lighthouse.generation_bindings) blockers.push("NO_GENOME_GENERATION_BINDINGS");
   if (!lighthouse.assemblies) blockers.push("NO_GENOME_ASSEMBLIES");
   if (!lighthouse.prism_jobs) blockers.push("NO_PRISM_QUEUE_INPUT");
@@ -85,6 +107,7 @@ function report(target, lighthouse) {
       outcomes: Object.fromEntries([...new Set(matching.map(row => row.outcome))].sort()
         .map(outcome => [outcome, matching.filter(row => row.outcome === outcome).length])),
       structural_layer_tag_counts: layers,
+      deletion_marked_units: deletionMarkedUnits,
       units: decomposed.reduce((count, row) => count + row.unit_count, 0),
       sections: decomposed.reduce((count, row) => count + row.section_count, 0),
     },
