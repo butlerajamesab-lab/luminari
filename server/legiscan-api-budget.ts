@@ -1,4 +1,5 @@
 import { query_with_diagnostics } from "./db";
+import { assert_paid_legiscan_requests_allowed } from "./legiscan-preparation-lock";
 
 export type legiscan_budget_operation =
   | "get_session_list"
@@ -60,6 +61,7 @@ export async function reserve_legiscan_api_request(
   operation: legiscan_budget_operation,
   options: legiscan_reserve_options = {},
 ): Promise<legiscan_budget_receipt | null> {
+  assert_paid_legiscan_requests_allowed();
   // Provider transport tests stub fetch and should not require a production
   // database. The budget function has its own contract tests.
   if (process.env.NODE_ENV === "test") return null;
