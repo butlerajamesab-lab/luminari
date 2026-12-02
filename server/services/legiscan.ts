@@ -2,6 +2,7 @@ import {
   reserve_legiscan_api_request,
   type legiscan_reserve_options,
 } from "../legiscan-api-budget";
+import { assert_paid_legiscan_requests_allowed } from "../legiscan-preparation-lock";
 
 const legiscan_base_url = "https://api.legiscan.com/";
 const LEGISCAN_REQUEST_TIMEOUT_MS = 30_000;
@@ -244,6 +245,7 @@ const legiscan_request = async <payload>(
   params: Record<string, string | number>,
   reserve_options: legiscan_reserve_options = {},
 ): Promise<payload> => {
+  assert_paid_legiscan_requests_allowed();
   const url = new URL(legiscan_base_url);
   const api_key = required_env("LEGISCAN_API_KEY");
   const controller = new AbortController();
@@ -260,7 +262,9 @@ const legiscan_request = async <payload>(
     assert_shared_provider_circuit_closed();
     await wait_for_legiscan_rate_slot();
     assert_shared_provider_circuit_closed();
+    assert_paid_legiscan_requests_allowed();
     await reserve_legiscan_api_request(op, reserve_options);
+    assert_paid_legiscan_requests_allowed();
     const response = await fetch(url, { signal: controller.signal });
 
     if (!response.ok) {
