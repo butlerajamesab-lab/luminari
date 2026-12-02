@@ -87,7 +87,8 @@ export function validate_expected(e) {
       || e.family !== e.docket_family || !positiveId(e.provider_id)
       || e.provider_id !== e.receipt_provider_id
       || !nonempty(e.provider_hash) || e.provider_hash !== e.receipt_provider_hash
-      || !https(e.official_url) || e.source_url !== e.official_url) {
+      || !https(e.official_url)
+      || (e.source_url !== e.official_url && e.source_url !== e.provider_url)) {
     return "docket_or_receipt_disagreement";
   }
   return null;
@@ -124,7 +125,8 @@ export function classify_binding(e, matches) {
   }
   const observed = {...result,observed_content_id:c.content_id,
     observed_identity_hash:c.identity_hash,observed_source_url:c.source_url};
-  if (c.source_url === e.source_url && c.fetch_mode !== "provider_copy_fallback") {
+  if (c.source_url === e.official_url && e.source_url === e.official_url
+      && c.fetch_mode !== "provider_copy_fallback") {
     return {...observed,status:"exact_metadata_match",reason:null};
   }
   // Two different locators are legitimate only with recorded exact-copy evidence;
