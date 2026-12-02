@@ -144,7 +144,10 @@ describe("genome version admission driver contract", () => {
   });
 
   it("reads the live target through the public service-role door, never the unexposed runtime schema", () => {
-    expect(driver).toContain("rest/v1/rpc/rosetta_current_target_v1");
+    const platform = readFileSync(new URL("./rosetta-platform-current-target.ts", import.meta.url), "utf8");
+    expect(driver).toContain("read_rosetta_platform_current_target()");
+    expect(platform).toContain("rest/v1/rpc/rosetta_current_target_v1");
+    expect(platform).not.toContain("accept-profile");
     expect(driver).not.toContain("accept-profile");
     expect(driver).toContain("last_live_target_error");
   });
