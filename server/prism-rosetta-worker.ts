@@ -26,6 +26,7 @@ import {
   resolve_lighthouse_runtime_role,
 } from "./runtime-role";
 import { get_bill_text } from "./services/legiscan";
+import { paid_legiscan_requests_allowed } from "./legiscan-preparation-lock";
 import { is_legacy_genome_decomposition_conveyor_retired } from "./civic-genome-legacy-decomposition-retirement";
 import { docket_router, wait_for_docket_state_refreshes } from "./routes/docket";
 import {
@@ -35,6 +36,7 @@ import {
 import {
   start_docket_bill_activation_queue_worker,
   stop_docket_bill_activation_queue_worker,
+  require_docket_archive_canary_queue_ids,
 } from "./docket-jurisdiction-activation-queue-worker";
 import {
   start_docket_bill_detail_derived_work_worker,
@@ -192,6 +194,15 @@ async function start_docket_workers(): Promise<void> {
   const live_detail_refresh_requested = background_feature_enabled(
     "DOCKET_LIVE_DETAIL_REFRESH_BATCH_ENABLED",
   );
+  // When paid transport is locked, refuse live freshness before opening a
+  // loopback listener or starting a worker. Only the existing exact archive
+  // pilot may activate bills; it uses the existing source-only spine.
+  if (!paid_legiscan_requests_allowed()) {
+    if (cache_warmer_requested || live_detail_refresh_requested) {
+      throw new Error("docket_live_freshness_blocked_for_preparation");
+    }
+    if (activation_queue_requested) require_docket_archive_canary_queue_ids();
+  }
   const live_detail_refresh_bill_ids = live_detail_refresh_requested
     ? resolve_docket_live_detail_refresh_bill_ids()
     : [];
@@ -276,6 +287,7 @@ async function start_authorized_legislative_queue(): Promise<void> {
   // A current-result reader is independent; this obsolete auto-execution
   // startup is not an API-health probe or a future-engine admission gate.
   if (is_legacy_genome_decomposition_conveyor_retired()) return;
+  if (!paid_legiscan_requests_allowed()) return;
   if (!legislative_version_queue_requested || legislative_version_queue_enabled) return;
   if (!legiscan_api_key_configured) {
     console.error(
