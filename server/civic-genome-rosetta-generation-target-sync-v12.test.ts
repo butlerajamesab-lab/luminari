@@ -1,96 +1,117 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { map_v12_live_target_for_genome } from "./civic-genome-rosetta-generation-target-sync";
-import type { v12_admission_receipt } from "./civic-genome-rosetta-v12-admission";
+import {
+  decode_rosetta_platform_target, observe_rosetta_platform_target,
+  read_rosetta_platform_current_target, ROSETTA_CURRENT_TARGET_PATH,
+} from "./rosetta-platform-current-target";
 
 const sha = "a".repeat(64);
-const installed = sha;
-const read_hash = "e".repeat(64);
-// Shape verified against current_target_v1: no engine_version, no validation_test_name.
+const reader = "b".repeat(64);
 const target = {
+  contract: "rosetta-rule-runtime-target-v1",
   identity_valid: true,
   engine_identity_valid: true,
   read_identity_valid: true,
-  ruleset_version: "rosetta-rule-ref-v12",
+  read_contract_configured: true,
+  ruleset_version: "opaque-producer-a",
   ruleset_sha256: sha,
-  installed_ruleset_sha256: installed,
-  read_contract_sha256: read_hash,
-  selected_at: "2026-10-20T09:00:00Z",
-};
-const receipt: v12_admission_receipt = {
-  contract: "civic-genome-rosetta-v12-admission-v1",
-  bill_version_id: null,
-  source_document_key: "text:5:1",
-  source_content_id: "11111111-1111-4111-8111-111111111111",
-  source_document_id: 5,
-  source_content_hash: "b".repeat(64),
-  ruleset_version: target.ruleset_version,
-  ruleset_sha256: target.ruleset_sha256,
-  installed_ruleset_sha256: target.installed_ruleset_sha256,
-  read_contract_sha256: target.read_contract_sha256,
-  selected_at: target.selected_at,
-  output_sha256: "c".repeat(64),
-  certification_sha256: "d".repeat(64),
-  admission_state: "admitted",
-  admitted: true,
-  reason: null,
-  hold_receipt: null,
-  failure_receipts: [],
+  installed_ruleset_sha256: sha,
+  read_contract_sha256: reader,
+  installed_read_contract_sha256: reader,
+  selected_at: "2026-12-01T10:35:27.374858+00:00",
 };
 
-describe("V12 target-column mapping — current_target_v1 fixtures", () => {
-  it("maps engine_version and rule_set_version to the same V-series ruleset", () => {
-    expect(map_v12_live_target_for_genome(target, receipt)).toEqual({
-      contract: "rosetta-rule-live-detail-v1",
-      engine_version: target.ruleset_version,
-      rule_set_version: target.ruleset_version,
-      rule_manifest_hash: target.ruleset_sha256,
-      read_contract_sha256: target.read_contract_sha256,
-      installed_ruleset_sha256: target.installed_ruleset_sha256,
-      identity_valid: true,
-      engine_identity_valid: true,
-      read_identity_valid: true,
-      promoted_at: target.selected_at,
-    });
-    expect(target).not.toHaveProperty("engine_version");
-    expect(target).not.toHaveProperty("validation_test_name");
-  });
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+});
+
+describe("Rosetta platform target boundary (engine-neutral)", () => {
+  it.each(["opaque-producer-a", "another-engine", "future-generation"])(
+    "observes %s without treating it as authorization", producer => {
+      expect(observe_rosetta_platform_target({ ...target, ruleset_version: producer })).toEqual({
+        authority: "observation_only",
+        producer_identity: producer,
+        ruleset_sha256: sha,
+        installed_ruleset_sha256: sha,
+        read_contract_sha256: reader,
+        installed_read_contract_sha256: reader,
+        selected_at: target.selected_at,
+      });
+    },
+  );
 
   it.each([
-    ["identity_valid false", { identity_valid: false }, receipt],
-    ["engine_identity_valid false", { engine_identity_valid: false }, receipt],
-    ["read_identity_valid false", { read_identity_valid: false }, receipt],
-    ["identity flag absent", { identity_valid: undefined }, receipt],
-    ["engine identity flag absent", { engine_identity_valid: undefined }, receipt],
-    ["read identity flag absent", { read_identity_valid: undefined }, receipt],
-    ["installed SHA mismatch", { installed_ruleset_sha256: "f".repeat(64) }, receipt],
-    ["installed SHA missing", { installed_ruleset_sha256: undefined }, receipt],
-    ["ruleset hash missing", { ruleset_sha256: undefined }, receipt],
-    ["read contract hash missing", { read_contract_sha256: undefined }, receipt],
-    ["read contract hash malformed", { read_contract_sha256: "bad" }, receipt],
-    ["read contract changed since admission", { read_contract_sha256: "f".repeat(64) }, receipt],
-    ["selected timestamp missing", { selected_at: undefined }, receipt],
-    ["ruleset mismatch", { ruleset_version: "rosetta-rule-ref-v13" }, receipt],
-    ["missing certification", {}, { ...receipt, certification_sha256: null }],
-    ["unadmitted", {}, { ...receipt, admitted: false, admission_state: "rejected" as const }],
-    ["receipt installed hash missing", {}, { ...receipt, installed_ruleset_sha256: null }],
-    ["receipt read-contract hash missing", {}, { ...receipt, read_contract_sha256: null }],
-  ])("fails closed: %s", (_name, change, observed) => {
-    expect(() => map_v12_live_target_for_genome({ ...target, ...change }, observed))
-      .toThrow("rosetta_v12_generation_target_identity_unattested");
+    { contract: "unknown-contract" },
+    { identity_valid: false },
+    { engine_identity_valid: false },
+    { read_identity_valid: false },
+    { read_contract_configured: false },
+    { identity_valid: undefined },
+    { engine_identity_valid: undefined },
+    { read_identity_valid: undefined },
+    { installed_ruleset_sha256: "f".repeat(64) },
+    { installed_ruleset_sha256: undefined },
+    { ruleset_sha256: undefined },
+    { read_contract_sha256: undefined },
+    { read_contract_sha256: "bad" },
+    { installed_read_contract_sha256: "f".repeat(64) },
+    { installed_read_contract_sha256: undefined },
+    { selected_at: undefined },
+    { ruleset_version: "" },
+  ])("refuses invalid target evidence %j", change => {
+    expect(() => observe_rosetta_platform_target({ ...target, ...change }))
+      .toThrow("rosetta_platform_target_identity_unattested");
   });
 
-  it("does not call the legacy six-argument observer or invent validation_test_name", () => {
+  it("refuses zero and multiple rows instead of selecting the first", () => {
+    for (const payload of [[], [target, target]]) {
+      expect(decode_rosetta_platform_target(payload)).toEqual({
+        ok: false, reason: "unexpected_target_cardinality",
+      });
+    }
+    expect(decode_rosetta_platform_target(null).ok).toBe(false);
+    expect(decode_rosetta_platform_target([target])).toEqual({ ok: true, target });
+  });
+
+  it("uses the same public platform endpoint across producer changes", async () => {
+    vi.stubEnv("ROSETTA_SUPABASE_URL", "https://rosetta.example.test");
+    vi.stubEnv("ROSETTA_SUPABASE_SERVICE_ROLE_KEY", "sb_secret_fixture_only");
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(Response.json([target]))
+      .mockResolvedValueOnce(Response.json({ ...target, ruleset_version: "future-generation" }));
+    vi.stubGlobal("fetch", fetchMock);
+    expect(await read_rosetta_platform_current_target()).toEqual({ ok: true, target });
+    expect(await read_rosetta_platform_current_target()).toMatchObject({
+      ok: true, target: { ruleset_version: "future-generation" },
+    });
+    for (const call of fetchMock.mock.calls) {
+      expect(call[0]).toBe("https://rosetta.example.test" + ROSETTA_CURRENT_TARGET_PATH);
+      expect(call[1]).toMatchObject({ method: "GET", redirect: "error" });
+    }
+  });
+
+  it("does not fall back if the platform endpoint is unavailable or invalid", async () => {
+    vi.stubEnv("ROSETTA_SUPABASE_URL", "https://rosetta.example.test");
+    vi.stubEnv("ROSETTA_SUPABASE_SERVICE_ROLE_KEY", "sb_secret_fixture_only");
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(new Response("missing", { status: 404 }))
+      .mockResolvedValueOnce(Response.json({ ...target, installed_read_contract_sha256: "c".repeat(64) }));
+    vi.stubGlobal("fetch", fetchMock);
+    expect(await read_rosetta_platform_current_target()).toEqual({ ok: false, reason: "http_404" });
+    expect(await read_rosetta_platform_current_target()).toEqual({ ok: false, reason: "rosetta_platform_target_identity_unattested" });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("keeps the observation worker read-only and quarantined", () => {
     const sync = readFileSync(new URL("./civic-genome-rosetta-generation-target-sync.ts", import.meta.url), "utf8");
-    expect(sync).toContain("civic_genome_observe_rosetta_generation_target_v12");
-    expect(sync).not.toContain("civic_genome_observe_rosetta_generation_target_v1(");
-    expect(sync).not.toContain("target.validation_test_name");
-    const mapper = sync.slice(
-      sync.indexOf("export function map_v12_live_target_for_genome("),
-      sync.indexOf("function enabled():"),
-    );
-    // The mapped Lighthouse tuple may have engine_version; the Rosetta input does not.
-    expect(mapper).not.toContain("target.engine_version");
+    expect(sync).toContain("read_rosetta_platform_current_target()");
+    expect(sync).not.toContain("query_with_diagnostics");
+    expect(sync).not.toContain("getPool");
+    expect(sync).not.toContain("civic_genome_observe_rosetta_generation_target");
+    expect(sync).not.toContain("ROSETTA_GENOME_TARGET_SOURCE_BILL_VERSION_ID");
+    expect(sync).not.toMatch(/v12|v15|v18/i);
+    expect(sync).toContain("observed_not_admitted");
     const quarantine = readFileSync(new URL("./civic-genome-rosetta-publication-quarantine.ts", import.meta.url), "utf8");
     expect(quarantine).toContain("return true;");
   });
