@@ -1,7 +1,8 @@
 import { create_idle_backoff, type idle_backoff } from "./_core/idle-backoff";
 import { query_with_diagnostics } from "./db";
 import { background_feature_enabled } from "./runtime-role";
-import { create_rosetta_supabase_headers } from "./rosetta-supabase-auth";
+import { read_rosetta_platform_current_target, type live_generation_target } from "./rosetta-platform-current-target";
+export type { live_generation_target } from "./rosetta-platform-current-target";
 
 /**
  * Engine-neutral Genome version admission driver.
@@ -42,7 +43,6 @@ const MAX_POLL_INTERVAL_MS = 300_000;
 const DEFAULT_BATCH_SIZE = 20;
 const MIN_BATCH_SIZE = 1;
 const MAX_BATCH_SIZE = 100;
-const ROSETTA_TARGET_TIMEOUT_MS = 10_000;
 const DOOR_QUERY_TIMEOUT_MS = 30_000;
 const HASH = /^[a-f0-9]{64}$/i;
 
@@ -55,15 +55,6 @@ export type admitted_generation_target = {
   rule_set_version: string;
   rule_manifest_hash: string;
   promoted_epoch_ms: number;
-};
-
-export type live_generation_target = {
-  ruleset_version: unknown;
-  ruleset_sha256: unknown;
-  selected_at: unknown;
-  identity_valid: unknown;
-  engine_identity_valid: unknown;
-  read_identity_valid: unknown;
 };
 
 export type target_agreement =
@@ -215,14 +206,6 @@ function bounded_poll_interval_ms(): number {
   return Math.min(MAX_POLL_INTERVAL_MS, Math.max(MIN_POLL_INTERVAL_MS, Math.trunc(raw)));
 }
 
-function required_environment(name: string): string {
-  const value = process.env[name];
-  if (!value || !value.trim()) {
-    throw new Error(`genome_version_admission_env_missing:${name}`);
-  }
-  return value;
-}
-
 function error_code(error: unknown): string {
   if (error instanceof Error) {
     const code = (error as { code?: unknown }).code;
@@ -271,41 +254,13 @@ export async function read_admitted_target(): Promise<admitted_generation_target
 let last_live_target_error: string | null = null;
 
 export async function read_live_target(): Promise<live_generation_target | null> {
-  const base_url = required_environment("ROSETTA_SUPABASE_URL").replace(/\/$/, "");
-  const service_role_key = required_environment("ROSETTA_SUPABASE_SERVICE_ROLE_KEY");
-  const headers = create_rosetta_supabase_headers(service_role_key);
-  headers.set("accept", "application/json");
-  // The runtime schema is not exposed through PostgREST. The live target is
-  // read through the public service-role-only door
-  // public.rosetta_current_target_v1(), which delegates to the runtime
-  // registry's current-target read.
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), ROSETTA_TARGET_TIMEOUT_MS);
-  try {
-    const response = await fetch(`${base_url}/rest/v1/rpc/rosetta_current_target_v1`, {
-      method: "GET",
-      headers,
-      signal: controller.signal,
-    });
-    if (!response.ok) {
-      const body = await response.text().catch(() => "");
-      last_live_target_error = `http_${response.status}:${body.slice(0, 200)}`;
-      return null;
-    }
-    const payload: unknown = await response.json();
-    const row = Array.isArray(payload) ? payload[0] : payload;
-    if (row === null || typeof row !== "object" || Array.isArray(row)) {
-      last_live_target_error = "unexpected_payload_shape";
-      return null;
-    }
-    last_live_target_error = null;
-    return row as live_generation_target;
-  } catch (error) {
-    last_live_target_error = `fetch_error:${error instanceof Error ? error.message : String(error)}`;
+  const observation = await read_rosetta_platform_current_target();
+  if (!observation.ok) {
+    last_live_target_error = observation.reason;
     return null;
-  } finally {
-    clearTimeout(timeout);
   }
+  last_live_target_error = null;
+  return observation.target;
 }
 
 async function run_admission_cycle(): Promise<void> {
