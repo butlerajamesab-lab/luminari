@@ -406,3 +406,61 @@ describe("official source response integrity", () => {
     expect(fetch_mock.mock.calls.every(([, options]) => options.method === "GET")).toBe(true);
   });
 });
+
+/** Explicit opt-in replay. The acquisition workflow pins every byte against
+ * production readback. No network or provider calls occur in the test itself.
+ * Exact source replay is not independent cross-format legal equivalence. */
+if (process.env.INTAKE_PINNED_ORIGINALS_DIR) {
+  const directory = process.env.INTAKE_PINNED_ORIGINALS_DIR;
+  const evidence = JSON.parse(readFileSync(join(fixtures, "intake-i11-i12-production-readback-20261203.json"), "utf8")).requirements;
+  describe("real pinned intake replay", () => {
+    it.each(evidence.I11.examples)("I11 exact original $docket_key reproduces the recorded NUL removal and text digest", async (pin) => {
+      const bytes = readFileSync(join(directory, pin.source_content_id + ".pdf"));
+      expect(bytes.length).toBe(pin.provider_size);
+      expect(createHash("sha256").update(bytes).digest("hex")).toBe(pin.original_sha256);
+      expect(createHash("md5").update(bytes).digest("hex")).toBe(pin.provider_md5);
+      const [, bill_id, document_id] = pin.docket_key.split(":");
+      fetch_mock.mockResolvedValueOnce(source_response(bytes, "application/pdf"));
+      const result = await extract_version_source({
+        ...version_fixture(), source_url: pin.url,
+        source_document_key: pin.docket_key, source_bill_id: Number(bill_id),
+        provider_document_id: document_id, provider_hash: pin.provider_md5,
+        provider_size: String(pin.provider_size), provider_document_type: "Introduced",
+        version_type: "introduced",
+        state_code: pin.url.includes("house.mo.gov") ? "MO" : "DC",
+        session_key: null,
+      });
+      expect(result.source_metadata.extracted_nul_character_count).toBe(pin.recorded_nuls);
+      expect(result.source_byte_hash).toBe(pin.original_sha256);
+      expect(result.source_content_hash).toBe(pin.stored_text_sha256);
+      expect(result.source_text).not.toContain("\u0000");
+      expect(get_bill_text_mock).not.toHaveBeenCalled();
+      expect(load_query).not.toHaveBeenCalled();
+      expect(ingest_mock).not.toHaveBeenCalled();
+      console.log("I11_PINNED_REPLAY", pin.docket_key, pin.recorded_nuls, result.source_content_hash);
+    }, 60000);
+    it.each(evidence.I12.examples)("I12 exact original and alternate $docket_key reproduce the stored projection", async (pin) => {
+      const pdf = readFileSync(join(directory, pin.source_content_id + ".pdf"));
+      const html = readFileSync(join(directory, pin.source_content_id + ".htm"));
+      expect(createHash("sha256").update(pdf).digest("hex")).toBe(pin.pdf_sha256);
+      expect(createHash("sha256").update(html).digest("hex")).toBe(pin.html_sha256);
+      const [, bill_id, document_id] = pin.docket_key.split(":");
+      fetch_mock.mockResolvedValueOnce(source_response(pdf, "application/pdf"))
+        .mockResolvedValueOnce(source_response(html, "text/html"));
+      const result = await extract_version_source({
+        ...version_fixture(), source_url: pin.pdf_url, source_document_key: pin.docket_key,
+        source_bill_id: Number(bill_id), provider_document_id: document_id,
+        state_code: "WA", session_key: "2025-26",
+      });
+      expect(fetch_mock.mock.calls.map(([url]) => String(url))).toEqual([pin.pdf_url,pin.html_url]);
+      expect(result.source_byte_hash).toBe(pin.pdf_sha256);
+      expect(result.source_metadata.extraction_text_byte_hash).toBe(pin.html_sha256);
+      expect(result.source_content_hash).toBe(pin.stored_text_sha256);
+      expect(result.source_metadata.docket_source_document_key).toBe(pin.docket_key);
+      expect(get_bill_text_mock).not.toHaveBeenCalled();
+      expect(load_query).not.toHaveBeenCalled();
+      expect(ingest_mock).not.toHaveBeenCalled();
+      console.log("I12_PINNED_REPLAY", pin.docket_key, result.source_content_hash);
+    }, 60000);
+  });
+}
