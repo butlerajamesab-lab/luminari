@@ -1,0 +1,23 @@
+-- Approved by Alexander 2026-12-01. Restore SQL: receipts/security/ANON_READ_CLOSURE_REMAINDER_2026-12-01.sql
+revoke select on public.address_audit_v3_13 from anon;
+revoke select on public.advocacy_organizations from anon;
+revoke select on public.advocacy_targets_v3_13 from anon;
+revoke select on public.agencies_registry from anon;
+revoke select on public.agency_forms from anon;
+revoke select on public.api_source_registry from anon;
+revoke select on public.atlas_lighthouse_deadline_bridge_v1 from anon;
+revoke select on public.atlas_lighthouse_legal_bridge_v1 from anon;
+revoke select on public.atlas_lighthouse_resource_bridge_v1 from anon;
+revoke select on public.atlas_lighthouse_signal_bridge_v1 from anon;
+revoke select on public.benefits_cascade_stages from anon;
+revoke select on public.canonical_contradiction_registry from anon;
+revoke select on public.canonical_pathway_registry from anon;
+revoke select on public.canonical_procedural_state_registry from anon;
+revoke select on public.canonical_room_registry from anon;
+revoke select on public.canonical_signal_registry from anon;
+alter table public.alert_subscriptions enable row level security;
+alter table public.alert_events enable row level security;
+alter table public.alert_delivery_log enable row level security;
+revoke select, insert, update, delete on public.alert_subscriptions from anon;
+revoke select, insert, update, delete on public.alert_events from anon;
+revoke select, insert, update, delete on public.alert_delivery_log from anon;
