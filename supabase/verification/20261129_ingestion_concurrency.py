@@ -19,7 +19,9 @@ def run(sql):
                           text=True, check=True, capture_output=True, timeout=20).stdout.strip()
 
 def sql(worker, limit):
-    return claim.replace("$1", str(limit)).replace("$2", "'"+worker+"'")+";"
+    # $3/$4 are the run cursor; null means a fresh run starting at the oldest row.
+    return (claim.replace("$1", str(limit)).replace("$2", "'"+worker+"'")
+            .replace("$3", "null").replace("$4", "null")+";")
 
 def ids(output):
     return [int(row.split("|")[0][-12:]) for row in output.splitlines() if row]
