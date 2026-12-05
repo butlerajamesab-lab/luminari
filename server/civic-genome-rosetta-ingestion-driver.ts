@@ -76,6 +76,36 @@ let timer: NodeJS.Timeout | null = null;
 let backoff: idle_backoff | null = null;
 let running = false;
 let stopped = false;
+// Versions this process has finished (ingested or parked) since it started.
+let run_finished_count = 0;
+
+export type run_progress =
+  | { action: "continue"; remaining: number | null }
+  | { action: "stop"; reason: "run_limit_reached" | "queue_drained" };
+
+/**
+ * Run control (owner directive 2026-12-04): a run stops when its number is
+ * reached or when there is nothing left to claim; it never polls forever.
+ * Progress is the queue itself: a finished version leaves the eligible
+ * state, so the next run continues from where this one stopped and never
+ * starts over. limit null means no number was set.
+ */
+export function plan_run_progress(
+  finished: number,
+  limit: number | null,
+  claimed_this_cycle: number | null,
+): run_progress {
+  if (limit !== null && finished >= limit) return { action: "stop", reason: "run_limit_reached" };
+  if (claimed_this_cycle === 0) return { action: "stop", reason: "queue_drained" };
+  return { action: "continue", remaining: limit === null ? null : limit - finished };
+}
+
+export function parse_run_limit(raw: string | undefined): number | null {
+  if (raw === undefined || raw.trim() === "") return null;
+  const n = Number(raw);
+  if (!Number.isSafeInteger(n) || n < 1) throw new Error("genome_rosetta_ingestion_run_limit_invalid");
+  return n;
+}
 
 export type ingestion_cycle_plan =
   | { action: "stand_down"; reason: string }
@@ -124,7 +154,7 @@ export function plan_transient_failure(
 
 export const CLAIM_INGESTION_JOBS_SQL = `
   with candidate as (
-    select queue.queue_id
+    select queue.queue_id, queue.created_at
       from public.civic_genome_legislative_version_queue queue
       join public.civic_genome_bill_version version
         on version.bill_version_id = queue.bill_version_id
@@ -135,6 +165,8 @@ export const CLAIM_INGESTION_JOBS_SQL = `
          or queue.locked_at < now() - make_interval(mins => ${LEASE_STALE_AFTER_MINUTES})
        )
        and version.processing_state = 'registered'
+       -- Continue after the last row this run claimed; never re-walk the list.
+       and ($3::timestamptz is null or (queue.created_at, queue.queue_id) > ($3::timestamptz, $4::uuid))
      order by queue.created_at, queue.queue_id
      for update of queue skip locked
      limit $1::int
@@ -146,9 +178,11 @@ export const CLAIM_INGESTION_JOBS_SQL = `
       from candidate
      where queue.queue_id = candidate.queue_id
     returning queue.queue_id::text as queue_id,
-              queue.bill_version_id::text as bill_version_id
+              queue.bill_version_id::text as bill_version_id,
+              queue.created_at
   )
   select claimed.queue_id,
+         claimed.created_at,
          claimed.bill_version_id,
          coalesce(
            (version.receipt_json->>'ingestion_transient_failure_count')::int,
@@ -156,7 +190,8 @@ export const CLAIM_INGESTION_JOBS_SQL = `
          ) as transient_failure_count
     from claimed
     join public.civic_genome_bill_version version
-      on version.bill_version_id = claimed.bill_version_id::uuid`;
+      on version.bill_version_id = claimed.bill_version_id::uuid
+   order by claimed.created_at, claimed.queue_id`;
 
 /**
  * Crash-window recovery: if the worker exits after a version's
@@ -378,22 +413,28 @@ export function is_deterministic_ingestion_failure(error: unknown): boolean {
 
 type ingestion_job = {
   queue_id: string;
+  created_at: Date | string;
   bill_version_id: string;
   transient_failure_count: number;
 };
+
+// The last row this run claimed. The next claim starts right after it.
+let run_cursor: { created_at: Date | string; queue_id: string } | null = null;
 
 async function claim_ingestion_jobs(
   batch_size: number,
 ): Promise<ingestion_job[]> {
   const { rows } = await query_with_diagnostics<ingestion_job>(
     CLAIM_INGESTION_JOBS_SQL,
-    [batch_size, ingestion_worker_id],
+    [batch_size, ingestion_worker_id, run_cursor?.created_at ?? null, run_cursor?.queue_id ?? null],
     {
       label: "genome_rosetta_ingestion_claim",
       pool_acquire_timeout_ms: 1_000,
       query_timeout_ms: 10_000,
     },
   );
+  const last = rows[rows.length - 1];
+  if (last) run_cursor = { created_at: last.created_at, queue_id: last.queue_id };
   return rows;
 }
 
@@ -566,7 +607,17 @@ async function run_ingestion_cycle(): Promise<void> {
       });
     }
 
-    const jobs = await claim_ingestion_jobs(bounded_batch_size());
+    const run_limit = parse_run_limit(process.env.GENOME_ROSETTA_INGESTION_RUN_LIMIT);
+    const before = plan_run_progress(run_finished_count, run_limit, null);
+    if (before.action === "stop") {
+      console.log("[GenomeRosettaIngestion] run_stopped", { reason: before.reason, finished: run_finished_count, run_limit });
+      stop_genome_rosetta_ingestion_driver();
+      return;
+    }
+    const claim_size = before.remaining === null
+      ? bounded_batch_size()
+      : Math.min(bounded_batch_size(), before.remaining);
+    const jobs = await claim_ingestion_jobs(claim_size);
     did_work = jobs.length > 0 || recovered > 0;
     let ingested = 0;
     let parked = 0;
@@ -609,6 +660,12 @@ async function run_ingestion_cycle(): Promise<void> {
         }
       }
     }
+    run_finished_count += ingested + parked;
+    const after = plan_run_progress(run_finished_count, run_limit, jobs.length + recovered);
+    if (after.action === "stop") {
+      console.log("[GenomeRosettaIngestion] run_stopped", { reason: after.reason, finished: run_finished_count, run_limit });
+      stop_genome_rosetta_ingestion_driver();
+    }
     if (jobs.length > 0) {
       console.log("[GenomeRosettaIngestion] cycle", {
         claimed: jobs.length,
@@ -632,10 +689,15 @@ async function run_ingestion_cycle(): Promise<void> {
 export function start_genome_rosetta_ingestion_driver(): void {
   if (timer || !enabled()) return;
   stopped = false;
+  run_finished_count = 0;
+  run_cursor = null;
+  // Refuse to start on a malformed number rather than run without a stop.
+  parse_run_limit(process.env.GENOME_ROSETTA_INGESTION_RUN_LIMIT);
   const delay = bounded_poll_interval_ms();
   console.log("[GenomeRosettaIngestion] started", {
     interval_ms: delay,
     batch_size: bounded_batch_size(),
+    run_limit: parse_run_limit(process.env.GENOME_ROSETTA_INGESTION_RUN_LIMIT),
   });
   backoff = create_idle_backoff("genome_rosetta_ingestion", delay, {
     watch_tables: ["public.civic_genome_legislative_version_queue", "public.civic_genome_bill_version", "public.civic_genome_rosetta_generation_target"],
