@@ -10,7 +10,9 @@ import {
   RECORD_TRANSIENT_FAILURE_SQL,
   RECOVER_STRANDED_INGESTED_SQL,
   is_deterministic_ingestion_failure,
+  parse_run_limit,
   plan_ingestion_cycle,
+  plan_run_progress,
   plan_transient_failure,
 } from "./civic-genome-rosetta-ingestion-driver";
 import type {
@@ -156,7 +158,7 @@ describe("genome rosetta ingestion driver contract", () => {
     expect(RECOVER_STRANDED_INGESTED_SQL).toContain("locked_at = null");
     expect(RECOVER_STRANDED_INGESTED_SQL).not.toContain("attempt_count");
     expect(driver.indexOf("recover_stranded_ingested_jobs()")).toBeLessThan(
-      driver.indexOf("claim_ingestion_jobs(bounded_batch_size())"),
+      driver.indexOf("claim_ingestion_jobs(claim_size)"),
     );
   });
 
@@ -307,5 +309,32 @@ describe("genome rosetta ingestion transient retry cap", () => {
     expect(driver.indexOf("plan_transient_failure(")).toBeLessThan(
       driver.lastIndexOf("defer_ingestion_job(job, code)"),
     );
+  });
+});
+
+describe("run control: a number stops it, an empty queue stops it, it resumes in place", () => {
+  it("stops when the number is reached", () => {
+    expect(plan_run_progress(25, 25, null)).toEqual({ action: "stop", reason: "run_limit_reached" });
+    expect(plan_run_progress(26, 25, 3)).toEqual({ action: "stop", reason: "run_limit_reached" });
+  });
+  it("stops when nothing is left to claim instead of polling forever", () => {
+    expect(plan_run_progress(3, 25, 0)).toEqual({ action: "stop", reason: "queue_drained" });
+    expect(plan_run_progress(0, null, 0)).toEqual({ action: "stop", reason: "queue_drained" });
+  });
+  it("continues with the remaining count", () => {
+    expect(plan_run_progress(20, 25, 5)).toEqual({ action: "continue", remaining: 5 });
+    expect(plan_run_progress(20, null, 5)).toEqual({ action: "continue", remaining: null });
+  });
+  it("reads the number strictly", () => {
+    expect(parse_run_limit(undefined)).toBeNull();
+    expect(parse_run_limit("")).toBeNull();
+    expect(parse_run_limit("25")).toBe(25);
+    expect(() => parse_run_limit("0")).toThrow("genome_rosetta_ingestion_run_limit_invalid");
+    expect(() => parse_run_limit("ten")).toThrow("genome_rosetta_ingestion_run_limit_invalid");
+  });
+  it("claims after the last claimed row, oldest first", () => {
+    expect(CLAIM_INGESTION_JOBS_SQL).toContain("(queue.created_at, queue.queue_id) > ($3::timestamptz, $4::uuid)");
+    expect(CLAIM_INGESTION_JOBS_SQL).toContain("order by claimed.created_at, claimed.queue_id");
+    expect(driver).toContain("run_cursor = { created_at: last.created_at, queue_id: last.queue_id }");
   });
 });
