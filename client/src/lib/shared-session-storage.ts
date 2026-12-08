@@ -115,10 +115,14 @@ export function create_shared_cookie_storage(domain: string, jar: CookieJar, fal
   };
 
   // A browser can refuse a cookie without saying so. Only drop the
-  // localStorage copy once the shared cookie reads back exactly.
+  // localStorage copy once the shared cookie reads back exactly. If it does
+  // not, clear whatever chunks did land: a partial cookie would later be read
+  // as the session and the complete localStorage copy thrown away.
   const write_verified = (key: string, value: string): boolean => {
     write_cookies(key, value);
-    return read_cookies(key) === value;
+    if (read_cookies(key) === value) return true;
+    clear_cookies(key);
+    return false;
   };
 
   return {
@@ -145,7 +149,6 @@ export function create_shared_cookie_storage(domain: string, jar: CookieJar, fal
       } else {
         // The browser refused the cookie: keep this site signed in through
         // localStorage rather than losing the session.
-        clear_cookies(key);
         fallback?.setItem(key, value);
       }
     },

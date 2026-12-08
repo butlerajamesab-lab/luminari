@@ -10,7 +10,7 @@ import {
 } from "./shared-session-storage";
 
 // A small stand-in for document.cookie: writes with Max-Age=0 delete.
-function fake_jar(max_cookie_length = Infinity): CookieJar & { cookies: Map<string, string>; writes: string[] } {
+function fake_jar(max_cookie_length = Infinity, refuse_name: (name: string) => boolean = () => false): CookieJar & { cookies: Map<string, string>; writes: string[] } {
   const cookies = new Map<string, string>();
   const writes: string[] = [];
   return {
@@ -25,7 +25,7 @@ function fake_jar(max_cookie_length = Infinity): CookieJar & { cookies: Map<stri
       const value = pair.slice(separator + 1);
       if (/Max-Age=0(;|$)/.test(cookie)) cookies.delete(name);
       // Like a browser: an oversized cookie is dropped without an error.
-      else if (pair.length <= max_cookie_length) cookies.set(name, value);
+      else if (pair.length <= max_cookie_length && !refuse_name(name)) cookies.set(name, value);
     },
   };
 }
@@ -169,6 +169,18 @@ describe("review findings on #954 (non-ASCII sessions, stale localStorage)", () 
     expect(local.data.get(KEY)).toBe("a-session-value-longer-than-the-limit");
     expect(jar.cookies.size).toBe(0);
     expect(storage.getItem(KEY)).toBe("a-session-value-longer-than-the-limit");
+  });
+
+  it("a carry-over the browser only half accepts leaves no partial cookie, so the full session is kept", () => {
+    // The browser accepts the first chunk and refuses the second.
+    const jar = fake_jar(Infinity, (name) => name === `${KEY}.1`);
+    const value = "x".repeat(COOKIE_CHUNK_SIZE + 10);
+    const local = memory_storage({ [KEY]: value });
+    const storage = create_shared_cookie_storage(DOMAIN, jar, local);
+    expect(storage.getItem(KEY)).toBe(value);
+    expect(jar.cookies.size).toBe(0);
+    expect(storage.getItem(KEY)).toBe(value);
+    expect(local.data.get(KEY)).toBe(value);
   });
 
   it("an old localStorage copy is removed once the shared cookie exists, so sign-out elsewhere sticks", () => {
