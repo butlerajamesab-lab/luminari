@@ -33,12 +33,26 @@ export function shared_domain_for(hostname: string, configured: string | undefin
   return null;
 }
 
+// Chunks are sized by their *encoded* length (what the cookie actually
+// holds), so a name or note with accents, emoji or other non-ASCII text can't
+// push one cookie past the browser's limit. A chunk never splits a character,
+// so each chunk decodes on its own (Kaleidoscope decodes chunk by chunk).
 export function split_into_chunks(value: string, size = COOKIE_CHUNK_SIZE): string[] {
   const chunks: string[] = [];
-  for (let index = 0; index < value.length; index += size) {
-    chunks.push(value.slice(index, index + size));
+  let current = "";
+  let current_encoded_length = 0;
+  for (const character of value) {
+    const encoded_length = encodeURIComponent(character).length;
+    if (current_encoded_length + encoded_length > size && current !== "") {
+      chunks.push(current);
+      current = "";
+      current_encoded_length = 0;
+    }
+    current += character;
+    current_encoded_length += encoded_length;
   }
-  return chunks.length > 0 ? chunks : [""];
+  if (current !== "" || chunks.length === 0) chunks.push(current);
+  return chunks;
 }
 
 function parse_cookie_header(header: string): Map<string, string> {
@@ -100,22 +114,43 @@ export function create_shared_cookie_storage(domain: string, jar: CookieJar, fal
     });
   };
 
+  // A browser can refuse a cookie without saying so. Only drop the
+  // localStorage copy once the shared cookie reads back exactly. If it does
+  // not, clear whatever chunks did land: a partial cookie would later be read
+  // as the session and the complete localStorage copy thrown away.
+  const write_verified = (key: string, value: string): boolean => {
+    write_cookies(key, value);
+    if (read_cookies(key) === value) return true;
+    clear_cookies(key);
+    return false;
+  };
+
   return {
     getItem(key) {
       const shared = read_cookies(key);
-      if (shared !== null) return shared;
+      if (shared !== null) {
+        // The shared cookie is the sign-in. An older localStorage copy must
+        // not linger: after a sign-out elsewhere clears the cookie, it would
+        // otherwise be carried back in and sign someone in again.
+        fallback?.removeItem(key);
+        return shared;
+      }
       // One-time carry-over: a session signed in before this change lives in
       // localStorage. Move it into the shared cookie so nobody is signed out.
       const local = fallback?.getItem(key) ?? null;
-      if (local !== null) {
-        write_cookies(key, local);
+      if (local !== null && write_verified(key, local)) {
         fallback?.removeItem(key);
       }
       return local;
     },
     setItem(key, value) {
-      write_cookies(key, value);
-      fallback?.removeItem(key);
+      if (write_verified(key, value)) {
+        fallback?.removeItem(key);
+      } else {
+        // The browser refused the cookie: keep this site signed in through
+        // localStorage rather than losing the session.
+        fallback?.setItem(key, value);
+      }
     },
     removeItem(key) {
       clear_cookies(key);
