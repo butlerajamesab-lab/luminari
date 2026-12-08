@@ -55,6 +55,8 @@ import {
   adminSection,
   investigateItems,
   getNavSectionsForLens,
+  admin_platforms_section,
+  open_nav_path,
   LENS_OPTIONS,
   type NavItem,
   type NavSection,
@@ -375,7 +377,7 @@ export function CollapsibleNavSection({
           <SidebarMenuItem key={item.path}>
             <SidebarMenuButton
               isActive={isActive}
-              onClick={() => setLocation(item.path)}
+              onClick={() => open_nav_path(item.path, setLocation)}
               tooltip={item.label}
               className="min-h-8 h-auto transition-all font-normal text-[13px] leading-snug py-1.5 px-3"
             >
@@ -760,6 +762,19 @@ function DesktopLayoutContent({
               isCollapsed={isCollapsed}
               intakeExecutionComplete={hasIntakeExecution}
             />
+
+            {/* Prism and Atlas are admin-only platforms: their links show for an admin account only. */}
+            {user?.role === "admin" && (
+              <CollapsibleNavSection
+                section={admin_platforms_section}
+                isOpen={isSectionOpen(admin_platforms_section)}
+                onToggle={() => toggleSection(admin_platforms_section.id)}
+                location={location}
+                setLocation={setLocation}
+                isCollapsed={isCollapsed}
+                intakeExecutionComplete={hasIntakeExecution}
+              />
+            )}
           </SidebarContent>
 
           <SidebarFooter className="p-2 space-y-2">
