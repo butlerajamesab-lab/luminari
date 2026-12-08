@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useLocation } from "wouter";
 import { supabase } from "@/lib/supabase";
 import { trpc } from "@/lib/trpc";
+import { safe_return_to } from "@/lib/shared-session-storage";
 
 const DEFAULT_MEMBER_PATH = "/welcome";
 const DEFAULT_ADMIN_PATH = "/sovereign-control";
@@ -15,6 +16,17 @@ function getSafeRedirectPath(fallback: string): string {
     return fallback;
   }
   return redirect;
+}
+
+// Another Luminari site (for example kaleidoscope.) sent the person here to
+// sign in, and asked to be sent back afterward. Only https addresses under
+// the shared domain are honoured.
+function getSharedReturnTo(): string | null {
+  if (typeof window === "undefined") return null;
+  return safe_return_to(
+    new URLSearchParams(window.location.search).get("return_to"),
+    import.meta.env.VITE_LUMINARI_SHARED_SESSION_DOMAIN as string | undefined,
+  );
 }
 
 function isInteractiveLoginRequested(): boolean {
@@ -45,6 +57,21 @@ export default function Login() {
       navigate(PUBLIC_ENTRY_PATH, { replace: true });
     }
   }, [interactiveLogin, navigate]);
+
+  // Sent here by another Luminari site whose copy of the sign-in had expired:
+  // if this browser is still signed in (Supabase refreshes the session on
+  // read), go straight back instead of asking for the password again.
+  useEffect(() => {
+    const returnTo = getSharedReturnTo();
+    if (!returnTo) return;
+    let cancelled = false;
+    supabase.auth.getSession().then(({ data }) => {
+      if (!cancelled && data.session) window.location.assign(returnTo);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const changeMode = (nextMode: "signin" | "signup") => {
     setMode(nextMode);
@@ -90,6 +117,11 @@ export default function Login() {
       // session and assigns 'user' / 'free' to new profiles.
       const profile = await bootstrap.mutateAsync();
       await utils.auth.me.invalidate();
+      const returnTo = getSharedReturnTo();
+      if (returnTo) {
+        window.location.assign(returnTo);
+        return;
+      }
       const fallback = profile.role === "admin" ? DEFAULT_ADMIN_PATH : DEFAULT_MEMBER_PATH;
       navigate(getSafeRedirectPath(fallback), { replace: true });
     } catch (failure) {
