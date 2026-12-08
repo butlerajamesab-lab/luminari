@@ -56,6 +56,7 @@ import {
   investigateItems,
   getNavSectionsForLens,
   admin_platforms_section,
+  luminari_platforms_section,
   open_nav_path,
   LENS_OPTIONS,
   type NavItem,
@@ -538,7 +539,7 @@ function DesktopLayoutContent({
     // Flip the *effective* open state (a session auto-expansion may be what
     // is currently open) and record the result as the user's persisted
     // choice; the session override for this section is consumed.
-    const section = [...allNavSections, adminSection].find(s => s.id === id);
+    const section = [...allNavSections, adminSection, luminari_platforms_section, admin_platforms_section].find(s => s.id === id);
     const current = (id in sessionSections)
       ? sessionSections[id]
       : (sectionState[id] ?? section?.defaultOpen ?? false);
