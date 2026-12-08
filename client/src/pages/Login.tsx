@@ -21,7 +21,7 @@ function getSafeRedirectPath(fallback: string): string {
 // Another Luminari site (for example kaleidoscope.) sent the person here to
 // sign in, and asked to be sent back afterward. Only https addresses under
 // the shared domain are honoured.
-function getSharedReturnTo(): string | null {
+function get_shared_return_to(): string | null {
   if (typeof window === "undefined") return null;
   return safe_return_to(
     new URLSearchParams(window.location.search).get("return_to"),
@@ -62,11 +62,11 @@ export default function Login() {
   // if this browser is still signed in (Supabase refreshes the session on
   // read), go straight back instead of asking for the password again.
   useEffect(() => {
-    const returnTo = getSharedReturnTo();
-    if (!returnTo) return;
+    const return_to_url = get_shared_return_to();
+    if (!return_to_url) return;
     let cancelled = false;
     supabase.auth.getSession().then(({ data }) => {
-      if (!cancelled && data.session) window.location.assign(returnTo);
+      if (!cancelled && data.session) window.location.assign(return_to_url);
     });
     return () => {
       cancelled = true;
@@ -117,9 +117,9 @@ export default function Login() {
       // session and assigns 'user' / 'free' to new profiles.
       const profile = await bootstrap.mutateAsync();
       await utils.auth.me.invalidate();
-      const returnTo = getSharedReturnTo();
-      if (returnTo) {
-        window.location.assign(returnTo);
+      const return_to_url = get_shared_return_to();
+      if (return_to_url) {
+        window.location.assign(return_to_url);
         return;
       }
       const fallback = profile.role === "admin" ? DEFAULT_ADMIN_PATH : DEFAULT_MEMBER_PATH;
