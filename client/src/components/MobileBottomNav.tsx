@@ -19,6 +19,7 @@ import {
   accountItems,
   caseWorkspaceItems,
   getNavSectionsForLens,
+  open_nav_path,
   isUserLens,
   LENS_OPTIONS,
   mobilePrimaryItems,
@@ -104,7 +105,7 @@ export default function MobileBottomNav() {
   };
 
   const handleNavigate = (path: string) => {
-    setLocation(path);
+    open_nav_path(path, setLocation);
     setMoreOpen(false);
   };
 

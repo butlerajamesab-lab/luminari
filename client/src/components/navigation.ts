@@ -159,6 +159,52 @@ export const allNavSections: NavSection[] = [
   { id: "platform", label: "Platform", items: platformItems, defaultOpen: false },
 ];
 
+// Links from Lighthouse, the one front door, to the other Luminari platforms
+// (Alexander, 2026-12-08). The shared sign-in carries over to each of them.
+// Everyone signed in gets Rosetta, Kaleidoscope and Esquire. Prism and Atlas
+// are admin-only, so their links appear only for an admin account.
+export const LUMINARI_PLATFORM_ORIGIN_DOMAIN = "columbiacitycustomllc.com";
+
+export const luminari_platform_items: NavItem[] = [
+  { icon: ScrollText, label: "Rosetta: laws explained", path: `https://rosetta.${LUMINARI_PLATFORM_ORIGIN_DOMAIN}/` },
+  { icon: Compass, label: "Kaleidoscope: policy scenarios", path: `https://kaleidoscope.${LUMINARI_PLATFORM_ORIGIN_DOMAIN}/` },
+  { icon: Scale, label: "Esquire: legal workspace", path: `https://esquire.${LUMINARI_PLATFORM_ORIGIN_DOMAIN}/` },
+];
+
+export const admin_platform_items: NavItem[] = [
+  { icon: ShieldAlert, label: "Prism: escalation", path: `https://prism.${LUMINARI_PLATFORM_ORIGIN_DOMAIN}/` },
+  { icon: Map, label: "Atlas: public data pool", path: `https://atlas.${LUMINARI_PLATFORM_ORIGIN_DOMAIN}/` },
+];
+
+export const luminari_platforms_section: NavSection = {
+  id: "luminari-platforms",
+  label: "Luminari Platforms",
+  items: luminari_platform_items,
+  defaultOpen: true,
+};
+
+export const admin_platforms_section: NavSection = {
+  id: "admin-platforms",
+  label: "Admin Platforms",
+  items: admin_platform_items,
+  defaultOpen: false,
+  labelColor: "text-destructive/70",
+};
+
+export function is_external_nav_path(path: string): boolean {
+  return /^https:\/\//.test(path);
+}
+
+// Another platform is a different site, so it is a full page load, not an
+// in-app route change.
+export function open_nav_path(path: string, set_location: (path: string) => void): void {
+  if (is_external_nav_path(path)) {
+    window.location.assign(path);
+    return;
+  }
+  set_location(path);
+}
+
 export const adminSection: NavSection = {
   id: "admin",
   label: "Admin",
@@ -192,8 +238,11 @@ export const LENS_VISIBILITY: Record<UserLens, readonly string[]> = {
  */
 export function getNavSectionsForLens(lens: UserLens, includeAdmin = false): NavSection[] {
   const visibleIds = LENS_VISIBILITY[lens];
-  const sections = allNavSections.filter((section) => visibleIds.includes(section.id));
-  return includeAdmin ? [...sections, adminSection] : sections;
+  const sections = [
+    ...allNavSections.filter((section) => visibleIds.includes(section.id)),
+    luminari_platforms_section,
+  ];
+  return includeAdmin ? [...sections, adminSection, admin_platforms_section] : sections;
 }
 
 export function isUserLens(value: string | null): value is UserLens {

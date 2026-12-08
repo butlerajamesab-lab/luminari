@@ -55,6 +55,9 @@ import {
   adminSection,
   investigateItems,
   getNavSectionsForLens,
+  admin_platforms_section,
+  luminari_platforms_section,
+  open_nav_path,
   LENS_OPTIONS,
   type NavItem,
   type NavSection,
@@ -375,7 +378,7 @@ export function CollapsibleNavSection({
           <SidebarMenuItem key={item.path}>
             <SidebarMenuButton
               isActive={isActive}
-              onClick={() => setLocation(item.path)}
+              onClick={() => open_nav_path(item.path, setLocation)}
               tooltip={item.label}
               className="min-h-8 h-auto transition-all font-normal text-[13px] leading-snug py-1.5 px-3"
             >
@@ -536,7 +539,7 @@ function DesktopLayoutContent({
     // Flip the *effective* open state (a session auto-expansion may be what
     // is currently open) and record the result as the user's persisted
     // choice; the session override for this section is consumed.
-    const section = [...allNavSections, adminSection].find(s => s.id === id);
+    const section = [...allNavSections, adminSection, luminari_platforms_section, admin_platforms_section].find(s => s.id === id);
     const current = (id in sessionSections)
       ? sessionSections[id]
       : (sectionState[id] ?? section?.defaultOpen ?? false);
@@ -760,6 +763,19 @@ function DesktopLayoutContent({
               isCollapsed={isCollapsed}
               intakeExecutionComplete={hasIntakeExecution}
             />
+
+            {/* Prism and Atlas are admin-only platforms: their links show for an admin account only. */}
+            {user?.role === "admin" && (
+              <CollapsibleNavSection
+                section={admin_platforms_section}
+                isOpen={isSectionOpen(admin_platforms_section)}
+                onToggle={() => toggleSection(admin_platforms_section.id)}
+                location={location}
+                setLocation={setLocation}
+                isCollapsed={isCollapsed}
+                intakeExecutionComplete={hasIntakeExecution}
+              />
+            )}
           </SidebarContent>
 
           <SidebarFooter className="p-2 space-y-2">
