@@ -10,7 +10,7 @@ import {
 } from "./shared-session-storage";
 
 // A small stand-in for document.cookie: writes with Max-Age=0 delete.
-function fake_jar(): CookieJar & { cookies: Map<string, string>; writes: string[] } {
+function fake_jar(max_cookie_length = Infinity): CookieJar & { cookies: Map<string, string>; writes: string[] } {
   const cookies = new Map<string, string>();
   const writes: string[] = [];
   return {
@@ -24,7 +24,8 @@ function fake_jar(): CookieJar & { cookies: Map<string, string>; writes: string[
       const name = pair.slice(0, separator);
       const value = pair.slice(separator + 1);
       if (/Max-Age=0(;|$)/.test(cookie)) cookies.delete(name);
-      else cookies.set(name, value);
+      // Like a browser: an oversized cookie is dropped without an error.
+      else if (pair.length <= max_cookie_length) cookies.set(name, value);
     },
   };
 }
@@ -138,3 +139,48 @@ describe("safe_return_to", () => {
     expect(safe_return_to("https://kaleidoscope.columbiacitycustomllc.com/", undefined)).toBeNull();
   });
 });
+
+describe("review findings on #954 (non-ASCII sessions, stale localStorage)", () => {
+  it("sizes chunks by encoded length, so non-ASCII text stays under the cookie limit", () => {
+    const value = JSON.stringify({ user: { name: "Zoë ".repeat(900) + "🌲".repeat(500) } });
+    const chunks = split_into_chunks(value);
+    expect(chunks.join("")).toBe(value);
+    for (const chunk of chunks) {
+      expect(encodeURIComponent(chunk).length).toBeLessThanOrEqual(COOKIE_CHUNK_SIZE);
+      expect(decodeURIComponent(encodeURIComponent(chunk))).toBe(chunk);
+    }
+  });
+
+  it("a non-ASCII session survives a browser that drops cookies over 4 KB", () => {
+    const jar = fake_jar(4096);
+    const local = memory_storage();
+    const storage = create_shared_cookie_storage(DOMAIN, jar, local);
+    const value = JSON.stringify({ access_token: "t", user: { name: "Ñandú ".repeat(1200) } });
+    storage.setItem(KEY, value);
+    expect(storage.getItem(KEY)).toBe(value);
+    expect(local.data.has(KEY)).toBe(false);
+  });
+
+  it("if the browser still refuses the cookie, the session is kept in localStorage instead of lost", () => {
+    const jar = fake_jar(10);
+    const local = memory_storage();
+    const storage = create_shared_cookie_storage(DOMAIN, jar, local);
+    storage.setItem(KEY, "a-session-value-longer-than-the-limit");
+    expect(local.data.get(KEY)).toBe("a-session-value-longer-than-the-limit");
+    expect(jar.cookies.size).toBe(0);
+    expect(storage.getItem(KEY)).toBe("a-session-value-longer-than-the-limit");
+  });
+
+  it("an old localStorage copy is removed once the shared cookie exists, so sign-out elsewhere sticks", () => {
+    const jar = fake_jar();
+    const local = memory_storage({ [KEY]: "old-account-session" });
+    const storage = create_shared_cookie_storage(DOMAIN, jar, local);
+    jar.write(`${KEY}.0=${encodeURIComponent("current-session")}; Domain=.${DOMAIN}; Path=/; Max-Age=60; SameSite=Lax; Secure`);
+    expect(storage.getItem(KEY)).toBe("current-session");
+    expect(local.data.has(KEY)).toBe(false);
+    // Signed out on another Luminari site: the shared cookie is cleared.
+    jar.write(`${KEY}.0=; Domain=.${DOMAIN}; Path=/; Max-Age=0; SameSite=Lax; Secure`);
+    expect(storage.getItem(KEY)).toBeNull();
+  });
+});
+
