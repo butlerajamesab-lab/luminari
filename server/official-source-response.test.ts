@@ -258,6 +258,69 @@ describe("official source response integrity", () => {
     expect(extracted.source_metadata.source_fetch_mode).toBe("official");
   });
 
+  // Constructed transport controls: test the real version extraction caller,
+  // not a claim that an official WA HTML edition has been independently aligned.
+  // No network, database, registration, assembly, or provider calls.
+  it.each(["literal", "numeric_entity"])("removes a %s NUL before hashing and retains the original byte identity", async (kind) => {
+    const clean_text = "Section 1. " + "An agency shall retain the public record. ".repeat(6).trimEnd();
+    const raw_text = clean_text.replace("agency", kind === "literal" ? "agen\u0000cy" : "agen&#0;cy");
+    const raw = Buffer.from("<html><body>" + raw_text + "</body></html>");
+    fetch_mock.mockResolvedValueOnce(source_response(raw, "text/html; charset=utf-8"));
+    const version = version_fixture();
+    const result = await extract_version_source(version);
+    expect(result.source_text).toBe(clean_text);
+    expect(result.source_text).not.toContain("\u0000");
+    expect(result.source_content_hash).toBe(createHash("sha256").update(clean_text).digest("hex"));
+    expect(result.source_byte_hash).toBe(createHash("sha256").update(raw).digest("hex"));
+    expect(result.source_metadata).toMatchObject({
+      extracted_nul_character_count: 1,
+      extraction_text_byte_hash: createHash("sha256").update(raw).digest("hex"),
+      docket_source_document_key: version.source_document_key,
+    });
+    expect(load_query).not.toHaveBeenCalled();
+    expect(queue_query).not.toHaveBeenCalled();
+    expect(ingest_mock).not.toHaveBeenCalled();
+    expect(get_bill_text_mock).not.toHaveBeenCalled();
+  });
+
+  it("binds the PDF and alternate HTML bytes separately while preserving the registered version identity (constructed WA transport control)", async () => {
+    const version = {
+      ...version_fixture(),
+      state_code: "WA",
+      session_key: "2025-26",
+      source_url: "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/1000.pdf",
+    };
+    const expected_html_url = "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/House%20Bills/1000.htm";
+    const body = "Section 1. " + "An agency shall retain the public record. ".repeat(6).trimEnd();
+    const alternate = Buffer.from("<html><body>" + body + "</body></html>");
+    // The retained UT PDF is a transport fixture, not a WA bill. This test
+    // verifies substitution bookkeeping only, not legal equivalence.
+    fetch_mock.mockResolvedValueOnce(source_response(original_pdf, "application/pdf"))
+      .mockResolvedValueOnce(source_response(alternate, "text/html; charset=utf-8"));
+    const result = await extract_version_source(version);
+    expect(fetch_mock.mock.calls.map(([url]) => String(url))).toEqual([version.source_url, expected_html_url]);
+    expect(result.source_text).toBe(body);
+    expect(result.source_content_hash).toBe(createHash("sha256").update(body).digest("hex"));
+    expect(result.source_byte_hash).toBe(original_pdf_hash);
+    expect(result.source_url).toBe(version.source_url);
+    expect(result.media_type).toBe("application/pdf");
+    expect(result.extractor_version).toBe("wa-official-legislative-version-html-strip-v1");
+    expect(result.source_metadata).toMatchObject({
+      docket_source_document_key: version.source_document_key,
+      docket_provider_document_id: Number(version.provider_document_id),
+      jurisdiction: "WA",
+      docket_session_key: version.session_key,
+      extraction_text_url: expected_html_url,
+      extraction_text_byte_hash: createHash("sha256").update(alternate).digest("hex"),
+      source_fetch_mode: "official",
+    });
+    expect(result.source_metadata.extraction_text_byte_hash).not.toBe(result.source_byte_hash);
+    expect(load_query).not.toHaveBeenCalled();
+    expect(queue_query).not.toHaveBeenCalled();
+    expect(ingest_mock).not.toHaveBeenCalled();
+    expect(get_bill_text_mock).not.toHaveBeenCalled();
+  });
+
   it("falls back to the retained official PDF when optional Washington HTML is blocked", async () => {
     const version = {
       ...version_fixture(),
@@ -343,3 +406,61 @@ describe("official source response integrity", () => {
     expect(fetch_mock.mock.calls.every(([, options]) => options.method === "GET")).toBe(true);
   });
 });
+
+/** Explicit opt-in replay. The acquisition workflow pins every byte against
+ * production readback. No network or provider calls occur in the test itself.
+ * Exact source replay is not independent cross-format legal equivalence. */
+if (process.env.INTAKE_PINNED_ORIGINALS_DIR) {
+  const directory = process.env.INTAKE_PINNED_ORIGINALS_DIR;
+  const evidence = JSON.parse(readFileSync(join(fixtures, "intake-i11-i12-production-readback-20261203.json"), "utf8")).requirements;
+  describe("real pinned intake replay", () => {
+    it.each(evidence.I11.examples)("I11 exact original $docket_key reproduces the recorded NUL removal and text digest", async (pin) => {
+      const bytes = readFileSync(join(directory, pin.source_content_id + ".pdf"));
+      expect(bytes.length).toBe(pin.provider_size);
+      expect(createHash("sha256").update(bytes).digest("hex")).toBe(pin.original_sha256);
+      expect(createHash("md5").update(bytes).digest("hex")).toBe(pin.provider_md5);
+      const [, bill_id, document_id] = pin.docket_key.split(":");
+      fetch_mock.mockResolvedValueOnce(source_response(bytes, "application/pdf"));
+      const result = await extract_version_source({
+        ...version_fixture(), source_url: pin.url,
+        source_document_key: pin.docket_key, source_bill_id: Number(bill_id),
+        provider_document_id: document_id, provider_hash: pin.provider_md5,
+        provider_size: String(pin.provider_size), provider_document_type: "Introduced",
+        version_type: "introduced",
+        state_code: pin.url.includes("house.mo.gov") ? "MO" : "DC",
+        session_key: null,
+      });
+      expect(result.source_metadata.extracted_nul_character_count).toBe(pin.recorded_nuls);
+      expect(result.source_byte_hash).toBe(pin.original_sha256);
+      expect(result.source_content_hash).toBe(pin.stored_text_sha256);
+      expect(result.source_text).not.toContain("\u0000");
+      expect(get_bill_text_mock).not.toHaveBeenCalled();
+      expect(load_query).not.toHaveBeenCalled();
+      expect(ingest_mock).not.toHaveBeenCalled();
+      console.log("I11_PINNED_REPLAY", pin.docket_key, pin.recorded_nuls, result.source_content_hash);
+    }, 60000);
+    it.each(evidence.I12.examples)("I12 exact original and alternate $docket_key reproduce the stored projection", async (pin) => {
+      const pdf = readFileSync(join(directory, pin.source_content_id + ".pdf"));
+      const html = readFileSync(join(directory, pin.source_content_id + ".htm"));
+      expect(createHash("sha256").update(pdf).digest("hex")).toBe(pin.pdf_sha256);
+      expect(createHash("sha256").update(html).digest("hex")).toBe(pin.html_sha256);
+      const [, bill_id, document_id] = pin.docket_key.split(":");
+      fetch_mock.mockResolvedValueOnce(source_response(pdf, "application/pdf"))
+        .mockResolvedValueOnce(source_response(html, "text/html"));
+      const result = await extract_version_source({
+        ...version_fixture(), source_url: pin.pdf_url, source_document_key: pin.docket_key,
+        source_bill_id: Number(bill_id), provider_document_id: document_id,
+        state_code: "WA", session_key: "2025-26",
+      });
+      expect(fetch_mock.mock.calls.map(([url]) => String(url))).toEqual([pin.pdf_url,pin.html_url]);
+      expect(result.source_byte_hash).toBe(pin.pdf_sha256);
+      expect(result.source_metadata.extraction_text_byte_hash).toBe(pin.html_sha256);
+      expect(result.source_content_hash).toBe(pin.stored_text_sha256);
+      expect(result.source_metadata.docket_source_document_key).toBe(pin.docket_key);
+      expect(get_bill_text_mock).not.toHaveBeenCalled();
+      expect(load_query).not.toHaveBeenCalled();
+      expect(ingest_mock).not.toHaveBeenCalled();
+      console.log("I12_PINNED_REPLAY", pin.docket_key, result.source_content_hash);
+    }, 60000);
+  });
+}
