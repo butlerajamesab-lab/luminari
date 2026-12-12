@@ -1,6 +1,6 @@
 -- Exact definition of public.docket_current_authoritative_source_v1 as last set by
 -- supabase/migrations/20261002061000_docket_quota_safe_current_window.sql (lines 71-213).
--- Used by the rollback of 20261212_docket_shared_text_leaf_layer and by its test.
+-- Used by the rollback of 20261212175253_docket_shared_text_leaf_layer and by its test.
 create or replace view public.docket_current_authoritative_source_v1
 with (security_invoker = true)
 as

@@ -15,11 +15,11 @@ const original_file = readFileSync(
   "utf8",
 );
 const proposal = readFileSync(
-  "supabase/proposals/20261212_docket_shared_text_leaf_layer.proposal.sql",
+  "supabase/migrations/20261212175253_docket_shared_text_leaf_layer.sql",
   "utf8",
 );
 const rollback = readFileSync(
-  "supabase/proposals/20261212_docket_shared_text_leaf_layer.rollback.sql",
+  "supabase/verification/20261212175253_docket_shared_text_leaf_layer_ROLLBACK.sql",
   "utf8",
 );
 const migration_20261002 = readFileSync(

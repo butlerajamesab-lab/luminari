@@ -37,8 +37,9 @@ The scope is views named docket, civic_genome, current or latest, in any schema 
 - Test `server/docket-shared-text-leaf-layer-proposal.test.ts` (PGlite), 8 tests passing. They check the live md5, identical columns, identical rows, that the comparison script runs, that the lineage logic exists only in the layer, that the gate stays closed on a stale cache while the reader keeps returning rows, that the reader uses no cache and no clock, and that the rollback restores the gate's definition exactly.
 - `server/docket-operational-authority.contract.test.ts` still passes.
 
-## Not yet known
-Query speed on live once the index exists. Run EXPLAIN on both readers right after applying.
-
-## Apply and undo
-Applying needs Alexander's yes. Undo with `supabase/proposals/20261212_docket_shared_text_leaf_layer.rollback.sql`, which restores the gate byte for byte from the verification file, then drops the reader, the layer and the index.
+## Applied (2026-12-12, 17:52 UTC, on Alexander's yes)
+- Right before applying, I reran the live row-for-row comparison: 0 differences, 3,291 = 3,291.
+- Recorded production version: `20261212175253` (`docket_shared_text_leaf_layer`).
+- After applying: the gate still returns 0 rows, because the cache window is unchanged and the gate into Rosetta stays closed until the 100-bill run opens it with the Rosetta lane. The gate now reads from the layer. It still has 23 columns. The reader can be read by service_role only, not anon. The index exists.
+- Speed: `select count(*) from docket_current_source_genome_v1 where state='WA'` returns 3,411 rows in 2.5 s and uses the new index (EXPLAIN ANALYZE).
+- Undo: `supabase/verification/20261212175253_docket_shared_text_leaf_layer_ROLLBACK.sql`.

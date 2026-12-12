@@ -1,4 +1,4 @@
--- Undo for 20261212_docket_shared_text_leaf_layer.proposal.sql.
+-- Undo for supabase/migrations/20261212175253_docket_shared_text_leaf_layer.sql.
 -- 1. Restores docket_current_authoritative_source_v1 to its exact prior
 --    definition (copied byte for byte from
 --    supabase/verification/docket_current_authoritative_source_v1_original_20261212.sql,

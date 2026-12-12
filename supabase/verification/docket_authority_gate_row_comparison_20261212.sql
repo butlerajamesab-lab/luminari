@@ -1,5 +1,5 @@
 -- Row-for-row comparison: docket_current_authoritative_source_v1 before vs after
--- 20261212_docket_shared_text_leaf_layer.proposal.sql. READ-ONLY (SELECT only).
+-- 20261212175253_docket_shared_text_leaf_layer.sql. READ-ONLY (SELECT only).
 --
 -- Both definitions are inlined, so this runs before or after the proposal is
 -- applied. The only edit to each is lifting the 24-hour freshness line

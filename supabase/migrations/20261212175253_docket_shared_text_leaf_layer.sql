@@ -1,7 +1,8 @@
 -- =============================================================================
--- 20261212_docket_shared_text_leaf_layer.proposal.sql
--- PROPOSAL. NOT APPLIED. Needs Alexander's yes before it goes near Lighthouse
--- (wepxlinwbjrkqdzkqpar).
+-- 20261212175253_docket_shared_text_leaf_layer.sql
+-- APPLIED to Lighthouse (wepxlinwbjrkqdzkqpar) on 2026-12-12 at 17:52 UTC on
+-- Alexander's yes, after the live row-for-row gate comparison was rerun
+-- (0 differences, 3,291 = 3,291). Recorded production version 20261212175253.
 --
 -- Rule this follows (Alexander, 2026-12-12): build on top of what exists, never
 -- beside it.
@@ -26,7 +27,7 @@
 --   4. Adds one partial index the layer's version lookup needs.
 --
 -- One copy of the lineage logic, two readers on top of it.
--- Undo: 20261212_docket_shared_text_leaf_layer.rollback.sql restores the exact
+-- Undo: supabase/verification/20261212175253_docket_shared_text_leaf_layer_ROLLBACK.sql restores the exact
 -- prior definition of docket_current_authoritative_source_v1 and drops the rest.
 -- =============================================================================
 
