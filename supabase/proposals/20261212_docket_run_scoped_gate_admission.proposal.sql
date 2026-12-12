@@ -35,9 +35,15 @@ create table public.docket_run_scoped_admission (
   primary key (run_id, source_bill_id),
   check (source_document_key <> ''),
   check (opened_at is null or sealed_at is not null),
-  check (opened_at is null or opened_at >= sealed_at),
-  check (closed_at is null or opened_at is not null)
+  check (opened_at is null or opened_at >= sealed_at)
+  -- closed_at may be set at any stage, so a run can be stopped before it opens.
 );
+
+-- At most one open admission per bill across all runs, so the gate never
+-- carries two authority rows for one bill (the pipeline requires exactly one).
+create unique index docket_run_scoped_admission_one_open_per_bill
+  on public.docket_run_scoped_admission (source_bill_id)
+  where opened_at is not null and closed_at is null;
 
 comment on table public.docket_run_scoped_admission is
   'Run-scoped Docket gate admission (e.g. the 100-bill end-to-end run). A row admits its bill to docket_current_authoritative_source_v1 only while sealed, opened, not closed, and only while the pinned print is still the bill''s current text leaf.';

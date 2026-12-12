@@ -218,6 +218,22 @@ describe("Docket run-scoped gate admission (proposal)", () => {
     expect(await gate_bills()).toEqual(["7:d7a"]);
   });
 
+  it("a run can be stopped before it opens, and two runs cannot both open one bill", async () => {
+    await db.exec(`insert into public.docket_run_scoped_admission (run_id, source_bill_id, source_document_key, list_sha256)
+                   values ('second-run', 7, 'd7a', '${list_sha}'), ('second-run', 2, 'd2a', '${list_sha}')`);
+    await db.exec("update public.docket_run_scoped_admission set sealed_at = now() where run_id = 'second-run'");
+    await expect(db.exec(
+      "update public.docket_run_scoped_admission set opened_at = now() where run_id = 'second-run' and source_bill_id = 7",
+    )).rejects.toThrow();
+    // Mixed stages in one run close together: bill 2 sealed, never opened.
+    await db.exec("update public.docket_run_scoped_admission set closed_at = now() where run_id = 'second-run' and closed_at is null");
+    const open = await db.query<{ n: number }>(
+      "select count(*)::int as n from public.docket_run_scoped_admission where run_id = 'second-run' and closed_at is null",
+    );
+    expect(open.rows[0].n).toBe(0);
+    expect(await gate_bills()).toEqual(["7:d7a"]);
+  });
+
   it("rollback restores the shared-layer gate exactly and removes only what the proposal added", async () => {
     await db.exec(rollback);
     expect((await db.query<{ def: string }>(gate_def)).rows[0].def).toBe(layer_viewdef);

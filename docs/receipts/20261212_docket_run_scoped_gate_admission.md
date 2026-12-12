@@ -9,13 +9,14 @@ Asked for by the Rosetta lane for the 100-bill end-to-end run (Alexander's go, 2
 - `docket_run_scoped_admission_drift` lists every open row whose pinned print is no longer the bill's current leaf, or that has no leaf at all.
 
 ## Evidence
-- PGlite test `server/docket-run-scoped-gate-admission.test.ts`, 7 tests passing:
+- PGlite test `server/docket-run-scoped-gate-admission.test.ts`, 8 tests passing:
   - with no admission rows, the gate returns the same rows and columns as before;
   - no duplicate row when the cache path already names a run bill;
   - loaded rows and sealed rows do nothing, and opened rows admit only bills whose pin is still current;
   - run rows pass the pipeline's own checks;
   - drift reports both a moved print and a missing leaf;
   - a row can't be opened unless it was sealed, and closing removes it from the gate;
+  - a run can be stopped before it opens, and two runs cannot both open one bill;
   - the rollback restores the shared-layer gate exactly.
 - Live read-only check on 2026-12-12 against the draw list (sha256 `c8cbfb21…51d72`): all 100 pinned keys are the bill's current leaf in `docket_bill_observed_text_leaf`. Every one of the 100 bills has exactly one leaf, and none is in the gate today.
 
