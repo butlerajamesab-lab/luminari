@@ -43,3 +43,6 @@ The scope is views named docket, civic_genome, current or latest, in any schema 
 - After applying: the gate still returns 0 rows, because the cache window is unchanged and the gate into Rosetta stays closed until the 100-bill run opens it with the Rosetta lane. The gate now reads from the layer. It still has 23 columns. The reader can be read by service_role only, not anon. The index exists.
 - Speed: `select count(*) from docket_current_source_genome_v1 where state='WA'` returns 3,411 rows in 2.5 s and uses the new index (EXPLAIN ANALYZE).
 - Undo: `supabase/verification/20261212175253_docket_shared_text_leaf_layer_ROLLBACK.sql`.
+
+## Ledger
+`supabase/migrations/20261212175253_docket_shared_text_leaf_layer.sql` is byte-identical to the SQL production recorded for version `20261212175253`: statements_md5 `65d8688c8f919b92b797b96ebbc3957d`, executable_md5 `08e62edab20a002fe1da090b6004fb0d`. The receipt is in `supabase/verification/production_migration_receipts_20261212_addendum.tsv`, and the ledger parity check passes. This file is where the explanatory comments live; the migration file carries none.

@@ -1,43 +1,7 @@
--- =============================================================================
--- 20261212175253_docket_shared_text_leaf_layer.sql
--- APPLIED to Lighthouse (wepxlinwbjrkqdzkqpar) on 2026-12-12 at 17:52 UTC on
--- Alexander's yes, after the live row-for-row gate comparison was rerun
--- (0 differences, 3,291 = 3,291). Recorded production version 20261212175253.
---
--- Rule this follows (Alexander, 2026-12-12): build on top of what exists, never
--- beside it.
---
--- docket_current_authoritative_source_v1 already holds the logic "newest text
--- version observed at each bill's latest Docket detail fetch" (its eligible and
--- lineage_leaf steps). It also reads docket_bill_state_cache (frozen
--- 2026-11-20) through a 24-hour filter, so it returns 0 rows today.
---
--- This proposal:
---   1. MOVES that existing logic, unchanged, into one shared layer:
---      public.docket_bill_observed_text_leaf.
---   2. Redefines docket_current_authoritative_source_v1 ON TOP of that layer.
---      Same columns, same order, same cache/activation/queue conditions, so it
---      returns the same rows (see the row-for-row comparison in
---      supabase/verification/docket_authority_gate_row_comparison_20261212.sql).
---      It is still the gate the Rosetta enqueue trigger and pipeline read, and
---      it stays closed while the Civic Genome is unplugged from Rosetta.
---   3. Adds the cache-free reader ON TOP of the same layer:
---      public.docket_current_source_genome_v1 = the layer + the current-session
---      rule. No cache, no clock; as_of per row.
---   4. Adds one partial index the layer's version lookup needs.
---
--- One copy of the lineage logic, two readers on top of it.
--- Undo: supabase/verification/20261212175253_docket_shared_text_leaf_layer_ROLLBACK.sql restores the exact
--- prior definition of docket_current_authoritative_source_v1 and drops the rest.
--- =============================================================================
-
 create index if not exists idx_civic_genome_bill_version_source_text
   on public.civic_genome_bill_version (source_bill_id, source_document_key)
   where document_family = 'text';
 
--- 1. The shared layer: the former eligible + lineage_leaf joins of
---    docket_current_authoritative_source_v1, minus its cache/activation/queue
---    conditions, which stay in that view.
 create view public.docket_bill_observed_text_leaf
 with (security_invoker = true)
 as
@@ -85,8 +49,6 @@ comment on view public.docket_bill_observed_text_leaf is
 
 revoke all on public.docket_bill_observed_text_leaf from public;
 
--- 2. The gate, on top of the layer. Columns, cache window, activation and queue
---    conditions are exactly as in 20261002061000_docket_quota_safe_current_window.sql.
 create or replace view public.docket_current_authoritative_source_v1
 with (security_invoker = true)
 as
@@ -207,7 +169,6 @@ select
   ) as authority_sha256
 from lineage_leaf leaf;
 
--- 3. The cache-free reader, on top of the same layer.
 create view public.docket_current_source_genome_v1
 with (security_invoker = true)
 as
@@ -233,9 +194,6 @@ with sessions as (
   order by state, session_id, fetched_at desc
 ),
 current_session as (
-  -- SQL twin of pick_preferred_legiscan_session (server/docket-session.ts):
-  -- newest by year among sessions the provider marks current; else the newest
-  -- not marked prior; else the newest. Ties go to the higher session_id.
   select distinct on (state) state, session_id
   from sessions
   order by state,

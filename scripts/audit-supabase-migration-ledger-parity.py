@@ -22,6 +22,8 @@ PRODUCTION_RECEIPTS = (
     Path("supabase/verification/production_migration_receipts_20261028_addendum.tsv"),
     Path("supabase/verification/production_migration_receipts_20261115_addendum.tsv"),
     Path("supabase/verification/production_migration_receipts_20261128_checkpoint_addendum.tsv"),
+    # Docket shared text-leaf layer, applied 2026-12-12 on Alexander's yes (PR #957).
+    Path("supabase/verification/production_migration_receipts_20261212_addendum.tsv"),
 )
 # executable_md5 is exported from each ordered production statement array by
 # trimming trailing whitespace, restoring a missing top-level terminator,
