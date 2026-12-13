@@ -61,7 +61,9 @@ export interface BundleS2Row {
   quote_text: string;
   category_tag: string;
   extraction_method: string;
-  confidence: string;
+  /** CDA section 8 layer (L1 verbatim ... L4 user-entered). Replaces the old
+   *  per-quote "confidence" value: exports carry facts and their layer, never a score. */
+  info_layer: string | null;
   quote_hash: string;
 }
 
@@ -268,7 +270,7 @@ export async function buildRunBundle(
     quote_text: q.quoteText,
     category_tag: q.categoryTag,
     extraction_method: q.extractionMethod,
-    confidence: q.confidence,
+    info_layer: q.infoLayer ?? null,
     quote_hash: quoteHash(q.quoteText),
   }));
 
