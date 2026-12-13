@@ -25,3 +25,12 @@ The enqueue trigger fires on inserts and updates to `civic_genome_bill_version`.
 
 ## Apply and undo
 Applying is covered by Alexander's go on the run, and happens once the Rosetta lane says the draw is checked and sealed. The steps are in `supabase/proposals/20261212_docket_run_scoped_gate_admission_rosetta_100.steps.sql`. Undo with `supabase/proposals/20261212_docket_run_scoped_gate_admission.rollback.sql`. To stop the run without undoing anything, set `closed_at`.
+
+## Applied 2026-12-13
+
+- Applied live as version `20261213100125` (name `docket_run_scoped_gate_admission`) after the Rosetta lane sealed the list unchanged (sha256 `c8cbfb21d59017b6cde128892757c63d44f586f96cdf6b56aa9393ee14551d72`). Ledger statement md5 `2b7b49314a08f05e3be26f44ea7034b8` = the proposal file without its final newline. `supabase/migrations/20261213100125_docket_run_scoped_gate_admission.sql` is a byte copy.
+- Before applying: the steps file rows equal the sealed CSV (100 of 100), all 100 pins were the current leaf, and the gate returned 0 rows.
+- Loaded 100 rows. Drift was 0. The gate still returned 0 rows (inert).
+- Sealed and opened at 2026-12-13 10:02:13 UTC. Gate returned 100 rows: 100 distinct bills, every row on its pinned key, authority_sha256 64 hex, detail time >= cache time. Drift still 0.
+- Opening queued nothing. The Rosetta lane runs its own enqueue step for the 100 versions.
+- Close: `update public.docket_run_scoped_admission set closed_at = now() where run_id = 'rosetta-100-2026-12-12' and closed_at is null;` Undo the schema: `supabase/proposals/20261212_docket_run_scoped_gate_admission.rollback.sql` (close the run first).
