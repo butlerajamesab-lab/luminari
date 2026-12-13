@@ -1,6 +1,6 @@
--- Genome contract admission (engine-agnostic), 2026-12-13. HELD: apply only after
+-- Genome contract admission (engine-agnostic), 2026-12-13. PROPOSAL: apply only after
 -- the exact change is reported (Dec 13 work order: "Any live-DB write ... is
--- reported before it is made"). Rollback: ROLLBACK_20261213120000_genome_rosetta_contract_admission_v1.sql
+-- reported before it is made"). Rollback: 20261213_genome_rosetta_contract_admission.rollback.sql
 --
 -- Replaces "equal to the pinned generation" with "proved against an accepted
 -- contract" for exactly three writes, and only for bills in an OPEN run-scoped

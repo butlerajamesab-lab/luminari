@@ -1,4 +1,4 @@
--- Undo for 20261213120000_genome_rosetta_contract_admission_v1.sql.
+-- Undo for 20261213_genome_rosetta_contract_admission.proposal.sql.
 -- Restores the three trigger functions to their exact live bodies of 2026-12-13
 -- (read with pg_get_functiondef before the change) and drops the proof function.
 -- KEPT on purpose (append-only records and legitimate results are never deleted):
