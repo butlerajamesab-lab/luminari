@@ -1,0 +1,51 @@
+{
+ "note": "Real Rosetta data, read 2026-12-13 from the live Rosetta DB: AK HB 238 (source_content_id b1eb8c7a-2781-459b-85c2-a0ef6251700b), ruleset rosetta-rule-ref-ordered-045, outcome decomposed. Text sha256 asserted by the test.",
+ "source_content_id": "b1eb8c7a-2781-459b-85c2-a0ef6251700b",
+ "source_document_id": null,
+ "source_content_hash": "3b54c953fbbbf18179f4c5baade8adbd3eb3132adba2d8275fcc1d8ffa66a1e0",
+ "source_text": "HB0238a -1- HB 238\nNew Text Underlined [DELETED TEXT BRACKETED]\n34-LS1028\\A\nHOUSE BILL NO. 238\nIN THE LEGISLATURE OF THE STATE OF ALASKA\nTHIRTY-FOURTH LEGISLATURE - SECOND SESSION\nBY REPRESENTATIVES GRAY, Dibert\nIntroduced: 1/20/26\nReferred: Health and Social Services, Judiciary\nA BILL\nFOR AN ACT ENTITLED\n\"An Act relating to the statewide immunization program; and relating to medical\t1\nassistance for immunizations for children and adolescents 18 years of age or younger.\"\t2\nBE IT ENACTED BY THE LEGISLATURE OF THE STATE OF ALASKA:\t3\n* Section 1. AS 18.09.990(7) is amended to read:\t4\n(7) \"included vaccine\" means a vaccine recommended by the Advisory\t5\nCommittee on Immunization Practices of the Centers for Disease Control and\t6\nPrevention, United States Department of Health and Human Services, or for children\t7\nand adolescents 18 years of age or younger, a vaccine recommended by the\t8\nAmerican Academy of Pediatrics, and included on a list maintained by the\t9\ncommissioner for inclusion in the program;\t10\n* Sec. 2. AS 47.07.030(b) is amended to read:\t11\n(b) In addition to the mandatory services specified in (a) of this section and the\t12\nservices provided under (d) of this section, the department may offer only the\t13\nfollowing optional services: case management services for traumatic or acquired brain\t14\n\n-- 1 of 2 --\n\n34-LS1028\\A\nHB 238 -2- HB0238a\nNew Text Underlined [DELETED TEXT BRACKETED]\ninjury; case management and nutrition services for pregnant women; personal care\t1\nservices in a recipient's home; emergency hospital services; long-term care\t2\nnoninstitutional services; medical supplies and equipment; advanced practice\t3\nregistered nurse services; clinic services; rehabilitative services for children eligible\t4\nfor services under AS 47.07.063, substance abusers, and emotionally disturbed or\t5\nchronically mentally ill adults; targeted case management services; inpatient\t6\npsychiatric facility services for individuals 65 years of age or older and individuals\t7\nunder 21 years of age; psychologists' services; clinical social workers' services; marital\t8\nand family therapy services; professional counseling services; midwife services;\t9\nprescribed drugs; physical therapy; occupational therapy; chiropractic services; low-\t10\ndose mammography screening, as defined in AS 21.42.375(e); hospice care; treatment\t11\nof speech, hearing, and language disorders; adult dental and dental hygiene services;\t12\nprosthetic devices and eyeglasses; optometrists' services; intermediate care facility\t13\nservices, including intermediate care facility services for persons with intellectual and\t14\ndevelopmental disabilities; skilled nursing facility services for individuals under 21\t15\nyears of age; immunizations recommended by the American Academy of\t16\nPediatrics for children and adolescents 18 years of age or younger; and reasonable\t17\ntransportation to and from the point of medical care.\t18\n\n-- 2 of 2 --",
+ "units": [
+  {
+   "unit_ord": 1,
+   "section_ord": 1,
+   "kind": "section",
+   "disposition": "STRUCT",
+   "layers": [],
+   "raw_start": 537,
+   "raw_end": 585
+  },
+  {
+   "unit_ord": 2,
+   "section_ord": 1,
+   "kind": "item",
+   "disposition": "LAYERED",
+   "layers": [
+    "D"
+   ],
+   "raw_start": 588,
+   "raw_end": 1011
+  },
+  {
+   "unit_ord": 3,
+   "section_ord": 2,
+   "kind": "section",
+   "disposition": "STRUCT",
+   "layers": [],
+   "raw_start": 1015,
+   "raw_end": 1060
+  },
+  {
+   "unit_ord": 4,
+   "section_ord": 2,
+   "kind": "item",
+   "disposition": "LAYERED",
+   "layers": [
+    "A",
+    "H",
+    "W"
+   ],
+   "raw_start": 1064,
+   "raw_end": 2917
+  }
+ ]
+}
