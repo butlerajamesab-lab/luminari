@@ -134,7 +134,7 @@ type version_row = {
   assembly_run_id: string | null;
 };
 
-/** The run's bill versions: open run-scoped Docket admission rows only. */
+/** The run's bill versions: open run-scoped Docket admission rows whose pinned print is still the current leaf. */
 export async function list_run_versions(run_id: string): Promise<version_row[]> {
   const result = await getPool().query<version_row>(
     `select v.bill_version_id, v.genome_bill_id, v.source_document_key,
@@ -143,6 +143,8 @@ export async function list_run_versions(run_id: string): Promise<version_row[]> 
        from public.docket_run_scoped_admission a
        join public.civic_genome_bill_version v
          on v.source_bill_id = a.source_bill_id and v.source_document_key = a.source_document_key
+       join public.docket_bill_observed_text_leaf leaf
+         on leaf.source_bill_id = a.source_bill_id and leaf.source_document_key = a.source_document_key
       where a.run_id = $1 and a.opened_at is not null and a.closed_at is null
       order by v.bill_version_id`,
     [run_id],
@@ -204,16 +206,22 @@ export async function assemble_contract_version(row: version_row): Promise<contr
   outcome.held_unit_count = plan.held_units.length;
   if (!plan.traits.length) { outcome.reason = "no_trait_on_accepted_layers"; return outcome; }
 
-  const receipt_json = {
-    ...certification,
-    read_contract: READ_CONTRACT,
-    layer_contract: contract.layer_contract,
-    handoff_contract: contract.handoff_contract,
-  };
+  // Exactly the bytes v12_output_sha256 hashes; the database re-hashes them on insert.
+  const output_json_text = JSON.stringify({
+    decomposition: detail.decomposition,
+    sections: detail.sections,
+    units: detail.units,
+    markup_events: detail.markup_events,
+  });
+  if (sha256(output_json_text) !== certification.output_sha256) {
+    outcome.reason = "contract_assembly_output_text_mismatch";
+    return outcome;
+  }
   const target = detail.target as Record<string, unknown>;
   const client = await pool.connect();
   try {
     await client.query("begin");
+    // A receipt the existing reader already stored for this output is used as it is.
     await client.query(
       `insert into public.civic_genome_rosetta_certification_receipt
          (source_content_id, source_document_id, source_content_hash, ruleset_version, ruleset_sha256,
@@ -222,8 +230,16 @@ export async function assemble_contract_version(row: version_row): Promise<contr
        on conflict (source_content_id, output_sha256, certifier) do nothing`,
       [certification.source_content_id, certification.source_document_id, certification.source_content_hash,
         certification.ruleset_version, certification.ruleset_sha256, certification.output_sha256,
-        INDEPENDENT_CERTIFIER, certification.certification_sha256, JSON.stringify(receipt_json),
+        INDEPENDENT_CERTIFIER, certification.certification_sha256, JSON.stringify(certification),
         certification.certified_at],
+    );
+    await client.query(
+      `insert into public.civic_genome_rosetta_contract_binding_v1
+         (source_content_id, output_sha256, certifier, read_contract, layer_contract, handoff_contract, output_json_text)
+       values ($1::uuid,$2,$3,$4,$5,$6,$7)
+       on conflict (source_content_id, output_sha256, certifier, layer_contract, handoff_contract) do nothing`,
+      [certification.source_content_id, certification.output_sha256, INDEPENDENT_CERTIFIER, READ_CONTRACT,
+        contract.layer_contract, contract.handoff_contract, output_json_text],
     );
     const coverage = {
       layer_contract: contract.layer_contract,

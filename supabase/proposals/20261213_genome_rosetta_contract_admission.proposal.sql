@@ -12,9 +12,12 @@
 -- source binding, queue execution, bill payload, generation target).
 --
 -- Proof = an append-only certification receipt (Lighthouse independent recompute)
--- that binds source content hash + ruleset + ruleset sha + output sha, names an
--- accepted layer contract + handoff contract, and records no hold receipt and no
--- failure receipt. Partials and intake holds therefore never assemble.
+-- that binds source content hash + ruleset + ruleset sha + output sha and records no
+-- hold receipt and no failure receipt, plus an append-only contract binding that
+-- names an accepted layer + handoff contract and carries the exact certified output
+-- (hash-checked on insert). Each trait must restate one certified unit exactly.
+-- The bill's pinned print must still be the current Docket text leaf.
+-- Partials and intake holds never assemble.
 -- No scores: confidence_score becomes nullable; contract traits must leave it NULL.
 
 -- 1. Certification receipts (verbatim from held 20261123190000, not installed until now)
@@ -58,7 +61,7 @@ revoke all on public.civic_genome_rosetta_certification_receipt from anon, authe
 create table if not exists public.civic_genome_rosetta_accepted_contract_v1 (
   layer_contract text not null,
   handoff_contract text not null,
-  layers text[] not null check (cardinality(layers) > 0),
+  layers text[] not null check (cardinality(layers) > 0 and layers <@ array['H','W','A','O','D','R']),
   accepted_at timestamptz not null default now(),
   note text not null check (length(btrim(note)) > 0),
   primary key (layer_contract, handoff_contract)
@@ -74,45 +77,135 @@ values ('rosetta-layer-contract-v1', 'civic-genome-rosetta-v12-admission-v1', ar
         'Active Rosetta layer contract (5 layers) read through live-detail-v1 + v12 admission. 2026-12-13 Genome gate design fix.')
 on conflict do nothing;
 
--- 3. The proof check
+-- 3. Contract binding (append-only). Kept apart from the certification receipt, so a
+--    receipt the existing reader already stored is used as it is. Carries the exact
+--    certified output text; the insert check proves it hashes to the receipt's output
+--    sha, so later trait checks read certified evidence, not the writer's word.
+create table if not exists public.civic_genome_rosetta_contract_binding_v1 (
+  binding_id bigint generated always as identity primary key,
+  source_content_id uuid not null,
+  output_sha256 text not null check (output_sha256 ~ '^[0-9a-f]{64}$'),
+  certifier text not null,
+  read_contract text not null check (read_contract = 'rosetta-rule-live-detail-v1'),
+  layer_contract text not null,
+  handoff_contract text not null,
+  output_json_text text not null,
+  bound_at timestamptz not null default now(),
+  unique (source_content_id, output_sha256, certifier, layer_contract, handoff_contract),
+  foreign key (layer_contract, handoff_contract)
+    references public.civic_genome_rosetta_accepted_contract_v1 (layer_contract, handoff_contract)
+);
+create or replace function public.civic_genome_rosetta_contract_binding_check_v1()
+returns trigger language plpgsql set search_path = 'pg_catalog', 'public' as $$
+begin
+  if encode(sha256(convert_to(new.output_json_text, 'UTF8')), 'hex') <> new.output_sha256 then
+    raise exception using errcode = '22000', message = 'civic_genome_rosetta_contract_binding_output_hash_mismatch';
+  end if;
+  if not exists (
+    select 1 from public.civic_genome_rosetta_certification_receipt r
+     where r.source_content_id = new.source_content_id and r.output_sha256 = new.output_sha256
+       and r.certifier = new.certifier
+       and (r.receipt_json #>> '{verified_invariants,hold_receipt_absent}') = 'true'
+       and (r.receipt_json #>> '{verified_invariants,failure_receipts_absent}') = 'true'
+  ) then
+    raise exception using errcode = '22000', message = 'civic_genome_rosetta_contract_binding_receipt_missing';
+  end if;
+  return new;
+end $$;
+drop trigger if exists civic_genome_rosetta_contract_binding_check on public.civic_genome_rosetta_contract_binding_v1;
+create trigger civic_genome_rosetta_contract_binding_check
+  before insert on public.civic_genome_rosetta_contract_binding_v1
+  for each row execute function public.civic_genome_rosetta_contract_binding_check_v1();
+drop trigger if exists civic_genome_rosetta_contract_binding_append_only on public.civic_genome_rosetta_contract_binding_v1;
+create trigger civic_genome_rosetta_contract_binding_append_only
+  before update or delete on public.civic_genome_rosetta_contract_binding_v1
+  for each row execute function public.civic_genome_rosetta_certification_receipt_refuse_change();
+alter table public.civic_genome_rosetta_contract_binding_v1 enable row level security;
+revoke all on public.civic_genome_rosetta_contract_binding_v1 from anon, authenticated;
+
+-- 4. The proof: returns the binding that proves this exact output for this bill, or
+--    NULL. The bill must be in an OPEN run-scoped admission AND its pinned print must
+--    still be the current text leaf (same check as the Docket run gate).
+create or replace function public.civic_genome_rosetta_contract_binding_for_v1(
+  p_genome_bill_id uuid, p_source_document_id bigint, p_source_content_hash text,
+  p_ruleset_version text, p_ruleset_sha256 text, p_output_sha256 text)
+returns bigint language sql stable security definer set search_path = 'pg_catalog', 'public' as $$
+  select b.binding_id
+    from public.civic_genome_rosetta_certification_receipt r
+    join public.civic_genome_rosetta_contract_binding_v1 b
+      on b.source_content_id = r.source_content_id and b.output_sha256 = r.output_sha256
+     and b.certifier = r.certifier
+   where r.source_document_id = p_source_document_id
+     and r.source_content_hash = lower(p_source_content_hash)
+     and r.ruleset_version = p_ruleset_version
+     and r.ruleset_sha256 = lower(p_ruleset_sha256)
+     and r.output_sha256 = lower(p_output_sha256)
+     and exists (
+       select 1
+         from public.civic_genome_bill_version v
+         join public.docket_run_scoped_admission a
+           on a.source_bill_id = v.source_bill_id and a.source_document_key = v.source_document_key
+         join public.docket_bill_observed_text_leaf leaf
+           on leaf.source_bill_id = a.source_bill_id and leaf.source_document_key = a.source_document_key
+        where v.genome_bill_id = p_genome_bill_id
+          and v.rosetta_source_document_id = p_source_document_id
+          and a.opened_at is not null and a.closed_at is null)
+   order by b.binding_id
+   limit 1
+$$;
 create or replace function public.civic_genome_rosetta_contract_admitted_v1(
   p_genome_bill_id uuid, p_source_document_id bigint, p_source_content_hash text,
   p_ruleset_version text, p_ruleset_sha256 text, p_output_sha256 text)
 returns boolean language sql stable security definer set search_path = 'pg_catalog', 'public' as $$
-  select exists (
-    select 1
-      from public.civic_genome_rosetta_certification_receipt r
-      join public.civic_genome_rosetta_accepted_contract_v1 c
-        on c.layer_contract = r.receipt_json->>'layer_contract'
-       and c.handoff_contract = r.receipt_json->>'handoff_contract'
-     where r.source_document_id = p_source_document_id
-       and r.source_content_hash = lower(p_source_content_hash)
-       and r.ruleset_version = p_ruleset_version
-       and r.ruleset_sha256 = lower(p_ruleset_sha256)
-       and r.output_sha256 = lower(p_output_sha256)
-       and r.receipt_json->>'read_contract' = 'rosetta-rule-live-detail-v1'
-       and (r.receipt_json #>> '{verified_invariants,hold_receipt_absent}') = 'true'
-       and (r.receipt_json #>> '{verified_invariants,failure_receipts_absent}') = 'true'
-  ) and exists (
-    select 1
-      from public.civic_genome_bill_version v
-      join public.docket_run_scoped_admission a
-        on a.source_bill_id = v.source_bill_id and a.source_document_key = v.source_document_key
-     where v.genome_bill_id = p_genome_bill_id
-       and v.rosetta_source_document_id = p_source_document_id
-       and a.opened_at is not null and a.closed_at is null
-  )
+  select public.civic_genome_rosetta_contract_binding_for_v1(p_genome_bill_id, p_source_document_id,
+           p_source_content_hash, p_ruleset_version, p_ruleset_sha256, p_output_sha256) is not null
 $$;
+-- A trait is admitted only if it restates one certified unit exactly: same unit, a
+-- layer that unit carries AND the accepted contract names, the exact unit text, its
+-- sha256, the proved run's document, and no score.
+create or replace function public.civic_genome_rosetta_trait_proved_v1(p_trait public.civic_genome_trait)
+returns boolean language plpgsql stable security definer set search_path = 'pg_catalog', 'public' as $$
+declare
+  v_run public.civic_genome_assembly_run%rowtype;
+  v_binding public.civic_genome_rosetta_contract_binding_v1%rowtype;
+  v_layers text[];
+  v_unit jsonb;
+  v_layer text := p_trait.normalized_value_json->>'layer';
+  v_ord text := p_trait.normalized_value_json->>'unit_ord';
+begin
+  if p_trait.confidence_score is not null or v_layer is null or v_ord is null then return false; end if;
+  select * into v_run from public.civic_genome_assembly_run ar
+   where ar.extraction_run_id = p_trait.extraction_run_id and ar.genome_bill_id = p_trait.genome_bill_id
+   order by ar.created_at desc limit 1;
+  if not found or p_trait.source_document_id is distinct from v_run.source_document_id then return false; end if;
+  select * into v_binding from public.civic_genome_rosetta_contract_binding_v1
+   where binding_id = public.civic_genome_rosetta_contract_binding_for_v1(v_run.genome_bill_id, v_run.source_document_id,
+           v_run.rosetta_source_content_hash, v_run.rosetta_rule_set_version, v_run.rosetta_rule_manifest_hash,
+           v_run.rosetta_output_content_hash);
+  if not found then return false; end if;
+  select layers into v_layers from public.civic_genome_rosetta_accepted_contract_v1
+   where layer_contract = v_binding.layer_contract and handoff_contract = v_binding.handoff_contract;
+  if v_layers is null or not (v_layer = any(v_layers)) then return false; end if;
+  select u into v_unit from jsonb_array_elements(v_binding.output_json_text::jsonb -> 'units') u
+   where u->>'unit_ord' = v_ord limit 1;
+  if v_unit is null or not ((v_unit->'layers') ? v_layer) then return false; end if;
+  return p_trait.normalized_value_json->>'text' = v_unit->>'raw_text'
+     and p_trait.content_hash = encode(sha256(convert_to(v_unit->>'raw_text', 'UTF8')), 'hex')
+     and p_trait.source_object_id = v_binding.source_content_id::text || ':' || v_ord
+     and p_trait.trait_class = case v_layer when 'H' then 'HELP' when 'W' then 'WORKFLOW'
+           when 'A' then 'ACCOUNTABILITY' when 'O' then 'OVERRIDES' when 'D' then 'DEFINITIONS' when 'R' then 'RULES' end;
+end $$;
+revoke all on function public.civic_genome_rosetta_contract_binding_for_v1(uuid,bigint,text,text,text,text) from public, anon, authenticated;
 revoke all on function public.civic_genome_rosetta_contract_admitted_v1(uuid,bigint,text,text,text,text) from public, anon, authenticated;
+revoke all on function public.civic_genome_rosetta_trait_proved_v1(public.civic_genome_trait) from public, anon, authenticated;
 
--- 4. Scoreless traits
+-- 4b. Scoreless traits
 alter table public.civic_genome_trait alter column confidence_score drop not null;
 
 -- 5. Derivative quarantine: same refusal, except the two proved writes
 create or replace function public.civic_genome_block_rosetta_derivative_write_v1()
  returns trigger language plpgsql set search_path to 'pg_catalog', 'public'
 as $function$
-declare v_run public.civic_genome_assembly_run%rowtype;
 begin
   -- Nested IFs: plpgsql resolves every NEW field named in a condition, and the
   -- two tables have different columns.
@@ -123,16 +216,9 @@ begin
       return new;
     end if;
   elsif tg_op = 'INSERT' and tg_table_name = 'civic_genome_trait' then
-   if new.confidence_score is null then
-    select * into v_run from public.civic_genome_assembly_run ar
-     where ar.extraction_run_id = new.extraction_run_id and ar.genome_bill_id = new.genome_bill_id
-     order by ar.created_at desc limit 1;
-    if found and public.civic_genome_rosetta_contract_admitted_v1(v_run.genome_bill_id, v_run.source_document_id,
-           v_run.rosetta_source_content_hash, v_run.rosetta_rule_set_version, v_run.rosetta_rule_manifest_hash,
-           v_run.rosetta_output_content_hash) then
+    if public.civic_genome_rosetta_trait_proved_v1(new) then
       return new;
     end if;
-   end if;
   end if;
   raise exception using errcode = '55000', message = 'civic_genome_rosetta_derivative_write_quarantined',
     detail = tg_table_schema || '.' || tg_table_name;

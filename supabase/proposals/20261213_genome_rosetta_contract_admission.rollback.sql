@@ -3,6 +3,7 @@
 -- (read with pg_get_functiondef before the change) and drops the proof function.
 -- KEPT on purpose (append-only records and legitimate results are never deleted):
 --   civic_genome_rosetta_certification_receipt, civic_genome_rosetta_accepted_contract_v1,
+--   civic_genome_rosetta_contract_binding_v1 (and its insert check),
 --   any assembly run / trait written under the contract, and confidence_score
 --   stays nullable (re-adding NOT NULL would require deleting scoreless traits).
 begin;
@@ -108,5 +109,7 @@ BEGIN
 END;
 $function$;
 
+drop function if exists public.civic_genome_rosetta_trait_proved_v1(public.civic_genome_trait);
 drop function if exists public.civic_genome_rosetta_contract_admitted_v1(uuid,bigint,text,text,text,text);
+drop function if exists public.civic_genome_rosetta_contract_binding_for_v1(uuid,bigint,text,text,text,text);
 commit;
