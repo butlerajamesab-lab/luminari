@@ -623,7 +623,6 @@ export async function executeT2(
         quoteText: q.quoteText,
         categoryTag: q.categoryTag,
         extractionMethod: "digital_text",
-        confidence: "high",
         infoLayer: "L1",
       });
       ids.push(id);
