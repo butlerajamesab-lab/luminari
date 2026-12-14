@@ -16,7 +16,6 @@ import {
   plan_transient_failure,
 } from "./civic-genome-rosetta-ingestion-driver";
 import type {
-  admitted_generation_target,
   live_generation_target,
 } from "./civic-genome-version-admission-driver";
 
@@ -33,12 +32,6 @@ const worker_yaml = readFileSync(
   "utf8",
 );
 
-const admitted: admitted_generation_target = {
-  rule_set_version: "rosetta-rule-ref-v99",
-  rule_manifest_hash: "a".repeat(64),
-  promoted_epoch_ms: Date.parse("2026-11-15T02:36:34.701Z"),
-};
-
 const live: live_generation_target = {
   ruleset_version: "rosetta-rule-ref-v99",
   ruleset_sha256: "A".repeat(64),
@@ -48,41 +41,29 @@ const live: live_generation_target = {
   read_identity_valid: true,
 };
 
-describe("genome rosetta ingestion target agreement", () => {
-  it("ingests when the live selected target exactly matches the admitted target", () => {
-    expect(plan_ingestion_cycle(admitted, live)).toEqual({ action: "ingest" });
+describe("genome rosetta ingestion follows the platform's live target", () => {
+  it("ingests when Rosetta attests its live selection as valid", () => {
+    expect(plan_ingestion_cycle(live)).toEqual({ action: "ingest" });
   });
 
-  it("stands down when no target has been admitted", () => {
-    expect(plan_ingestion_cycle(null, live)).toEqual({
-      action: "stand_down",
-      reason: "no_admitted_target",
-    });
+  it("keeps ingesting when Rosetta selects a different engine (engine-agnostic)", () => {
+    expect(
+      plan_ingestion_cycle({ ...live, ruleset_version: "rosetta-rule-ref-ordered-049", ruleset_sha256: "b".repeat(64) }),
+    ).toEqual({ action: "ingest" });
   });
 
   it("stands down when the live target cannot be read", () => {
-    expect(plan_ingestion_cycle(admitted, null)).toEqual({
+    expect(plan_ingestion_cycle(null)).toEqual({
       action: "stand_down",
       reason: "live_target_unreadable",
     });
   });
 
-  it("stands down when the live ruleset version differs from the admitted target", () => {
-    expect(
-      plan_ingestion_cycle(admitted, {
-        ...live,
-        ruleset_version: "rosetta-rule-ref-v98",
-      }),
-    ).toEqual({ action: "stand_down", reason: "ruleset_version_mismatch" });
-  });
-
-  it("stands down when the live ruleset fingerprint differs", () => {
-    expect(
-      plan_ingestion_cycle(admitted, {
-        ...live,
-        ruleset_sha256: "b".repeat(64),
-      }),
-    ).toEqual({ action: "stand_down", reason: "ruleset_sha256_mismatch" });
+  it("stands down when Rosetta does not attest the selection, engine or read contract", () => {
+    expect(plan_ingestion_cycle({ ...live, identity_valid: false })).toEqual({ action: "stand_down", reason: "live_identity_invalid" });
+    expect(plan_ingestion_cycle({ ...live, engine_identity_valid: false })).toEqual({ action: "stand_down", reason: "live_engine_identity_invalid" });
+    expect(plan_ingestion_cycle({ ...live, read_identity_valid: null })).toEqual({ action: "stand_down", reason: "live_read_identity_invalid" });
+    expect(plan_ingestion_cycle({ ...live, ruleset_version: " " })).toEqual({ action: "stand_down", reason: "live_ruleset_version_missing" });
   });
 });
 
