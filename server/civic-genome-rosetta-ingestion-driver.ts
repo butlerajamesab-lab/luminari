@@ -3,10 +3,7 @@ import { randomUUID } from "node:crypto";
 import { query_with_diagnostics } from "./db";
 import { background_feature_enabled } from "./runtime-role";
 import {
-  read_admitted_target,
   read_live_target,
-  validate_target_agreement,
-  type admitted_generation_target,
   type live_generation_target,
 } from "./civic-genome-version-admission-driver";
 import {
@@ -30,8 +27,10 @@ import {
  * source, register the exact Rosetta source content, and record the version as
  * source_ingested. It never invokes decomposition (Rosetta owns execution and
  * routing), never binds a result, never assembles, and carries no generation
- * name of its own: every cycle first proves that the Genome's admitted
- * generation target and Rosetta's live selected target agree, and stands down
+ * name of its own: every cycle reads the PLATFORM's live selected target
+ * (Rosetta owns selection; owner directive 2026-12-14: the Genome points at
+ * the platform, never at an engine) and requires only that Rosetta attests
+ * it as valid (selection, installed engine and read contract), standing down
  * without writing anything when they do not.
  *
  * Claimed work is narrow by construction: queue rows still eligible, due, and
@@ -112,13 +111,15 @@ export type ingestion_cycle_plan =
   | { action: "ingest" };
 
 export function plan_ingestion_cycle(
-  admitted: admitted_generation_target | null,
   live: live_generation_target | null,
 ): ingestion_cycle_plan {
-  if (!admitted) return { action: "stand_down", reason: "no_admitted_target" };
   if (!live) return { action: "stand_down", reason: "live_target_unreadable" };
-  const agreement = validate_target_agreement(admitted, live);
-  if (!agreement.ok) return { action: "stand_down", reason: agreement.reason };
+  if (live.identity_valid !== true) return { action: "stand_down", reason: "live_identity_invalid" };
+  if (live.engine_identity_valid !== true) return { action: "stand_down", reason: "live_engine_identity_invalid" };
+  if (live.read_identity_valid !== true) return { action: "stand_down", reason: "live_read_identity_invalid" };
+  if (typeof live.ruleset_version !== "string" || !live.ruleset_version.trim()) {
+    return { action: "stand_down", reason: "live_ruleset_version_missing" };
+  }
   return { action: "ingest" };
 }
 
@@ -578,21 +579,13 @@ async function run_ingestion_cycle(): Promise<void> {
   running = true;
   let did_work = false;
   try {
-    let admitted: admitted_generation_target | null = null;
-    try {
-      admitted = await read_admitted_target();
-    } catch {
-      admitted = null;
-    }
     let live: live_generation_target | null = null;
-    if (admitted) {
-      try {
-        live = await read_live_target();
-      } catch {
-        live = null;
-      }
+    try {
+      live = await read_live_target();
+    } catch {
+      live = null;
     }
-    const plan = plan_ingestion_cycle(admitted, live);
+    const plan = plan_ingestion_cycle(live);
     if (plan.action === "stand_down") {
       console.log("[GenomeRosettaIngestion] stood_down", {
         reason: plan.reason,
@@ -673,7 +666,7 @@ async function run_ingestion_cycle(): Promise<void> {
         parked,
         deferred,
         capped,
-        rule_set_version: admitted?.rule_set_version,
+        rule_set_version: live?.ruleset_version,
       });
     }
   } catch (error) {
