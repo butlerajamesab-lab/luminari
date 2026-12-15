@@ -17,6 +17,10 @@ import {
 } from "./civic-genome-rosetta-extraction";
 import { create_rosetta_supabase_headers } from "./rosetta-supabase-auth";
 import { fetch_california_official_pdf } from "./california-legislative-source";
+import {
+  assert_new_york_print_identity,
+  new_york_print_from_source_url,
+} from "./new-york-legislative-source";
 import { get_amendment, get_bill_text } from "./services/legiscan";
 import {
   PAID_FALLBACK_BUDGET_RESERVE,
@@ -42,6 +46,7 @@ const OFFICIAL_HTML_EXTRACTOR_VERSION = "official-legislative-version-html-strip
 const OFFICIAL_HTML_WINDOWS_1252_EXTRACTOR_VERSION = "official-legislative-version-html-windows-1252-strip-v1";
 const PDF_EXTRACTOR_VERSION = `pdf-parse-${PDF_PARSE_VERSION}-legislative-version-v1`;
 const CA_PDF_EXTRACTOR_VERSION = `ca-official-legislative-version-pdf-v1+${PDF_EXTRACTOR_VERSION}`;
+const NY_PRINT_PDF_EXTRACTOR_VERSION = `ny-official-print-pdf-v1+${PDF_EXTRACTOR_VERSION}`;
 const MAX_SOURCE_BYTES = 25 * 1024 * 1024;
 const SOURCE_FETCH_TIMEOUT_MS = 30_000;
 const ROSETTA_REQUEST_TIMEOUT_MS = 150_000;
@@ -106,6 +111,10 @@ type legislative_version_row = {
   source_bill_title: string | null;
   state_code?: string | null;
   session_key?: string | null;
+  // True when another text print of the same bill has the same official URL
+  // (fragment ignored: it is never sent) but a different provider document.
+  // That URL cannot return this print, so the official fetch is skipped.
+  official_url_shared_with_other_print?: boolean | null;
 };
 
 type docket_operational_authority_row = {
@@ -574,7 +583,16 @@ export async function load_version(bill_version_id: string): Promise<legislative
             bill.source_bill_number,
             bill.source_bill_title,
             bill.state_code,
-            bill.session_key
+            bill.session_key,
+            exists (
+              select 1
+                from public.docket_bill_source_document sibling
+               where sibling.source_bill_id = document.source_bill_id
+                 and sibling.document_family = document.document_family
+                 and sibling.source_document_key <> document.source_document_key
+                 and split_part(sibling.source_url, '#', 1) = split_part(document.source_url, '#', 1)
+                 and sibling.provider_hash is distinct from document.provider_hash
+            ) as official_url_shared_with_other_print
        from public.civic_genome_bill_version version
        join public.docket_bill_source_document document
          on document.source_document_key = version.source_document_key
@@ -899,16 +917,28 @@ export async function extract_version_source(
   let provider_copy_api_document_id: number | null = null;
   let provider_copy_retrieval_mode: provider_copy_retrieval_mode | null = null;
   let official: { bytes: Buffer; content_type: string | null } | null;
+  const new_york_print = new_york_print_from_source_url(selected_source_url);
 
   try {
     const california_page_url = derive_california_official_text_url(selected_source_url);
-    california_pdf = california_page_url
-      ? await fetch_california_official_pdf(selected_source_url)
-      : null;
-    source_url = california_pdf?.source_url ?? selected_source_url;
-    official = california_pdf
-      ? { bytes: california_pdf.bytes, content_type: "application/pdf" }
-      : await fetch_bytes(source_url, true);
+    if (new_york_print) {
+      // The stored Assembly URL names the print only in its fragment, so it
+      // always returns the latest print. Fetch this print's own official PDF.
+      source_url = new_york_print.pdf_url;
+      official = await fetch_bytes(source_url, true);
+    } else if (!california_page_url && version.official_url_shared_with_other_print) {
+      // Another print of this bill has the same official URL: that URL cannot
+      // return this print. Use the hash-checked provider copy, or stop.
+      throw new Error("legislative_version_official_url_not_print_specific");
+    } else {
+      california_pdf = california_page_url
+        ? await fetch_california_official_pdf(selected_source_url)
+        : null;
+      source_url = california_pdf?.source_url ?? selected_source_url;
+      official = california_pdf
+        ? { bytes: california_pdf.bytes, content_type: "application/pdf" }
+        : await fetch_bytes(source_url, true);
+    }
   } catch (error) {
     const fallback = provider_copy_contract_for(version, selected_source_url);
     if (!fallback) throw error;
@@ -961,7 +991,9 @@ export async function extract_version_source(
     source_text = await extract_pdf_text(official.bytes);
     extractor_version = california_pdf
       ? CA_PDF_EXTRACTOR_VERSION
-      : PDF_EXTRACTOR_VERSION;
+      : new_york_print && source_fetch_mode === "official"
+        ? NY_PRINT_PDF_EXTRACTOR_VERSION
+        : PDF_EXTRACTOR_VERSION;
     media_type = "application/pdf";
   } else if (source_is_html(official.bytes, official.content_type)) {
     const decoded = decode_legislative_html_bytes(official.bytes, official.content_type);
@@ -996,6 +1028,10 @@ export async function extract_version_source(
   if (extracted_nul_character_count > 0) {
     source_text = source_text.replace(/\u0000/g, "");
   }
+  // A New York print must name itself ("A. 7215--B"). This holds for the
+  // official print and for the provider copy alike; a print that names a
+  // different print is never registered under this label.
+  if (new_york_print) assert_new_york_print_identity(source_text, new_york_print);
   const source_content_hash = sha256(source_text);
 
   return {
