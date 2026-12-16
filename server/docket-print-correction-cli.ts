@@ -8,10 +8,11 @@
  * that have not yet been fetched from their own print (receipt extractor is
  * not the New York print extractor), oldest bill first. Each batch prints one
  * JSON line of counts; each print, one JSON line of its outcome. A batch with
- * any failure stops the run.
+ * any failure stops the run. The list is selected once, before any print is
+ * touched (one "selection" line gives its size).
  */
 import "dotenv/config";
-import { getPool } from "./db";
+import { getPool, query_with_diagnostics } from "./db";
 import {
   correct_print_source,
   type print_correction_outcome,
@@ -70,26 +71,45 @@ export const NEW_YORK_STORED_SELECTION_SQL = `
      and document.source_url ~ '#[AS]0*[1-9][0-9]*[A-Z]?$'
      and coalesce(version.receipt_json ->> 'text_extractor_version', '')
          not like 'ny-official-print-pdf-v1%'
-     and not (version.bill_version_id::text = any($2::text[]))
    order by version.source_bill_id, version.provider_sequence, version.bill_version_id
    limit $1`;
 
+// The selection scans every stored bill version (about 355,000 rows), which
+// can take longer than the pool's 8 s default on the worker. It runs once,
+// before any print is touched, under its own longer limit; batches are then
+// cut from that list in memory.
+export const NEW_YORK_STORED_SELECTION_TIMEOUT_MS = 120_000;
+
+export async function select_new_york_stored(
+  limit: number,
+  query: typeof query_with_diagnostics = query_with_diagnostics,
+): Promise<string[]> {
+  const result = await query<{ bill_version_id: string }>(
+    NEW_YORK_STORED_SELECTION_SQL,
+    [limit],
+    {
+      label: "docket_print_correction_selection",
+      query_timeout_ms: NEW_YORK_STORED_SELECTION_TIMEOUT_MS,
+    },
+  );
+  return result.rows.map(row => row.bill_version_id);
+}
+
 async function main(): Promise<void> {
   const options = parse_options(process.argv.slice(2));
-  const attempted: string[] = [];
+  const selected = options.new_york_stored
+    ? await select_new_york_stored(options.batch_size * options.batches)
+    : options.ids;
+  if (options.new_york_stored) {
+    console.log(JSON.stringify({ kind: "selection", prints: selected.length }));
+  }
   let run_failed = false;
   for (let batch = 1; batch <= options.batches; batch += 1) {
-    const ids = options.new_york_stored
-      ? (await getPool().query<{ bill_version_id: string }>(
-          NEW_YORK_STORED_SELECTION_SQL,
-          [options.batch_size, attempted],
-        )).rows.map(row => row.bill_version_id)
-      : options.ids.slice((batch - 1) * options.batch_size, batch * options.batch_size);
+    const ids = selected.slice((batch - 1) * options.batch_size, batch * options.batch_size);
     if (ids.length === 0) break;
 
     const counts: Partial<Record<print_correction_outcome, number>> = {};
     for (const id of ids) {
-      attempted.push(id);
       const result = await correct_print_source(id, { write: options.write });
       counts[result.outcome] = (counts[result.outcome] ?? 0) + 1;
       console.log(JSON.stringify({ kind: "print", ...result }));
@@ -110,7 +130,10 @@ async function main(): Promise<void> {
   if (run_failed) process.exitCode = 1;
 }
 
-main().catch(error => {
-  console.error(error instanceof Error ? error.message : error);
-  process.exitCode = 1;
-});
+// Run only as the command itself, so tests can import the selection.
+if (/docket-print-correction(-cli)?\.(js|ts)$/.test(process.argv[1] ?? "")) {
+  main().catch(error => {
+    console.error(error instanceof Error ? error.message : error);
+    process.exitCode = 1;
+  });
+}
