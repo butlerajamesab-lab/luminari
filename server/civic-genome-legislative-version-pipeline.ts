@@ -17,6 +17,7 @@ import {
 } from "./civic-genome-rosetta-extraction";
 import { create_rosetta_supabase_headers } from "./rosetta-supabase-auth";
 import { fetch_california_official_pdf } from "./california-legislative-source";
+import { rosetta_print_document_name } from "./rosetta-print-document-name";
 import {
   assert_new_york_print_identity,
   new_york_print_from_source_url,
@@ -77,7 +78,7 @@ export type legislative_version_processing_result = {
   assembly: rosetta_family_orchestration_result;
 };
 
-type legislative_version_row = {
+export type legislative_version_row = {
   bill_version_id: string;
   genome_bill_id: string;
   source_document_key: string;
@@ -145,7 +146,7 @@ type rosetta_docket_operational_authority_receipt = {
   admitted_at: string;
 };
 
-type extracted_legislative_source = {
+export type extracted_legislative_source = {
   source_text: string;
   source_content_hash: string;
   source_byte_hash: string;
@@ -228,7 +229,7 @@ type amendment_attachment_context = {
   attachment_state: "proposed" | "adopted" | null;
 };
 
-type rosetta_source_content_receipt = {
+export type rosetta_source_content_receipt = {
   contract: "rosetta-durable-source-content-v1";
   source_document_id: number;
   source_content_id: string;
@@ -879,7 +880,7 @@ export async function ensure_rosetta_source_document(
     headers: { prefer: "return=representation" },
     body: JSON.stringify({
       corpus_id,
-      document_name: `${version.source_bill_number}: ${version.provider_document_type} — ${version.source_bill_title ?? "Untitled bill"}`,
+      document_name: rosetta_print_document_name(version),
       document_type: version.document_family === "text" ? "bill_version" : "bill_amendment",
       document_identifier: identifier,
     }),
@@ -896,6 +897,37 @@ function deterministic_reference_date(version: legislative_version_row): string 
   const observed = String(version.latest_observed_at ?? "").slice(0, 10);
   if (/^\d{4}-\d{2}-\d{2}$/.test(observed)) return observed;
   throw new Error("legislative_version_reference_date_unavailable");
+}
+
+export type stored_source_content = {
+  source_content_id: string;
+  source_version: string;
+  source_content_hash: string;
+  corrects_source_content_id: string | null;
+};
+
+/** Every content row Rosetta holds for one source document, oldest first. */
+export async function list_rosetta_source_contents(
+  source_document_id: number,
+): Promise<stored_source_content[]> {
+  const query = new URLSearchParams({
+    select:
+      "source_content_id,source_version,source_content_hash,corrects_source_content_id:source_metadata->>corrects_source_content_id",
+    source_document_id: `eq.${source_document_id}`,
+    order: "created_at.asc",
+  });
+  const rows = await rosetta_request(`source_document_content?${query.toString()}`, {
+    method: "GET",
+  });
+  return rows.map(row => ({
+    source_content_id: String(row.source_content_id),
+    source_version: String(row.source_version),
+    source_content_hash: String(row.source_content_hash),
+    corrects_source_content_id:
+      typeof row.corrects_source_content_id === "string"
+        ? row.corrects_source_content_id
+        : null,
+  }));
 }
 
 export async function extract_version_source(
