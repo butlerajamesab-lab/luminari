@@ -92,6 +92,43 @@ describe("New York print identity", () => {
   });
 });
 
+describe("New York one-house print header (one-page prints have no running head)", () => {
+  const print = (fragment: string, bn: string) =>
+    new_york_print_from_source_url(
+      `https://assembly.state.ny.us/leg/?bn=${bn}&term=2025&Text=Y#${fragment}`,
+    )!;
+  // Whole page 1 of the official S5053 print (one page; text from pdf-parse
+  // 2.4.5 of https://legislation.nysenate.gov/pdf/bills/2025/S5053).
+  const S5053_PRINT = readFileSync(
+    new URL("./__fixtures__/ny-print-S5053-page1.txt", import.meta.url),
+    "utf8",
+  );
+  // First 12 lines of the official S40-C print (same source and parser).
+  const S40C_HEADER = readFileSync(
+    new URL("./__fixtures__/ny-print-S40C-header.txt", import.meta.url),
+    "utf8",
+  );
+
+  it("accepts the print its header names, original and amended", () => {
+    expect(() => assert_new_york_print_identity(S5053_PRINT, print("S05053", "S05053"))).not.toThrow();
+    expect(() => assert_new_york_print_identity(S40C_HEADER, print("S00040C", "S00040"))).not.toThrow();
+  });
+
+  it("refuses another print of the same bill", () => {
+    expect(() => assert_new_york_print_identity(S5053_PRINT, print("S05053B", "S05053")))
+      .toThrow("legislative_version_print_identity_mismatch:S. 5053--B:S. 5053");
+    expect(() => assert_new_york_print_identity(S40C_HEADER, print("S00040", "S00040")))
+      .toThrow("legislative_version_print_identity_mismatch:S. 40:S. 40--C");
+  });
+
+  it("refuses the other house and a longer number", () => {
+    expect(() => assert_new_york_print_identity(S5053_PRINT, print("A05053", "A05053")))
+      .toThrow("legislative_version_print_identity_mismatch:A. 5053:none");
+    expect(() => assert_new_york_print_identity(S40C_HEADER, print("S00004C", "S00004")))
+      .toThrow("legislative_version_print_identity_mismatch:S. 4--C:none");
+  });
+});
+
 function ny_version(source: string, overrides: Record<string, unknown> = {}) {
   return {
     bill_version_id: "11111111-1111-4111-8111-111111111111",
