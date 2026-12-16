@@ -121,6 +121,16 @@ describe("correct_print_source", () => {
     expect(deps.recorded).toEqual(["new-content-id"]);
   });
 
+  it("does not replay when the fetched text differs from the stored row", async () => {
+    const deps = dependencies([OLD_ROW, { ...NEW_ROW, source_content_hash: "changed" }], A7215B_URL, {
+      source_version: OLD_ROW.source_version,
+    });
+    const result = await correct_print_source("v-1", { write: true }, deps);
+    expect(result.outcome).toBe("failed");
+    expect(result.detail).toBe("docket_print_correction_stored_text_differs");
+    expect(deps.registered).toHaveLength(0);
+  });
+
   it("stops if Rosetta's replay returns a different row", async () => {
     const deps = dependencies([OLD_ROW, { ...NEW_ROW, source_content_id: "other-row" }], A7215B_URL, {
       source_version: OLD_ROW.source_version,

@@ -153,6 +153,12 @@ export async function correct_print_source(
       const recorded_version = (version.receipt_json as Record<string, unknown> | null)
         ?.source_version;
       if (options.write && recorded_version !== source.source_version) {
+        // Only replay the exact text Rosetta stored. (Rosetta is unique on
+        // document + source_version and refuses a differing replay with
+        // source_version_content_conflict; this stops before calling it.)
+        if (same_version.source_content_hash !== source.source_content_hash) {
+          throw new Error("docket_print_correction_stored_text_differs");
+        }
         // Rosetta matches a replay on identity (document, version, URL,
         // hashes, media type) and returns the stored row unchanged.
         const content = await dependencies.register(source_document_id, source);
