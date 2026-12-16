@@ -41,6 +41,8 @@ export type print_correction_outcome =
   | "already_corrected"
   | "not_new_york_print"
   | "no_stored_row"
+  | "registered"
+  | "would_register"
   | "several_current_rows"
   | "failed";
 
@@ -115,7 +117,7 @@ export function current_source_contents(
 
 export async function correct_print_source(
   bill_version_id: string,
-  options: { write: boolean },
+  options: { write: boolean; register_missing?: boolean },
   dependencies: print_correction_dependencies = live_print_correction_dependencies,
 ): Promise<print_correction_result> {
   const result: print_correction_result = {
@@ -137,11 +139,29 @@ export async function correct_print_source(
     result.source_document_id = source_document_id;
 
     const contents = await dependencies.list_contents(source_document_id);
-    if (contents.length === 0) return { ...result, outcome: "no_stored_row" };
+    if (contents.length === 0 && !options.register_missing) {
+      return { ...result, outcome: "no_stored_row" };
+    }
 
     const source = await dependencies.extract(version);
     result.new_source_version = source.source_version;
     result.new_source_content_hash = source.source_content_hash;
+
+    if (contents.length === 0) {
+      // Rosetta holds a document for this print but no text at all (16 NY
+      // prints, 2026-12-16), while Lighthouse's receipt still names the
+      // shared-page text. There is no row to correct: register the print's
+      // own text, which passed the identity check in extraction, and record
+      // it. Only with --register-missing.
+      if (!options.write) return { ...result, outcome: "would_register" };
+      const content = await dependencies.register(source_document_id, source);
+      await dependencies.record(bill_version_id, source_document_id, source, content);
+      return {
+        ...result,
+        outcome: "registered",
+        new_source_content_id: content.source_content_id,
+      };
+    }
 
     const same_version = contents.find(
       content => content.source_version === source.source_version,

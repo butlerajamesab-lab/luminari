@@ -157,6 +157,27 @@ describe("correct_print_source", () => {
     expect(deps.recorded).toHaveLength(0);
   });
 
+  it("leaves a print with no Rosetta text alone unless asked to register it", async () => {
+    const deps = dependencies([]);
+    const result = await correct_print_source("v-1", { write: true }, deps);
+    expect(result.outcome).toBe("no_stored_row");
+    expect(deps.registered).toHaveLength(0);
+  });
+
+  it("registers a print with no Rosetta text, as itself, with --register-missing", async () => {
+    const dry = dependencies([]);
+    expect((await correct_print_source("v-1", { write: false, register_missing: true }, dry)).outcome)
+      .toBe("would_register");
+    expect(dry.registered).toHaveLength(0);
+
+    const deps = dependencies([]);
+    const result = await correct_print_source("v-1", { write: true, register_missing: true }, deps);
+    expect(result.outcome).toBe("registered");
+    expect(deps.registered).toEqual([NEW_SOURCE]);
+    expect(deps.registered[0].source_metadata).not.toHaveProperty("corrects_source_content_id");
+    expect(deps.recorded).toEqual(["new-content-id"]);
+  });
+
   it("leaves a print alone when Rosetta holds two current rows", async () => {
     const deps = dependencies([
       OLD_ROW,
