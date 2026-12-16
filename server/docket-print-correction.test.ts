@@ -32,6 +32,7 @@ const OLD_ROW: stored_source_content = {
   source_content_id: "110c4153-43ba-4b64-9fac-16020d4dacc2",
   source_version: "legiscan_text:3451994:Amended:official-legislative-version-html-strip-v1",
   source_content_hash: "6f53d447fa",
+  source_byte_hash: null,
   corrects_source_content_id: null,
 };
 const NEW_VERSION = "legiscan_text:3451994:Amended:ny-official-print-pdf-v1+pdf";
@@ -100,6 +101,8 @@ describe("correct_print_source", () => {
     source_content_id: "new-content-id",
     source_version: NEW_VERSION,
     source_content_hash: "new-text-hash",
+    // Byte hash of the PDF Rosetta stored for A7215-B (source_document 435).
+    source_byte_hash: "299f7198686f4d6b04257379cf3a458de8c827d9fab25093c77b03bee298f7e5",
     corrects_source_content_id: OLD_ROW.source_content_id,
   };
 
@@ -119,6 +122,19 @@ describe("correct_print_source", () => {
     expect(result.outcome).toBe("corrected");
     expect(result.detail).toBe("recorded_existing_rosetta_row");
     expect(deps.recorded).toEqual(["new-content-id"]);
+  });
+
+  it("replays with the stored PDF's byte hash, since NY regenerates the PDF per request", async () => {
+    // Fetched bytes (136d7daf...) differ from the stored PDF (299f7198...)
+    // while the text is the same: Rosetta would refuse a replay carrying
+    // the new byte hash with source_version_content_conflict (Dec 16 run).
+    const deps = dependencies([OLD_ROW, NEW_ROW], A7215B_URL, {
+      source_version: OLD_ROW.source_version,
+    });
+    await correct_print_source("v-1", { write: true }, deps);
+    expect(deps.registered).toHaveLength(1);
+    expect(deps.registered[0].source_byte_hash).toBe(NEW_ROW.source_byte_hash);
+    expect(deps.registered[0].source_content_hash).toBe(NEW_SOURCE.source_content_hash);
   });
 
   it("does not replay when the fetched text differs from the stored row", async () => {
