@@ -1,4 +1,4 @@
--- Rollback for 20261216_docket_legiscan_no_date_sentinel.proposal.sql.
+-- Rollback for 20261216051443_docket_legiscan_no_date_sentinel.sql.
 -- Restores the intake rule byte for byte and puts the 1969 dates back from
 -- the raw LegiScan payload kept on every row.
 do $rollback$
