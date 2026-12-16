@@ -3,6 +3,10 @@
  *
  *   node dist/docket-print-correction.js --bill-version-ids <id>,<id>
  *   node dist/docket-print-correction.js --new-york-stored --batch-size 50 --batches 1 --write
+ *   node dist/docket-print-correction.js --new-york-stored --register-missing --write
+ *
+ * --register-missing also registers a print whose Rosetta document holds no
+ * text at all (otherwise reported as no_stored_row and left alone).
  *
  * --new-york-stored picks New York text prints that Rosetta already holds and
  * that have not yet been fetched from their own print (receipt extractor is
@@ -24,6 +28,7 @@ type cli_options = {
   batch_size: number;
   batches: number;
   write: boolean;
+  register_missing: boolean;
 };
 
 function parse_options(argv: string[]): cli_options {
@@ -41,6 +46,7 @@ function parse_options(argv: string[]): cli_options {
     batch_size: Number(value("--batch-size") ?? 50),
     batches: Number(value("--batches") ?? 1),
     write: argv.includes("--write"),
+    register_missing: argv.includes("--register-missing"),
   };
   if ((ids.length > 0) === options.new_york_stored) {
     throw new Error("give exactly one of --bill-version-ids or --new-york-stored");
@@ -110,7 +116,10 @@ async function main(): Promise<void> {
 
     const counts: Partial<Record<print_correction_outcome, number>> = {};
     for (const id of ids) {
-      const result = await correct_print_source(id, { write: options.write });
+      const result = await correct_print_source(id, {
+        write: options.write,
+        register_missing: options.register_missing,
+      });
       counts[result.outcome] = (counts[result.outcome] ?? 0) + 1;
       console.log(JSON.stringify({ kind: "print", ...result }));
     }
