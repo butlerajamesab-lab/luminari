@@ -23,13 +23,14 @@ import {
   extract_version_source,
   list_rosetta_source_contents,
   load_version,
-  record_source_ingested,
   register_rosetta_source_content,
   type extracted_legislative_source,
   type legislative_version_row,
   type rosetta_source_content_receipt,
   type stored_source_content,
 } from "./civic-genome-legislative-version-pipeline";
+import { RECORD_INGESTION_SQL } from "./civic-genome-rosetta-ingestion-driver";
+import { query_with_diagnostics } from "./db";
 import { new_york_print_from_source_url } from "./new-york-legislative-source";
 
 export const NY_SHARED_PAGE_CORRECTION_REASON = "ny_shared_page_fetch_fragment_url";
@@ -77,8 +78,27 @@ export const live_print_correction_dependencies: print_correction_dependencies =
   list_contents: list_rosetta_source_contents,
   extract: version => extract_version_source(version, null),
   register: register_rosetta_source_content,
-  record: (bill_version_id, source_document_id, source, content) =>
-    record_source_ingested(bill_version_id, source_document_id, source, content, null),
+  // The live ingestion driver's own record: Lighthouse keeps the version's
+  // source receipt, and Rosetta-derived keys (rosetta_*) stay out of it
+  // (trigger zz_civic_genome_block_bill_version_rosetta_receipt_v1).
+  record: async (bill_version_id, source_document_id, source, content) => {
+    await query_with_diagnostics(RECORD_INGESTION_SQL, [
+      bill_version_id,
+      source_document_id,
+      source.source_version,
+      source.source_url,
+      source.source_content_hash,
+      source.source_byte_hash,
+      source.extractor_version,
+      content.contract,
+      content.replayed,
+      content.registered_at,
+    ], {
+      label: "docket_print_correction_record",
+      pool_acquire_timeout_ms: 1_000,
+      query_timeout_ms: 10_000,
+    });
+  },
 };
 
 /** Rows no other row corrects: the ones Rosetta's feed treats as current. */
@@ -127,6 +147,33 @@ export async function correct_print_source(
       content => content.source_version === source.source_version,
     );
     if (same_version) {
+      // Rosetta already holds this print's own row. If Lighthouse's receipt
+      // does not name it yet (a run stopped between the two writes), replay
+      // the registration and record it; otherwise there is nothing to do.
+      const recorded_version = (version.receipt_json as Record<string, unknown> | null)
+        ?.source_version;
+      if (options.write && recorded_version !== source.source_version) {
+        // Only replay the exact text Rosetta stored. (Rosetta is unique on
+        // document + source_version and refuses a differing replay with
+        // source_version_content_conflict; this stops before calling it.)
+        if (same_version.source_content_hash !== source.source_content_hash) {
+          throw new Error("docket_print_correction_stored_text_differs");
+        }
+        // Rosetta matches a replay on identity (document, version, URL,
+        // hashes, media type) and returns the stored row unchanged.
+        const content = await dependencies.register(source_document_id, source);
+        if (content.source_content_id !== same_version.source_content_id) {
+          throw new Error("docket_print_correction_replay_identity_mismatch");
+        }
+        await dependencies.record(bill_version_id, source_document_id, source, content);
+        return {
+          ...result,
+          outcome: "corrected",
+          new_source_content_id: content.source_content_id,
+          corrected_source_content_id: same_version.corrects_source_content_id,
+          detail: "recorded_existing_rosetta_row",
+        };
+      }
       return {
         ...result,
         outcome: "already_corrected",
