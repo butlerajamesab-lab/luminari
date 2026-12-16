@@ -903,6 +903,7 @@ export type stored_source_content = {
   source_content_id: string;
   source_version: string;
   source_content_hash: string;
+  source_byte_hash: string | null;
   corrects_source_content_id: string | null;
 };
 
@@ -912,7 +913,7 @@ export async function list_rosetta_source_contents(
 ): Promise<stored_source_content[]> {
   const query = new URLSearchParams({
     select:
-      "source_content_id,source_version,source_content_hash,corrects_source_content_id:source_metadata->>corrects_source_content_id",
+      "source_content_id,source_version,source_content_hash,source_byte_hash,corrects_source_content_id:source_metadata->>corrects_source_content_id",
     source_document_id: `eq.${source_document_id}`,
     order: "created_at.asc",
   });
@@ -923,6 +924,7 @@ export async function list_rosetta_source_contents(
     source_content_id: String(row.source_content_id),
     source_version: String(row.source_version),
     source_content_hash: String(row.source_content_hash),
+    source_byte_hash: typeof row.source_byte_hash === "string" ? row.source_byte_hash : null,
     corrects_source_content_id:
       typeof row.corrects_source_content_id === "string"
         ? row.corrects_source_content_id

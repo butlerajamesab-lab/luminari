@@ -160,12 +160,20 @@ export async function correct_print_source(
           throw new Error("docket_print_correction_stored_text_differs");
         }
         // Rosetta matches a replay on identity (document, version, URL,
-        // hashes, media type) and returns the stored row unchanged.
-        const content = await dependencies.register(source_document_id, source);
+        // hashes, media type) and returns the stored row unchanged. The
+        // official NY PDF is generated anew on every request (A7215-B gave
+        // three different byte hashes in three fetches on 2026-12-16, same
+        // text), so the replay carries the byte hash of the PDF Rosetta
+        // stored; Rosetta still checks the text hash and every other field.
+        const replay: extracted_legislative_source = {
+          ...source,
+          source_byte_hash: same_version.source_byte_hash ?? source.source_byte_hash,
+        };
+        const content = await dependencies.register(source_document_id, replay);
         if (content.source_content_id !== same_version.source_content_id) {
           throw new Error("docket_print_correction_replay_identity_mismatch");
         }
-        await dependencies.record(bill_version_id, source_document_id, source, content);
+        await dependencies.record(bill_version_id, source_document_id, replay, content);
         return {
           ...result,
           outcome: "corrected",
