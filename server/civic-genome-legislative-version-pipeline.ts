@@ -17,6 +17,7 @@ import {
 } from "./civic-genome-rosetta-extraction";
 import { create_rosetta_supabase_headers } from "./rosetta-supabase-auth";
 import { fetch_california_official_pdf } from "./california-legislative-source";
+import { rosetta_print_document_name } from "./rosetta-print-document-name";
 import {
   assert_new_york_print_identity,
   new_york_print_from_source_url,
@@ -879,7 +880,7 @@ export async function ensure_rosetta_source_document(
     headers: { prefer: "return=representation" },
     body: JSON.stringify({
       corpus_id,
-      document_name: `${version.source_bill_number}: ${version.provider_document_type} — ${version.source_bill_title ?? "Untitled bill"}`,
+      document_name: rosetta_print_document_name(version),
       document_type: version.document_family === "text" ? "bill_version" : "bill_amendment",
       document_identifier: identifier,
     }),
