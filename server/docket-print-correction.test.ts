@@ -12,12 +12,13 @@ import type {
   stored_source_content,
 } from "./civic-genome-legislative-version-pipeline";
 
+vi.mock("./civic-genome-rosetta-ingestion-driver", () => ({ RECORD_INGESTION_SQL: "" }));
+vi.mock("./db", () => ({ query_with_diagnostics: vi.fn() }));
 vi.mock("./civic-genome-legislative-version-pipeline", () => ({
   ensure_rosetta_source_document: vi.fn(),
   extract_version_source: vi.fn(),
   list_rosetta_source_contents: vi.fn(),
   load_version: vi.fn(),
-  record_source_ingested: vi.fn(),
   register_rosetta_source_content: vi.fn(),
 }));
 
@@ -49,11 +50,17 @@ const NEW_SOURCE: extracted_legislative_source = {
 function dependencies(
   contents: stored_source_content[],
   source_url = A7215B_URL,
-): print_correction_dependencies & { registered: extracted_legislative_source[] } {
+  receipt_json: Record<string, unknown> = {},
+): print_correction_dependencies & {
+  registered: extracted_legislative_source[];
+  recorded: string[];
+} {
   const registered: extracted_legislative_source[] = [];
+  const recorded: string[] = [];
   return {
     registered,
-    load_version: async () => ({ source_url } as legislative_version_row),
+    recorded,
+    load_version: async () => ({ source_url, receipt_json } as legislative_version_row),
     ensure_source_document: async () => 435,
     list_contents: async () => contents,
     extract: async () => NEW_SOURCE,
@@ -61,7 +68,9 @@ function dependencies(
       registered.push(source);
       return { source_content_id: "new-content-id" } as rosetta_source_content_receipt;
     },
-    record: async () => undefined,
+    record: async (_v, _d, _s, content) => {
+      recorded.push(content.source_content_id);
+    },
   };
 }
 
@@ -87,19 +96,39 @@ describe("correct_print_source", () => {
     });
   });
 
-  it("is a replay once the print's own row exists", async () => {
-    const deps = dependencies([
-      OLD_ROW,
-      {
-        source_content_id: "new-content-id",
-        source_version: NEW_VERSION,
-        source_content_hash: "new-text-hash",
-        corrects_source_content_id: OLD_ROW.source_content_id,
-      },
-    ]);
+  const NEW_ROW: stored_source_content = {
+    source_content_id: "new-content-id",
+    source_version: NEW_VERSION,
+    source_content_hash: "new-text-hash",
+    corrects_source_content_id: OLD_ROW.source_content_id,
+  };
+
+  it("does nothing once Rosetta and Lighthouse both hold the print's own row", async () => {
+    const deps = dependencies([OLD_ROW, NEW_ROW], A7215B_URL, { source_version: NEW_VERSION });
     const result = await correct_print_source("v-1", { write: true }, deps);
     expect(result.outcome).toBe("already_corrected");
     expect(deps.registered).toHaveLength(0);
+    expect(deps.recorded).toHaveLength(0);
+  });
+
+  it("records a print Rosetta holds but Lighthouse has not recorded (Dec 16 A7215 run)", async () => {
+    const deps = dependencies([OLD_ROW, NEW_ROW], A7215B_URL, {
+      source_version: OLD_ROW.source_version,
+    });
+    const result = await correct_print_source("v-1", { write: true }, deps);
+    expect(result.outcome).toBe("corrected");
+    expect(result.detail).toBe("recorded_existing_rosetta_row");
+    expect(deps.recorded).toEqual(["new-content-id"]);
+  });
+
+  it("stops if Rosetta's replay returns a different row", async () => {
+    const deps = dependencies([OLD_ROW, { ...NEW_ROW, source_content_id: "other-row" }], A7215B_URL, {
+      source_version: OLD_ROW.source_version,
+    });
+    const result = await correct_print_source("v-1", { write: true }, deps);
+    expect(result.outcome).toBe("failed");
+    expect(result.detail).toBe("docket_print_correction_replay_identity_mismatch");
+    expect(deps.recorded).toHaveLength(0);
   });
 
   it("leaves a print alone when Rosetta holds two current rows", async () => {
