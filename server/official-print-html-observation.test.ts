@@ -46,6 +46,7 @@ describe("backfill of stored HTML prints", () => {
 
   it("skips LegiScan copies and the old New York fragment URLs", async () => {
     expect(is_official_print_page("https://legiscan.com/CA/text/AB929/id/3186729")).toBe(false);
+    expect(is_official_print_page("https://www.legiscan.com/CA/text/AB929/id/3186729")).toBe(false);
     expect(is_official_print_page("https://assembly.state.ny.us/leg/?bn=S04325#S04325A")).toBe(false);
     const fetch_bytes = vi.fn();
     const result = await backfill_official_print_html(

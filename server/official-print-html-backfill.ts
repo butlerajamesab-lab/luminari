@@ -47,7 +47,7 @@ export type backfill_dependencies = {
   now: () => Date;
 };
 
-const NOT_OFFICIAL_PAGE_HOSTS = new Set(["legiscan.com", "assembly.state.ny.us"]);
+const NOT_OFFICIAL_PAGE_HOSTS = new Set(["legiscan.com", "www.legiscan.com", "assembly.state.ny.us"]);
 
 export function is_official_print_page(source_url: string): boolean {
   let url: URL;
