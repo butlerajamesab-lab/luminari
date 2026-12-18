@@ -14,6 +14,10 @@ const { load_query, queue_query, fetch_mock, assembly_mock } = vi.hoisted(() => 
 vi.mock("./civic-genome-legacy-decomposition-retirement", () => ({
   is_legacy_genome_decomposition_conveyor_retired: () => false,
   assert_legacy_genome_decomposition_conveyor_available: () => {},
+  assert_version_fetch_lane_available: () => {},
+  is_version_fetch_lane_closed: () => false,
+  is_version_fetch_only_lane_open: () => false,
+  LEGISLATIVE_VERSION_FETCH_ONLY_INGESTED_CODE: "rosetta_v12_fetch_only_source_ingested",
 }));
 
 vi.mock("./db", () => ({

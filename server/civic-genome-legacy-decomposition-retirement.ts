@@ -21,3 +21,43 @@ export function is_legacy_genome_decomposition_conveyor_retired(): boolean {
 export function assert_legacy_genome_decomposition_conveyor_available(): void {
   throw new Error(LEGACY_GENOME_DECOMPOSITION_CONVEYOR_REASON);
 }
+
+/**
+ * Version fetch-only lane (Alexander, 2026-12-18: "turn the workers back on").
+ *
+ * The Oct 17 fence above also stopped the worker that fetches each official
+ * print and stores its text. This lane reopens ONLY that fetch: official
+ * print -> Rosetta source document + text, then the job parks as it already
+ * does ("awaiting current result"). It stays opt-in: nothing changes until
+ * LEGISLATIVE_VERSION_FETCH_ONLY_ENABLED is exactly "true" on the worker.
+ *
+ * Still fenced, even with this lane open: the paid LegiScan fallback copy,
+ * the hidden-rejection classifier, the oldest-unbound backlog selector, and
+ * any decomposition or assembly (process_legislative_version still stops at
+ * the retired assembly adapter). Undo: unset the flag.
+ */
+export const LEGISLATIVE_VERSION_FETCH_ONLY_FLAG = "LEGISLATIVE_VERSION_FETCH_ONLY_ENABLED";
+export const LEGISLATIVE_VERSION_FETCH_ONLY_REASON =
+  "civic_genome_version_fetch_only_lane_closed";
+/** Thrown after the source is stored; the queue parks it as awaiting_current_result. */
+export const LEGISLATIVE_VERSION_FETCH_ONLY_INGESTED_CODE =
+  "rosetta_v12_fetch_only_source_ingested";
+
+export function is_version_fetch_only_lane_open(
+  environment: Record<string, string | undefined> = process.env,
+): boolean {
+  return environment[LEGISLATIVE_VERSION_FETCH_ONLY_FLAG] === "true";
+}
+
+/** Fetch-only steps may run when the lane is open; otherwise the fence holds. */
+export function assert_version_fetch_lane_available(): void {
+  if (!is_version_fetch_only_lane_open()) {
+    assert_legacy_genome_decomposition_conveyor_available();
+  }
+}
+
+/** True when the version worker must not start or cycle. */
+export function is_version_fetch_lane_closed(): boolean {
+  return is_legacy_genome_decomposition_conveyor_retired()
+    && !is_version_fetch_only_lane_open();
+}

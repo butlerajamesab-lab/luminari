@@ -26,7 +26,10 @@ import {
   resolve_lighthouse_runtime_role,
 } from "./runtime-role";
 import { get_bill_text } from "./services/legiscan";
-import { is_legacy_genome_decomposition_conveyor_retired } from "./civic-genome-legacy-decomposition-retirement";
+import {
+  is_legacy_genome_decomposition_conveyor_retired,
+  is_version_fetch_only_lane_open,
+} from "./civic-genome-legacy-decomposition-retirement";
 import { docket_router, wait_for_docket_state_refreshes } from "./routes/docket";
 import {
   start_docket_state_cache_warmer,
@@ -275,6 +278,22 @@ async function start_authorized_legislative_queue(): Promise<void> {
   // Guard BEFORE get_bill_text, configuration probing or retry scheduling.
   // A current-result reader is independent; this obsolete auto-execution
   // startup is not an API-health probe or a future-engine admission gate.
+  // The opt-in fetch-only lane reads official prints only, so it starts the
+  // version worker WITHOUT any LegiScan probe or retry.
+  if (is_version_fetch_only_lane_open()) {
+    if (!legislative_version_queue_requested || legislative_version_queue_enabled) return;
+    if (shutting_down) return;
+    try {
+      start_legislative_version_queue_worker();
+      legislative_version_queue_enabled = true;
+      console.log("[PrismRosettaWorker] legislative_version_fetch_only_lane_started");
+    } catch (error) {
+      console.error("[PrismRosettaWorker] legislative_queue_start_failed", {
+        error_code: stable_legiscan_failure_code(error),
+      });
+    }
+    return;
+  }
   if (is_legacy_genome_decomposition_conveyor_retired()) return;
   if (!legislative_version_queue_requested || legislative_version_queue_enabled) return;
   if (!legiscan_api_key_configured) {

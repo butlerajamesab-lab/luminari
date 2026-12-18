@@ -15,7 +15,9 @@ import { reconcile_preserved_amendment_sources } from "./civic-genome-amendment-
 import { background_feature_enabled } from "./runtime-role";
 import {
   assert_legacy_genome_decomposition_conveyor_available,
-  is_legacy_genome_decomposition_conveyor_retired,
+  assert_version_fetch_lane_available,
+  is_version_fetch_lane_closed,
+  is_version_fetch_only_lane_open,
 } from "./civic-genome-legacy-decomposition-retirement";
 import { LEGISLATIVE_NON_LEGISLATIVE_DOCUMENT_ERROR_CODE } from "./legislative-document-role";
 import { is_official_source_rejection_error } from "./official-source-response";
@@ -985,7 +987,7 @@ async function park_amendment_dependency(
 export async function process_legislative_version_job(
   job: legislative_version_queue_job,
 ): Promise<void> {
-  assert_legacy_genome_decomposition_conveyor_available();
+  assert_version_fetch_lane_available();
   let result: Awaited<ReturnType<typeof process_legislative_version>>;
   try {
     if (job.docket_operational_authority_required) {
@@ -1018,7 +1020,7 @@ export async function process_legislative_version_job(
       await park_amendment_dependency(job, amendment_hold);
       return;
     }
-    const current_status = /^rosetta_v12_(certification_receipt_missing|live_rule_http_404|hold_receipt_present|failure_receipts_present|decomposition_not_decomposed|genome_assembly_adapter_unavailable)$/.exec(safe_error_code(error));
+    const current_status = /^rosetta_v12_(certification_receipt_missing|live_rule_http_404|hold_receipt_present|failure_receipts_present|decomposition_not_decomposed|genome_assembly_adapter_unavailable|fetch_only_source_ingested)$/.exec(safe_error_code(error));
     if (current_status) {
       // V12 held, failed, missing certification and adapter-blocked states retain their distinct\n      // exact reason and consume no retry. Never substitute a historical decomposition.
       // Resume only after an explicit reconciliation observes a new current result.
@@ -1068,16 +1070,20 @@ export async function process_legislative_version_job(
 }
 
 export async function run_legislative_version_queue_cycle(): Promise<void> {
-  // No DB claim, provider pull, Rosetta control call or replay from this lane.
-  if (is_legacy_genome_decomposition_conveyor_retired()) return;
+  // No DB claim, provider pull, Rosetta control call or replay from this lane,
+  // unless the opt-in fetch-only lane is open (official prints only).
+  if (is_version_fetch_lane_closed()) return;
+  const fetch_only = is_version_fetch_only_lane_open();
   if (queue_cycle_running || queue_stopped) return;
   queue_cycle_running = true;
   try {
     const recovery_contract_scope =
       legislative_version_queue_recovery_contract_scope();
     const current_sources = legislative_current_source_scope();
-    await reconcile_completed_jobs_if_due(recovery_contract_scope, current_sources);
-    if (!recovery_contract_scope && !current_sources) {
+    if (!fetch_only) {
+      await reconcile_completed_jobs_if_due(recovery_contract_scope, current_sources);
+    }
+    if (!fetch_only && !recovery_contract_scope && !current_sources) {
       try {
         const classified_count = await classify_hidden_rosetta_terminal_rejections();
         if (classified_count > 0) {
@@ -1095,7 +1101,7 @@ export async function run_legislative_version_queue_cycle(): Promise<void> {
       }
     }
     let oldest_unbound_docket_identifiers: string[] = [];
-    if (!recovery_contract_scope && !current_sources) {
+    if (!fetch_only && !recovery_contract_scope && !current_sources) {
       try {
         oldest_unbound_docket_identifiers = await load_oldest_unbound_docket_identifiers();
       } catch (error) {
@@ -1218,7 +1224,7 @@ function schedule_amendment_source_completion(): void {
 
 
 export function start_legislative_version_queue_worker(): void {
-  if (is_legacy_genome_decomposition_conveyor_retired()) return;
+  if (is_version_fetch_lane_closed()) return;
   if (queue_timer || !queue_enabled()) return;
   let recovery_contract_scope: string | null;
   let current_sources = false;
