@@ -36,6 +36,11 @@ import { LEGISCAN_PAID_FALLBACK_RESERVE_REACHED_ERROR } from "./legiscan-api-bud
 import { assert_legislative_document_role } from "./legislative-document-role";
 import { decode_legislative_html_bytes } from "./legislative-html-byte-decoder";
 import {
+  lossless_official_print_html,
+  record_official_print_html,
+  type official_print_html,
+} from "./official-print-html-observation";
+import {
   resolve_amendment_base,
   type amendment_base_candidate,
   type amendment_base_resolution,
@@ -160,6 +165,10 @@ export type extracted_legislative_source = {
   provider_hash: string | null;
   extractor_version: string;
   source_metadata: Record<string, unknown>;
+  // The original official HTML, kept with its marks (strike, underline,
+  // brackets), when it encodes back to exactly the fetched bytes.
+  official_html?: official_print_html | null;
+  official_html_fetched_at?: string | null;
 };
 
 type provider_copy_contract = {
@@ -270,7 +279,7 @@ function as_record(value: unknown): Record<string, unknown> | null {
     : null;
 }
 
-async function fetch_bytes(
+export async function fetch_bytes(
   url: string,
   required = true,
 ): Promise<{ bytes: Buffer; content_type: string | null } | null> {
@@ -1010,6 +1019,8 @@ export async function extract_version_source(
   let extraction_text_byte_hash = source_byte_hash;
   let raw_source_charset: "utf-8" | "windows-1252" | null = null;
   let raw_source_charset_source: "declared" | "default" | "utf8_replacement_fallback" | null = null;
+  let official_html: official_print_html | null = null;
+  const official_fetched_at = new Date().toISOString();
 
   if (html_url) {
     const html = await fetch_bytes(html_url, false);
@@ -1040,6 +1051,9 @@ export async function extract_version_source(
     source_text = normalize_official_html(decoded.text);
     raw_source_charset = decoded.charset;
     raw_source_charset_source = decoded.charset_source;
+    if (source_fetch_mode === "official") {
+      official_html = lossless_official_print_html(official.bytes, official.content_type).html;
+    }
     extractor_version = decoded.charset === "windows-1252"
       ? OFFICIAL_HTML_WINDOWS_1252_EXTRACTOR_VERSION
       : OFFICIAL_HTML_EXTRACTOR_VERSION;
@@ -1075,6 +1089,8 @@ export async function extract_version_source(
   const source_content_hash = sha256(source_text);
 
   return {
+    official_html,
+    official_html_fetched_at: official_html ? official_fetched_at : null,
     source_text,
     source_content_hash,
     source_byte_hash,
@@ -1869,6 +1885,17 @@ export async function process_legislative_version(
     content,
     authority,
   );
+  // Keep the original official HTML (its marks) beside the flattened text.
+  // A failure here retries the job; the content registration replays.
+  if (source.official_html) {
+    await record_official_print_html({
+      source_content_id: content.source_content_id,
+      source_url: source.source_url,
+      byte_sha256: source.source_byte_hash,
+      html: source.official_html,
+      fetched_at: source.official_html_fetched_at ?? new Date().toISOString(),
+    });
+  }
 
   // Fetch-only lane: the official print is stored. Stop here, before any
   // amendment attachment, admission or decomposition call, and let the queue
