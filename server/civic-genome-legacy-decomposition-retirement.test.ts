@@ -90,6 +90,44 @@ describe("permanent old conveyor retirement, not engine-generation selection", (
     const end = pipeline.indexOf("  const version = await load_version(bill_version_id);", start);
     expect(start).toBeGreaterThanOrEqual(0);
     expect(end).toBeGreaterThan(start);
-    expect(pipeline.slice(start, end)).toContain("assert_legacy_genome_decomposition_conveyor_available()");
+    expect(pipeline.slice(start, end)).toContain("assert_version_fetch_lane_available()");
+  });
+});
+
+describe("opt-in version fetch-only lane (Alexander 2026-12-18)", () => {
+  beforeEach(() => {
+    vi.stubEnv("LEGISLATIVE_VERSION_FETCH_ONLY_ENABLED", "true");
+  });
+
+  it("the old conveyor stays retired; only the fetch lane opens", () => {
+    expect(is_legacy_genome_decomposition_conveyor_retired()).toBe(true);
+    expect(() => assert_legacy_genome_decomposition_conveyor_available())
+      .toThrow(LEGACY_GENOME_DECOMPOSITION_CONVEYOR_REASON);
+  });
+
+  it("keeps the hidden-rejection classifier and backlog selector fenced", async () => {
+    await expect(classify_hidden_rosetta_terminal_rejections())
+      .rejects.toThrow(LEGACY_GENOME_DECOMPOSITION_CONVEYOR_REASON);
+    await expect(load_oldest_unbound_docket_identifiers())
+      .rejects.toThrow(LEGACY_GENOME_DECOMPOSITION_CONVEYOR_REASON);
+    expect(rosetta_fetch).not.toHaveBeenCalled();
+  });
+
+  it("lets a version job reach the fetch step", async () => {
+    legacy_process.mockRejectedValueOnce(new Error("rosetta_v12_genome_assembly_adapter_unavailable"));
+    query.mockResolvedValue({ rows: [], rowCount: 1 });
+    await process_legislative_version_job({
+      queue_id: "11111111-1111-4111-8111-111111111111",
+      bill_version_id: "22222222-2222-4222-8222-222222222222",
+    } as any);
+    expect(legacy_process).toHaveBeenCalledTimes(1);
+  });
+
+  it("refuses the paid provider fallback copy in the fetch-only lane", () => {
+    const pipeline = readFileSync(new URL("./civic-genome-legislative-version-pipeline.ts", import.meta.url), "utf8");
+    const guard = pipeline.indexOf("if (is_version_fetch_only_lane_open()) throw error;");
+    const fallback = pipeline.indexOf("const fallback = provider_copy_contract_for(version, selected_source_url);");
+    expect(guard).toBeGreaterThan(0);
+    expect(fallback).toBeGreaterThan(guard);
   });
 });

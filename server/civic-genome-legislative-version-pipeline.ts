@@ -1,6 +1,9 @@
 import { require_v12_admission_for_binding } from "./civic-genome-rosetta-v12-admission";
 import { assert_genome_rosetta_publication_admitted } from "./civic-genome-rosetta-publication-quarantine";
-import { assert_legacy_genome_decomposition_conveyor_available } from "./civic-genome-legacy-decomposition-retirement";
+import {
+  assert_version_fetch_lane_available,
+  is_version_fetch_only_lane_open,
+} from "./civic-genome-legacy-decomposition-retirement";
 import { createHash } from "node:crypto";
 import { PDFParse } from "pdf-parse";
 
@@ -974,6 +977,8 @@ export async function extract_version_source(
         : await fetch_bytes(source_url, true);
     }
   } catch (error) {
+    // The fetch-only lane reads official prints only: no paid provider copy.
+    if (is_version_fetch_only_lane_open()) throw error;
     const fallback = provider_copy_contract_for(version, selected_source_url);
     if (!fallback) throw error;
     // Harvest Ledger guard 11: refuse the paid LegiScan copy unless the bill
@@ -1842,7 +1847,9 @@ export async function process_legislative_version(
 ): Promise<legislative_version_processing_result> {
   // This old automatic conveyor remains permanently retired, even if
   // V12 admission or the separate publication quarantine later changes.
-  assert_legacy_genome_decomposition_conveyor_available();
+  // Only the opt-in fetch-only lane may pass; it still stops at the retired
+  // assembly adapter below and never decomposes.
+  assert_version_fetch_lane_available();
   const version = await load_version(bill_version_id);
   assert_legislative_document_role(version);
   const authority = options.require_docket_operational_authority === true

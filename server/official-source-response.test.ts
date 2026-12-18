@@ -15,6 +15,9 @@ const { load_query, queue_query, fetch_mock, ingest_mock, get_bill_text_mock } =
 vi.mock("./civic-genome-legacy-decomposition-retirement", () => ({
   is_legacy_genome_decomposition_conveyor_retired: () => false,
   assert_legacy_genome_decomposition_conveyor_available: () => {},
+  assert_version_fetch_lane_available: () => {},
+  is_version_fetch_lane_closed: () => false,
+  is_version_fetch_only_lane_open: () => false,
 }));
 
 vi.mock("./db", () => ({
