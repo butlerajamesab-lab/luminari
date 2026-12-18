@@ -39,6 +39,9 @@ export function assert_legacy_genome_decomposition_conveyor_available(): void {
 export const LEGISLATIVE_VERSION_FETCH_ONLY_FLAG = "LEGISLATIVE_VERSION_FETCH_ONLY_ENABLED";
 export const LEGISLATIVE_VERSION_FETCH_ONLY_REASON =
   "civic_genome_version_fetch_only_lane_closed";
+/** Thrown after the source is stored; the queue parks it as awaiting_current_result. */
+export const LEGISLATIVE_VERSION_FETCH_ONLY_INGESTED_CODE =
+  "rosetta_v12_fetch_only_source_ingested";
 
 export function is_version_fetch_only_lane_open(
   environment: Record<string, string | undefined> = process.env,

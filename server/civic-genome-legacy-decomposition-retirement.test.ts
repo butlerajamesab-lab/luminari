@@ -123,6 +123,30 @@ describe("opt-in version fetch-only lane (Alexander 2026-12-18)", () => {
     expect(legacy_process).toHaveBeenCalledTimes(1);
   });
 
+  it("parks a fetch-only job as awaiting a current result, without retry", async () => {
+    legacy_process.mockRejectedValueOnce(new Error("rosetta_v12_fetch_only_source_ingested"));
+    query.mockResolvedValue({ rows: [], rowCount: 1 });
+    await process_legislative_version_job({
+      queue_id: "11111111-1111-4111-8111-111111111111",
+      bill_version_id: "22222222-2222-4222-8222-222222222222",
+    } as any);
+    const park = query.mock.calls.find(call => String(call[0]).includes("awaiting_current_result"));
+    expect(park).toBeTruthy();
+    expect(park![1][1]).toBe("rosetta_v12_fetch_only_source_ingested");
+  });
+
+  it("stops the fetch-only path right after the source is recorded", () => {
+    const pipeline = readFileSync(new URL("./civic-genome-legislative-version-pipeline.ts", import.meta.url), "utf8");
+    const start = pipeline.indexOf("export async function process_legislative_version(");
+    const recorded = pipeline.indexOf("await record_source_ingested(", start);
+    const stop = pipeline.indexOf("throw new Error(LEGISLATIVE_VERSION_FETCH_ONLY_INGESTED_CODE);", start);
+    const admission = pipeline.indexOf("await require_v12_admission_for_binding(", start);
+    const amendment = pipeline.indexOf("resolve_current_amendment_attachment(version, source)", start);
+    expect(stop).toBeGreaterThan(recorded);
+    expect(stop).toBeLessThan(admission);
+    expect(stop).toBeLessThan(amendment);
+  });
+
   it("refuses the paid provider fallback copy in the fetch-only lane", () => {
     const pipeline = readFileSync(new URL("./civic-genome-legislative-version-pipeline.ts", import.meta.url), "utf8");
     const guard = pipeline.indexOf("if (is_version_fetch_only_lane_open()) throw error;");

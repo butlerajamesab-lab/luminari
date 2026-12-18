@@ -18,6 +18,7 @@ vi.mock("./civic-genome-legacy-decomposition-retirement", () => ({
   assert_version_fetch_lane_available: () => {},
   is_version_fetch_lane_closed: () => false,
   is_version_fetch_only_lane_open: () => false,
+  LEGISLATIVE_VERSION_FETCH_ONLY_INGESTED_CODE: "rosetta_v12_fetch_only_source_ingested",
 }));
 
 vi.mock("./db", () => ({

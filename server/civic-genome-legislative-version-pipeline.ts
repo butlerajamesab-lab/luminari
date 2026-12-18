@@ -1,6 +1,7 @@
 import { require_v12_admission_for_binding } from "./civic-genome-rosetta-v12-admission";
 import { assert_genome_rosetta_publication_admitted } from "./civic-genome-rosetta-publication-quarantine";
 import {
+  LEGISLATIVE_VERSION_FETCH_ONLY_INGESTED_CODE,
   assert_version_fetch_lane_available,
   is_version_fetch_only_lane_open,
 } from "./civic-genome-legacy-decomposition-retirement";
@@ -1868,6 +1869,13 @@ export async function process_legislative_version(
     content,
     authority,
   );
+
+  // Fetch-only lane: the official print is stored. Stop here, before any
+  // amendment attachment, admission or decomposition call, and let the queue
+  // park this job as awaiting a current result (no retry, no failure).
+  if (is_version_fetch_only_lane_open()) {
+    throw new Error(LEGISLATIVE_VERSION_FETCH_ONLY_INGESTED_CODE);
+  }
 
   if (version.document_family === "amendment") {
     const attachment = await resolve_current_amendment_attachment(version, source);
