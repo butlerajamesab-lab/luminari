@@ -72,16 +72,16 @@ const exportSpineRouter = router({
     return exportConfig();
   }),
 
-  // Quarterly auto-export cron status
-  getQuarterlyStatus: adminProcedure.query(async () => {
-    const { getQuarterlyExportStatus } = await import("../quarterly-export-cron");
-    return getQuarterlyExportStatus();
+  // Quarterly backup status, read from export_spine_runs
+  get_quarterly_status: adminProcedure.query(async () => {
+    const { get_quarterly_export_status } = await import("../quarterly-export-cron");
+    return get_quarterly_export_status();
   }),
 
-  // Manually trigger a quarterly export outside the schedule
-  triggerQuarterlyExport: adminProcedure.mutation(async () => {
-    const { triggerManualQuarterlyExport } = await import("../quarterly-export-cron");
-    return triggerManualQuarterlyExport();
+  // "Run Now": a manual Full Spine Export, recorded as manual-trigger
+  trigger_quarterly_export: adminProcedure.mutation(async () => {
+    const { trigger_manual_quarterly_export } = await import("../quarterly-export-cron");
+    return trigger_manual_quarterly_export();
   }),
 });
 
