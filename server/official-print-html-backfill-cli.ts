@@ -4,6 +4,7 @@
  *   node dist/official-print-html-backfill.js --limit 50              (fetch + hash check only)
  *   node dist/official-print-html-backfill.js --host pub.njleg.gov --limit 200 --write
  *   node dist/official-print-html-backfill.js --after <source_content_id> --write
+ *   node dist/official-print-html-backfill.js --since 2026-12-19T09:53:00Z --limit 100 --write
  *
  * Reads the stored HTML prints from Rosetta in source_content_id order, one
  * at a time with a pause between fetches. One JSON line per print, then one
@@ -33,7 +34,12 @@ function required_environment(name: string): string {
   return value;
 }
 
-async function read_page(after: string | null, host: string | null, size: number): Promise<stored_html_print[]> {
+async function read_page(
+  after: string | null,
+  host: string | null,
+  size: number,
+  since: string | null = null,
+): Promise<stored_html_print[]> {
   const base_url = required_environment("ROSETTA_SUPABASE_URL");
   const headers = create_rosetta_supabase_headers(
     required_environment("ROSETTA_SUPABASE_SERVICE_ROLE_KEY"),
@@ -47,6 +53,7 @@ async function read_page(after: string | null, host: string | null, size: number
   });
   if (after) query.append("source_content_id", `gt.${after}`);
   if (host) query.append("source_url", `like.https://${host}/*`);
+  if (since) query.append("created_at", `gte.${since}`);
   const response = await fetch(`${base_url}/rest/v1/source_document_content?${query}`, {
     headers,
     signal: AbortSignal.timeout(60_000),
@@ -62,13 +69,19 @@ async function main(): Promise<void> {
   const host = option(argv, "--host");
   const pause_ms = Number(option(argv, "--pause-ms") ?? "500");
   let after = option(argv, "--after");
+  // Only prints registered at or after this time (ISO 8601), e.g. ones that
+  // arrived before the live worker kept originals on every path.
+  const since = option(argv, "--since");
+  if (since !== null && Number.isNaN(Date.parse(since))) {
+    throw new Error("--since must be an ISO 8601 time");
+  }
   if (!Number.isInteger(limit) || limit < 1) throw new Error("--limit must be a positive whole number");
 
   const counts: Partial<Record<backfill_outcome, number>> = {};
   const by_host: Record<string, Partial<Record<backfill_outcome, number>>> = {};
   let seen = 0;
   while (seen < limit) {
-    const page = await read_page(after, host, Math.min(200, limit - seen));
+    const page = await read_page(after, host, Math.min(200, limit - seen), since);
     if (page.length === 0) break;
     for (const print of page) {
       const result = await backfill_official_print_html(print, { write }, {
