@@ -580,6 +580,13 @@ async function claim_jobs(
             not $9::boolean
             or current_authority.source_document_key is not null
           )
+          -- Same freshness rule the pipeline enforces before any fetch
+          -- (load_docket_operational_authority): a job whose bill detail
+          -- predates its state list would only fail and use up an attempt.
+          and (
+            not $9::boolean
+            or current_authority.docket_detail_fetched_at >= current_authority.cache_fetched_at
+          )
           and coalesce(source_host.blocked_until, '-infinity'::timestamptz) <= now()
         order by case when recovery.is_durable_content_recovery then 0 else 1 end,
                  case when recovery.is_durable_content_recovery

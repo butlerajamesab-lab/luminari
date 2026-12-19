@@ -157,6 +157,15 @@ describe("Docket operational authority lock", () => {
     );
   });
 
+  it("claims only jobs whose authority passes the pipeline's freshness rule", () => {
+    // load_docket_operational_authority refuses detail older than the state
+    // list; the claim must not pick jobs that can only fail that check.
+    expect(queue_worker).toContain(
+      "or current_authority.docket_detail_fetched_at >= current_authority.cache_fetched_at",
+    );
+    expect(pipeline).toContain("|| detail_ms < cache_ms");
+  });
+
   it("resolves operational currentness through the existing predecessor graph", () => {
     expect(authority_migration).toContain(
       "create trigger enqueue_docket_current_authoritative_version_v1",
