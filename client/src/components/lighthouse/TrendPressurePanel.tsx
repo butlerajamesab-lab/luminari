@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/select";
 import {
   TrendingUp, TrendingDown, Minus, RefreshCw, Loader2,
-  Activity, BarChart3, MapPin, Calendar,
+  Activity, MapPin, Calendar,
 } from "lucide-react";
 
 const MOMENTUM_COLORS: Record<string, string> = {
@@ -77,7 +77,7 @@ export function TrendPressurePanel() {
     <div className="space-y-6">
       {/* Summary */}
       {summary && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <Card className="bg-slate-900/60 border-slate-700/50">
             <CardContent className="pt-4 pb-4">
               <div className="flex items-center gap-2 mb-1">
@@ -105,15 +105,6 @@ export function TrendPressurePanel() {
               <div className="text-2xl font-mono font-bold text-emerald-300">
                 {(summary.byMomentum as Record<string, number>)?.["accelerating"] ?? 0}
               </div>
-            </CardContent>
-          </Card>
-          <Card className="bg-violet-950/40 border-violet-700/30">
-            <CardContent className="pt-4 pb-4">
-              <div className="flex items-center gap-2 mb-1">
-                <BarChart3 className="h-4 w-4 text-violet-400" />
-                <span className="text-xs text-violet-400 uppercase tracking-wide">Avg Confidence</span>
-              </div>
-              <div className="text-2xl font-mono font-bold text-violet-300">{summary.avgConfidence}%</div>
             </CardContent>
           </Card>
         </div>
@@ -224,10 +215,6 @@ export function TrendPressurePanel() {
                   </div>
 
                   <div className="text-right shrink-0">
-                    <div className="text-sm font-mono font-bold text-white">
-                      {(t.current_confidence_score * 100).toFixed(0)}%
-                    </div>
-                    <div className="text-[10px] text-slate-500">confidence</div>
                     <div className="text-xs font-mono text-slate-400 mt-1">
                       {t.current_signal_count} signals
                     </div>

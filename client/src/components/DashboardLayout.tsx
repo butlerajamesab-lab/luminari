@@ -753,16 +753,19 @@ function DesktopLayoutContent({
               />
             ))}
 
-            {/* Admin Tools — always visible for testing */}
-            <CollapsibleNavSection
-              section={adminSection}
-              isOpen={isSectionOpen(adminSection)}
-              onToggle={() => toggleSection("admin")}
-              location={location}
-              setLocation={setLocation}
-              isCollapsed={isCollapsed}
-              intakeExecutionComplete={hasIntakeExecution}
-            />
+            {/* Admin Tools show for an admin account only (login plan step 5).
+                They were left visible to every account while login was off for testing. */}
+            {user?.role === "admin" && (
+              <CollapsibleNavSection
+                section={adminSection}
+                isOpen={isSectionOpen(adminSection)}
+                onToggle={() => toggleSection("admin")}
+                location={location}
+                setLocation={setLocation}
+                isCollapsed={isCollapsed}
+                intakeExecutionComplete={hasIntakeExecution}
+              />
+            )}
 
             {/* Prism and Atlas are admin-only platforms: their links show for an admin account only. */}
             {user?.role === "admin" && (

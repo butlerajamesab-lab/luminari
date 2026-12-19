@@ -3,7 +3,7 @@
  *
  * Panel 3 — Pattern Registry
  * Reads from lighthousePatterns tRPC procedures → v_active_patterns canonical view.
- * Shows clustering observability: all active patterns with signal counts, confidence, decay.
+ * Shows clustering observability: all active patterns with signal counts and decay.
  * Read-only. No writes. No local computation.
  */
 
@@ -20,7 +20,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
-  GitBranch, RefreshCw, Loader2, Activity, BarChart3,
+  GitBranch, RefreshCw, Loader2, Activity,
   MapPin, Calendar, Zap,
 } from "lucide-react";
 
@@ -55,7 +55,7 @@ export function PatternRegistryPanel() {
     <div className="space-y-6">
       {/* Summary */}
       {summary && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <Card className="bg-slate-900/60 border-slate-700/50">
             <CardContent className="pt-4 pb-4">
               <div className="flex items-center gap-2 mb-1">
@@ -72,15 +72,6 @@ export function PatternRegistryPanel() {
                 <span className="text-xs text-blue-400 uppercase tracking-wide">Total Signals</span>
               </div>
               <div className="text-2xl font-mono font-bold text-blue-300">{summary.totalSignals}</div>
-            </CardContent>
-          </Card>
-          <Card className="bg-violet-950/40 border-violet-700/30">
-            <CardContent className="pt-4 pb-4">
-              <div className="flex items-center gap-2 mb-1">
-                <BarChart3 className="h-4 w-4 text-violet-400" />
-                <span className="text-xs text-violet-400 uppercase tracking-wide">Avg Confidence</span>
-              </div>
-              <div className="text-2xl font-mono font-bold text-violet-300">{summary.avgConfidence}%</div>
             </CardContent>
           </Card>
           <Card className="bg-teal-950/40 border-teal-700/30">
@@ -175,10 +166,6 @@ export function PatternRegistryPanel() {
                     )}
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="text-sm font-mono font-bold text-white">
-                      {(p.confidence_score * 100).toFixed(0)}%
-                    </div>
-                    <div className="text-[10px] text-slate-500">confidence</div>
                     {p.geographic_spread != null && (
                       <div className="text-[10px] text-slate-500 mt-0.5">
                         <Zap className="h-2.5 w-2.5 inline mr-0.5" />
