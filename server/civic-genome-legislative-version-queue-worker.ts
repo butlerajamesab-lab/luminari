@@ -662,7 +662,11 @@ async function claim_jobs(
     {
       label: "legislative_version_queue_claim",
       pool_acquire_timeout_ms: 1_000,
-      query_timeout_ms: 5_000,
+      // Measured live 2026-12-19 (pg_stat_statements): mean 1.9-3.0 s, max
+      // 4.5 s among completed claims; the 5 s limit kept tripping the claim
+      // circuit, so no version job was claimed. Same bound the archive
+      // activation claim uses for its unfloored scan.
+      query_timeout_ms: 15_000,
     },
   );
   return result.rows;
