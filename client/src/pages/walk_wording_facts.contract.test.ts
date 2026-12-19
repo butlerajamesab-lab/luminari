@@ -8,6 +8,7 @@ const read = (relative_path: string) =>
 const civil_gideon_page = read("./CivilGideon.tsx");
 const civil_gideon_server = read("../../../server/civil-gideon.ts");
 const tribe_card = read("./RecognitionAtlasTribe.tsx");
+const sovereign_control = read("./SovereignControl.tsx");
 
 describe("Civil Gideon timeline matches the court record (live walk Dec 7)", () => {
   it("dates Upsolve v. James by its real rulings, not a 2024 ruling", () => {
@@ -31,5 +32,14 @@ describe("Recognition Atlas tribal card publication gate (live walk Dec 7)", () 
   it("says approval is required, not that the tribe approved", () => {
     expect(tribe_card).not.toContain('"Tribe approved"');
     expect(tribe_card).toContain('["Publication gate", "Requires tribal council approval"]');
+  });
+});
+
+describe("Sunam description on Sovereign Control (Alexander's call, Dec 19)", () => {
+  it("describes Sunam as acting only on an admin's instruction, with every run logged", () => {
+    expect(sovereign_control).not.toContain("No proposals. No approval.");
+    expect(sovereign_control).toContain(
+      "Acts only on an admin's typed instruction, right away. Every run is written to the admin change log.",
+    );
   });
 });

@@ -1581,7 +1581,7 @@ function CopilotPanel() {
             <Bot className="h-5 w-5 text-cyan-400" />
             Sunam — Full System Operator
           </h3>
-          <p className="text-sm text-muted-foreground">Direct execution authority. No proposals. No approval. Immediate action.</p>
+          <p className="text-sm text-muted-foreground">Acts only on an admin's typed instruction, right away. Every run is written to the admin change log.</p>
         </div>
         <Badge variant="outline" className="text-cyan-400 border-cyan-400/30 bg-cyan-400/5">
           {tools ? `${tools.length} tools available` : "Loading tools..."}
