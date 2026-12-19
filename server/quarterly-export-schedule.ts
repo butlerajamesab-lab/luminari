@@ -26,8 +26,14 @@ export const QUARTERLY_EXPORT_CRON = "0 0 1 */3 *";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-/** A scheduled run is skipped if a scheduled run completed less than 30 days ago. */
-export const MIN_SCHEDULED_INTERVAL_MS = 30 * DAY_MS;
+/**
+ * A scheduled run is skipped if a scheduled run completed less than 7 days
+ * ago. This only stops repeat runs close together (a second Trigger Run press);
+ * runs started at the same moment are stopped by the claim lock. Kept short so
+ * a test run in mid-quarter (run 81, Dec 19 2026) does not swallow the next
+ * quarter-date backup.
+ */
+export const MIN_SCHEDULED_INTERVAL_MS = 7 * DAY_MS;
 
 /** A scheduled run still marked running after 2 hours is treated as abandoned. */
 export const STALE_RUNNING_MS = 2 * 60 * 60 * 1000;

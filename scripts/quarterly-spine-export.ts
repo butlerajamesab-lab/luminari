@@ -8,7 +8,7 @@
  * and LIGHTHOUSE_SUPABASE_SERVICE_ROLE_KEY, the same values the web service
  * uses (set them on the cron job in the Render dashboard).
  *
- * Exit codes: 0 = export completed or skipped by the 30-day guard,
+ * Exit codes: 0 = export completed or skipped by the 7-day guard,
  * 1 = export failed (the run row is marked failed and Render reports the
  * failed job), 2 = missing configuration or unexpected arguments.
  */

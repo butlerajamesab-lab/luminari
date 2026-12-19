@@ -12,6 +12,8 @@ import {
 const RUN_80_COMPLETED_AT = 1795588667836; // id 80, full, completed, 2026-11-25T06:37:47Z
 const RUN_78_FAILED_AT = 1795580214333; // id 78, full, failed, 2026-11-25T04:16:54Z
 const RUN_75_COMPLETED_AT = 1776065352871; // id 75, full, completed, 2026-04-13T07:29:12Z
+// First run of the Render cron job, started by hand to test it (read 2026-12-19).
+const RUN_81_SCHEDULED_AT = 1797715008795; // id 81, quarterly-scheduled-export, completed, 2026-12-19T21:16:48Z
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
@@ -29,9 +31,12 @@ describe("next_quarter_start", () => {
 });
 
 describe("decide_scheduled_run", () => {
-  it("skips when a scheduled run completed less than 30 days ago", () => {
-    expect(decide_scheduled_run(RUN_80_COMPLETED_AT, null, RUN_80_COMPLETED_AT + 10 * DAY))
+  it("skips when a scheduled run completed less than 7 days ago", () => {
+    expect(decide_scheduled_run(RUN_80_COMPLETED_AT, null, RUN_80_COMPLETED_AT + 3 * DAY))
       .toEqual({ run: false, reason: "completed_recently" });
+  });
+  it("still runs on Jan 1 after the Dec 19 test run", () => {
+    expect(decide_scheduled_run(RUN_81_SCHEDULED_AT, null, Date.UTC(2027, 0, 1))).toEqual({ run: true });
   });
   it("runs on the next quarter boundary after the last completed run", () => {
     expect(decide_scheduled_run(RUN_80_COMPLETED_AT, null, Date.UTC(2027, 0, 1))).toEqual({ run: true });
