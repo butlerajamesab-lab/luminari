@@ -153,16 +153,59 @@ async function json_from(fetcher: virginia_fetch, url: string, key: string): Pro
   }
 }
 
-export async function fetch_virginia_official_print(
-  print: virginia_print,
-  fetcher: virginia_fetch,
-): Promise<{ source_url: string; bytes: Buffer; content_type: string | null; legislation_text_id: number }> {
+/**
+ * Holds the site's public client key in this process's memory for a short
+ * time, so a run of prints reads the ~3 MB site bundle once, not once per
+ * print. Never written anywhere; a refused key is dropped and read again.
+ */
+export type virginia_key_cache = {
+  ttl_ms: number;
+  now: () => number;
+  entry: { key: string; read_at_ms: number } | null;
+};
+
+export function create_virginia_key_cache(ttl_ms = 15 * 60 * 1000, now: () => number = Date.now): virginia_key_cache {
+  return { ttl_ms, now, entry: null };
+}
+
+async function read_virginia_client_key(fetcher: virginia_fetch): Promise<string> {
   const base = `https://${VIRGINIA_LIS_HOST}`;
   const index = await fetcher(`${base}/`);
   if (index.status !== 200) throw new Error(`virginia_site_failed:${index.status}`);
   const bundle = await fetcher(`${base}${virginia_main_bundle_path(index.bytes.toString("utf8"))}`);
   if (bundle.status !== 200) throw new Error(`virginia_site_failed:${bundle.status}`);
-  const key = virginia_client_key_from_bundle(bundle.bytes.toString("utf8"));
+  return virginia_client_key_from_bundle(bundle.bytes.toString("utf8"));
+}
+
+function key_refused(error: unknown): boolean {
+  return error instanceof Error && /^virginia_service_failed:(401|403)$/.test(error.message);
+}
+
+export async function fetch_virginia_official_print(
+  print: virginia_print,
+  fetcher: virginia_fetch,
+  cache: virginia_key_cache | null = null,
+): Promise<{ source_url: string; bytes: Buffer; content_type: string | null; legislation_text_id: number }> {
+  const entry = cache?.entry;
+  if (cache && entry && cache.now() - entry.read_at_ms < cache.ttl_ms) {
+    try {
+      return await fetch_with_key(print, fetcher, entry.key);
+    } catch (error) {
+      if (!key_refused(error)) throw error;
+      cache.entry = null;
+    }
+  }
+  const key = await read_virginia_client_key(fetcher);
+  if (cache) cache.entry = { key, read_at_ms: cache.now() };
+  return fetch_with_key(print, fetcher, key);
+}
+
+async function fetch_with_key(
+  print: virginia_print,
+  fetcher: virginia_fetch,
+  key: string,
+): Promise<{ source_url: string; bytes: Buffer; content_type: string | null; legislation_text_id: number }> {
+  const base = `https://${VIRGINIA_LIS_HOST}`;
 
   const list = await json_from(
     fetcher,

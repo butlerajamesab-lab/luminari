@@ -27,6 +27,7 @@ import {
   new_york_print_from_source_url,
 } from "./new-york-legislative-source";
 import {
+  create_virginia_key_cache,
   fetch_virginia_official_print,
   virginia_print_from_source_url,
   type virginia_fetch,
@@ -956,6 +957,9 @@ export async function list_rosetta_source_contents(
  * that failed. Headers carry the site's public client key, read from the
  * site's own page on each run and never stored.
  */
+// Virginia's public client key, held in memory only (see virginia_key_cache).
+const virginia_key_cache = create_virginia_key_cache();
+
 export const fetch_virginia_source: virginia_fetch = async (url, headers = {}) => {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), SOURCE_FETCH_TIMEOUT_MS);
@@ -1020,7 +1024,7 @@ export async function extract_version_source(
     } else if (virginia_print) {
       // The stored LIS URL is a script-only page. Fetch this print's own
       // official HTML file through the site's public text service.
-      const fetched = await fetch_virginia_official_print(virginia_print, fetch_virginia_source);
+      const fetched = await fetch_virginia_official_print(virginia_print, fetch_virginia_source, virginia_key_cache);
       source_url = fetched.source_url;
       virginia_legislation_text_id = fetched.legislation_text_id;
       assert_official_source_response(200, fetched.bytes);

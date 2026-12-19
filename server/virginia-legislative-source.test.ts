@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import {
+  create_virginia_key_cache,
   fetch_virginia_official_print,
   virginia_client_key_from_bundle,
   virginia_file_identity,
@@ -161,5 +162,48 @@ describe("fetch_virginia_official_print", () => {
     const fetcher = fake_fetcher({ [`${SITE}/`]: 503 });
     const print = virginia_print_from_source_url(`${SITE}/bill-details/20261/HB343/text/HB343`)!;
     await expect(fetch_virginia_official_print(print, fetcher)).rejects.toThrow("virginia_site_failed:503");
+  });
+});
+
+describe("virginia key cache", () => {
+  const routes = () => {
+    const id = text_id("HB343-20261-list.json", "HB343");
+    return {
+      ...site_routes(),
+      [list_url("HB343", "20261")]: fixture("HB343-20261-list.json"),
+      [detail_url(id)]: fixture("HB343-20261-detail.json"),
+      [`${FILES}/1083923.HTML`]: fixture("1083923.HTML"),
+    } as Record<string, Buffer | number>;
+  };
+  const print = () => virginia_print_from_source_url(`${SITE}/bill-details/20261/HB343/text/HB343`)!;
+  const bundle_reads = (seen: { url: string }[]) => seen.filter(call => call.url.includes("/static/js/")).length;
+
+  it("reads the site bundle once for a run of prints", async () => {
+    const seen: { url: string; headers: Record<string, string> }[] = [];
+    let clock = 0;
+    const cache = create_virginia_key_cache(60_000, () => clock);
+    const fetcher = fake_fetcher(routes(), seen);
+    await fetch_virginia_official_print(print(), fetcher, cache);
+    clock = 30_000;
+    await fetch_virginia_official_print(print(), fetcher, cache);
+    expect(bundle_reads(seen)).toBe(1);
+    clock = 61_000;
+    await fetch_virginia_official_print(print(), fetcher, cache);
+    expect(bundle_reads(seen)).toBe(2);
+  });
+
+  it("drops a refused key and reads it again", async () => {
+    const seen: { url: string; headers: Record<string, string> }[] = [];
+    const cache = create_virginia_key_cache(60_000, () => 0);
+    cache.entry = { key: "11111111-1111-1111-1111-111111111111", read_at_ms: 0 };
+    const base = fake_fetcher(routes(), seen);
+    const fetcher: virginia_fetch = async (url, headers = {}) =>
+      headers.WebAPIKey === "11111111-1111-1111-1111-111111111111"
+        ? { status: 401, bytes: Buffer.alloc(0), content_type: null }
+        : base(url, headers);
+    const result = await fetch_virginia_official_print(print(), fetcher, cache);
+    expect(result.source_url).toBe(`${FILES}/1083923.HTML`);
+    expect(cache.entry?.key).toBe(PLACEHOLDER_KEY);
+    expect(bundle_reads(seen)).toBe(1);
   });
 });
