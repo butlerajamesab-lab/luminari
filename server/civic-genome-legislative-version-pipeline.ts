@@ -1985,15 +1985,12 @@ export async function process_legislative_version(
   if (authority) {
     await register_rosetta_docket_operational_authority(content, source, authority);
   }
-  await record_source_ingested(
-    bill_version_id,
-    source_document_id,
-    source,
-    content,
-    authority,
-  );
   // Keep the original official HTML (its marks) beside the flattened text.
-  // A failure here retries the job; the content registration replays.
+  // Recorded before record_source_ingested: that write can be refused by
+  // the Genome receipt fence (civic_genome_bill_version_derivative_receipt_
+  // quarantined, by design), and the content is already stored in Rosetta
+  // at this point, so its original must not be lost with it. A failure here
+  // retries the job; content registration and this record both replay.
   if (source.official_html) {
     await record_official_print_html({
       source_content_id: content.source_content_id,
@@ -2003,6 +2000,13 @@ export async function process_legislative_version(
       fetched_at: source.official_html_fetched_at ?? new Date().toISOString(),
     });
   }
+  await record_source_ingested(
+    bill_version_id,
+    source_document_id,
+    source,
+    content,
+    authority,
+  );
 
   // Fetch-only lane: the official print is stored. Stop here, before any
   // amendment attachment, admission or decomposition call, and let the queue
