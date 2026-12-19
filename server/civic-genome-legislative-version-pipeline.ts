@@ -6,6 +6,11 @@ import {
   is_version_fetch_only_lane_open,
 } from "./civic-genome-legacy-decomposition-retirement";
 import { createHash } from "node:crypto";
+import {
+  docket_authority_change_hashes_lateral_sql,
+  docket_authority_freshness,
+  type docket_authority_freshness_basis,
+} from "./docket-authority-freshness";
 import { PDFParse } from "pdf-parse";
 
 import { getPool } from "./db";
@@ -147,10 +152,15 @@ type docket_operational_authority_row = {
   provider_date: string | null;
   bill_version_id: string;
   authority_sha256: string;
+  list_change_hash: string | null;
+  detail_change_hash: string | null;
+  freshness_basis: docket_authority_freshness_basis;
 };
 
 type rosetta_docket_operational_authority_receipt = {
-  contract: "rosetta-docket-operational-authority-v1";
+  contract:
+    | "rosetta-docket-operational-authority-v1"
+    | "rosetta-docket-unchanged-since-detail-v1";
   source_document_key: string;
   source_content_id: string;
   source_content_hash: string;
@@ -629,47 +639,51 @@ export async function load_version(bill_version_id: string): Promise<legislative
 async function load_docket_operational_authority(
   version: legislative_version_row,
 ): Promise<docket_operational_authority_row> {
-  const result = await getPool().query<docket_operational_authority_row>(
-    `select contract,
-            activation_id::text,
-            state,
-            session_id,
-            cache_fetched_at::text,
-            docket_detail_fetched_at::text,
-            source_bill_id,
-            source_document_key,
-            provider_document_id::text,
-            provider_hash,
-            provider_date::text,
-            bill_version_id::text,
-            authority_sha256
-       from public.docket_current_authoritative_source_v1
-      where bill_version_id = $1::uuid
-        and source_bill_id = $2::integer
-        and source_document_key = $3::text
+  const result = await getPool().query<
+    Omit<docket_operational_authority_row, "freshness_basis">
+  >(
+    `select authority.contract,
+            authority.activation_id::text,
+            authority.state,
+            authority.session_id,
+            authority.cache_fetched_at::text,
+            authority.docket_detail_fetched_at::text,
+            authority.source_bill_id,
+            authority.source_document_key,
+            authority.provider_document_id::text,
+            authority.provider_hash,
+            authority.provider_date::text,
+            authority.bill_version_id::text,
+            authority.authority_sha256,
+            change_hashes.list_change_hash,
+            change_hashes.detail_change_hash
+       from public.docket_current_authoritative_source_v1 authority
+       ${docket_authority_change_hashes_lateral_sql("authority", "change_hashes")}
+      where authority.bill_version_id = $1::uuid
+        and authority.source_bill_id = $2::integer
+        and authority.source_document_key = $3::text
       limit 2`,
     [version.bill_version_id, version.source_bill_id, version.source_document_key],
   );
   if (result.rows.length !== 1) {
     throw new Error("legislative_version_not_docket_operational_authority");
   }
-  const authority = result.rows[0];
-  const cache_ms = Date.parse(authority.cache_fetched_at);
-  const detail_ms = Date.parse(authority.docket_detail_fetched_at);
+  const row = result.rows[0];
+  // Fresh when detail >= list, or when LegiScan's change_hash in the list
+  // equals the one in the bill's own detail fetch (unchanged since detail).
+  const freshness_basis = docket_authority_freshness(row);
   if (
-    authority.contract !== "lighthouse-docket-operational-authority-v1"
-    || authority.source_bill_id !== version.source_bill_id
-    || authority.source_document_key !== version.source_document_key
-    || authority.bill_version_id !== version.bill_version_id
-    || authority.provider_document_id !== String(version.provider_document_id)
-    || !/^[0-9a-f]{64}$/.test(authority.authority_sha256)
-    || !Number.isFinite(cache_ms)
-    || !Number.isFinite(detail_ms)
-    || detail_ms < cache_ms
+    row.contract !== "lighthouse-docket-operational-authority-v1"
+    || row.source_bill_id !== version.source_bill_id
+    || row.source_document_key !== version.source_document_key
+    || row.bill_version_id !== version.bill_version_id
+    || row.provider_document_id !== String(version.provider_document_id)
+    || !/^[0-9a-f]{64}$/.test(row.authority_sha256)
+    || freshness_basis === null
   ) {
     throw new Error("legislative_version_docket_operational_authority_invalid");
   }
-  return authority;
+  return { ...row, freshness_basis };
 }
 
 async function load_amendment_base_candidates(
@@ -1223,6 +1237,13 @@ export async function extract_version_source(
             provider_hash: authority.provider_hash,
             provider_date: authority.provider_date,
             authority_sha256: authority.authority_sha256,
+            ...(authority.freshness_basis === "unchanged_change_hash"
+              ? {
+                  freshness_basis: authority.freshness_basis,
+                  list_change_hash: authority.list_change_hash,
+                  detail_change_hash: authority.detail_change_hash,
+                }
+              : {}),
           }
         : null,
     },
@@ -1332,9 +1353,26 @@ async function register_rosetta_docket_operational_authority(
   source: extracted_legislative_source,
   authority: docket_operational_authority_row,
 ): Promise<rosetta_docket_operational_authority_receipt> {
-  const rows = await rosetta_request("rpc/rosetta_admit_docket_operational_source_v1", {
+  // detail_after_list keeps the original admission unchanged. A bill whose
+  // detail is older than its list but unchanged by LegiScan's change_hash is
+  // admitted through Rosetta's separate unchanged-since-detail receipt, which
+  // records both hashes.
+  const unchanged = authority.freshness_basis === "unchanged_change_hash";
+  const expected_contract = unchanged
+    ? "rosetta-docket-unchanged-since-detail-v1"
+    : "rosetta-docket-operational-authority-v1";
+  const rpc = unchanged
+    ? "rpc/rosetta_admit_docket_unchanged_since_detail_v1"
+    : "rpc/rosetta_admit_docket_operational_source_v1";
+  const rows = await rosetta_request(rpc, {
     method: "POST",
     body: JSON.stringify({
+      ...(unchanged
+        ? {
+            p_list_change_hash: authority.list_change_hash,
+            p_detail_change_hash: authority.detail_change_hash,
+          }
+        : {}),
       p_activation_id: authority.activation_id,
       p_state: authority.state,
       p_session_id: authority.session_id,
@@ -1352,7 +1390,7 @@ async function register_rosetta_docket_operational_authority(
   const receipt = as_record(rows[0]);
   if (
     !receipt
-    || receipt.contract !== "rosetta-docket-operational-authority-v1"
+    || receipt.contract !== expected_contract
     || receipt.source_document_key !== authority.source_document_key
     || receipt.source_content_id !== content.source_content_id
     || receipt.source_content_hash !== source.source_content_hash

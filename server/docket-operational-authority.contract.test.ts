@@ -158,12 +158,28 @@ describe("Docket operational authority lock", () => {
   });
 
   it("claims only jobs whose authority passes the pipeline's freshness rule", () => {
-    // load_docket_operational_authority refuses detail older than the state
-    // list; the claim must not pick jobs that can only fail that check.
+    // load_docket_operational_authority accepts detail at/after the state
+    // list, or detail unchanged by LegiScan's change_hash since it was read;
+    // the claim applies the same two rules so it never picks a job that can
+    // only fail that check.
     expect(queue_worker).toContain(
       "or current_authority.docket_detail_fetched_at >= current_authority.cache_fetched_at",
     );
-    expect(pipeline).toContain("|| detail_ms < cache_ms");
+    expect(queue_worker).toContain(
+      'docket_authority_change_hashes_lateral_sql("current_authority", "authority_change_hashes")',
+    );
+    expect(queue_worker).toContain(
+      "and authority_change_hashes.detail_change_hash = authority_change_hashes.list_change_hash",
+    );
+    expect(pipeline).toContain(
+      'docket_authority_change_hashes_lateral_sql("authority", "change_hashes")',
+    );
+    expect(pipeline).toContain("const freshness_basis = docket_authority_freshness(row);");
+    expect(pipeline).toContain("|| freshness_basis === null");
+    // Unchanged bills go through Rosetta's separate receipt; the original
+    // admission is still used for detail_after_list.
+    expect(pipeline).toContain('"rpc/rosetta_admit_docket_unchanged_since_detail_v1"');
+    expect(pipeline).toContain('"rpc/rosetta_admit_docket_operational_source_v1"');
   });
 
   it("resolves operational currentness through the existing predecessor graph", () => {
