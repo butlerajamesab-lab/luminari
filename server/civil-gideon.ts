@@ -240,15 +240,15 @@ const PRECEDENT_CHAIN: PrecedentNode[] = [
   {
     id: "upsolve_v_james",
     case_name: "Upsolve v. James",
-    citation: "No. 22-cv-627 (S.D.N.Y. 2024)",
-    year: 2024,
-    court: "U.S. District Court, Southern District of New York",
-    holding: "The First Amendment protects non-lawyers who provide legal information and limited legal assistance to low-income individuals. New York's UPL rules, as applied to Upsolve's trained non-lawyer navigators, violate the First Amendment.",
-    significance: "A landmark ruling that directly challenges the UPL monopoly. If non-lawyers have a First Amendment right to help people with legal problems, the entire framework of UPL-enforced scarcity begins to crack. This is the most significant recent development in the civil right to counsel movement.",
-    outcome_for_rtc: "positive",
+    citation: "No. 22-cv-627 (S.D.N.Y. May 24, 2022), vacated, No. 22-1345 (2d Cir. Sept. 9, 2025), cert. denied, No. 25-948 (2026)",
+    year: 2022,
+    court: "U.S. District Court, Southern District of New York; reversed by the U.S. Court of Appeals for the Second Circuit",
+    holding: "The district court preliminarily enjoined New York from applying its UPL rules to Upsolve's trained non-lawyer advocates, holding that the First Amendment protects their legal advice as speech. On September 9, 2025 the Second Circuit vacated that injunction: it held the rules regulate speech but are not content-based, and remanded for the district court to apply intermediate scrutiny. The Supreme Court denied review on March 30, 2026.",
+    significance: "The district court ruling opened a First Amendment path for non-lawyers helping people with legal problems. The Second Circuit narrowed that path in 2025, and the question of how far UPL rules can reach free legal advice went back to the district court.",
+    outcome_for_rtc: "mixed",
     connects_to: [],
     full_text_url: "https://www.upsolve.org/learn/upsolve-v-james",
-    key_quote: "The First Amendment does not permit the state to suppress speech simply because it involves the application of legal knowledge to a person's specific situation.",
+    key_quote: "The UPL rules cannot be applied to Plaintiffs' program because the First Amendment protects their legal advice as speech.",
   },
 ];
 

@@ -136,11 +136,11 @@ const MOVEMENT_MILESTONES = [
   { year: "2006", event: "ABA Resolution 112A", description: "The American Bar Association formally endorses a civil right to counsel in cases involving basic human needs: shelter, sustenance, safety, health, and child custody.", citation: "ABA House of Delegates, August 2006" },
   { year: "2011", event: "Turner v. Rogers", description: "Supreme Court holds that due process requires 'some assistance' to self-represented litigants in civil contempt cases, but stops short of guaranteeing counsel.", citation: "564 U.S. 431 (2011)" },
   { year: "2017", event: "NYC Universal Access", description: "New York City becomes the first U.S. jurisdiction to guarantee legal representation in housing court for tenants facing eviction. Eviction filings drop 30% in covered zip codes.", citation: "NYC Local Law 136 (2017)" },
-  { year: "2020", event: "San Francisco Right to Counsel", description: "San Francisco implements a right to counsel in eviction cases. 67% of represented tenants avoid displacement.", citation: "SF Administrative Code Chapter 120" },
-  { year: "2021", event: "Upsolve v. James Filed", description: "Upsolve sues New York Attorney General, challenging UPL rules as applied to trained non-lawyer navigators providing free legal assistance.", citation: "No. 22-cv-627 (S.D.N.Y.)" },
-  { year: "2022", event: "Utah Regulatory Sandbox", description: "Utah creates a regulatory sandbox explicitly permitting non-traditional legal service providers to operate, testing alternatives to the lawyer monopoly.", citation: "Utah Supreme Court Standing Order No. 15" },
+  { year: "2018", event: "San Francisco Right to Counsel", description: "San Francisco voters pass Proposition F, guaranteeing city-funded counsel to tenants facing eviction. 67% of represented tenants avoid displacement.", citation: "S.F. Proposition F (June 5, 2018); S.F. Admin. Code \u00a7 58.4" },
+  { year: "2020", event: "Utah Regulatory Sandbox", description: "Utah creates a regulatory sandbox explicitly permitting non-traditional legal service providers to operate, testing alternatives to the lawyer monopoly.", citation: "Utah Supreme Court Standing Order No. 15 (effective Aug. 14, 2020)" },
+  { year: "2022", event: "Upsolve v. James", description: "Upsolve sues the New York Attorney General, challenging UPL rules as applied to trained non-lawyer advocates giving free advice on debt cases. In May 2022 the district court grants a preliminary injunction, holding that the First Amendment protects their legal advice as speech.", citation: "No. 22-cv-627 (S.D.N.Y. May 24, 2022)" },
   { year: "2023", event: "Arizona Community Justice Workers", description: "Arizona approves Community Justice Workers — non-lawyers authorized to provide limited legal assistance in family law, housing, and debt cases.", citation: "Arizona Supreme Court Administrative Order 2023-16" },
-  { year: "2024", event: "Upsolve v. James Ruling", description: "Federal court rules the First Amendment protects non-lawyers providing legal information and limited assistance. The UPL monopoly begins to crack.", citation: "No. 22-cv-627 (S.D.N.Y. 2024)" },
+  { year: "2025", event: "Upsolve v. James Reversed", description: "The Second Circuit vacates the injunction. It holds that the UPL rules regulate speech but are not content-based, and sends the case back to apply intermediate scrutiny. The Supreme Court declines review on March 30, 2026.", citation: "No. 22-1345 (2d Cir. Sept. 9, 2025); cert. denied, No. 25-948 (Mar. 30, 2026)" },
 ];
 
 /* ── The Antitrust Argument ──────────────────────────────────────── */
@@ -729,7 +729,7 @@ export default function CivilGideon() {
                 The Doctrinal Path
               </h2>
               <p style={{ fontFamily: fontSans, fontSize: 14, color: cg.muted, lineHeight: 1.7, marginBottom: 24 }}>
-                From <em>Powell v. Alabama</em> (1932) to <em>Upsolve v. James</em> (2024), the precedent chain traces 
+                From <em>Powell v. Alabama</em> (1932) to <em>Upsolve v. James</em> (2022–2025), the precedent chain traces 
                 nearly a century of jurisprudence on the right to counsel. The trajectory is clear: the principle 
                 that counsel is essential to due process has been affirmed repeatedly — but its extension to civil 
                 cases has been systematically blocked.
@@ -1138,7 +1138,7 @@ export default function CivilGideon() {
                   { title: "Turner v. Rogers, 564 U.S. 431 (2011)", url: "https://supreme.justia.com/cases/federal/us/564/431/" },
                   { title: "N.C. State Board of Dental Examiners v. FTC, 574 U.S. 494 (2015)", url: "https://supreme.justia.com/cases/federal/us/574/494/" },
                   { title: "Haines v. Kerner, 404 U.S. 519 (1972)", url: "https://supreme.justia.com/cases/federal/us/404/519/" },
-                  { title: "Upsolve v. James (S.D.N.Y. 2024)", url: "https://www.upsolve.org/learn/upsolve-v-james" },
+                  { title: "Upsolve v. James, No. 22-cv-627 (S.D.N.Y. 2022), vacated, No. 22-1345 (2d Cir. 2025)", url: "https://www.upsolve.org/learn/upsolve-v-james" },
                   { title: "Utah Supreme Court Regulatory Sandbox", url: "https://utahinnovationoffice.org/" },
                   { title: "Powell v. Alabama, 287 U.S. 45 (1932)", url: "https://supreme.justia.com/cases/federal/us/287/45/" },
                   { title: "Santosky v. Kramer, 455 U.S. 745 (1982)", url: "https://supreme.justia.com/cases/federal/us/455/745/" },

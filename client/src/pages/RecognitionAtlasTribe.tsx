@@ -110,7 +110,7 @@ function status_grid({ tribe_id }: { tribe_id: supported_tribe_id }) {
   const tribe_name = tribe_id === "muwekma" ? "Muwékma" : tribe_id === "chinook" ? "Chinook Indian Nation" : "Duwamish";
   return (
     <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem", marginTop: "2rem" }}>
-      {[["Visibility", "Admin only"], ["Source workspace", "Atlas"], ["Publication gate", "Tribe approved"], ["Tribe", tribe_name]].map(([label, value]) => (
+      {[["Visibility", "Admin only"], ["Source workspace", "Atlas"], ["Publication gate", "Requires tribal council approval"], ["Tribe", tribe_name]].map(([label, value]) => (
         <div key={label} style={{ border: `1px solid ${tone.card_border}`, background: tone.card_bg, borderRadius: 18, padding: "1rem" }}>
           <div style={{ color: tone.muted, fontSize: 12, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 8 }}>{label}</div>
           <div style={{ color: tone.paper }}>{value}</div>
