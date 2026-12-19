@@ -1744,6 +1744,17 @@ export async function refresh_verified_docket_operational_authority(
   const source = await extract_version_source(version, authority);
   const durable = await register_rosetta_source_content(source_document_id, source);
   await register_rosetta_docket_operational_authority(durable, source, authority);
+  // Same rule as process_legislative_version: a re-fetched official print
+  // keeps its original HTML (its marks) beside the flattened text.
+  if (source.official_html) {
+    await record_official_print_html({
+      source_content_id: durable.source_content_id,
+      source_url: source.source_url,
+      byte_sha256: source.source_byte_hash,
+      html: source.official_html,
+      fetched_at: source.official_html_fetched_at ?? new Date().toISOString(),
+    });
+  }
 
   const prior_source_content_hash = String(
     version.receipt_json.source_content_hash ?? "",
