@@ -87,13 +87,18 @@ describe("backfill of stored HTML prints", () => {
 
 describe("version worker keeps the original HTML", () => {
   const pipeline = readFileSync(new URL("./civic-genome-legislative-version-pipeline.ts", import.meta.url), "utf8");
-  it("records the original right after the flat text is stored, before the fetch-only stop", () => {
-    const ingested = pipeline.indexOf("await record_source_ingested(\n    bill_version_id,");
-    const record = pipeline.indexOf("await record_official_print_html(", ingested);
-    const stop = pipeline.indexOf("throw new Error(LEGISLATIVE_VERSION_FETCH_ONLY_INGESTED_CODE)", ingested);
-    expect(ingested).toBeGreaterThan(0);
-    expect(record).toBeGreaterThan(ingested);
-    expect(stop).toBeGreaterThan(record);
+  // Order changed 2026-12-19: the original is recorded once Rosetta holds the
+  // flat text, BEFORE record_source_ingested, because that Genome write can be
+  // refused by the receipt fence and the original was lost with it.
+  it("records the original after the flat text is stored in Rosetta, before the Genome receipt and the fetch-only stop", () => {
+    const stored = pipeline.indexOf("await register_rosetta_docket_operational_authority(content, source, authority);");
+    const record = pipeline.indexOf("await record_official_print_html(", stored);
+    const ingested = pipeline.indexOf("await record_source_ingested(\n    bill_version_id,", stored);
+    const stop = pipeline.indexOf("throw new Error(LEGISLATIVE_VERSION_FETCH_ONLY_INGESTED_CODE)", stored);
+    expect(stored).toBeGreaterThan(0);
+    expect(record).toBeGreaterThan(stored);
+    expect(ingested).toBeGreaterThan(record);
+    expect(stop).toBeGreaterThan(ingested);
   });
   it("keeps it only for official HTML, never for a provider copy", () => {
     expect(pipeline).toMatch(/if \(source_fetch_mode === "official"\) \{\n\s+official_html = lossless_official_print_html\(official\.bytes, official\.content_type\)\.html;/);
