@@ -6584,10 +6584,10 @@ function ExtCollabPanel() {
   const registerMut = trpc.enginesV3.registerPartner.useMutation({
     onSuccess: () => { stats.refetch(); partners.refetch(); },
   });
-  const [partnerName, setPartnerName] = React.useState("");
-  const [partnerOrg, setPartnerOrg] = React.useState("");
-  const [partnerType, setPartnerType] = React.useState<string>("journalist");
-  const [partnerEmail, setPartnerEmail] = React.useState("");
+  const [partnerName, setPartnerName] = useState("");
+  const [partnerOrg, setPartnerOrg] = useState("");
+  const [partnerType, setPartnerType] = useState<string>("journalist");
+  const [partnerEmail, setPartnerEmail] = useState("");
 
   if (stats.isLoading) return <PanelSkeleton />;
   const s = stats.data;

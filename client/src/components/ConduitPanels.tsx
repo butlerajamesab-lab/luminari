@@ -55,8 +55,8 @@ export function MetadataHealthPanel() {
         />
         <MetricTile
           label="Orphan Fields"
-          value={data.drift.orphanFields}
-          color={data.drift.orphanFields === 0 ? "emerald" : "red"}
+          value={data.drift.orphan_fields}
+          color={data.drift.orphan_fields === 0 ? "emerald" : "red"}
         />
       </div>
 
@@ -67,7 +67,7 @@ export function MetadataHealthPanel() {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-            {data.tables.byCategory.map((row: any, i: number) => (
+            {(data.tables.by_category ?? []).map((row: any, i: number) => (
               <div key={i} className="flex items-center justify-between text-xs p-2 rounded bg-muted/30">
                 <span className="text-muted-foreground capitalize">{row.category}</span>
                 <div className="flex items-center gap-1.5">
@@ -90,15 +90,15 @@ export function MetadataHealthPanel() {
         <CardContent>
           <div className="grid grid-cols-3 gap-3 text-xs">
             <div className="text-center p-2 rounded bg-muted/30">
-              <div className="font-mono text-lg">{data.fields.stats.totalFields || data.fields.total}</div>
+              <div className="font-mono text-lg">{data.fields.stats?.total_fields || data.fields.total}</div>
               <div className="text-muted-foreground">Total Fields</div>
             </div>
             <div className="text-center p-2 rounded bg-muted/30">
-              <div className="font-mono text-lg">{data.fields.stats.pkFields || 0}</div>
+              <div className="font-mono text-lg">{data.fields.stats?.pk_fields || 0}</div>
               <div className="text-muted-foreground">Primary Keys</div>
             </div>
             <div className="text-center p-2 rounded bg-muted/30">
-              <div className="font-mono text-lg">{data.fields.stats.indexedFields || 0}</div>
+              <div className="font-mono text-lg">{data.fields.stats?.indexed_fields || 0}</div>
               <div className="text-muted-foreground">Indexed</div>
             </div>
           </div>
@@ -106,15 +106,15 @@ export function MetadataHealthPanel() {
       </Card>
 
       {/* Drift Warnings */}
-      {data.drift.unknownTables > 0 && (
+      {data.drift.unknown_tables > 0 && (
         <div className="text-xs text-amber-400 flex items-start gap-1">
           <AlertTriangle className="h-3 w-3 mt-0.5 shrink-0" />
-          <span>{data.drift.unknownTables} unregistered tables: {data.drift.unknownTableNames.join(', ')}</span>
+          <span>{data.drift.unknown_tables} unregistered tables: {(data.drift.unknown_table_names ?? []).join(', ')}</span>
         </div>
       )}
 
       {/* Conduit Events (24h) */}
-      {data.events24h.length > 0 && (
+      {(data.events24h ?? []).length > 0 && (
         <Card className="bg-card/50">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Conduit Events (24h)</CardTitle>
@@ -147,7 +147,7 @@ export function PipelineIntegrityPanel() {
   if (isLoading) return <PanelSkeleton />;
   if (!data) return <PanelEmpty label="Pipeline integrity unavailable" />;
 
-  const fmt = data.formatDistribution;
+  const fmt = data.format_distribution ?? { total: 0, no_refs: 0, deterministic: 0, legacy: 0 };
   const totalRuns = fmt.total || 1;
 
   return (
@@ -190,7 +190,7 @@ export function PipelineIntegrityPanel() {
       </Card>
 
       {/* Enforcement Results */}
-      {data.enforcement.length > 0 && (
+      {(data.enforcement ?? []).length > 0 && (
         <Card className="bg-card/50">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Enforcement (Recent Runs)</CardTitle>
@@ -201,13 +201,13 @@ export function PipelineIntegrityPanel() {
                 <div key={i} className="flex items-center justify-between text-xs p-2 rounded bg-muted/30">
                   <span className="font-mono text-muted-foreground truncate max-w-[200px]">{e.run_id}</span>
                   <div className="flex items-center gap-2">
-                    {e.allPassed ? (
+                    {e.all_passed ? (
                       <Badge className="bg-emerald-500/20 text-emerald-400 text-[10px]">
                         <CheckCircle2 className="h-3 w-3 mr-1" /> PASS
                       </Badge>
                     ) : (
                       <Badge variant="destructive" className="text-[10px]">
-                        <XCircle className="h-3 w-3 mr-1" /> {e.failedRules.length} FAIL
+                        <XCircle className="h-3 w-3 mr-1" /> {(e.failed_rules ?? []).length} FAIL
                       </Badge>
                     )}
                   </div>
@@ -219,14 +219,14 @@ export function PipelineIntegrityPanel() {
       )}
 
       {/* Backbone Counts */}
-      {data.backboneCounts.length > 0 && (
+      {(data.backbone_counts ?? []).length > 0 && (
         <Card className="bg-card/50">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Backbone Population</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-              {data.backboneCounts.map((b: any, i: number) => (
+              {data.backbone_counts.map((b: any, i: number) => (
                 <div key={i} className="flex items-center justify-between text-xs p-2 rounded bg-muted/30">
                   <span className="text-muted-foreground capitalize">{b.table_name.replace(/_/g, ' ')}</span>
                   <span className="font-mono">{b.count}</span>
@@ -254,7 +254,7 @@ export function PipelineIntegrityPanel() {
                 </tr>
               </thead>
               <tbody>
-                {data.recentRuns.slice(0, 15).map((r: any, i: number) => (
+                {(data.recent_runs ?? []).slice(0, 15).map((r: any, i: number) => (
                   <tr key={i} className="border-b border-border/20">
                     <td className="py-1 pr-2 font-mono">{r.engine_id}</td>
                     <td className="py-1 pr-2">
@@ -321,30 +321,30 @@ export function ExportReadinessPanel() {
       {/* Key Metrics */}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
         <MetricTile label="Total Snapshots" value={data.snapshots.length} color="blue" />
-        <MetricTile label="Ready for Export" value={data.readySnapshots.length} color="emerald" />
-        <MetricTile label="Alpha Exports" value={data.totalAlphaExports} color="violet" />
+        <MetricTile label="Ready for Export" value={(data.ready_snapshots ?? []).length} color="emerald" />
+        <MetricTile label="Alpha Exports" value={data.total_alpha_exports} color="violet" />
       </div>
 
       {/* Ready Snapshots */}
-      {data.readySnapshots.length > 0 && (
+      {(data.ready_snapshots ?? []).length > 0 && (
         <Card className="bg-card/50">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">Export-Ready Snapshots</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
-              {data.readySnapshots.map((s: any, i: number) => (
+              {data.ready_snapshots.map((s: any, i: number) => (
                 <div key={i} className="flex items-center justify-between text-xs p-2 rounded bg-muted/30">
                   <div>
-                    <span className="font-mono">Snapshot #{s.snapshotId}</span>
-                    <span className="text-muted-foreground ml-2">Case #{s.caseId}</span>
-                    <span className="text-muted-foreground ml-2">{s.boundRuns} runs</span>
+                    <span className="font-mono">Snapshot #{s.snapshot_id}</span>
+                    <span className="text-muted-foreground ml-2">Case #{s.case_id}</span>
+                    <span className="text-muted-foreground ml-2">{s.bound_runs} runs</span>
                   </div>
                   <Button
                     variant="outline"
                     size="sm"
                     className="h-6 text-[10px]"
-                    onClick={() => exportMutation.mutate({ snapshotId: s.snapshotId })}
+                    onClick={() => exportMutation.mutate({ snapshot_id: s.snapshot_id })}
                     disabled={exportMutation.isPending}
                   >
                     {exportMutation.isPending ? <Loader2 className="h-3 w-3 animate-spin" /> : <Download className="h-3 w-3 mr-1" />}
@@ -378,14 +378,14 @@ export function ExportReadinessPanel() {
                 {data.snapshots.map((s: any, i: number) => (
                   <tr key={i} className="border-b border-border/20">
                     <td className="py-1 pr-2 font-mono">#{s.id}</td>
-                    <td className="py-1 pr-2 font-mono">#{s.caseId}</td>
+                    <td className="py-1 pr-2 font-mono">#{s.case_id}</td>
                     <td className="py-1 pr-2">
                       <Badge variant={s.status === 'sealed' ? 'default' : 'secondary'} className="text-[10px]">
                         {s.status}
                       </Badge>
                     </td>
-                    <td className="py-1 pr-2 font-mono">{s.boundRuns}</td>
-                    <td className="py-1 font-mono">{s.successRuns}</td>
+                    <td className="py-1 pr-2 font-mono">{s.bound_runs}</td>
+                    <td className="py-1 font-mono">{s.success_runs}</td>
                   </tr>
                 ))}
               </tbody>

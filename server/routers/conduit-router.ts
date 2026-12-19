@@ -111,13 +111,13 @@ export const conduitRouter = router({
       const enforcement = await enforceAllRules(r.run_id);
       ruleResults.push({
         run_id: r.run_id,
-        allPassed: enforcement.allPassed,
-        failedRules: enforcement.results.filter(x => !x.passed).map(x => x.rule),
+        all_passed: enforcement.allPassed,
+        failed_rules: enforcement.results.filter(x => !x.passed).map(x => x.rule),
       });
     }
 
     // Backbone counts
-    const backboneCounts = await getBackboneTableCounts();
+    const backbone_counts = await getBackboneTableCounts();
 
     // Output format distribution
     const [formatDist] = await db.execute(sql`
@@ -133,7 +133,7 @@ export const conduitRouter = router({
       // @ts-ignore - cast is valid at runtime
       recent_runs: recentRuns as any[],
       enforcement: ruleResults,
-      backboneCounts,
+      backbone_counts,
       format_distribution: (formatDist as unknown as Record<string, any>)[0] || { total: 0, no_refs: 0, deterministic: 0, legacy: 0 },
     };
   }),
@@ -170,12 +170,12 @@ export const conduitRouter = router({
     `);
 
     // Readiness check: how many snapshots have all runs passing enforcement
-    const readySnapshots: any[] = [];
+    const ready_snapshots: any[] = [];
     for (const snap of (snapshots as unknown as Record<string, any>).slice(0, 5)) {
       if (snap.bound_runs > 0 && snap.success_runs === snap.bound_runs) {
-        readySnapshots.push({
-          snapshotId: snap.id,
-          caseId: snap.case_id,
+        ready_snapshots.push({
+          snapshot_id: snap.id,
+          case_id: snap.case_id,
           bound_runs: snap.bound_runs,
           ready: true,
         });
@@ -192,15 +192,15 @@ export const conduitRouter = router({
       snapshots: snapshots as any[],
       // @ts-ignore - cast is valid at runtime
       exports: exports as any[],
-      readySnapshots,
+      ready_snapshots,
       total_alpha_exports: (exportEvents as unknown as Record<string, any>)[0]?.cnt || 0,
     };
   }),
 
   generateAlphaExport: protectedProcedure
-    .input(z.object({ snapshotId: z.number() }))
+    .input(z.object({ snapshot_id: z.number() }))
     .mutation(async ({ input }) => {
-      return await generateOutput(input.snapshotId);
+      return await generateOutput(input.snapshot_id);
     }),
 
   // ─── Validate metadata completeness for a run ───
