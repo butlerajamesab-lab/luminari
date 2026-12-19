@@ -1,3 +1,4 @@
+import { record_official_print_html } from "./official-print-html-observation";
 import { create_idle_backoff, type idle_backoff } from "./_core/idle-backoff";
 import { randomUUID } from "node:crypto";
 import { query_with_diagnostics } from "./db";
@@ -532,6 +533,19 @@ async function ingest_version_source(
     source_document_id,
     source,
   );
+  // Same rule as the fetch-only version lane: an official web print keeps
+  // its original HTML (its marks) beside the flattened text. Recorded before
+  // record_ingestion so a failure leaves the version claimable for retry; the
+  // content registration replays.
+  if (source.official_html) {
+    await record_official_print_html({
+      source_content_id: content.source_content_id,
+      source_url: source.source_url,
+      byte_sha256: source.source_byte_hash,
+      html: source.official_html,
+      fetched_at: source.official_html_fetched_at ?? new Date().toISOString(),
+    });
+  }
   await record_ingestion(job, source_document_id, source, content);
 
   if (version.document_family !== "amendment") return "ingested";
