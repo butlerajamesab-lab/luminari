@@ -12,7 +12,7 @@
  * local dev entry (server/core/index.ts).
  *
  * Safety: a scheduled run is skipped if a scheduled run completed in the last
- * 30 days, or one started in the last 2 hours is still running. Both checks
+ * 7 days, or one started in the last 2 hours is still running. Both checks
  * read export_spine_runs, and they run in one transaction with the insert of
  * the new "running" row, under a database lock that every process shares. So
  * two runs that start together (the Render job and a dev timer, or a retry)

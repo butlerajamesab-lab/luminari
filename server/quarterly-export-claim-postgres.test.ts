@@ -190,13 +190,13 @@ describe.skipIf(!test_url)("quarterly scheduled export claim on PostgreSQL", () 
     ]);
   });
 
-  it("skips without writing when a scheduled run completed within 30 days", async () => {
+  it("skips without writing when a scheduled run completed within 7 days", async () => {
     await pool.query(
       `INSERT INTO export_spine_runs (export_type_esr, status_esr, created_at_esr, created_by_esr)
        VALUES ('full', 'completed', $1, $2)`,
       [RUN_80_CREATED_AT, SCHEDULED_EXPORT_CREATED_BY],
     );
-    const result = await claim_scheduled_export_run(RUN_80_CREATED_AT + 10 * DAY_MS);
+    const result = await claim_scheduled_export_run(RUN_80_CREATED_AT + 3 * DAY_MS);
     expect(result).toEqual({ outcome: "skipped", reason: "completed_recently", last_run_id: 1 });
     expect(await runs()).toHaveLength(1);
   });
