@@ -22,7 +22,7 @@ import { registerExecutorRoutes } from "../executor-routes";
 import { registerUIEditorRoutes } from "../ui-editor/routes";
 import { registerHealerRoutes } from "../healer-routes";
 import { startHealer } from "../autonomous-healer";
-import { startQuarterlyExportCron } from "../quarterly-export-cron";
+import { start_quarterly_export_timer } from "../quarterly-export-cron";
 import { initSunamExecutor, shutdownSunamExecutor } from "../sunam-executor";
 import { startPipelineRunner, stopPipelineRunner } from "../pipeline-runner";
 import { runIntegrityLockdown } from "../services/integrity-lockdown";
@@ -165,9 +165,8 @@ async function startServer() {
     // Start automatic pipeline runner (every 5 minutes)
     pipelineRunnerInterval = startPipelineRunner(5 * 60 * 1000);
     console.log("[Startup] Automatic pipeline runner started");
-    // Start quarterly spine export cron (every 90 days — resilience backup)
-    startQuarterlyExportCron();
-    console.log("[Startup] Quarterly Spine Export cron scheduled (every 90 days)");
+    // Quarterly spine export timer (dev only; production uses its own Render cron job)
+    start_quarterly_export_timer();
     // Graceful shutdown
     process.on("SIGTERM", () => {
       console.log("[Shutdown] SIGTERM received, shutting down...");

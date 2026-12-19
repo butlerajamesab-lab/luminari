@@ -41,8 +41,8 @@ function ExportSpinePanel() {
   const runExport = trpc.s76.exportSpine.runExport.useMutation();
   const { data: history, refetch: refetchHistory } = trpc.s76.exportSpine.getHistory.useQuery();
   const { data: stats } = trpc.s76.exportSpine.getStats.useQuery();
-  const { data: quarterlyStatus, refetch: refetchQuarterly } = trpc.s76.exportSpine.getQuarterlyStatus.useQuery();
-  const triggerQuarterly = trpc.s76.exportSpine.triggerQuarterlyExport.useMutation();
+  const { data: quarterly_status, refetch: refetch_quarterly } = trpc.s76.exportSpine.get_quarterly_status.useQuery();
+  const trigger_quarterly = trpc.s76.exportSpine.trigger_quarterly_export.useMutation();
   const getDownloadUrl = trpc.s76.exportSpine.getDownloadUrl.useMutation();
   const open_download = async (run: { id: number; fileUrl?: string | null }) => {
     try {
@@ -53,13 +53,13 @@ function ExportSpinePanel() {
     }
   };
 
-  const handleTriggerQuarterly = async () => {
+  const handle_trigger_quarterly = async () => {
     try {
-      const result = await triggerQuarterly.mutateAsync();
+      const result = await trigger_quarterly.mutateAsync();
       if (result.success) {
-        toast.success(`Quarterly backup started: ${result.bundleName ?? "in progress"}`);
+        toast.success(`Manual backup finished: ${result.bundle_name ?? "done"}`);
         refetchHistory();
-        refetchQuarterly();
+        refetch_quarterly();
       } else {
         toast.error(`Could not start: ${result.error}`);
       }
@@ -141,56 +141,60 @@ function ExportSpinePanel() {
               <CalendarClock className="h-5 w-5 text-amber-400 shrink-0" />
               <div>
                 <div className="text-sm font-semibold text-foreground">Quarterly Auto-Backup</div>
-                <div className="text-xs text-muted-foreground">Full Spine Export runs automatically every 90 days. Owner is notified on completion or failure.</div>
+                <div className="text-xs text-muted-foreground">
+                  {quarterly_status?.schedule_label ?? "Render cron job, 00:00 UTC on Jan 1, Apr 1, Jul 1 and Oct 1"}. This card shows only what the export runs table recorded.
+                </div>
               </div>
             </div>
             <Button
               size="sm"
               variant="outline"
-              onClick={handleTriggerQuarterly}
-              disabled={triggerQuarterly.isPending || quarterlyStatus?.isCurrentlyRunning}
+              onClick={handle_trigger_quarterly}
+              disabled={trigger_quarterly.isPending || quarterly_status?.is_currently_running}
               className="shrink-0 border-amber-500/40 text-amber-300 hover:bg-amber-950/30"
             >
-              {(triggerQuarterly.isPending || quarterlyStatus?.isCurrentlyRunning)
+              {(trigger_quarterly.isPending || quarterly_status?.is_currently_running)
                 ? <><Loader2 className="h-3 w-3 animate-spin mr-1" /> Running...</>
                 : <><Play className="h-3 w-3 mr-1" /> Run Now</>}
             </Button>
           </div>
-          {quarterlyStatus && (
+          {quarterly_status && (
             <div className="mt-3 grid grid-cols-3 gap-3">
               <div className="bg-card/40 rounded p-2">
                 <div className="text-[10px] text-muted-foreground uppercase tracking-wide">Status</div>
                 <div className="text-xs font-medium text-foreground mt-0.5">
-                  {quarterlyStatus.isCurrentlyRunning
+                  {quarterly_status.is_currently_running
                     ? <span className="text-amber-400">Running now</span>
-                    : quarterlyStatus.scheduled
-                    ? <span className="text-green-400">Scheduled ✓</span>
-                    : <span className="text-red-400">Not scheduled</span>}
+                    : quarterly_status.health.state === "on_schedule"
+                    ? <span className="text-green-400">{quarterly_status.health.label}</span>
+                    : quarterly_status.health.state === "no_scheduled_run"
+                    ? <span className="text-muted-foreground">{quarterly_status.health.label}</span>
+                    : <span className="text-red-400">{quarterly_status.health.label}</span>}
                 </div>
               </div>
               <div className="bg-card/40 rounded p-2">
-                <div className="text-[10px] text-muted-foreground uppercase tracking-wide">Next Run</div>
+                <div className="text-[10px] text-muted-foreground uppercase tracking-wide">Expected Next Run</div>
                 <div className="text-xs font-medium text-foreground mt-0.5">
-                  {quarterlyStatus.nextRunFormatted ?? "—"}
+                  {quarterly_status.expected_next_run}
                 </div>
               </div>
               <div className="bg-card/40 rounded p-2">
-                <div className="text-[10px] text-muted-foreground uppercase tracking-wide">Last Status</div>
+                <div className="text-[10px] text-muted-foreground uppercase tracking-wide">Last Scheduled Backup</div>
                 <div className="text-xs font-medium mt-0.5">
-                  {quarterlyStatus.lastRunStatus === "success"
-                    ? <span className="text-green-400">Success</span>
-                    : quarterlyStatus.lastRunStatus === "failed"
-                    ? <span className="text-red-400">Failed</span>
-                    : <span className="text-muted-foreground">No runs yet</span>}
+                  {quarterly_status.last_scheduled_run
+                    ? <span className={quarterly_status.last_scheduled_run.status === "completed" ? "text-green-400" : quarterly_status.last_scheduled_run.status === "failed" ? "text-red-400" : "text-amber-400"}>
+                        {quarterly_status.last_scheduled_run.status} · {new Date(Number(quarterly_status.last_scheduled_run.created_at)).toLocaleDateString()}
+                      </span>
+                    : <span className="text-muted-foreground">None recorded yet</span>}
                 </div>
               </div>
             </div>
           )}
-          {quarterlyStatus?.recentRuns && quarterlyStatus.recentRuns.length > 0 && (
+          {quarterly_status?.recent_runs && quarterly_status.recent_runs.length > 0 && (
             <div className="mt-3">
-              <div className="text-[10px] text-muted-foreground uppercase tracking-wide mb-1.5">Recent Auto-Backups</div>
+              <div className="text-[10px] text-muted-foreground uppercase tracking-wide mb-1.5">Recent Backups</div>
               <div className="space-y-1">
-                {quarterlyStatus.recentRuns.slice(0, 3).map((run) => (
+                {quarterly_status.recent_runs.slice(0, 3).map((run) => (
                   <div key={run.id} className="flex items-center justify-between text-xs bg-card/30 rounded px-2 py-1.5">
                     <div className="flex items-center gap-2">
                       {run.status === "completed"
@@ -198,13 +202,13 @@ function ExportSpinePanel() {
                         : run.status === "failed"
                         ? <XCircle className="h-3 w-3 text-red-400" />
                         : <Clock className="h-3 w-3 text-amber-400" />}
-                      <span className="text-foreground">{run.bundleName ?? "—"}</span>
+                      <span className="text-foreground">{run.bundle_name ?? "—"}</span>
                     </div>
                     <div className="flex items-center gap-2 text-muted-foreground">
-                      <span>{new Date(Number(run.createdAt)).toLocaleDateString()}</span>
-                      {run.bundleSize ? <span>{(Number(run.bundleSize) / 1024).toFixed(0)} KB</span> : null}
-                      {run.status === "completed" && (run.fileUrl || run.filePath) && (
-                        <button onClick={() => open_download(run)} className="text-amber-400 hover:text-amber-300">
+                      <span>{new Date(Number(run.created_at)).toLocaleDateString()}</span>
+                      {run.bundle_size ? <span>{(Number(run.bundle_size) / 1024).toFixed(0)} KB</span> : null}
+                      {run.status === "completed" && (run.file_url || run.file_path) && (
+                        <button onClick={() => open_download({ id: run.id })} className="text-amber-400 hover:text-amber-300">
                           <Download className="h-3 w-3" />
                         </button>
                       )}

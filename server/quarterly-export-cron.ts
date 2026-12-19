@@ -1,247 +1,288 @@
 /**
- * Quarterly Spine Export Cron
+ * Quarterly Spine Export
  *
- * Automatically runs a Full Spine Export every 90 days.
- * Stores the bundle to S3 and notifies the owner on completion or failure.
+ * A Full Spine Export every quarter (00:00 UTC on Jan 1, Apr 1, Jul 1, Oct 1).
+ * The bundle goes to the private export bucket; the run is recorded in
+ * export_spine_runs.
  *
- * This is the resilience backbone for Luminari — ensuring the complete
- * knowledge base, enforcement pathways, and institutional memory are
- * preserved independently of platform availability.
+ * Where the schedule lives: its own Render cron job runs
+ * scripts/quarterly-spine-export.ts, which calls run_scheduled_quarterly_export()
+ * once and exits. The production web service never starts background work
+ * (server/runtime-role.ts), so the in-process timer below only runs in the
+ * local dev entry (server/core/index.ts).
  *
- * Schedule: Every 90 days via node-cron (cron: 0 0 1 every-3rd-month)
- * First run: At the next scheduled cron tick (not immediate)
- * Owner notification: on success AND on failure
+ * Safety: a scheduled run is skipped if a scheduled run completed in the last
+ * 30 days, or one started in the last 2 hours is still running. Both checks
+ * read export_spine_runs, and they run in one transaction with the insert of
+ * the new "running" row, under a database lock that every process shares. So
+ * two runs that start together (the Render job and a dev timer, or a retry)
+ * cannot both pass: the second waits for the lock, then sees the first run's
+ * row and skips.
  *
- * Safety: A minimum 30-day guard prevents accidental rapid re-runs.
+ * Owner notification is best effort: when the notification service is not
+ * configured the export result stands and the reason is logged. A failed
+ * scheduled run makes the cron script exit non-zero, so Render reports it.
  */
 
 import * as cron from "node-cron";
-import { runExport } from "./engines/export-spine-engine";
+import {
+  create_export_run,
+  execute_export_run,
+  type ClaimedExportRun,
+} from "./engines/export-spine-engine";
 import { notifyOwner } from "./_core/notification";
 import { db } from "./db";
 import { exportSpineRuns } from "../drizzle/schema";
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
+import {
+  MANUAL_EXPORT_CREATED_BY,
+  QUARTERLY_EXPORT_CRON,
+  SCHEDULED_EXPORT_CREATED_BY,
+  decide_scheduled_run,
+  describe_schedule_health,
+  format_expected_next_run,
+  type ScheduledRunRecord,
+} from "./quarterly-export-schedule";
 
-// ─── Config ───────────────────────────────────────────────────────────────────
+/**
+ * Name of the transaction lock that serializes scheduled-run claims across
+ * processes. The live database also has a public.pg_advisory_xact_lock
+ * (integer, bigint) overload, so the call names pg_catalog explicitly.
+ */
+export const SCHEDULED_EXPORT_LOCK_NAME = "lighthouse:quarterly-scheduled-export";
 
-const CREATED_BY = "quarterly-auto-export";
-// Minimum 30 days between auto-runs (safety guard against rapid re-runs)
-const MIN_INTERVAL_MS = 30 * 24 * 60 * 60 * 1000;
+// ─── State (in-process timer and button runs only) ───────────────────────────
 
-// ─── State ────────────────────────────────────────────────────────────────────
-
-let cronTask: cron.ScheduledTask | null = null;
-let nextRunAt: number | null = null;
-let isRunning = false;
-let lastRunAt: number | null = null;
-let lastRunStatus: "success" | "failed" | null = null;
+let cron_task: cron.ScheduledTask | null = null;
+let is_running = false;
 
 // ─── Public API ───────────────────────────────────────────────────────────────
 
 /**
- * Start the quarterly export cron.
- * Uses node-cron schedule: 0 0 1 every-3rd-month (1st of every 3rd month at midnight UTC)
- * This is approximately every 90 days.
+ * Start the in-process quarterly timer (local dev entry only; production uses
+ * the Render cron job).
  */
-export function startQuarterlyExportCron() {
-  if (cronTask) {
-    console.log("[Quarterly Export Cron] Already scheduled, skipping re-registration");
+export function start_quarterly_export_timer() {
+  if (cron_task) {
+    console.log("[Quarterly Export] Timer already registered, skipping");
     return;
   }
-
-  // Schedule: 1st of every 3rd month at midnight UTC ≈ every 90 days
-  // Cron format: second minute hour day month weekday
-  // "0 0 1 */3 *" = at 00:00 on day 1 of every 3rd month
-  cronTask = cron.schedule("0 0 1 */3 *", () => {
-    // Safety guard: don't run if last run was less than 30 days ago
-    if (lastRunAt && Date.now() - lastRunAt < MIN_INTERVAL_MS) {
-      console.log("[Quarterly Export Cron] Skipping — last run was too recent");
-      return;
-    }
-    runQuarterlyExport().catch(err =>
-      console.error("[Quarterly Export Cron] Unhandled error:", err)
-    );
+  cron_task = cron.schedule(QUARTERLY_EXPORT_CRON, () => {
+    run_scheduled_quarterly_export()
+      .then(result => console.log("[Quarterly Export] Timer run:", JSON.stringify(result)))
+      .catch(err => console.error("[Quarterly Export] Timer run failed:", err));
   }, {
     timezone: "UTC",
   });
-
-  // Compute next run date (1st of next quarter)
-  const now = new Date();
-  const nextQuarter = new Date(now);
-  nextQuarter.setUTCDate(1);
-  nextQuarter.setUTCHours(0, 0, 0, 0);
-  // Advance to next 3-month boundary
-  const currentMonth = now.getUTCMonth(); // 0-11
-  const nextQuarterMonth = Math.ceil((currentMonth + 1) / 3) * 3;
-  if (nextQuarterMonth >= 12) {
-    nextQuarter.setUTCFullYear(now.getUTCFullYear() + 1);
-    nextQuarter.setUTCMonth(0);
-  } else {
-    nextQuarter.setUTCMonth(nextQuarterMonth);
-  }
-  nextRunAt = nextQuarter.getTime();
-
-  console.log(
-    `[Quarterly Export Cron] Scheduled — next Full Spine Export: ${nextQuarter.toISOString()}`
-  );
+  console.log(`[Quarterly Export] In-process timer registered — next run ${format_expected_next_run(Date.now())}`);
 }
 
 /**
- * Stop the quarterly export cron.
+ * Stop the in-process timer.
  */
-export function stopQuarterlyExportCron() {
-  if (cronTask) {
-    cronTask.stop();
-    cronTask = null;
-    nextRunAt = null;
-    console.log("[Quarterly Export Cron] Stopped");
+export function stop_quarterly_export_timer() {
+  if (cron_task) {
+    cron_task.stop();
+    cron_task = null;
+    console.log("[Quarterly Export] Timer stopped");
   }
 }
 
 /**
- * Trigger a manual export run outside the schedule.
- * Safe to call at any time — will skip if already running.
+ * "Run Now" from Sovereign Control. Recorded as a manual run, so it never
+ * counts as evidence that the schedule ran.
  */
-export async function triggerManualQuarterlyExport(): Promise<{ success: boolean; bundleName?: string; error?: string }> {
-  if (isRunning) {
+export async function trigger_manual_quarterly_export(): Promise<{ success: boolean; bundle_name?: string; error?: string }> {
+  if (is_running) {
     return { success: false, error: "Export already in progress" };
   }
-  return runQuarterlyExport();
+  is_running = true;
+  try {
+    const run = await create_export_run("full", MANUAL_EXPORT_CREATED_BY);
+    const { bundle_name } = await run_export_and_notify(run, "Manual");
+    return { success: true, bundle_name };
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : String(error) };
+  } finally {
+    is_running = false;
+  }
+}
+
+export type ScheduledExportResult =
+  | { outcome: "completed"; run_id: number; bundle_name: string; bundle_size: string | null }
+  | { outcome: "skipped"; reason: "completed_recently" | "already_running"; last_run_id: number | null };
+
+/**
+ * One scheduled run, guarded by the export runs table. Throws if the export
+ * fails (the run row is marked failed by execute_export_run first).
+ */
+export async function run_scheduled_quarterly_export(now: number = Date.now()): Promise<ScheduledExportResult> {
+  const claim = await claim_scheduled_export_run(now);
+  if (claim.outcome === "skipped") {
+    return claim;
+  }
+  const { run_id, bundle_name, bundle_size } = await run_export_and_notify(claim.run, "Scheduled");
+  return { outcome: "completed", run_id, bundle_name, bundle_size };
+}
+
+type ScheduledClaim =
+  | { outcome: "claimed"; run: ClaimedExportRun }
+  | Extract<ScheduledExportResult, { outcome: "skipped" }>;
+
+/**
+ * Check the guards and write the new "running" row in one transaction, under
+ * a lock shared by every process. The lock is released at commit, after the
+ * row is visible, so a second claimer always sees it.
+ */
+export async function claim_scheduled_export_run(now: number = Date.now()): Promise<ScheduledClaim> {
+  return db.transaction(async (tx: any) => {
+    await tx.execute(
+      sql`select pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(${SCHEDULED_EXPORT_LOCK_NAME}, 0))`,
+    );
+
+    const [last_completed] = await tx
+      .select({ id: exportSpineRuns.id, created_at: exportSpineRuns.createdAt })
+      .from(exportSpineRuns)
+      .where(and(
+        eq(exportSpineRuns.createdBy, SCHEDULED_EXPORT_CREATED_BY),
+        eq(exportSpineRuns.status, "completed"),
+      ))
+      .orderBy(desc(exportSpineRuns.createdAt))
+      .limit(1);
+
+    const [last_running] = await tx
+      .select({ id: exportSpineRuns.id, created_at: exportSpineRuns.createdAt })
+      .from(exportSpineRuns)
+      .where(and(
+        eq(exportSpineRuns.createdBy, SCHEDULED_EXPORT_CREATED_BY),
+        eq(exportSpineRuns.status, "running"),
+      ))
+      .orderBy(desc(exportSpineRuns.createdAt))
+      .limit(1);
+
+    const decision = decide_scheduled_run(
+      last_completed ? Number(last_completed.created_at) : null,
+      last_running ? Number(last_running.created_at) : null,
+      now,
+    );
+    if (!decision.run) {
+      const last_run_id = decision.reason === "already_running"
+        ? last_running?.id ?? null
+        : last_completed?.id ?? null;
+      return { outcome: "skipped" as const, reason: decision.reason, last_run_id };
+    }
+
+    const run = await create_export_run("full", SCHEDULED_EXPORT_CREATED_BY, tx);
+    return { outcome: "claimed" as const, run };
+  });
 }
 
 /**
- * Get current cron status for display in Sovereign Control UI.
+ * Status for the Sovereign Control card, read from export_spine_runs.
  */
-export async function getQuarterlyExportStatus() {
-  // Get last 10 runs from DB
-  const recentRuns = await db
+export async function get_quarterly_export_status() {
+  const recent_runs = await db
     .select({
       id: exportSpineRuns.id,
-      exportType: exportSpineRuns.exportType,
-      bundleName: exportSpineRuns.bundleName,
+      export_type: exportSpineRuns.exportType,
+      bundle_name: exportSpineRuns.bundleName,
       status: exportSpineRuns.status,
-      createdAt: exportSpineRuns.createdAt,
-      completedAt: exportSpineRuns.completedAt,
-      fileUrl: exportSpineRuns.fileUrl,
-      filePath: exportSpineRuns.filePath,
-      bundleSize: exportSpineRuns.bundleSize,
-      createdBy: exportSpineRuns.createdBy,
-      errorMessage: exportSpineRuns.errorMessage,
+      created_at: exportSpineRuns.createdAt,
+      completed_at: exportSpineRuns.completedAt,
+      file_url: exportSpineRuns.fileUrl,
+      file_path: exportSpineRuns.filePath,
+      bundle_size: exportSpineRuns.bundleSize,
+      created_by: exportSpineRuns.createdBy,
+      error_message: exportSpineRuns.errorMessage,
     })
     .from(exportSpineRuns)
     .orderBy(desc(exportSpineRuns.createdAt))
     .limit(10);
 
-  const autoRuns = recentRuns.filter(
-    (r: any) => r.createdBy === CREATED_BY || r.createdBy === "manual-trigger"
-  );
+  const [last_scheduled] = await db
+    .select({
+      id: exportSpineRuns.id,
+      status: exportSpineRuns.status,
+      created_at: exportSpineRuns.createdAt,
+      completed_at: exportSpineRuns.completedAt,
+      bundle_name: exportSpineRuns.bundleName,
+    })
+    .from(exportSpineRuns)
+    .where(eq(exportSpineRuns.createdBy, SCHEDULED_EXPORT_CREATED_BY))
+    .orderBy(desc(exportSpineRuns.createdAt))
+    .limit(1);
+
+  const now = Date.now();
+  const last_scheduled_record: ScheduledRunRecord | null = last_scheduled
+    ? { status: last_scheduled.status, created_at: Number(last_scheduled.created_at) }
+    : null;
+  const health = describe_schedule_health(last_scheduled_record, now);
 
   return {
-    scheduled: cronTask !== null,
-    nextRunAt,
-    nextRunFormatted: nextRunAt
-      ? new Date(nextRunAt).toLocaleDateString("en-US", {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        })
-      : null,
-    isCurrentlyRunning: isRunning,
-    lastRunAt,
-    lastRunStatus,
-    intervalDays: 90,
-    recentRuns: recentRuns.slice(0, 5),
-    autoRunCount: autoRuns.length,
+    schedule_label: "Render cron job, 00:00 UTC on Jan 1, Apr 1, Jul 1 and Oct 1",
+    cron: QUARTERLY_EXPORT_CRON,
+    health,
+    expected_next_run: format_expected_next_run(now),
+    last_scheduled_run: last_scheduled ?? null,
+    is_currently_running: is_running || health.state === "running",
+    interval_days: 90,
+    recent_runs: recent_runs.slice(0, 5),
   };
 }
 
-// ─── Core Export Runner ───────────────────────────────────────────────────────
+// ─── Core runner ──────────────────────────────────────────────────────────────
 
-async function runQuarterlyExport(): Promise<{ success: boolean; bundleName?: string; error?: string }> {
-  if (isRunning) {
-    console.log("[Quarterly Export Cron] Already running, skipping");
-    return { success: false, error: "Already running" };
-  }
-
-  isRunning = true;
-  lastRunAt = Date.now();
-  const startTime = Date.now();
-
-  console.log("[Quarterly Export Cron] Starting Full Spine Export...");
-
+async function run_export_and_notify(
+  run: ClaimedExportRun,
+  kind: "Scheduled" | "Manual",
+): Promise<{ run_id: number; bundle_name: string; bundle_size: string | null }> {
+  const start_time = Date.now();
+  console.log(`[Quarterly Export] ${kind} Full Spine Export starting (run ${run.run_id})`);
   try {
-    const { runId, bundleName } = await runExport("full", CREATED_BY);
-
-    const durationSec = Math.round((Date.now() - startTime) / 1000);
-    lastRunStatus = "success";
-
-    console.log(`[Quarterly Export Cron] Export complete — bundle: ${bundleName} (${durationSec}s)`);
-
-    // Fetch the completed run for size/URL info
-    const [completedRun] = await db
-      .select()
+    const { runId: run_id, bundleName: bundle_name } = await execute_export_run(run);
+    const duration_sec = Math.round((Date.now() - start_time) / 1000);
+    const [completed_run] = await db
+      .select({ bundle_size: exportSpineRuns.bundleSize })
       .from(exportSpineRuns)
-      .where(eq(exportSpineRuns.id, runId))
+      .where(eq(exportSpineRuns.id, run_id))
       .limit(1);
-
-    const sizeMB = completedRun?.bundleSize
-      ? (Number(completedRun.bundleSize) / (1024 * 1024)).toFixed(1)
-      : "unknown";
-
-    // Update next run time
-    if (nextRunAt) {
-      const nextDate = new Date(nextRunAt);
-      nextDate.setUTCMonth(nextDate.getUTCMonth() + 3);
-      nextRunAt = nextDate.getTime();
-    }
-
-    // Notify owner of successful backup
-    await notifyOwner({
-      title: "✅ Quarterly Spine Export Complete",
-      content: `
-Luminari Knowledge Backbone — Quarterly Backup Complete
-
-Bundle: ${bundleName}
-Size: ${sizeMB} MB
-Duration: ${durationSec} seconds
-Completed: ${new Date().toISOString()}
-${completedRun?.fileUrl ? `\nDownload: ${completedRun.fileUrl}` : ""}
-
-This export captures the complete Luminari knowledge backbone including all enforcement pathways, legal knowledge, jurisdiction hierarchy, remedy feasibility rules, coalition data, and procedural engine configuration.
-
-Next scheduled export: ${nextRunAt ? new Date(nextRunAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) : "in ~90 days"}
-      `.trim(),
-    });
-
-    return { success: true, bundleName };
-
+    const bundle_size = completed_run?.bundle_size != null ? String(completed_run.bundle_size) : null;
+    const size_mb = bundle_size ? (Number(bundle_size) / (1024 * 1024)).toFixed(1) : "unknown";
+    console.log(`[Quarterly Export] ${kind} export complete — run ${run_id}, bundle ${bundle_name}, ${size_mb} MB, ${duration_sec}s`);
+    await notify_owner_best_effort(
+      `Quarterly Spine Export complete (${kind.toLowerCase()})`,
+      [
+        `Bundle: ${bundle_name}`,
+        `Run: ${run_id}`,
+        `Size: ${size_mb} MB`,
+        `Duration: ${duration_sec} seconds`,
+        `Completed: ${new Date().toISOString()}`,
+        `Next scheduled export: ${format_expected_next_run(Date.now())}`,
+      ].join("\n"),
+    );
+    return { run_id, bundle_name, bundle_size };
   } catch (error) {
-    const errMsg = error instanceof Error ? error.message : String(error);
-    lastRunStatus = "failed";
+    const err_msg = error instanceof Error ? error.message : String(error);
+    console.error(`[Quarterly Export] ${kind} export FAILED:`, err_msg);
+    await notify_owner_best_effort(
+      `Quarterly Spine Export failed (${kind.toLowerCase()})`,
+      [
+        `Error: ${err_msg}`,
+        `Time: ${new Date().toISOString()}`,
+        "Run a Full Export from Sovereign Control → Export Spine to make sure a current backup exists.",
+      ].join("\n"),
+    );
+    throw error;
+  }
+}
 
-    console.error("[Quarterly Export Cron] Export FAILED:", errMsg);
-
-    // Notify owner of failure
-    try {
-      await notifyOwner({
-        title: "⚠️ Quarterly Spine Export Failed",
-        content: `
-Luminari Knowledge Backbone — Quarterly Backup FAILED
-
-Error: ${errMsg}
-Time: ${new Date().toISOString()}
-
-The scheduled quarterly backup of the Luminari knowledge backbone did not complete successfully.
-
-Action required: Please run a manual Full Export from Sovereign Control → Export Spine to ensure the knowledge backbone is backed up.
-        `.trim(),
-      });
-    } catch (notifyErr) {
-      console.error("[Quarterly Export Cron] Failed to notify owner:", notifyErr);
-    }
-
-    return { success: false, error: errMsg };
-  } finally {
-    isRunning = false;
+async function notify_owner_best_effort(title: string, content: string): Promise<void> {
+  try {
+    await notifyOwner({ title, content });
+  } catch (error) {
+    console.warn(
+      "[Quarterly Export] Owner notification not sent:",
+      error instanceof Error ? error.message : String(error),
+    );
   }
 }
