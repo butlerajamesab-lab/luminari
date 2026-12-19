@@ -26,6 +26,11 @@ import {
   assert_new_york_print_identity,
   new_york_print_from_source_url,
 } from "./new-york-legislative-source";
+import {
+  fetch_virginia_official_print,
+  virginia_print_from_source_url,
+  type virginia_fetch,
+} from "./virginia-legislative-source";
 import { get_amendment, get_bill_text } from "./services/legiscan";
 import {
   PAID_FALLBACK_BUDGET_RESERVE,
@@ -945,6 +950,43 @@ export async function list_rosetta_source_contents(
   }));
 }
 
+/**
+ * Fetcher for the Virginia print rule: same timeout and size limits as
+ * fetch_bytes, but it hands every status back so the rule can name the step
+ * that failed. Headers carry the site's public client key, read from the
+ * site's own page on each run and never stored.
+ */
+export const fetch_virginia_source: virginia_fetch = async (url, headers = {}) => {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), SOURCE_FETCH_TIMEOUT_MS);
+  try {
+    const response = await fetch(url, {
+      method: "GET",
+      redirect: "follow",
+      headers,
+      signal: controller.signal,
+    });
+    const content_length = Number(response.headers.get("content-length") ?? 0);
+    if (Number.isFinite(content_length) && content_length > MAX_SOURCE_BYTES) {
+      throw new Error("legislative_version_source_exceeds_max_bytes");
+    }
+    const bytes = Buffer.from(await response.arrayBuffer());
+    if (bytes.length > MAX_SOURCE_BYTES) {
+      throw new Error("legislative_version_source_exceeds_max_bytes");
+    }
+    return { status: response.status, bytes, content_type: response.headers.get("content-type") };
+  } catch (error) {
+    if (error instanceof Error && error.message.startsWith("legislative_version_")) throw error;
+    const host = new URL(url).hostname.toLowerCase();
+    if (controller.signal.aborted) {
+      throw new Error(`legislative_version_source_fetch_timeout:${host}:${SOURCE_FETCH_TIMEOUT_MS}`);
+    }
+    throw new Error(`legislative_version_source_fetch_network_failed:${host}`);
+  } finally {
+    clearTimeout(timeout);
+  }
+};
+
 export async function extract_version_source(
   version: legislative_version_row,
   authority: docket_operational_authority_row | null = null,
@@ -965,6 +1007,8 @@ export async function extract_version_source(
   let provider_copy_retrieval_mode: provider_copy_retrieval_mode | null = null;
   let official: { bytes: Buffer; content_type: string | null } | null;
   const new_york_print = new_york_print_from_source_url(selected_source_url);
+  const virginia_print = virginia_print_from_source_url(selected_source_url);
+  let virginia_legislation_text_id: number | null = null;
 
   try {
     const california_page_url = derive_california_official_text_url(selected_source_url);
@@ -973,6 +1017,14 @@ export async function extract_version_source(
       // always returns the latest print. Fetch this print's own official PDF.
       source_url = new_york_print.pdf_url;
       official = await fetch_bytes(source_url, true);
+    } else if (virginia_print) {
+      // The stored LIS URL is a script-only page. Fetch this print's own
+      // official HTML file through the site's public text service.
+      const fetched = await fetch_virginia_official_print(virginia_print, fetch_virginia_source);
+      source_url = fetched.source_url;
+      virginia_legislation_text_id = fetched.legislation_text_id;
+      assert_official_source_response(200, fetched.bytes);
+      official = { bytes: fetched.bytes, content_type: fetched.content_type };
     } else if (!california_page_url && version.official_url_shared_with_other_print) {
       // Another print of this bill has the same official URL: that URL cannot
       // return this print. Use the hash-checked provider copy, or stop.
@@ -1148,6 +1200,8 @@ export async function extract_version_source(
       provider_copy_size_verified: source_fetch_mode === "provider_copy_fallback",
       official_fetch_error,
       california_bill_page_url: california_pdf?.bill_page_url ?? null,
+      virginia_legislation_text_id:
+        source_fetch_mode === "official" ? virginia_legislation_text_id : null,
       california_session_bootstrapped: california_pdf?.session_bootstrapped ?? false,
       registered_metadata: version.latest_metadata,
       registered_observed_at: version.latest_observed_at,
