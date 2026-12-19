@@ -379,23 +379,55 @@ const CONFIG_TABLES = [
   "unified_resources", "mental_health_resources",
 ];
 
+/** A run row already written as "running", waiting for its export work. */
+export interface ClaimedExportRun {
+  run_id: number;
+  bundle_name: string;
+  export_type: ExportType;
+  created_at: number;
+}
+
+/**
+ * Write the "running" row for an export. `executor` may be a transaction, so
+ * a caller can check its guards and claim the run under one lock.
+ */
+export async function create_export_run(
+  export_type: ExportType,
+  created_by: string,
+  executor: Pick<typeof db, "insert"> = db,
+): Promise<ClaimedExportRun> {
+  const created_at = Date.now();
+  const bundle_name = `luminari-${export_type}-${new Date(created_at).toISOString().replace(/[:.]/g, "-")}`;
+
+  // Postgres: use RETURNING to get the new run id
+  const inserted = await executor.insert(exportSpineRuns).values({
+    exportType: export_type,
+    bundleName: bundle_name,
+    status: "running",
+    createdBy: created_by,
+    createdAt: created_at,
+  }).returning({ id: exportSpineRuns.id });
+  const run_id = (inserted[0] as any).id as number;
+  return { run_id, bundle_name, export_type, created_at };
+}
+
 /** Run a full export */
 export async function runExport(
   exportType: ExportType,
   createdBy: string,
 ): Promise<{ runId: number; bundleName: string }> {
-  const timestamp = Date.now();
-  const bundleName = `luminari-${exportType}-${new Date(timestamp).toISOString().replace(/[:.]/g, "-")}`;
+  const run = await create_export_run(exportType, createdBy);
+  return execute_export_run(run);
+}
 
-  // Create run record (Postgres: use RETURNING to get the new run id)
-  const inserted = await db.insert(exportSpineRuns).values({
-    exportType,
-    bundleName,
-    status: "running",
-    createdBy,
-    createdAt: timestamp,
-  }).returning({ id: exportSpineRuns.id });
-  const runId = (inserted[0] as any).id as number;
+/**
+ * Build and upload the bundle for a claimed run, then mark the run completed
+ * or failed.
+ */
+export async function execute_export_run(
+  run: ClaimedExportRun,
+): Promise<{ runId: number; bundleName: string }> {
+  const { run_id: runId, bundle_name: bundleName, export_type: exportType, created_at: timestamp } = run;
 
   try {
     const bundle: Record<string, any> = {

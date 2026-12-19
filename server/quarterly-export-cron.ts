@@ -13,7 +13,11 @@
  *
  * Safety: a scheduled run is skipped if a scheduled run completed in the last
  * 30 days, or one started in the last 2 hours is still running. Both checks
- * read export_spine_runs, so they hold across processes and restarts.
+ * read export_spine_runs, and they run in one transaction with the insert of
+ * the new "running" row, under a database lock that every process shares. So
+ * two runs that start together (the Render job and a dev timer, or a retry)
+ * cannot both pass: the second waits for the lock, then sees the first run's
+ * row and skips.
  *
  * Owner notification is best effort: when the notification service is not
  * configured the export result stands and the reason is logged. A failed
@@ -21,11 +25,15 @@
  */
 
 import * as cron from "node-cron";
-import { runExport } from "./engines/export-spine-engine";
+import {
+  create_export_run,
+  execute_export_run,
+  type ClaimedExportRun,
+} from "./engines/export-spine-engine";
 import { notifyOwner } from "./_core/notification";
 import { db } from "./db";
 import { exportSpineRuns } from "../drizzle/schema";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import {
   MANUAL_EXPORT_CREATED_BY,
   QUARTERLY_EXPORT_CRON,
@@ -35,6 +43,13 @@ import {
   format_expected_next_run,
   type ScheduledRunRecord,
 } from "./quarterly-export-schedule";
+
+/**
+ * Name of the transaction lock that serializes scheduled-run claims across
+ * processes. The live database also has a public.pg_advisory_xact_lock
+ * (integer, bigint) overload, so the call names pg_catalog explicitly.
+ */
+export const SCHEDULED_EXPORT_LOCK_NAME = "lighthouse:quarterly-scheduled-export";
 
 // ─── State (in-process timer and button runs only) ───────────────────────────
 
@@ -83,7 +98,8 @@ export async function trigger_manual_quarterly_export(): Promise<{ success: bool
   }
   is_running = true;
   try {
-    const { bundle_name } = await run_export_and_notify(MANUAL_EXPORT_CREATED_BY, "Manual");
+    const run = await create_export_run("full", MANUAL_EXPORT_CREATED_BY);
+    const { bundle_name } = await run_export_and_notify(run, "Manual");
     return { success: true, bundle_name };
   } catch (error) {
     return { success: false, error: error instanceof Error ? error.message : String(error) };
@@ -98,43 +114,67 @@ export type ScheduledExportResult =
 
 /**
  * One scheduled run, guarded by the export runs table. Throws if the export
- * fails (the run row is marked failed by runExport first).
+ * fails (the run row is marked failed by execute_export_run first).
  */
 export async function run_scheduled_quarterly_export(now: number = Date.now()): Promise<ScheduledExportResult> {
-  const [last_completed] = await db
-    .select({ id: exportSpineRuns.id, created_at: exportSpineRuns.createdAt })
-    .from(exportSpineRuns)
-    .where(and(
-      eq(exportSpineRuns.createdBy, SCHEDULED_EXPORT_CREATED_BY),
-      eq(exportSpineRuns.status, "completed"),
-    ))
-    .orderBy(desc(exportSpineRuns.createdAt))
-    .limit(1);
-
-  const [last_running] = await db
-    .select({ id: exportSpineRuns.id, created_at: exportSpineRuns.createdAt })
-    .from(exportSpineRuns)
-    .where(and(
-      eq(exportSpineRuns.createdBy, SCHEDULED_EXPORT_CREATED_BY),
-      eq(exportSpineRuns.status, "running"),
-    ))
-    .orderBy(desc(exportSpineRuns.createdAt))
-    .limit(1);
-
-  const decision = decide_scheduled_run(
-    last_completed ? Number(last_completed.created_at) : null,
-    last_running ? Number(last_running.created_at) : null,
-    now,
-  );
-  if (!decision.run) {
-    const last_run_id = decision.reason === "already_running"
-      ? last_running?.id ?? null
-      : last_completed?.id ?? null;
-    return { outcome: "skipped", reason: decision.reason, last_run_id };
+  const claim = await claim_scheduled_export_run(now);
+  if (claim.outcome === "skipped") {
+    return claim;
   }
-
-  const { run_id, bundle_name, bundle_size } = await run_export_and_notify(SCHEDULED_EXPORT_CREATED_BY, "Scheduled");
+  const { run_id, bundle_name, bundle_size } = await run_export_and_notify(claim.run, "Scheduled");
   return { outcome: "completed", run_id, bundle_name, bundle_size };
+}
+
+type ScheduledClaim =
+  | { outcome: "claimed"; run: ClaimedExportRun }
+  | Extract<ScheduledExportResult, { outcome: "skipped" }>;
+
+/**
+ * Check the guards and write the new "running" row in one transaction, under
+ * a lock shared by every process. The lock is released at commit, after the
+ * row is visible, so a second claimer always sees it.
+ */
+export async function claim_scheduled_export_run(now: number = Date.now()): Promise<ScheduledClaim> {
+  return db.transaction(async (tx: any) => {
+    await tx.execute(
+      sql`select pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(${SCHEDULED_EXPORT_LOCK_NAME}, 0))`,
+    );
+
+    const [last_completed] = await tx
+      .select({ id: exportSpineRuns.id, created_at: exportSpineRuns.createdAt })
+      .from(exportSpineRuns)
+      .where(and(
+        eq(exportSpineRuns.createdBy, SCHEDULED_EXPORT_CREATED_BY),
+        eq(exportSpineRuns.status, "completed"),
+      ))
+      .orderBy(desc(exportSpineRuns.createdAt))
+      .limit(1);
+
+    const [last_running] = await tx
+      .select({ id: exportSpineRuns.id, created_at: exportSpineRuns.createdAt })
+      .from(exportSpineRuns)
+      .where(and(
+        eq(exportSpineRuns.createdBy, SCHEDULED_EXPORT_CREATED_BY),
+        eq(exportSpineRuns.status, "running"),
+      ))
+      .orderBy(desc(exportSpineRuns.createdAt))
+      .limit(1);
+
+    const decision = decide_scheduled_run(
+      last_completed ? Number(last_completed.created_at) : null,
+      last_running ? Number(last_running.created_at) : null,
+      now,
+    );
+    if (!decision.run) {
+      const last_run_id = decision.reason === "already_running"
+        ? last_running?.id ?? null
+        : last_completed?.id ?? null;
+      return { outcome: "skipped" as const, reason: decision.reason, last_run_id };
+    }
+
+    const run = await create_export_run("full", SCHEDULED_EXPORT_CREATED_BY, tx);
+    return { outcome: "claimed" as const, run };
+  });
 }
 
 /**
@@ -193,13 +233,13 @@ export async function get_quarterly_export_status() {
 // ─── Core runner ──────────────────────────────────────────────────────────────
 
 async function run_export_and_notify(
-  created_by: string,
+  run: ClaimedExportRun,
   kind: "Scheduled" | "Manual",
 ): Promise<{ run_id: number; bundle_name: string; bundle_size: string | null }> {
   const start_time = Date.now();
-  console.log(`[Quarterly Export] ${kind} Full Spine Export starting (created_by ${created_by})`);
+  console.log(`[Quarterly Export] ${kind} Full Spine Export starting (run ${run.run_id})`);
   try {
-    const { runId: run_id, bundleName: bundle_name } = await runExport("full", created_by);
+    const { runId: run_id, bundleName: bundle_name } = await execute_export_run(run);
     const duration_sec = Math.round((Date.now() - start_time) / 1000);
     const [completed_run] = await db
       .select({ bundle_size: exportSpineRuns.bundleSize })
