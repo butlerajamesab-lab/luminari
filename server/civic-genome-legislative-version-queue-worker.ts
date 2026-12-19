@@ -1,6 +1,7 @@
 import { create_idle_backoff, type idle_backoff } from "./_core/idle-backoff";
 import { randomUUID } from "node:crypto";
 import { legislative_current_source_scope } from "./legislative-current-source-scope";
+import { docket_authority_change_hashes_lateral_sql } from "./docket-authority-freshness";
 
 import { query_with_diagnostics } from "./db";
 import { run_with_database_job_context } from "./db-request-context";
@@ -504,6 +505,7 @@ async function claim_jobs(
          left join public.docket_current_authoritative_source_v1 current_authority
            on current_authority.source_bill_id = version.source_bill_id
           and current_authority.source_document_key = version.source_document_key
+         ${docket_authority_change_hashes_lateral_sql("current_authority", "authority_change_hashes")}
          left join current_sessions current_session
            on current_session.state = bill.state_code
           and current_session.session_key = bill.session_key
@@ -586,6 +588,13 @@ async function claim_jobs(
           and (
             not $9::boolean
             or current_authority.docket_detail_fetched_at >= current_authority.cache_fetched_at
+            -- Decided 2026-12-19: also current when LegiScan's change_hash in
+            -- the list equals the one in the bill's own detail fetch
+            -- (docket_authority_freshness, unchanged_change_hash).
+            or (
+              authority_change_hashes.list_change_hash ~ '^[0-9a-f]{32}$'
+              and authority_change_hashes.detail_change_hash = authority_change_hashes.list_change_hash
+            )
           )
           and coalesce(source_host.blocked_until, '-infinity'::timestamptz) <= now()
         order by case when recovery.is_durable_content_recovery then 0 else 1 end,
