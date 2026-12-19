@@ -533,10 +533,10 @@ async function ingest_version_source(
     source_document_id,
     source,
   );
-  await record_ingestion(job, source_document_id, source, content);
   // Same rule as the fetch-only version lane: an official web print keeps
-  // its original HTML (its marks) beside the flattened text. A failure
-  // retries the job; the content registration replays.
+  // its original HTML (its marks) beside the flattened text. Recorded before
+  // record_ingestion so a failure leaves the version claimable for retry; the
+  // content registration replays.
   if (source.official_html) {
     await record_official_print_html({
       source_content_id: content.source_content_id,
@@ -546,6 +546,7 @@ async function ingest_version_source(
       fetched_at: source.official_html_fetched_at ?? new Date().toISOString(),
     });
   }
+  await record_ingestion(job, source_document_id, source, content);
 
   if (version.document_family !== "amendment") return "ingested";
 
