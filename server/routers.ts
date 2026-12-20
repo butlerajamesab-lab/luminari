@@ -1478,6 +1478,21 @@ const authRouter = router({
       throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Account profile could not be prepared. Please try again." });
     }
   }),
+  // Login plan step 6 (off unless LIGHTHOUSE_ACCESS_LEVELS=true): the level
+  // the person chose for themselves. null = the switch is off.
+  access_level: protectedProcedure.query(async ({ ctx }) => {
+    const { read_access_level } = await import("./user-access-level");
+    return { access_level: await read_access_level(ctx.user.id) };
+  }),
+  set_access_level: protectedProcedure
+    .input(z.object({ access_level: z.enum(["guided", "advocate", "professional"]) }))
+    .mutation(async ({ ctx, input }) => {
+      const { access_levels_enabled, write_access_level } = await import("./user-access-level");
+      if (!access_levels_enabled()) {
+        throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Access levels are not turned on yet." });
+      }
+      return { access_level: await write_access_level(ctx.user.id, input.access_level) };
+    }),
   logout: protectedProcedure.mutation(async ({ ctx }) => {
     // Cookie clearing is handled by the framework
     const { COOKIE_NAME } = await import("@shared/const");
