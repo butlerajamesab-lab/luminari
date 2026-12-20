@@ -138,7 +138,7 @@ describe("Civic Genome operating contracts", () => {
     const local_query = query.mock.calls[0]?.[0] as string;
     const local_params = query.mock.calls[0]?.[1] as string[];
 
-    expect(rosetta?.external_url).toBe("https://rosetta-v3-platform.onrender.com");
+    expect(rosetta?.external_url).toBe("https://rosetta.columbiacitycustomllc.com");
     expect(rosetta?.detail).not.toContain("https://");
     expect(rosetta?.boundary).toContain("without duplicating it");
     expect(result.contracts.filter(contract => contract.external_url !== null)).toEqual([rosetta]);

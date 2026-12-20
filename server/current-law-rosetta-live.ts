@@ -1,5 +1,5 @@
 import { inspect_selected_output_integrity, type SelectedOutputIntegrity } from "./rosetta-selected-output-integrity.js";
-import { get_rosetta_review_base_url } from "./rosetta-review-url";
+import { get_rosetta_review_base_url, rosetta_server_read_headers } from "./rosetta-review-url";
 
 const CURRENT_ROSETTA_LAYERS = new Set(["H", "W", "A", "O", "D", "R"]);
 const CURRENT_ROSETTA_LIVE_TIMEOUT_MS = 10_000;
@@ -114,7 +114,7 @@ export async function get_current_rosetta_live_detail(input: {
   try {
     const response = await fetch(url, {
       method: "GET",
-      headers: { accept: "application/json" },
+      headers: rosetta_server_read_headers(),
       signal: controller.signal,
       redirect: "error",
     });

@@ -1,7 +1,8 @@
 import { createHash } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("./rosetta-review-url", () => ({
+vi.mock("./rosetta-review-url", async (import_original) => ({
+  ...(await import_original<typeof import("./rosetta-review-url")>()),
   get_rosetta_review_base_url: () => "https://rosetta.example.org",
 }));
 
