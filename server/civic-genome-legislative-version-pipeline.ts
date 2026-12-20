@@ -1684,15 +1684,28 @@ export async function record_source_ingested(
         set rosetta_source_document_id = $2,
             processing_state = 'source_ingested',
             failure_code = null,
-            receipt_json = receipt_json || jsonb_build_object(
+            -- The Oct 15 quarantine fence (zz_civic_genome_block_bill_version_
+            -- rosetta_receipt_v1) refuses any new or changed rosetta_* receipt
+            -- key and allows removal. Same rule as RECORD_INGESTION_SQL in the
+            -- ingestion driver: never add or change the two Rosetta source
+            -- pointers here. Keep them only when they already name this exact
+            -- content; otherwise remove the stale pair, so the version never
+            -- points at older text than its source_content_hash. The raw
+            -- evidence (document id, content and byte hashes) stays the record.
+            receipt_json = (
+              case
+                when receipt_json->>'rosetta_source_content_id' = $8::text
+                 and receipt_json->>'rosetta_source_identity_hash' = $9::text
+                  then receipt_json
+                else receipt_json - 'rosetta_source_content_id' - 'rosetta_source_identity_hash'
+              end
+            ) || jsonb_build_object(
               'source_document_id', $2::bigint,
               'source_version', $3::text,
               'source_url', $4::text,
               'source_content_hash', $5::text,
               'source_byte_hash', $6::text,
               'text_extractor_version', $7::text,
-              'rosetta_source_content_id', $8::uuid,
-              'rosetta_source_identity_hash', $9::text,
               'durable_source_content_contract', $10::text,
               'durable_source_content_replayed', $11::boolean,
               'durable_source_content_registered_at', $12::timestamptz,
