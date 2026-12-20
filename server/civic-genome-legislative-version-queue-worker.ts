@@ -320,8 +320,27 @@ function safe_error_code(error: unknown): string {
     .slice(0, 500) || "unknown_legislative_version_failure";
 }
 
+/**
+ * Rosetta intake guards that refuse the same input the same way every time.
+ * Retrying them only repeats the refusal (Dec 19-20: 403 P1A07, 261 23505 and
+ * 20 P1A42 errors in Rosetta's logs, five per job). The guards are unchanged:
+ * the refusal is recorded once, with its reason, and the job leaves the retry
+ * loop. Codes are matched as safe_error_code writes them.
+ */
+export function is_rosetta_intake_guard_refusal(error_code: string): boolean {
+  if (error_code.startsWith("legislative_version_rosetta_request_failed:400:")) {
+    return /_code_:_P1A07_/.test(error_code) || /_code_:_P1A42_/.test(error_code);
+  }
+  if (error_code.startsWith("legislative_version_rosetta_content_registration_failed:409:")) {
+    return /_code_:_23505_/.test(error_code)
+      && error_code.includes("source_version_content_conflict");
+  }
+  return false;
+}
+
 function deterministic_failure(error_code: string): boolean {
   if (error_code === LEGISLATIVE_NON_LEGISLATIVE_DOCUMENT_ERROR_CODE) return true;
+  if (is_rosetta_intake_guard_refusal(error_code)) return true;
   return [
     "legislative_version_not_found",
     "legislative_version_source_url_invalid",
@@ -946,13 +965,19 @@ type amendment_dependency_hold = {
   error_code: string;
 };
 
-function amendment_dependency_hold_for(error: unknown): amendment_dependency_hold | null {
+export function amendment_dependency_hold_for(error: unknown): amendment_dependency_hold | null {
   const error_code = safe_error_code(error);
   if (error_code.startsWith("legislative_amendment_attachment_unresolved:")
     || error_code === "legislative_amendment_attachment_state_unresolved") {
     return { failure_class: "awaiting_amendment_attachment", error_code };
   }
   if (error_code === "legislative_amendment_base_content_unavailable") {
+    return { failure_class: "awaiting_amendment_base", error_code };
+  }
+  // Rosetta's P1A03 guard (exact base content absent or ambiguous) from the
+  // in-queue attachment registration: park with the reason, don't retry.
+  if (error_code.startsWith("legislative_amendment_attachment_registration_failed:400:")
+    && /_code_:_P1A03_/.test(error_code)) {
     return { failure_class: "awaiting_amendment_base", error_code };
   }
   if (error_code === "legislative_amendment_delta_execution_contract_unavailable") {
