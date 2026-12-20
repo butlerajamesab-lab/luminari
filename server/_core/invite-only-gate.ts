@@ -1,5 +1,7 @@
 import type { NextFunction, Request, RequestHandler, Response } from "express";
 import { createContext, resolve_user_for_procedure, handoff_admitted_invite_gate_context } from "./context";
+import { has_valid_system_read_token } from "./express-admin-middleware";
+import { has_test_authorization } from "../routes/prism-verification-router";
 
 /**
  * Invite-only gate for the whole API while Lighthouse is being built.
@@ -37,6 +39,51 @@ const OPEN_PREFIXES = ["/api/invites/", "/api/oauth/"];
 // Invite onboarding needs these before the invite grants a role:
 // InviteLanding validates the token, bootstrap creates the signed-in profile.
 const OPEN_TRPC_PROCEDURES = new Set(["auth.me", "auth.logout", "auth.bootstrap", "invites.validate"]);
+
+/**
+ * Front door (login plan step 3, decided 2026-12-07: Lighthouse is the only way
+ * in). Off unless LIGHTHOUSE_REQUIRE_SIGNIN is exactly "true". When on, every
+ * /api request needs a signed-in account of any role, so free accounts made on
+ * the sign-in page get in. The invite-only switch, when also on, stays stricter
+ * and wins. The same open paths stay open.
+ */
+export function signin_required_enabled(environment: NodeJS.ProcessEnv = process.env): boolean {
+  return environment.LIGHTHOUSE_REQUIRE_SIGNIN === "true";
+}
+
+export function gate_enabled(environment: NodeJS.ProcessEnv = process.env): boolean {
+  return invite_only_enabled(environment) || signin_required_enabled(environment);
+}
+
+/** Roles admitted: the invite-only list when that switch is on, otherwise any role. */
+export function admitted_roles(environment: NodeJS.ProcessEnv = process.env): Set<string> | null {
+  return invite_only_enabled(environment) ? invite_only_roles(environment) : null;
+}
+
+// Lighthouse's own background workers call these over loopback with no
+// session (server/docket-state-cache-warmer.ts, server/prism-rosetta-worker.ts).
+const LOOPBACK_WORKER_PATHS: Array<{ method: string; pattern: RegExp }> = [
+  { method: "GET", pattern: /^\/api\/docket\/cache-status$/ },
+  { method: "POST", pattern: /^\/api\/docket\/warm-state$/ },
+  { method: "GET", pattern: /^\/api\/docket\/bill\/[A-Za-z0-9_-]+$/ },
+];
+const LOOPBACK_ADDRESSES = new Set(["127.0.0.1", "::1", "::ffff:127.0.0.1"]);
+
+/**
+ * True only for a direct loopback connection (no proxy hop) to one of the
+ * worker paths. Requests from the internet arrive through Render's proxy, so
+ * their socket address is never loopback and they carry x-forwarded-for.
+ */
+export function is_loopback_worker_request(
+  method: string,
+  raw_pathname: string,
+  remote_address: string | undefined,
+  forwarded_for: string | string[] | undefined,
+): boolean {
+  if (!remote_address || !LOOPBACK_ADDRESSES.has(remote_address)) return false;
+  if (forwarded_for !== undefined) return false;
+  return LOOPBACK_WORKER_PATHS.some(entry => entry.method === method && entry.pattern.test(raw_pathname));
+}
 
 export function invite_only_enabled(environment: NodeJS.ProcessEnv = process.env): boolean {
   return environment.LIGHTHOUSE_INVITE_ONLY === "true";
@@ -83,15 +130,22 @@ export const invite_only_gate: RequestHandler = async (
   res: Response,
   next: NextFunction,
 ) => {
-  if (!invite_only_enabled()) return next();
+  if (!gate_enabled()) return next();
   const pathname = req.originalUrl.split("?", 1)[0];
   try {
     if (is_open_path(pathname) || is_atlas_bridge_transport(req.method, pathname)) return next();
+    if (is_loopback_worker_request(req.method, pathname, req.socket?.remoteAddress, req.headers["x-forwarded-for"])) {
+      return next();
+    }
+    // Machine callers that hold their own route-scoped token (checked again by the route).
+    if (has_valid_system_read_token(req)) return next();
+    if (normalize_path(pathname).startsWith("/api/prism/") && has_test_authorization(req)) return next();
     res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
     const ctx = await createContext({ req, res } as any);
     const user = await resolve_user_for_procedure(ctx);
     if (!user) return res.status(401).json({ ok: false, error: "invite_only_sign_in_required" });
-    if (!invite_only_roles().has(String(user.role))) {
+    const roles = admitted_roles();
+    if (roles && !roles.has(String(user.role))) {
       return res.status(403).json({ ok: false, error: "invite_only_not_invited" });
     }
     handoff_admitted_invite_gate_context(ctx);

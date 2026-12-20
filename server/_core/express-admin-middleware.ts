@@ -35,7 +35,7 @@ function isSystemReadTokenRoute(req: Request): boolean {
   return SYSTEM_READ_PATHS.has(pathname);
 }
 
-function hasValidSystemReadToken(req: Request): boolean {
+export function has_valid_system_read_token(req: Request): boolean {
   if (!isSystemReadTokenRoute(req)) return false;
 
   const expected = process.env.LIGHTHOUSE_SYSTEM_READ_TOKEN?.trim() ?? "";
@@ -140,7 +140,7 @@ export const requireExpressAdminOrSystemReadToken: RequestHandler = async (
 ) => {
   setPrivateResponseHeaders(res);
 
-  if (hasValidSystemReadToken(req)) {
+  if (has_valid_system_read_token(req)) {
     res.locals.system_read_authorized = true;
     return next();
   }

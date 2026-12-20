@@ -11,7 +11,7 @@ import { activate_prism_for_rosetta_assembly } from "../services/prism-rosetta-a
 
 export const prism_verification_router = Router();
 
-function has_test_authorization(req: Request): boolean {
+export function has_test_authorization(req: Request): boolean {
   const expected = process.env.PRISM_BRIDGE_TEST_TOKEN;
   const supplied = req.get("x-prism-test-token") ?? "";
   return Boolean(expected && safe_equal(expected, supplied));

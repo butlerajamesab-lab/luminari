@@ -1,6 +1,7 @@
 import { should_forward_session } from "@/lib/session-forwarding";
 import { trpc } from "@/lib/trpc";
 import { supabase } from "@/lib/supabase";
+import { front_door_redirect } from "@/lib/front-door";
 import { UNAUTHED_ERR_MSG } from '@shared/const';
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { httpBatchLink, httpLink, splitLink, TRPCClientError } from "@trpc/client";
@@ -286,6 +287,16 @@ function AppWithProviders({ RuntimeApp }: { RuntimeApp: ComponentType }) {
 }
 
 async function bootstrap() {
+  const front_door = await front_door_redirect(
+    import.meta.env,
+    window.location.pathname,
+    async () => Boolean((await getFreshSessionToken()) ?? null),
+    () => getLoginUrl(),
+  );
+  if (front_door) {
+    window.location.replace(front_door);
+    return;
+  }
   const RuntimeApp = await loadRuntimeApp();
   createRoot(document.getElementById("root")!).render(<AppWithProviders RuntimeApp={RuntimeApp} />);
 }
