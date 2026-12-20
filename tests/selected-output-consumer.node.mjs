@@ -13,7 +13,8 @@ async function reader(payload) {
  const module=new vm.SourceTextModule(stripTypeScriptTypes(source),{context});
  await module.link(async specifier=>{
   const exports=specifier==='./rosetta-review-url'
-   ? {get_rosetta_review_base_url:()=> 'https://rosetta.example.test'}
+   ? {get_rosetta_review_base_url:()=> 'https://rosetta.example.test',
+      rosetta_server_read_headers:()=>({accept:'application/json'})}
    : specifier==='./rosetta-selected-output-integrity.js'
     ? {inspect_selected_output_integrity:inspect} : null;
   if(!exports) throw new Error('Unexpected dependency: '+specifier);
