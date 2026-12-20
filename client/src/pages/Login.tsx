@@ -3,6 +3,14 @@ import { useLocation } from "wouter";
 import { supabase } from "@/lib/supabase";
 import { trpc } from "@/lib/trpc";
 import { safe_return_to } from "@/lib/shared-session-storage";
+import {
+  ACCESS_LEVEL_CHOICES,
+  access_levels_ui_enabled,
+  clear_pending_access_level,
+  read_pending_access_level,
+  save_pending_access_level,
+  type access_level_choice,
+} from "@/lib/access-level-choice";
 
 const DEFAULT_MEMBER_PATH = "/welcome";
 const DEFAULT_ADMIN_PATH = "/sovereign-control";
@@ -51,6 +59,10 @@ export default function Login() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const bootstrap = trpc.auth.bootstrap.useMutation();
+  // Login plan step 6: off unless the build sets VITE_LIGHTHOUSE_ACCESS_LEVELS=true.
+  const show_access_levels = access_levels_ui_enabled(import.meta.env);
+  const [access_level, set_access_level_choice] = useState<access_level_choice>("guided");
+  const save_access_level = trpc.auth.set_access_level.useMutation();
 
   useEffect(() => {
     if (!interactiveLogin) {
@@ -95,6 +107,8 @@ export default function Login() {
     setBusy(true);
     try {
       if (mode === "signup") {
+        // Kept until the first signed-in visit, because email confirmation can come later.
+        if (show_access_levels) save_pending_access_level(access_level);
         const { data, error: signupError } = await supabase.auth.signUp({
           email: email.trim(),
           password,
@@ -116,6 +130,15 @@ export default function Login() {
       // profile exists. The server derives identity from the verified
       // session and assigns 'user' / 'free' to new profiles.
       const profile = await bootstrap.mutateAsync();
+      const pending_level = show_access_levels ? read_pending_access_level() : null;
+      if (pending_level) {
+        try {
+          await save_access_level.mutateAsync({ access_level: pending_level });
+          clear_pending_access_level();
+        } catch {
+          // The account works without it; the choice stays saved for the next sign-in.
+        }
+      }
       await utils.auth.me.invalidate();
       const return_to_url = get_shared_return_to();
       if (return_to_url) {
@@ -175,6 +198,27 @@ export default function Login() {
             aria-label="Confirm password"
             className="w-full px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-teal-500"
           />
+        )}
+        {mode === "signup" && show_access_levels && (
+          <fieldset className="space-y-2 text-left">
+            <legend className="text-sm text-slate-300 mb-1">Which describes you?</legend>
+            {ACCESS_LEVEL_CHOICES.map((choice) => (
+              <label key={choice.value} className="flex items-start gap-2 text-sm text-slate-200">
+                <input
+                  type="radio"
+                  name="access_level"
+                  value={choice.value}
+                  checked={access_level === choice.value}
+                  onChange={() => set_access_level_choice(choice.value)}
+                  className="mt-1"
+                />
+                <span>
+                  <span className="font-medium">{choice.label}</span>
+                  <span className="block text-slate-400">{choice.description}</span>
+                </span>
+              </label>
+            ))}
+          </fieldset>
         )}
         <button
           type="submit"
