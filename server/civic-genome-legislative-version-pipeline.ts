@@ -1616,6 +1616,13 @@ export type amendment_source_completion_result = {
   error_code: string;
 };
 
+export function is_rosetta_amendment_base_refusal(error: unknown): boolean {
+  if (!(error instanceof Error)) return false;
+  const message = error.message;
+  return message.startsWith("legislative_amendment_attachment_registration_failed:400:")
+    && /"code"\s*:\s*"P1A03"/.test(message);
+}
+
 /**
  * Complete the source basis for an already-preserved amendment.
  *
@@ -1656,11 +1663,26 @@ export async function reconcile_preserved_amendment_source_basis(
     };
   }
 
-  const receipt = await register_rosetta_amendment_attachment(
-    source.source_content_id,
-    source.source_content_hash,
-    attachment,
-  );
+  let receipt: rosetta_amendment_attachment_receipt;
+  try {
+    receipt = await register_rosetta_amendment_attachment(
+      source.source_content_id,
+      source.source_content_hash,
+      attachment,
+    );
+  } catch (error) {
+    // Rosetta's P1A03 guard: the exact base content is absent or ambiguous on
+    // its side. Same answer on every retry (Dec 19-20: 1,390 errors from a few
+    // amendments retried every 5 minutes). Park in the existing awaiting-base
+    // lane with the reason; the guard itself is unchanged.
+    if (is_rosetta_amendment_base_refusal(error)) {
+      return {
+        failure_class: "awaiting_amendment_base",
+        error_code: "legislative_amendment_base_content_absent_or_ambiguous_at_rosetta",
+      };
+    }
+    throw error;
+  }
   await record_amendment_attachment(
     bill_version_id,
     attachment,
