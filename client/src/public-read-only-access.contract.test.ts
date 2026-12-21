@@ -88,7 +88,8 @@ describe("public read-only Lighthouse access", () => {
       expect(source).toContain("route is open for navigation");
     }
 
-    expect(read("server/_core/trpc.ts")).toContain("export const adminProcedure = t.procedure.use(requireAdmin)");
+    expect(read("server/_core/trpc.ts")).toContain("export const adminProcedure = base_procedure.use(requireAdmin)");
+    expect(read("server/_core/trpc.ts")).toContain("const base_procedure = t.procedure.use(estimate_score_gate)");
     expect(read("server/_core/express-admin-middleware.ts")).toContain('user.role !== "admin"');
   });
 

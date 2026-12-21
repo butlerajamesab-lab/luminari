@@ -3,13 +3,39 @@ import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
 import type { TrpcContext } from "./context";
 import type { RuntimeUser } from "./user-resolver";
+import {
+  ESTIMATE_SCORE_ONLY_PATHS,
+  can_view_estimate_scores,
+  withhold_estimate_scores,
+} from "./estimate-score-gate";
 
 const t = initTRPC.context<TrpcContext>().create({
   transformer: superjson,
 });
 
 export const router = t.router;
-export const publicProcedure = t.procedure;
+
+/**
+ * Outermost step of every procedure: estimate scores go only to a real
+ * admin sign-in. It reads the caller's own session, before the
+ * single-operator public-read fallback attaches its synthesized user.
+ */
+const estimate_score_gate = t.middleware(async (opts) => {
+  const allowed = can_view_estimate_scores(opts.ctx);
+  if (!allowed && ESTIMATE_SCORE_ONLY_PATHS.has(opts.path)) {
+    throw new TRPCError({
+      code: opts.ctx.user ? "FORBIDDEN" : "UNAUTHORIZED",
+      message: opts.ctx.user ? NOT_ADMIN_ERR_MSG : UNAUTHED_ERR_MSG,
+    });
+  }
+  const result = await opts.next();
+  if (allowed || !result.ok) return result;
+  return { ...result, data: withhold_estimate_scores(opts.path, result.data) };
+});
+
+const base_procedure = t.procedure.use(estimate_score_gate);
+
+export const publicProcedure = base_procedure;
 
 const unresolvedProfileMessage =
   "Authenticated Supabase identity requires a resolved runtime profile for this operation.";
@@ -96,7 +122,7 @@ const requireAuthenticated = t.middleware(async (opts) => {
   return next({ ctx });
 });
 
-export const authenticatedProcedure = t.procedure.use(requireAuthenticated);
+export const authenticatedProcedure = base_procedure.use(requireAuthenticated);
 
 const requireUser = t.middleware(async (opts) => {
   const { ctx, next } = opts;
@@ -131,7 +157,7 @@ const requireUser = t.middleware(async (opts) => {
   });
 });
 
-export const protectedProcedure = t.procedure.use(requireUser);
+export const protectedProcedure = base_procedure.use(requireUser);
 
 const requireAdmin = t.middleware(async (opts) => {
   const { ctx, next } = opts;
@@ -165,7 +191,7 @@ const requireAdmin = t.middleware(async (opts) => {
   });
 });
 
-export const adminProcedure = t.procedure.use(requireAdmin);
+export const adminProcedure = base_procedure.use(requireAdmin);
 
 /**
  * Gate-content guard (Gate B Kernel 2 exposure closure, 2026-11-20).
