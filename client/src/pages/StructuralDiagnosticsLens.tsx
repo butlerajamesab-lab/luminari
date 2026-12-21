@@ -71,12 +71,6 @@ export function formatTimeAgo(ts: number | string | Date | null): string {
   return `${days}d ago`;
 }
 
-export function formatRecordedConfidence(value: string | null): string {
-  if (value == null || value.trim() === "") return "Not recorded";
-  const confidence = Number(value);
-  return Number.isFinite(confidence) ? `${(confidence * 100).toFixed(0)}%` : "Not recorded";
-}
-
 // ─── Interpretation Context Panel ───
 function InterpretationContextPanel({ context }: { context: any }) {
   if (!context) return null;
@@ -846,7 +840,7 @@ export default function StructuralDiagnosticsLens() {
                         </div>
                         <p className="text-sm text-muted-foreground">{signal.description}</p>
                         <p className="text-xs text-muted-foreground">
-                          Verification: {signal.verification_state ?? "Not recorded"} · Recorded severity: {signal.severity ?? "Not recorded"} · Recorded confidence: {formatRecordedConfidence(signal.confidence_score)}
+                          Verification: {signal.verification_state ?? "Not recorded"} · Recorded severity: {signal.severity ?? "Not recorded"}
                         </p>
                         <p className="text-xs text-muted-foreground">
                           {signal.jurisdiction_id ?? "Jurisdiction not recorded"} · {signal.dataset_name ?? signal.primary_stream_id ?? "Source not recorded"} · {formatTimeAgo(signal.detected_at)}

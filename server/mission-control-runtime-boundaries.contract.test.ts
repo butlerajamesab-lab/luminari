@@ -31,10 +31,13 @@ describe("Mission Control runtime data boundaries", () => {
   });
 
   it("reads escalation thresholds through their physical snake_case columns", () => {
-    for (const path of [
-      "server/routers/signal-governance.ts",
-      "server/signal-governance.ts",
-    ]) {
+    // The service no longer routes signals by score tier (confidence scores
+    // removed 2026-12-21): every new signal goes to human review.
+    const service = read("server/signal-governance.ts");
+    expect(service).not.toContain("FROM escalation_thresholds");
+    expect(service).toContain("HUMAN_REVIEW_TIER");
+
+    for (const path of ["server/routers/signal-governance.ts"]) {
       const source = read(path);
 
       expect(source).toContain(

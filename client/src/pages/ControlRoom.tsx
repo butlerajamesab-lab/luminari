@@ -857,11 +857,6 @@ function PatternSignalsPanel({ caseId }: { caseId: number }) {
                     >
                       <Network className="h-3.5 w-3.5 text-amber-400 shrink-0" />
                       <span className="text-xs truncate flex-1">{inf.inferenceText}</span>
-                      {inf.confidenceScore && (
-                        <Badge variant="outline" className="text-[9px] shrink-0">
-                          {Math.round(inf.confidenceScore * 100)}%
-                        </Badge>
-                      )}
                     </button>
                   ))}
                 </div>

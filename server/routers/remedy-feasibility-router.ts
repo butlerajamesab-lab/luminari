@@ -13,7 +13,6 @@ export const remedyFeasibilityRouter = router({
   assess: protectedProcedure
     .input(z.object({
       strategyType: z.string(),
-      evidenceScore: z.number(),
       resources: resourceProfileSchema,
       caseId: z.number(),
     }))
@@ -24,7 +23,6 @@ export const remedyFeasibilityRouter = router({
   compare: protectedProcedure
     .input(z.object({
       strategyTypes: z.array(z.string()),
-      evidenceScore: z.number(),
       resources: resourceProfileSchema,
       caseId: z.number(),
     }))
@@ -36,7 +34,6 @@ export const remedyFeasibilityRouter = router({
     .input(z.object({
       caseId: z.number(),
       strategyType: z.string(),
-      evidenceScore: z.number(),
       resources: resourceProfileSchema,
     }))
     .mutation(async ({ input }) => {

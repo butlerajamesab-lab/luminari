@@ -92,31 +92,6 @@ const CATEGORY_LABELS: Record<string, { label: string; color: string; icon: stri
   general: { label: "General Investigation", color: "text-slate-400", icon: "🔍" },
 };
 
-/* ─── Confidence display ─── */
-
-function ConfidenceBar({ confidence, label }: { confidence: number; label: string }) {
-  const color =
-    label === "high" ? "bg-emerald-500" :
-    label === "medium" ? "bg-amber-500" : "bg-slate-500";
-  const textColor =
-    label === "high" ? "text-emerald-400" :
-    label === "medium" ? "text-amber-400" : "text-slate-400";
-
-  return (
-    <div className="flex items-center gap-2">
-      <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
-        <div
-          className={cn("h-full rounded-full transition-all duration-700 ease-out", color)}
-          style={{ width: `${Math.round(confidence * 100)}%` }}
-        />
-      </div>
-      <span className={cn("text-[10px] font-medium uppercase tracking-wider", textColor)}>
-        {label}
-      </span>
-    </div>
-  );
-}
-
 /* ─── Pipeline Suggestion Card ─── */
 
 function SuggestionCard({
@@ -154,7 +129,6 @@ function SuggestionCard({
           <p className={cn("text-[11px] mb-2", catInfo.color)}>
             {catInfo.label}
           </p>
-          <ConfidenceBar confidence={suggestion.confidence} label={suggestion.confidence_label} />
           {suggestion.match_reasons.length > 0 && (
             <p className="text-[10px] text-muted-foreground mt-2 leading-relaxed">
               {suggestion.match_reasons[0]}
@@ -626,9 +600,9 @@ export default function GuidedIntake() {
                       </span>
                     </p>
                     <p className="text-[10px] text-muted-foreground mt-0.5">
-                      {detectResult.suggestions[0].confidence_label === "high"
-                        ? "Strong match — we can set up your case now"
-                        : "Tell me more to improve the match"}
+                      {detectResult.suggestions[0].match_reasons?.[0]
+                        ? `Matched because: ${detectResult.suggestions[0].match_reasons[0]}`
+                        : "Tell me more so we can check the match"}
                     </p>
                   </div>
                   {detectResult.ready_to_recommend && (
@@ -928,7 +902,7 @@ export default function GuidedIntake() {
                           </p>
                         </div>
 
-                        {suggestion && suggestion.confidence_label !== "high" && (
+                        {suggestion && (
                           <div className="rounded-md bg-amber-500/10 border border-amber-500/20 p-3 flex items-start gap-2">
                             <AlertCircle className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
                             <p className="text-xs text-amber-200/80">

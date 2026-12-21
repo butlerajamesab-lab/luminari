@@ -72,12 +72,6 @@ function AgencyCard({ agency }: { agency: AgencyInfo }) {
                 Fee waiver available
               </Badge>
             )}
-            <Badge variant="outline" className={`text-[8px] px-1 py-0 ${
-              agency.confidence === "high" ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" :
-              "bg-amber-500/10 text-amber-400 border-amber-500/20"
-            }`}>
-              {agency.confidence} confidence
-            </Badge>
           </div>
         </div>
       </div>

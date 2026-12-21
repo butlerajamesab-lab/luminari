@@ -323,7 +323,7 @@ export default function ClaimElements() {
                         <Badge variant="outline" className="text-[9px]">{candidate.category}</Badge>
                       </div>
                       <p className="mt-1 text-[10px] text-muted-foreground">
-                        <code>{candidate.pipeline_id}</code> · {candidate.confidence_label} routing confidence · {candidate.evidence_refs.length} source-bound matches
+                        <code>{candidate.pipeline_id}</code> · {candidate.evidence_refs.length} source-bound matches
                       </p>
                     </div>
                     <Badge

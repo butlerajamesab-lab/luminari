@@ -1150,10 +1150,9 @@ function DataStreamPanel() {
                 {isExpanded && (
                   <div className="mt-3 pt-3 border-t border-border space-y-3">
                     {/* Basic Info */}
-                    <div className="grid grid-cols-4 gap-3 text-xs">
+                    <div className="grid grid-cols-3 gap-3 text-xs">
                       <div><span className="text-muted-foreground">Source:</span> <span className="text-foreground">{stream.source_url || "N/A"}</span></div>
                       <div><span className="text-muted-foreground">Weight:</span> <span className="text-foreground">{stream.signal_weight}</span></div>
-                      <div><span className="text-muted-foreground">Confidence:</span> <span className="text-foreground">{stream.confidence_multiplier}%</span></div>
                       <div><span className="text-muted-foreground">Enabled:</span> <span className={stream.enabled ? "text-green-400" : "text-red-400"}>{stream.enabled ? "Yes" : "No"}</span></div>
                     </div>
 
@@ -1401,10 +1400,6 @@ function InterventionTimelinePanel() {
           <Card className="bg-card/50"><CardContent className="p-3">
             <div className="text-xs text-muted-foreground">Policy Changes</div>
             <div className="text-xl font-bold text-teal-400">{stats.patternsWithPolicyChange}</div>
-          </CardContent></Card>
-          <Card className="bg-card/50"><CardContent className="p-3">
-            <div className="text-xs text-muted-foreground">Avg Impact</div>
-            <div className="text-xl font-bold text-foreground">{stats.avgImpactScore}/100</div>
           </CardContent></Card>
         </div>
       )}

@@ -44,22 +44,6 @@ const STATE_NAMES: Record<string, string> = {
   TX: "Texas", WA: "Washington",
 };
 
-// ─── Confidence indicator ────────────────────────────────────────────
-function ConfidenceDot({ label }: { label: "high" | "medium" | "low" }) {
-  const color = label === "high" ? "#22c55e" : label === "medium" ? "#eab308" : "#64748b";
-  return (
-    <span
-      style={{
-        display: "inline-block",
-        width: 6, height: 6,
-        borderRadius: "50%",
-        background: color,
-        marginRight: 4,
-      }}
-    />
-  );
-}
-
 // ─── Props ───────────────────────────────────────────────────────────
 interface MapIntakePanelProps {
   lat: number;
@@ -232,12 +216,6 @@ export default function MapIntakePanel({
                   <span style={{ fontFamily: fontSans, fontSize: 11, color: lh.paper, fontWeight: 500 }}>
                     {p.pipeline_id.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase())}
                   </span>
-                  <div style={{ display: "flex", alignItems: "center" }}>
-                    <ConfidenceDot label={p.confidence_label} />
-                    <span style={{ fontFamily: fontMono, fontSize: 9, color: lh.muted }}>
-                      {Math.round(p.confidence * 100)}%
-                    </span>
-                  </div>
                 </div>
                 <div style={{ fontFamily: fontMono, fontSize: 9, color: lh.muted, lineHeight: 1.5 }}>
                   {p.match_reasons.slice(0, 2).join(" · ")}

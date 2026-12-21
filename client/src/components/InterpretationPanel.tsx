@@ -15,7 +15,8 @@ interface ComparisonMatrixRow {
   governingRule: string;
   ruleSource: string;
   matchType: "unsupported" | "partial" | "supported";
-  elementConfidence: number | null;
+  elements_found: number | null;
+  elements_total: number;
   requiredMissing: string[];
   optionalMissing: string[];
   elementHints: Record<string, string>;
@@ -27,7 +28,7 @@ export function InterpretationPanel({ caseId }: InterpretationPanelProps) {
   // Query 1: Get case interpretation (legal analysis)
   const { data: interpretation, isLoading: interpretationLoading, error: interpretationError, refetch: refetchInterpretation } = trpc.cases.getInterpretation.useQuery({ caseId });
 
-  // Query 2: Extract forms and get confidence scores
+  // Query 2: Extract forms (contact details found in the documents)
   const { data: extractedForms, isLoading: extractionLoading } = trpc.cases.extractForms.useQuery({ caseId });
 
   // Merge the two data sources
@@ -35,8 +36,9 @@ export function InterpretationPanel({ caseId }: InterpretationPanelProps) {
     if (!interpretation?.comparisonMatrix) return [];
 
     return interpretation.comparisonMatrix.map((row: any) => {
-      // Calculate element confidence based on extracted forms
-      let elementConfidence = 0;
+      // Count which of the four contact details the documents contain
+      const elements_total = 4;
+      let elements_found: number | null = null;
       let requiredMissing: string[] = [];
       let optionalMissing: string[] = [];
       const elementHints: Record<string, string> = {};
@@ -48,9 +50,7 @@ export function InterpretationPanel({ caseId }: InterpretationPanelProps) {
         const hasAddress = extractedForms.topForms.some((f: any) => f.mailing_address);
         const hasAgency = extractedForms.topForms.some((f: any) => f.agency_detected);
 
-        const totalElements = 4;
-        const presentElements = [hasURL, hasPhone, hasAddress, hasAgency].filter(Boolean).length;
-        elementConfidence = Math.round((presentElements / totalElements) * 100);
+        elements_found = [hasURL, hasPhone, hasAddress, hasAgency].filter(Boolean).length;
 
         // Populate missing elements
         if (!hasURL) {
@@ -84,7 +84,8 @@ export function InterpretationPanel({ caseId }: InterpretationPanelProps) {
         governingRule: row.governingRule || "Unknown rule",
         ruleSource: row.ruleSource || "unknown",
         matchType: row.matchType || "unsupported",
-        elementConfidence,
+        elements_found,
+        elements_total,
         requiredMissing,
         optionalMissing,
         elementHints,
@@ -195,26 +196,12 @@ export function InterpretationPanel({ caseId }: InterpretationPanelProps) {
                     </TableCell>
 
                     <TableCell>
-                      {row.elementConfidence !== null ? (
-                        <div className="flex items-center gap-2">
-                          <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden">
-                            <div
-                              className="h-full rounded-full transition-all"
-                              style={{
-                                width: `${row.elementConfidence}%`,
-                                backgroundColor:
-                                  row.elementConfidence === 100
-                                    ? "#22c55e"
-                                    : row.elementConfidence >= 50
-                                    ? "#f59e0b"
-                                    : "#ef4444",
-                              }}
-                            />
-                          </div>
-                          <span className="text-xs text-gray-500">{row.elementConfidence}%</span>
-                        </div>
+                      {row.elements_found !== null ? (
+                        <span className="text-xs text-gray-600">
+                          {row.elements_found} of {row.elements_total} contact details found
+                        </span>
                       ) : (
-                        <span className="text-xs text-gray-400">No elements defined</span>
+                        <span className="text-xs text-gray-400">No forms found in your documents yet</span>
                       )}
                     </TableCell>
 
@@ -384,9 +371,6 @@ export function InterpretationPanel({ caseId }: InterpretationPanelProps) {
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
                   <span className="font-medium">Total Forms:</span> {extractedForms.totalFormsExtracted}
-                </div>
-                <div>
-                  <span className="font-medium">Average Confidence:</span> {extractedForms.averageConfidence.toFixed(1)}/5
                 </div>
               </div>
               {extractedForms.topForms.length > 0 && (

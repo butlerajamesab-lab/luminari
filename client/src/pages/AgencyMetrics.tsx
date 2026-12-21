@@ -648,14 +648,14 @@ export default function AgencyMetrics() {
               </div>
             )}
 
-            {/* Data confidence note */}
+            {/* Data source note */}
             {latestYear.dataConfidence && (
               <div style={{
                 fontFamily: fontMono, fontSize: 10, color: c.muted,
                 padding: "12px 16px", background: "rgba(255,255,255,0.02)",
                 borderRadius: 6, marginBottom: 20,
               }}>
-                Data confidence: {latestYear.dataConfidence === "A" ? "Official agency reports" : latestYear.dataConfidence === "B" ? "Derived from multiple sources" : "Estimated"} 
+                Data source: {latestYear.dataConfidence === "A" ? "Official agency reports" : latestYear.dataConfidence === "B" ? "Derived from multiple sources" : "Estimated"} 
                 {latestYear.sourceUrls && (
                   <span> — Sources: {typeof latestYear.sourceUrls === "string" ? latestYear.sourceUrls : JSON.stringify(latestYear.sourceUrls)}</span>
                 )}

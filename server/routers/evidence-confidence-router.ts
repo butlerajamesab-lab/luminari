@@ -1,10 +1,7 @@
 import { z } from "zod";
 import { protectedProcedure, router } from "../_core/trpc";
 import {
-  calculateEvidenceConfidence,
-  determineStrategyPath,
-  recommendRemedy,
-  analyzeEvidenceConfidence,
+  check_evidence_against_rule,
   getEvidenceConfidenceDashboard,
   getAvailableClaimTypes,
   getEvidenceRuleDetail,
@@ -19,45 +16,15 @@ const evidenceItemSchema = z.object({
 });
 
 export const evidenceConfidenceRouter = router({
-  // Full analysis: scoring + pathfinding + remedy
+  // Evidence checklist against the claim type's rule. No score, grade,
+  // legal path or remedy grade (no confidence scores).
   analyze: protectedProcedure
     .input(z.object({
-      claimType: z.string(),
+      claim_type: z.string(),
       evidence: z.array(evidenceItemSchema),
     }))
     .mutation(async ({ input }) => {
-      return analyzeEvidenceConfidence(input.claimType, input.evidence);
-    }),
-
-  // Score only
-  calculateScore: protectedProcedure
-    .input(z.object({
-      claimType: z.string(),
-      evidence: z.array(evidenceItemSchema),
-    }))
-    .mutation(async ({ input }) => {
-      return calculateEvidenceConfidence(input.claimType, input.evidence);
-    }),
-
-  // Strategy path from score
-  getStrategyPath: protectedProcedure
-    .input(z.object({
-      claimType: z.string(),
-      confidenceScore: z.number(),
-      evidenceGaps: z.array(z.string()),
-    }))
-    .query(async ({ input }) => {
-      return determineStrategyPath(input.claimType, input.confidenceScore, input.evidenceGaps);
-    }),
-
-  // Remedy recommendation from score
-  getRemedy: protectedProcedure
-    .input(z.object({
-      confidenceScore: z.number(),
-      claimType: z.string(),
-    }))
-    .query(async ({ input }) => {
-      return recommendRemedy(input.confidenceScore, input.claimType);
+      return check_evidence_against_rule(input.claim_type, input.evidence);
     }),
 
   // Dashboard
