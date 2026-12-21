@@ -2065,7 +2065,6 @@ function SignalGovernancePanel() {
   const { data: escalation, isLoading: escLoading } = trpc.signalGovernance.escalationSummary.useQuery(
     undefined, { refetchInterval: 30000 }
   );
-  const { data: thresholds } = trpc.signalGovernance.escalationThresholds.useQuery();
   const { data: auditTrail } = trpc.signalGovernance.auditTrail.useQuery(
     { signalId: selectedSignalId! },
     { enabled: !!selectedSignalId }
@@ -2095,8 +2094,8 @@ function SignalGovernancePanel() {
             <Card key={i}><CardContent className="pt-4 pb-3"><div className="h-12 animate-pulse bg-muted rounded" /></CardContent></Card>
           ))
         ) : (
-          (thresholds || []).map((tier: any) => {
-            const count = (escalation || []).find((e: any) => e.tierName === tier.tierName)?.signalCount ?? 0;
+          (escalation || []).map((tier: any) => {
+            const count = tier.signalCount ?? 0;
             return (
               <Card key={tier.tierName} className={`border ${tierColors[tier.tierName] || "border-border"} cursor-pointer transition-all hover:scale-[1.02]`}
                 onClick={() => setTierFilter(tierFilter === tier.tierName ? "" : tier.tierName)}>
@@ -2241,7 +2240,7 @@ function SignalGovernancePanel() {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {(thresholds || []).map((tier: any) => (
+            {(escalation || []).map((tier: any) => (
               <div key={tier.tierName} className={`p-3 rounded-lg border ${tierColors[tier.tierName] || "border-border"}`}>
                 <div className="font-medium text-sm capitalize mb-1">{tier.tierName.replace(/_/g, " ")}</div>
                 <div className="text-xs text-muted-foreground">{tier.action}</div>

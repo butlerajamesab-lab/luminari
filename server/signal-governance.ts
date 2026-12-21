@@ -472,7 +472,9 @@ export async function getSignalAuditTrail(signalId: string): Promise<{
 }
 
 /**
- * Get escalation tier summary — count of signals per tier.
+ * Count signals by the review status actually stored on them. New signals
+ * all go to human review; any status written under the earlier score tiers
+ * is still counted under its own name, so no stored assignment drops out.
  */
 export async function getEscalationSummary(): Promise<Array<{
   tierName: string;
@@ -480,20 +482,29 @@ export async function getEscalationSummary(): Promise<Array<{
   signalCount: number;
   autoEscalate: boolean;
 }>> {
-  const tiers = [HUMAN_REVIEW_TIER];
-  const results = [];
+  const result = await db.execute(
+    sql`SELECT escalation_status, COUNT(*) as cnt FROM detected_signals
+        WHERE escalation_status IS NOT NULL
+        GROUP BY escalation_status`
+  );
+  const counts = new Map<string, number>();
+  for (const row of rowsFromExecuteResult(result)) {
+    counts.set(String(row.escalation_status), Number(row.cnt ?? 0));
+  }
 
-  for (const tier of tiers) {
-    const result = await db.execute(
-      sql`SELECT COUNT(*) as cnt FROM detected_signals
-          WHERE escalation_status = ${tier.tierName}`
-    );
-    const [countRow] = rowsFromExecuteResult(result);
+  const results = [{
+    tierName: HUMAN_REVIEW_TIER.tierName,
+    action: HUMAN_REVIEW_TIER.action,
+    signalCount: counts.get(HUMAN_REVIEW_TIER.tierName) ?? 0,
+    autoEscalate: HUMAN_REVIEW_TIER.autoEscalate,
+  }];
+  for (const [tierName, signalCount] of Array.from(counts.entries())) {
+    if (tierName === HUMAN_REVIEW_TIER.tierName) continue;
     results.push({
-      tierName: tier.tierName,
-      action: tier.action,
-      signalCount: Number(countRow?.cnt ?? 0),
-      autoEscalate: tier.autoEscalate,
+      tierName,
+      action: "Assigned under the earlier score tiers (no longer used for new signals)",
+      signalCount,
+      autoEscalate: false,
     });
   }
 

@@ -3,11 +3,12 @@ import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 
 // These pure functions never touch the database; the stub only keeps the import side-effect free.
-vi.mock("./db", () => ({ db: { execute: vi.fn() } }));
+const execute = vi.fn();
+vi.mock("./db", () => ({ db: { execute: (...args: unknown[]) => execute(...args) } }));
 
 import { compare_evidence_to_rule } from "./evidence-confidence-engine-service";
 import { measure_remedy_fit } from "./remedy-feasibility-engine-service";
-import { assign_signal_review, HUMAN_REVIEW_TIER } from "./signal-governance";
+import { assign_signal_review, getEscalationSummary, HUMAN_REVIEW_TIER } from "./signal-governance";
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
 
@@ -117,6 +118,28 @@ describe("signals go to human review with measured facts, not a score", () => {
     });
     expect(review.measured_facts.records_analyzed).toBeNull();
     expect(review.measured_facts.corroboration_recorded).toBeNull();
+  });
+
+  it("counts every stored review status, keeping older tier names and human review", async () => {
+    execute.mockResolvedValueOnce({
+      rows: [
+        { escalation_status: "tier_2_review", cnt: "3" },
+        { escalation_status: "human_review", cnt: "2" },
+      ],
+    });
+    const summary = await getEscalationSummary();
+    expect(summary.map((row) => [row.tierName, row.signalCount, row.autoEscalate])).toEqual([
+      ["human_review", 2, false],
+      ["tier_2_review", 3, false],
+    ]);
+  });
+
+  it("shows human review with zero when no status is stored yet (live state on 2026-12-21)", async () => {
+    execute.mockResolvedValueOnce({ rows: [] });
+    const summary = await getEscalationSummary();
+    expect(summary).toEqual([
+      { tierName: "human_review", action: HUMAN_REVIEW_TIER.action, signalCount: 0, autoEscalate: false },
+    ]);
   });
 
   it("stores no confidence score for new signals", () => {

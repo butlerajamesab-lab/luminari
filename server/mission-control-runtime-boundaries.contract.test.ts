@@ -71,11 +71,9 @@ describe("Mission Control runtime data boundaries", () => {
       service.indexOf("function parseDetectedSignal"),
     );
     expect(escalationSummary).toContain(
-      "const [countRow] = rowsFromExecuteResult(result)",
+      "for (const row of rowsFromExecuteResult(result))",
     );
-    expect(escalationSummary).toContain(
-      "signalCount: Number(countRow?.cnt ?? 0)",
-    );
+    expect(escalationSummary).toContain("GROUP BY escalation_status");
     expect(escalationSummary).not.toContain("(rows as any)[0]");
   });
 });
