@@ -55,7 +55,7 @@ function ResourceCard({ resource, rank }: { resource: ResourceResult; rank: numb
   const TypeIcon = typeConfig.icon;
 
   const hasContactInfo = resource.phone || resource.website || resource.email;
-  const scorePercent = Math.round(resource.score * 100);
+  const scorePercent = resource.score != null ? Math.round(resource.score * 100) : null;
 
   return (
     <div className={`border rounded-lg overflow-hidden transition-all duration-200 ${expanded ? "shadow-md" : "shadow-sm hover:shadow-md"} ${typeConfig.bg}`}>
@@ -89,9 +89,11 @@ function ResourceCard({ resource, rank }: { resource: ResourceResult; rank: numb
               <Badge variant="outline" className={`text-[10px] px-1.5 py-0 ${urgencyConfig.bg} border-0`}>
                 {urgencyConfig.label}
               </Badge>
-              <Badge variant="outline" className="text-[10px] px-1.5 py-0 bg-white">
-                {scorePercent}%
-              </Badge>
+              {scorePercent != null ? (
+                <Badge variant="outline" className="text-[10px] px-1.5 py-0 bg-white">
+                  {scorePercent}%
+                </Badge>
+              ) : null}
             </div>
           </div>
 

@@ -12,6 +12,7 @@ import { AlertTriangle, BarChart3, Shield, Target, Clock, Users, ChevronRight, A
 import { useLocation, useSearch } from "wouter";
 import { safeArray, safeText } from "@/lib/data-guard";
 import { SignalArtifactContext } from "@/components/signal-architecture/SignalArtifactContext";
+import { ESTIMATE_SCORE_ACCESS_NOTICE, use_estimate_score_access } from "@/hooks/use_estimate_score_access";
 
 const severityColor: Record<string, string> = {
   critical: "bg-red-500/10 text-red-400 border-red-500/30",
@@ -45,6 +46,7 @@ export default function ContradictionScoring() {
   const search = useSearch();
   const params = new URLSearchParams(search);
   const hasArtifact = params.get("signal_domain") === "legal_pattern" && Boolean(params.get("signal_id"));
+  const show_scores = use_estimate_score_access();
   const [tab, setTab] = useState(hasArtifact ? "artifact" : "library");
   useEffect(() => { setTab(hasArtifact ? "artifact" : "library"); }, [search, hasArtifact]);
   const [domain, setDomain] = useState("criminal_justice");
@@ -58,7 +60,7 @@ export default function ContradictionScoring() {
   const [linkedToWeakJoint, setLinkedToWeakJoint] = useState(false);
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
-  const allScores = trpc.enforcementIntel.scoreAllContradictions.useQuery(undefined, { enabled: tab === "library" });
+  const allScores = trpc.enforcementIntel.scoreAllContradictions.useQuery(undefined, { enabled: show_scores && tab === "library" });
   const scoreRows = safeArray<any>(allScores.data);
 
   const singleScore = trpc.enforcementIntel.scoreContradiction.useQuery({
@@ -72,7 +74,7 @@ export default function ContradictionScoring() {
     affectsMultipleParties,
     hasPatternEvidence,
     linkedToWeakJoint,
-  }, { enabled: tab === "adhoc" });
+  }, { enabled: show_scores && tab === "adhoc" });
 
   const [, navigate] = useLocation();
   return (
@@ -90,19 +92,26 @@ export default function ContradictionScoring() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Contradiction evidence and scoring</h1>
         <p className="text-muted-foreground mt-1">
-          Inspect the selected detection's source checks. Reference library scores and ad-hoc estimates are separate tools.
+          Inspect the selected detection's source checks.{show_scores ? " Reference library scores and ad-hoc estimates are separate tools." : ""}
         </p>
       </div>
 
       <Tabs value={tab} onValueChange={setTab}>
+        {hasArtifact || show_scores ? (
         <TabsList>
           {hasArtifact ? <TabsTrigger value="artifact">Selected detection</TabsTrigger> : null}
-          <TabsTrigger value="library">Reference library scores</TabsTrigger>
-          <TabsTrigger value="adhoc">Ad-Hoc Scoring</TabsTrigger>
+          {show_scores ? <TabsTrigger value="library">Reference library scores</TabsTrigger> : null}
+          {show_scores ? <TabsTrigger value="adhoc">Ad-Hoc Scoring</TabsTrigger> : null}
         </TabsList>
+        ) : null}
         {hasArtifact ? <TabsContent value="artifact"><SignalArtifactContext /></TabsContent> : null}
 
+        {!show_scores ? (
+          <p className="text-sm text-muted-foreground" data-testid="estimate-score-access-notice">{ESTIMATE_SCORE_ACCESS_NOTICE}</p>
+        ) : null}
+
         {/* Library Scores Tab */}
+        {show_scores ? (
         <TabsContent value="library" className="space-y-4">
           <p className="text-sm text-muted-foreground">These scores use the separate contradiction reference library and baseline evidence assumptions. They do not score the selected Prism detection or establish its corroboration.</p>
           {allScores.isLoading && <p className="text-muted-foreground">Loading contradiction scores...</p>}
@@ -179,8 +188,10 @@ export default function ContradictionScoring() {
             <Card className="py-12 text-center"><p className="text-muted-foreground">empty</p></Card>
           ) : null}
         </TabsContent>
+        ) : null}
 
         {/* Ad-Hoc Scoring Tab */}
+        {show_scores ? (
         <TabsContent value="adhoc" className="space-y-4">
           <div className="grid md:grid-cols-2 gap-6">
             {/* Input Panel */}
@@ -296,6 +307,7 @@ export default function ContradictionScoring() {
             </Card>
           </div>
         </TabsContent>
+        ) : null}
       </Tabs>
     </div>
   );

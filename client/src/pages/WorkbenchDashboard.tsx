@@ -1638,7 +1638,7 @@ function RemedyGeneratorPanel({ caseId }: { caseId: number }) {
                 {remedyContextQ.data.jurisdictionComparison.slice(0, 4).map((j: any, i: number) => (
                   <div key={i} style={{ padding: "4px 10px", borderRadius: 4, background: `${wb.teal}10`, border: `1px solid ${wb.teal}20` }}>
                     <span style={{ fontFamily: fontMono, fontSize: 10, fontWeight: 600, color: wb.teal }}>{j.jurisdiction}</span>
-                    <span style={{ fontFamily: fontMono, fontSize: 9, color: wb.muted, marginLeft: 6 }}>{Math.round(j.avgScore)}% avg · n={j.totalSamples}</span>
+                    <span style={{ fontFamily: fontMono, fontSize: 9, color: wb.muted, marginLeft: 6 }}>{j.avgScore != null ? `${Math.round(j.avgScore)}% avg · ` : ""}n={j.totalSamples}</span>
                   </div>
                 ))}
               </div>
@@ -2172,7 +2172,7 @@ function MemoryPanel({ caseId }: { caseId: number }) {
       {d && (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 10 }}>
           <StatCard label="Total Memories" value={d.totalMemories} icon={Brain} color={wb.purple} />
-          <StatCard label="Avg Success" value={`${d.avgSuccessScore}%`} icon={TrendingUp} color={wb.green} />
+          {d.avgSuccessScore != null ? <StatCard label="Avg Success" value={`${d.avgSuccessScore}%`} icon={TrendingUp} color={wb.green} /> : null}
           <StatCard label="Summaries" value={d.totalSummaries} icon={Layers} color={wb.cyan} />
           <StatCard label="Jurisdictions" value={d.topJurisdictions?.length || 0} icon={Globe} color={wb.amber} />
         </div>
@@ -2189,7 +2189,7 @@ function MemoryPanel({ caseId }: { caseId: number }) {
                   <span style={{ fontFamily: fontSans, fontSize: 13, color: wb.cream }}>{s.interventionType}</span>
                   <span style={{ fontFamily: fontMono, fontSize: 9, color: wb.muted, marginLeft: 8 }}>{s.patternType} · {s.jurisdiction}</span>
                 </div>
-                <span style={{ fontFamily: fontMono, fontSize: 12, fontWeight: 600, color: wb.green }}>{s.avgScore}%</span>
+                {s.avgScore != null ? <span style={{ fontFamily: fontMono, fontSize: 12, fontWeight: 600, color: wb.green }}>{s.avgScore}%</span> : null}
               </div>
             ))}
           </div>
@@ -2215,7 +2215,7 @@ function MemoryPanel({ caseId }: { caseId: number }) {
                   </div>
                 </div>
                 <div style={{ textAlign: "right" }}>
-                  <div style={{ fontFamily: fontMono, fontSize: 14, fontWeight: 600, color: m.successScore >= 70 ? wb.green : m.successScore >= 40 ? wb.amber : wb.red }}>{m.successScore}%</div>
+                  {m.successScore != null ? <div style={{ fontFamily: fontMono, fontSize: 14, fontWeight: 600, color: m.successScore >= 70 ? wb.green : m.successScore >= 40 ? wb.amber : wb.red }}>{m.successScore}%</div> : null}
                   <div style={{ fontFamily: fontMono, fontSize: 8, color: wb.muted }}>{m.timeToImpactDays}d</div>
                 </div>
               </div>
@@ -2302,7 +2302,7 @@ function ReformPanel() {
                   <span style={{ fontFamily: fontMono, fontSize: 9, color: wb.muted, marginLeft: 8 }}>{c.harmDomain} · {c.jurisdiction}</span>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <span style={{ fontFamily: fontMono, fontSize: 10, color: wb.amber }}>Score: {c.priorityScore?.toFixed(1)}</span>
+                  {c.priorityScore != null ? <span style={{ fontFamily: fontMono, fontSize: 10, color: wb.amber }}>Score: {Number(c.priorityScore).toFixed(1)}</span> : null}
                   <button onClick={() => { setCreateForm({ patternType: c.patternType, harmDomain: c.harmDomain, jurisdiction: c.jurisdiction, reformType: "legislative_change", reformTitle: `Reform: ${c.patternType}`, reformDescription: c.reason || "" }); setShowCreate(true); }} style={{ fontFamily: fontMono, fontSize: 9, padding: "3px 8px", borderRadius: 4, background: `${wb.gold}15`, border: `1px solid ${wb.gold}30`, color: wb.gold, cursor: "pointer" }}>Draft</button>
                 </div>
               </div>
@@ -2619,7 +2619,7 @@ function AttorneyMatchPanel({ caseId }: { caseId: number }) {
         {[
           { label: "Attorneys", value: analytics.data?.totalAttorneys || 0, color: wb.gold },
           { label: "Matches Made", value: analytics.data?.totalMatches || 0, color: wb.cyan },
-          { label: "Avg Score", value: `${(analytics.data?.avgMatchScore || 0).toFixed(0)}%`, color: wb.green },
+          ...(analytics.data?.avgMatchScore != null ? [{ label: "Avg Score", value: `${Number(analytics.data.avgMatchScore).toFixed(0)}%`, color: wb.green }] : []),
           { label: "Contact Rate", value: `${(analytics.data?.contactRate || 0).toFixed(0)}%`, color: wb.purple },
         ].map((s, i) => (
           <div key={i} style={{ background: wb.cardBg, border: `1px solid ${wb.cardBorder}`, borderRadius: 8, padding: 16, textAlign: "center" }}>
@@ -2689,12 +2689,14 @@ function AttorneyMatchPanel({ caseId }: { caseId: number }) {
                       {match.attorney.acceptsProBono && <span style={{ fontFamily: fontMono, fontSize: 10, color: wb.purple, background: `${wb.purple}15`, padding: "1px 6px", borderRadius: 100 }}>Pro Bono</span>}
                     </div>
                   </div>
+                  {match.matchScore != null ? (
                   <div style={{ textAlign: "right" }}>
                     <div style={{ fontFamily: fontMono, fontSize: 20, fontWeight: 700, color: match.matchScore >= 70 ? wb.green : match.matchScore >= 50 ? wb.gold : wb.muted }}>
-                      {match.matchScore.toFixed(0)}%
+                      {Number(match.matchScore).toFixed(0)}%
                     </div>
                     <div style={{ fontFamily: fontSans, fontSize: 10, color: wb.muted }}>match</div>
                   </div>
+                  ) : null}
                 </div>
               ))}
             </div>

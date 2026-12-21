@@ -1731,7 +1731,9 @@ function KnowledgeExplorerPanel() {
                           <Badge variant="outline" className="text-xs">{r.jurisdiction}</Badge>
                           <ChevronRight className={`h-3.5 w-3.5 ml-auto text-muted-foreground transition-transform ${isOpen ? "rotate-90" : ""}`} />
                         </div>
-                        <div className="text-xs text-muted-foreground mt-1">Influence: {r.influence_score ?? 'N/A'} | Responsiveness: {r.responsiveness_score ?? 'N/A'}</div>
+                        {r.influence_score != null || r.responsiveness_score != null ? (
+                          <div className="text-xs text-muted-foreground mt-1">Influence: {r.influence_score ?? 'N/A'} | Responsiveness: {r.responsiveness_score ?? 'N/A'}</div>
+                        ) : null}
                         {isOpen && (
                           <div className="mt-3 pt-3 border-t border-border/50 space-y-2" onClick={e => e.stopPropagation()}>
                             {r.notes && <p className="text-xs text-foreground/80 leading-relaxed">{r.notes}</p>}
@@ -5000,7 +5002,7 @@ function CampaignEnginePanel() {
                         <div key={o.id} className="p-3 rounded border border-emerald-500/20 bg-emerald-500/5">
                           <div className="flex items-center justify-between">
                             <span className="text-sm font-medium">{o.result}</span>
-                            <span className="text-xs font-mono text-emerald-400">Impact: {o.impactScore}</span>
+                            {o.impactScore != null ? <span className="text-xs font-mono text-emerald-400">Impact: {o.impactScore}</span> : null}
                           </div>
                           {o.notes && <p className="text-xs text-muted-foreground mt-1">{o.notes}</p>}
                         </div>
@@ -5607,7 +5609,7 @@ function RiskForecastPanel() {
                         f.riskLevel === 'critical' ? 'text-red-400' : 
                         f.riskLevel === 'high' ? 'text-orange-400' : 
                         f.riskLevel === 'medium' ? 'text-yellow-400' : 'text-emerald-400'
-                      }`}>{f.escalationProbability?.toFixed(0)}%</div>
+                      }`}>{f.escalationProbability != null ? `${Number(f.escalationProbability).toFixed(0)}%` : (f.riskLevel ?? "")}</div>
                       <div className="text-xs text-zinc-500">escalation</div>
                     </div>
                     <Badge variant="outline" className={`text-xs ${
