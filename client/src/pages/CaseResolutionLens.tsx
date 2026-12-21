@@ -1290,16 +1290,6 @@ function StepHeader({ title, description, onBack }: { title: string; description
   );
 }
 
-function ConfidenceBadge({ level }: { level: string }) {
-  const colors: Record<string, string> = {
-    high: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
-    medium: "bg-amber-500/15 text-amber-400 border-amber-500/30",
-    low: "bg-blue-500/15 text-blue-400 border-blue-500/30",
-    none: "bg-muted text-muted-foreground",
-  };
-  return <Badge variant="outline" className={`text-[10px] ${colors[level] || colors.none}`}>{level}</Badge>;
-}
-
 function LoadingState({ message }: { message: string }) {
   return (
     <div className="flex flex-col items-center justify-center py-12 gap-3">

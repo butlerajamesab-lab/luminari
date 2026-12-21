@@ -1791,7 +1791,6 @@ function KnowledgeExplorerPanel() {
                             <div className="flex gap-4 text-xs">
                               {r.minMultiplier != null && <div><span className="text-muted-foreground">Min: </span><span>{r.minMultiplier}x</span></div>}
                               {r.maxMultiplier != null && <div><span className="text-muted-foreground">Max: </span><span>{r.maxMultiplier}x</span></div>}
-                              {r.confidenceThreshold != null && <div><span className="text-muted-foreground">Confidence: </span><span>{r.confidenceThreshold}%</span></div>}
                             </div>
                             {r.source_url && (
                               <a href={r.source_url} target="_blank" rel="noopener noreferrer"
@@ -2066,7 +2065,6 @@ function SignalGovernancePanel() {
   const { data: escalation, isLoading: escLoading } = trpc.signalGovernance.escalationSummary.useQuery(
     undefined, { refetchInterval: 30000 }
   );
-  const { data: thresholds } = trpc.signalGovernance.escalationThresholds.useQuery();
   const { data: auditTrail } = trpc.signalGovernance.auditTrail.useQuery(
     { signalId: selectedSignalId! },
     { enabled: !!selectedSignalId }
@@ -2096,8 +2094,8 @@ function SignalGovernancePanel() {
             <Card key={i}><CardContent className="pt-4 pb-3"><div className="h-12 animate-pulse bg-muted rounded" /></CardContent></Card>
           ))
         ) : (
-          (thresholds || []).map((tier: any) => {
-            const count = (escalation || []).find((e: any) => e.tierName === tier.tierName)?.signalCount ?? 0;
+          (escalation || []).map((tier: any) => {
+            const count = tier.signalCount ?? 0;
             return (
               <Card key={tier.tierName} className={`border ${tierColors[tier.tierName] || "border-border"} cursor-pointer transition-all hover:scale-[1.02]`}
                 onClick={() => setTierFilter(tierFilter === tier.tierName ? "" : tier.tierName)}>
@@ -2242,7 +2240,7 @@ function SignalGovernancePanel() {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {(thresholds || []).map((tier: any) => (
+            {(escalation || []).map((tier: any) => (
               <div key={tier.tierName} className={`p-3 rounded-lg border ${tierColors[tier.tierName] || "border-border"}`}>
                 <div className="font-medium text-sm capitalize mb-1">{tier.tierName.replace(/_/g, " ")}</div>
                 <div className="text-xs text-muted-foreground">{tier.action}</div>
@@ -3472,7 +3470,6 @@ function CoalitionsPanel() {
             <MetricCard label="Active Coalitions" value={String(dash?.activeCoalitions ?? 0)} icon={<Handshake className="h-3.5 w-3.5" />} color="violet" />
             <MetricCard label="Advocacy Targets" value={String(dash?.totalTargets ?? 0)} icon={<Target className="h-3.5 w-3.5" />} color="blue" />
             <MetricCard label="Outcomes Recorded" value={String(dash?.totalOutcomes ?? 0)} icon={<CheckCircle2 className="h-3.5 w-3.5" />} color="emerald" />
-            <MetricCard label="Avg Impact" value={`${dash?.avgImpact ?? 0}%`} icon={<TrendingUp className="h-3.5 w-3.5" />} color="amber" />
           </div>
 
           {/* Recent Coalitions */}
@@ -3665,15 +3662,12 @@ function EvidenceLabPanel({ onNavigateTo }: { onNavigateTo?: (tab: string) => vo
         corroborated: parts[2] === "corroborated",
       };
     });
-    analyzeMut.mutate({ claimType: selectedClaim, evidence: evidenceItems });
+    analyzeMut.mutate({ claim_type: selectedClaim, evidence: evidenceItems });
   };
 
-  const scoreColor = (score: number) =>
-    score >= 80 ? "text-emerald-400" : score >= 50 ? "text-amber-400" : "text-red-400";
-  const levelBadge = (level: string) =>
-    level === "high" ? "bg-emerald-500/20 text-emerald-300" :
-    level === "medium" ? "bg-amber-500/20 text-amber-300" :
-    "bg-red-500/20 text-red-300";
+  const badge_list = (items: string[], class_name: string) => items.length === 0
+    ? <span className="text-xs text-slate-500">none</span>
+    : <div className="flex flex-wrap gap-1 mt-1">{items.map((item) => <Badge key={item} className={`${class_name} text-xs`}>{item}</Badge>)}</div>;
   return (
     <div className="space-y-6">
       {/* Pass-through navigation */}
@@ -3715,7 +3709,7 @@ function EvidenceLabPanel({ onNavigateTo }: { onNavigateTo?: (tab: string) => vo
       <Card className="bg-slate-900/50 border-slate-700/50">
         <CardHeader>
           <CardTitle className="text-white flex items-center gap-2">
-            <Microscope className="h-5 w-5 text-cyan-400" /> Evidence Confidence Analyzer
+            <Microscope className="h-5 w-5 text-cyan-400" /> Evidence Checklist
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -3749,7 +3743,7 @@ function EvidenceLabPanel({ onNavigateTo }: { onNavigateTo?: (tab: string) => vo
             className="bg-cyan-600 hover:bg-cyan-700"
           >
             {analyzeMut.isPending ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Microscope className="h-4 w-4 mr-2" />}
-            Analyze Evidence Confidence
+            Check evidence against the rule
           </Button>
 
           {/* Rule Detail */}
@@ -3785,81 +3779,19 @@ function EvidenceLabPanel({ onNavigateTo }: { onNavigateTo?: (tab: string) => vo
             </div>
           )}
 
-          {/* Analysis Result */}
+          {/* Checklist result: what the rule lists, present or missing. No score. */}
           {analysisResult && (
-            <div className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <Card className="bg-slate-800/50 border-slate-700/50">
-                  <CardContent className="pt-4 text-center">
-                    <div className={`text-4xl font-bold ${scoreColor(analysisResult.confidence.score)}`}>
-                      {analysisResult.confidence.score}
-                    </div>
-                    <Badge className={`mt-2 ${levelBadge(analysisResult.confidence.level)}`}>
-                      {analysisResult.confidence.level.toUpperCase()} CONFIDENCE
-                    </Badge>
-                  </CardContent>
-                </Card>
-                <Card className="bg-slate-800/50 border-slate-700/50">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm text-slate-400">Strategy Path</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-lg font-semibold text-white capitalize">
-                      {analysisResult.strategyPath.primaryPath.replace(/_/g, " ")}
-                    </div>
-                    <p className="text-xs text-slate-500">{analysisResult.strategyPath.timelineEstimate}</p>
-                    <p className="text-xs text-slate-500">Success: {analysisResult.strategyPath.successProbability}</p>
-                  </CardContent>
-                </Card>
-                <Card className="bg-slate-800/50 border-slate-700/50">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm text-slate-400">Remedy</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-sm font-semibold text-white">
-                      {analysisResult.remedy.recommendation}
-                    </div>
-                    <p className="text-xs text-slate-500 mt-1">{analysisResult.remedy.strategy}</p>
-                  </CardContent>
-                </Card>
+            <div className="bg-slate-800/50 rounded-lg p-4 space-y-3 text-xs">
+              {!analysisResult.rule_found && <p className="text-amber-300">No rule is stored for this claim type.</p>}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div><span className="text-slate-500">Required, present:</span>{badge_list(analysisResult.required_present, "bg-emerald-500/20 text-emerald-300")}</div>
+                <div><span className="text-slate-500">Required, missing:</span>{badge_list(analysisResult.required_missing, "bg-red-500/20 text-red-300")}</div>
+                <div><span className="text-slate-500">Supporting, present:</span>{badge_list(analysisResult.supporting_present, "bg-blue-500/20 text-blue-300")}</div>
+                <div><span className="text-slate-500">Supporting, missing:</span>{badge_list(analysisResult.supporting_missing, "bg-amber-500/20 text-amber-300")}</div>
+                <div><span className="text-slate-500">Alternatives present:</span>{badge_list(analysisResult.alternatives_present, "bg-purple-500/20 text-purple-300")}</div>
+                <div><span className="text-slate-500">Marked contradicted:</span>{badge_list(analysisResult.contradicted_items, "bg-red-500/20 text-red-300")}</div>
+                <div><span className="text-slate-500">First-party, not corroborated:</span>{badge_list(analysisResult.uncorroborated_first_party_items, "bg-slate-500/20 text-slate-300")}</div>
               </div>
-
-              {/* Adjustments */}
-              {analysisResult.confidence.adjustments.length > 0 && (
-                <Card className="bg-slate-800/50 border-slate-700/50">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm text-slate-400">Score Adjustments</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-1">
-                      {analysisResult.confidence.adjustments.map((adj: any, i: number) => (
-                        <div key={i} className="flex justify-between text-xs">
-                          <span className="text-slate-300">{adj.reason}</span>
-                          <span className={adj.delta >= 0 ? "text-emerald-400" : "text-red-400"}>
-                            {adj.delta >= 0 ? "+" : ""}{adj.delta}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              )}
-
-              {/* Evidence Gaps */}
-              {analysisResult.confidence.evidenceGaps.length > 0 && (
-                <Card className="bg-slate-800/50 border-slate-700/50">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-sm text-slate-400">Evidence Gaps</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="flex flex-wrap gap-2">
-                      {analysisResult.confidence.evidenceGaps.map((gap: string) => (
-                        <Badge key={gap} className="bg-amber-500/20 text-amber-300">{gap}</Badge>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              )}
             </div>
           )}
         </CardContent>
@@ -4114,7 +4046,6 @@ function RemedyFeasibilityPanel({ onNavigateTo }: { onNavigateTo?: (tab: string)
   const dashboard = trpc.remedyFeasibility.dashboard.useQuery();
   const strategies = trpc.remedyFeasibility.strategies.useQuery();
   const [selectedStrategy, setSelectedStrategy] = useState("");
-  const [evidenceScore, setEvidenceScore] = useState(60);
   const [budget, setBudget] = useState(1000);
   const [timeDays, setTimeDays] = useState(180);
   const [hasAttorney, setHasAttorney] = useState(false);
@@ -4135,7 +4066,6 @@ function RemedyFeasibilityPanel({ onNavigateTo }: { onNavigateTo?: (tab: string)
     const prereqs = prereqInput.split("\n").filter(Boolean).map(s => s.trim());
     assessMut.mutate({
       strategyType: selectedStrategy,
-      evidenceScore,
       resources: { budget, timeAvailableDays: timeDays, hasAttorney, prerequisitesMet: prereqs },
     });
   };
@@ -4145,7 +4075,6 @@ function RemedyFeasibilityPanel({ onNavigateTo }: { onNavigateTo?: (tab: string)
     const prereqs = prereqInput.split("\n").filter(Boolean).map(s => s.trim());
     compareMut.mutate({
       strategyTypes: selectedStrategies,
-      evidenceScore,
       resources: { budget, timeAvailableDays: timeDays, hasAttorney, prerequisitesMet: prereqs },
     });
   };
@@ -4156,8 +4085,6 @@ function RemedyFeasibilityPanel({ onNavigateTo }: { onNavigateTo?: (tab: string)
     );
   };
 
-  const scoreColor = (score: number) =>
-    score >= 70 ? "text-emerald-400" : score >= 50 ? "text-amber-400" : "text-red-400";
 
   const complexityBadge = (level: string) =>
     level === "low" ? "bg-emerald-500/20 text-emerald-300" :
@@ -4309,10 +4236,6 @@ function RemedyFeasibilityPanel({ onNavigateTo }: { onNavigateTo?: (tab: string)
                   ))}
                 </select>
               </div>
-              <div>
-                <label className="text-sm text-slate-400 block mb-1">Evidence Confidence Score: {evidenceScore}</label>
-                <input type="range" min={0} max={100} value={evidenceScore} onChange={e => setEvidenceScore(Number(e.target.value))} className="w-full" />
-              </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
                   <label className="text-sm text-slate-400 block mb-1">Budget ($)</label>
@@ -4343,26 +4266,16 @@ function RemedyFeasibilityPanel({ onNavigateTo }: { onNavigateTo?: (tab: string)
             Assess Feasibility
           </Button>
 
-          {assessResult && (
+          {assessResult?.fit && (
             <div className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <Card className="bg-slate-800/50 border-slate-700/50">
-                  <CardContent className="pt-4 text-center">
-                    <div className={`text-4xl font-bold ${scoreColor(assessResult.feasibilityScore.overall)}`}>
-                      {assessResult.feasibilityScore.overall}
-                    </div>
-                    <Badge className={`mt-2 ${assessResult.viable ? "bg-emerald-500/20 text-emerald-300" : "bg-red-500/20 text-red-300"}`}>
-                      {assessResult.viable ? "VIABLE" : "NOT VIABLE"}
-                    </Badge>
-                  </CardContent>
-                </Card>
-                <Card className="bg-slate-800/50 border-slate-700/50">
-                  <CardHeader className="pb-2"><CardTitle className="text-sm text-slate-400">Score Breakdown</CardTitle></CardHeader>
+                  <CardHeader className="pb-2"><CardTitle className="text-sm text-slate-400">Requirements against what you have</CardTitle></CardHeader>
                   <CardContent className="space-y-1">
-                    <div className="flex justify-between text-xs"><span className="text-slate-300">Evidence</span><span className={scoreColor(assessResult.feasibilityScore.evidenceAdequacy)}>{assessResult.feasibilityScore.evidenceAdequacy}</span></div>
-                    <div className="flex justify-between text-xs"><span className="text-slate-300">Cost</span><span className={scoreColor(assessResult.feasibilityScore.costFeasibility)}>{assessResult.feasibilityScore.costFeasibility}</span></div>
-                    <div className="flex justify-between text-xs"><span className="text-slate-300">Time</span><span className={scoreColor(assessResult.feasibilityScore.timeFeasibility)}>{assessResult.feasibilityScore.timeFeasibility}</span></div>
-                    <div className="flex justify-between text-xs"><span className="text-slate-300">Prerequisites</span><span className={scoreColor(assessResult.feasibilityScore.prerequisiteCompletion)}>{assessResult.feasibilityScore.prerequisiteCompletion}</span></div>
+                    <div className="flex justify-between text-xs"><span className="text-slate-300">Cost ${assessResult.fit.cost_needed}</span><span>{assessResult.fit.budget_covers_cost ? "within budget" : "over budget"}</span></div>
+                    <div className="flex justify-between text-xs"><span className="text-slate-300">Time {assessResult.fit.time_needed_days} days</span><span>{assessResult.fit.time_available_covers_need ? "within time given" : "more than time given"}</span></div>
+                    <div className="flex justify-between text-xs"><span className="text-slate-300">Attorney</span><span>{assessResult.fit.attorney_required ? (assessResult.fit.has_attorney ? "required, you have one" : "required, none yet") : "not required"}</span></div>
+                    <div className="flex justify-between text-xs"><span className="text-slate-300">Prerequisites met</span><span>{assessResult.fit.prerequisites_met.length}</span></div>
                   </CardContent>
                 </Card>
                 <Card className="bg-slate-800/50 border-slate-700/50">
@@ -4402,10 +4315,10 @@ function RemedyFeasibilityPanel({ onNavigateTo }: { onNavigateTo?: (tab: string)
                 </Card>
               )}
 
-              {assessResult.recommendedAlternative && (
+              {assessResult.alternative_path && (
                 <div className="bg-cyan-500/10 border border-cyan-500/30 rounded-lg p-3">
-                  <span className="text-sm text-cyan-300">Recommended Alternative: </span>
-                  <span className="text-white font-semibold capitalize">{assessResult.recommendedAlternative.replace(/_/g, " ")}</span>
+                  <span className="text-sm text-cyan-300">Other path the rule lists: </span>
+                  <span className="text-white font-semibold capitalize">{assessResult.alternative_path.replace(/_/g, " ")}</span>
                 </div>
               )}
             </div>
@@ -4441,19 +4354,12 @@ function RemedyFeasibilityPanel({ onNavigateTo }: { onNavigateTo?: (tab: string)
             Compare Strategies
           </Button>
 
-          {compareResult && (
+          {compareResult?.strategies && (
             <div className="space-y-4">
               <div className="bg-slate-800/50 rounded-lg p-3">
                 <p className="text-sm text-slate-300">{compareResult.summary}</p>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                {compareResult.bestOption && (
-                  <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-lg p-3">
-                    <div className="text-xs text-emerald-400">Best Overall</div>
-                    <div className="text-white font-semibold capitalize">{compareResult.bestOption.strategyType.replace(/_/g, " ")}</div>
-                    <div className="text-xs text-slate-400">Score: {compareResult.bestOption.feasibilityScore.overall}</div>
-                  </div>
-                )}
                 {compareResult.cheapestOption && (
                   <div className="bg-cyan-500/10 border border-cyan-500/30 rounded-lg p-3">
                     <div className="text-xs text-cyan-400">Cheapest</div>
@@ -4474,8 +4380,7 @@ function RemedyFeasibilityPanel({ onNavigateTo }: { onNavigateTo?: (tab: string)
                   <thead>
                     <tr className="border-b border-slate-700">
                       <th className="text-left py-2 text-slate-400">Strategy</th>
-                      <th className="text-center py-2 text-slate-400">Score</th>
-                      <th className="text-center py-2 text-slate-400">Viable</th>
+                      <th className="text-center py-2 text-slate-400">Within budget and time</th>
                       <th className="text-center py-2 text-slate-400">Cost</th>
                       <th className="text-center py-2 text-slate-400">Time</th>
                       <th className="text-center py-2 text-slate-400">Complexity</th>
@@ -4485,8 +4390,7 @@ function RemedyFeasibilityPanel({ onNavigateTo }: { onNavigateTo?: (tab: string)
                     {compareResult.strategies.map((s: any) => (
                       <tr key={s.strategyType} className="border-b border-slate-800">
                         <td className="py-2 text-white capitalize">{s.strategyType.replace(/_/g, " ")}</td>
-                        <td className={`py-2 text-center font-bold ${scoreColor(s.feasibilityScore.overall)}`}>{s.feasibilityScore.overall}</td>
-                        <td className="py-2 text-center">{s.viable ? <CheckCircle2 className="h-4 w-4 text-emerald-400 inline" /> : <XCircle className="h-4 w-4 text-red-400 inline" />}</td>
+                        <td className="py-2 text-center">{s.fit.budget_covers_cost && s.fit.time_available_covers_need ? <CheckCircle2 className="h-4 w-4 text-emerald-400 inline" /> : <XCircle className="h-4 w-4 text-red-400 inline" />}</td>
                         <td className="py-2 text-center text-slate-300">${s.resourceRequirements.estimatedCost}</td>
                         <td className="py-2 text-center text-slate-300">{s.resourceRequirements.estimatedTimeDays}d</td>
                         <td className="py-2 text-center"><Badge className={complexityBadge(s.complexityLevel)}>{s.complexityLevel}</Badge></td>
@@ -4787,7 +4691,6 @@ function CampaignEnginePanel() {
             <MetricCard label="Total Campaigns" value={String(dash?.totalCampaigns ?? 0)} icon={<Megaphone className="h-3.5 w-3.5" />} color="blue" />
             <MetricCard label="Total Actions" value={String(dash?.totalActions ?? 0)} icon={<Zap className="h-3.5 w-3.5" />} color="violet" />
             <MetricCard label="Outcomes" value={String(dash?.totalOutcomes ?? 0)} icon={<CheckCircle2 className="h-3.5 w-3.5" />} color="emerald" />
-            <MetricCard label="Avg Impact" value={`${dash?.averageImpactIndex ?? 0}`} icon={<TrendingUp className="h-3.5 w-3.5" />} color="amber" />
           </div>
 
           {/* 6-Stage Pipeline Overview */}
@@ -5680,10 +5583,6 @@ function RiskForecastPanel() {
           <div className="text-2xl font-bold text-yellow-400">{summary.data?.highCount || 0}</div>
           <div className="text-xs text-zinc-400">High Risk</div>
         </CardContent></Card>
-        <Card><CardContent className="pt-4 text-center">
-          <div className="text-2xl font-bold text-zinc-400">{summary.data?.avgConfidence?.toFixed(0) || 0}%</div>
-          <div className="text-xs text-zinc-400">Avg Confidence</div>
-        </CardContent></Card>
       </div>
 
       <Card>
@@ -5800,7 +5699,6 @@ function FrontDoorPanel() {
             <CardContent className="space-y-4">
               <div className="flex items-center gap-3">
                 <Badge variant="outline" className="text-xs">Jurisdiction: {activeSession.jurisdictionGuess}</Badge>
-                <Badge variant="outline" className="text-xs">Confidence: {(activeSession.confidenceScore * 100).toFixed(0)}%</Badge>
               </div>
 
               <div>
@@ -5820,10 +5718,6 @@ function FrontDoorPanel() {
                         <span className="text-white font-medium text-sm">
                           {c.claimType.replace(/_/g, ' ').replace(/\b\w/g, (l: string) => l.toUpperCase())}
                         </span>
-                        <Badge variant="outline" className={`text-xs ${
-                          c.confidence >= 0.7 ? 'border-emerald-500 text-emerald-400' :
-                          c.confidence >= 0.4 ? 'border-yellow-500 text-yellow-400' : 'border-zinc-500 text-zinc-400'
-                        }`}>{(c.confidence * 100).toFixed(0)}%</Badge>
                       </div>
                       <p className="text-xs text-zinc-400 mt-1">{c.reasoning}</p>
                       {c.supportingKeywords.length > 0 && (
@@ -5922,7 +5816,7 @@ function TimeTravelPanel() {
   // Counterfactual state
   const [cfAlgo, setCfAlgo] = useState("v3.0");
   const [cfParams, setCfParams] = useState<Array<{ name: string; value: string; type: "threshold_change" | "weight_override" | "entity_filter"; description?: string }>>([
-    { name: "minConfidenceScore", value: "0.50", type: "threshold_change", description: "Lower confidence threshold" },
+    { name: "minRecordsForSignal", value: "10", type: "threshold_change", description: "Fewer records needed before a signal" },
   ]);
   const counterfactualMut = trpc.timeTravel.runCounterfactualReplay.useMutation({
     onSuccess: () => { refetch(); refetchRuns(); },
@@ -6242,7 +6136,6 @@ function TimeTravelPanel() {
                     <div className="space-y-1 text-xs">
                       <p>Signals: <strong>{compareMut.data.versionA.signals}</strong></p>
                       <p>Patterns: <strong>{compareMut.data.versionA.patterns}</strong></p>
-                      <p>Avg Confidence: <strong>{(compareMut.data.versionA.avgConfidence * 100).toFixed(1)}%</strong></p>
                     </div>
                   </div>
                   <div className="p-2 rounded bg-background/50 border">
@@ -6250,7 +6143,6 @@ function TimeTravelPanel() {
                     <div className="space-y-1 text-xs">
                       <p>Signals: <strong>{compareMut.data.versionB.signals}</strong></p>
                       <p>Patterns: <strong>{compareMut.data.versionB.patterns}</strong></p>
-                      <p>Avg Confidence: <strong>{(compareMut.data.versionB.avgConfidence * 100).toFixed(1)}%</strong></p>
                     </div>
                   </div>
                 </div>
@@ -6349,10 +6241,6 @@ function TimeTravelPanel() {
                       <div className="p-2 rounded bg-background/50 border">
                         <p className="text-muted-foreground">Earliest Date</p>
                         <p className="font-bold text-emerald-400">{new Date(earliestMut.data.earliestDate).toLocaleDateString()}</p>
-                      </div>
-                      <div className="p-2 rounded bg-background/50 border">
-                        <p className="text-muted-foreground">Confidence</p>
-                        <p className="font-bold">{(earliestMut.data.confidence * 100).toFixed(1)}%</p>
                       </div>
                       <div className="p-2 rounded bg-background/50 border">
                         <p className="text-muted-foreground">Signals Required</p>
@@ -6746,7 +6634,6 @@ function EntityTransparencyPanel() {
                     <span title="Signals"><Zap className="h-3 w-3 inline mr-1 text-amber-400" />{e.signalCount}</span>
                     <span title="Patterns"><Network className="h-3 w-3 inline mr-1 text-violet-400" />{e.patternCount}</span>
                     <span title="Streams"><Layers className="h-3 w-3 inline mr-1 text-cyan-400" />{e.streamCount}</span>
-                    <Badge variant="outline" className="text-xs">{e.confidenceScore}%</Badge>
                   </div>
                 </div>
               ))}
@@ -7016,13 +6903,6 @@ function InvestigativeQueryPanel() {
                         <Badge variant="outline" className="text-[10px]">{r.entityType}</Badge>
                       )}
                     </div>
-                    <Badge className={
-                      r.confidenceScore >= 70 ? "bg-emerald-500/20 text-emerald-400" :
-                      r.confidenceScore >= 40 ? "bg-amber-500/20 text-amber-400" :
-                      "bg-slate-500/20 text-slate-400"
-                    }>
-                      {r.confidenceScore}% confidence
-                    </Badge>
                   </div>
                   <div className="grid grid-cols-5 gap-2 text-xs text-muted-foreground mb-2">
                     <span>Signals: {r.signalCount}</span>

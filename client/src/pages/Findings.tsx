@@ -206,7 +206,6 @@ function FindingsTab({ caseId }: { caseId: number }) {
 
             <div className="flex items-center justify-between mt-3">
               <div className="flex items-center gap-2">
-                <Badge variant="secondary" className="text-[10px] capitalize">{f.confidence}</Badge>
                 <Badge variant="outline" className="text-[10px] capitalize">{f.findingType.replace(/_/g, " ")}</Badge>
                 {f.provenanceStatus === "unsupported" && (
                   <Badge variant="outline" className="text-[10px] text-amber-400 border-amber-500/30">Unlinked</Badge>

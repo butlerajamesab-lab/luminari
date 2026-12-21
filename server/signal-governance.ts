@@ -2,7 +2,10 @@
  * Signal Governance Service
  * 
  * Implements the enhanced signal governance layer:
- * T1. Confidence scoring (0-100) using weighted factor model
+ * T1. No confidence score (Alexander's rule: no confidence scores; if not
+ *     sure, don't write it). Every new signal goes to one review tier: a
+ *     person reviews it before anything is escalated. The measured inputs
+ *     (records, days covered, scope, corroboration) are logged as facts.
  * T2. Dataset provenance tracking
  * T3. Signal audit logging (generation steps, verification, factor breakdown)
  * T4. Escalation tier assignment
@@ -27,28 +30,12 @@ function rowsFromExecuteResult(result: unknown): any[] {
 
 // ─── Types ──────────────────────────────────────────────────────
 
-export interface ConfidenceFactor {
-  id: number;
-  factorName: string;
-  weight: number;
-  description: string;
-  scoringRules: Record<string, unknown> | null;
-  version: string | null;
-}
-
 export interface ConfidenceBreakdown {
   factorName: string;
   weight: number;
   rawScore: number;
   weightedScore: number;
   rationale: string;
-}
-
-export interface ConfidenceResult {
-  totalScore: number;
-  tier: EscalationTier;
-  breakdown: ConfidenceBreakdown[];
-  verificationStatus: "verified" | "partial" | "unverified";
 }
 
 export interface EscalationTier {
@@ -98,7 +85,8 @@ export interface GovernedSignal {
   ingestRunId: number | null;
   title: string;
   explanation: string;
-  confidenceScore: number;
+  /** Always null: signals are not scored. */
+  confidenceScore: null;
   severityLevel: string;
   jurisdictionScope: string | null;
   statisticalContext: Record<string, unknown> | null;
@@ -108,168 +96,45 @@ export interface GovernedSignal {
   templateUsed: string | null;
 }
 
-// ─── Confidence Factor Loading ──────────────────────────────────
+// ─── T1. Review tier (no score) ─────────────────────────────────
 
-let cachedFactors: ConfidenceFactor[] | null = null;
-let cachedTiers: EscalationTier[] | null = null;
-let cacheTimestamp = 0;
-const CACHE_TTL = 60_000; // 1 minute
+/** The single tier every new signal gets: a person reviews it first. */
+export const HUMAN_REVIEW_TIER: EscalationTier = {
+  tierName: "human_review",
+  minScore: 0,
+  maxScore: 0,
+  action: "A person reviews this signal before anything is escalated",
+  notifyRoles: [],
+  autoEscalate: false,
+};
 
-async function loadFactors(): Promise<ConfidenceFactor[]> {
-  if (cachedFactors && Date.now() - cacheTimestamp < CACHE_TTL) return cachedFactors;
-  try {
-    const rows = await db.execute(
-      sql`SELECT id, factorName, weight, description, scoringRules, version FROM confidence_factors ORDER BY id`
-    );
-    const arr = (rows as any)[0];
-    if (!arr || arr.length === 0) {
-      cachedFactors = [];
-      cacheTimestamp = Date.now();
-      return cachedFactors;
-    }
-    cachedFactors = arr.map((r: any) => ({
-      id: r.id,
-      factorName: r.factorName,
-      weight: parseFloat(r.weight),
-      description: r.description,
-      scoringRules: typeof r.scoringRules === 'string' ? JSON.parse(r.scoringRules) : (r.scoringRules || null),
-      version: r.version || null,
-    }));
-    cacheTimestamp = Date.now();
-    return cachedFactors!;
-  } catch (err) {
-    console.error('[SignalGovernance] loadFactors error, returning empty:', (err as Error).message);
-    cachedFactors = [];
-    cacheTimestamp = Date.now();
-    return cachedFactors;
-  }
+export interface signal_review_assignment {
+  tier: EscalationTier;
+  measured_facts: {
+    records_analyzed: number | null;
+    pattern_count: number | null;
+    days_covered: number | null;
+    geographic_scope: string | null;
+    corroboration_recorded: boolean | null;
+  };
 }
-
-async function loadTiers(): Promise<EscalationTier[]> {
-  if (cachedTiers && Date.now() - cacheTimestamp < CACHE_TTL) return cachedTiers;
-  const result = await db.execute(
-    sql`SELECT * FROM escalation_thresholds ORDER BY min_score DESC`
-  );
-  cachedTiers = rowsFromExecuteResult(result).map((r: any) => ({
-    tierName: r.tier_name,
-    minScore: r.min_score,
-    maxScore: r.max_score,
-    action: r.action,
-    notifyRoles: typeof r.notify_roles === "string" ? JSON.parse(r.notify_roles) : (r.notify_roles || []),
-    autoEscalate: Boolean(r.auto_escalate),
-  }));
-  return cachedTiers!;
-}
-
-// ─── T1. Confidence Scoring ─────────────────────────────────────
 
 /**
- * Calculate signal confidence score (0-100) using the weighted factor model.
- * 
- * Loads factors from confidence_factors table, scores each factor based on
- * the signal input, and produces a weighted sum.
- * 
- * Factor scoring uses heuristic rules based on factor_name:
- * - entity_resolution_confidence, entity_classification_confidence → entity quality
- * - temporal_density → temporal consistency
- * - complaint_severity_consistency → data quality
- * - geographic_dispersion → geographic scope
- * - baseline_adjustment → statistical significance
- * - donor_disclosure_gap, expenditure_timing_pattern → corroboration
- * - entity_network_analysis → cross-validation
+ * Replaces the old weighted 0-100 confidence score. Nothing is scored or
+ * graded: the signal goes to human review, carrying the measured inputs as
+ * plain facts.
  */
-export async function calculateSignalConfidence(
-  input: DetectedSignalInput
-): Promise<ConfidenceResult> {
-  const factors = await loadFactors();
-  const tiers = await loadTiers();
-  const breakdown: ConfidenceBreakdown[] = [];
-
-  // Use all factors (the table no longer has a signalType column)
-  const scoringFactors = factors;
-  const totalWeight = scoringFactors.reduce((sum, f) => sum + f.weight, 0);
-
-  for (const factor of scoringFactors) {
-    const normalizedWeight = totalWeight > 0 ? factor.weight / totalWeight : 1 / scoringFactors.length;
-    const { rawScore, rationale } = scoreFactor(factor, input);
-    breakdown.push({
-      factorName: factor.factorName,
-      weight: normalizedWeight,
-      rawScore,
-      weightedScore: Math.round(rawScore * normalizedWeight * 100) / 100,
-      rationale,
-    });
-  }
-
-  const totalScore = Math.min(100, Math.max(0,
-    Math.round(breakdown.reduce((sum, b) => sum + b.weightedScore, 0))
-  ));
-
-  const tier = tiers.find(t => totalScore >= t.minScore && totalScore <= t.maxScore)
-    || { tierName: "monitoring_only", minScore: 0, maxScore: 50, action: "Log and monitor", notifyRoles: [], autoEscalate: false };
-
-  const verifiedCount = breakdown.filter(b => b.rawScore >= 60).length;
-  const verificationStatus: ConfidenceResult["verificationStatus"] =
-    verifiedCount >= scoringFactors.length * 0.8 ? "verified" :
-    verifiedCount >= scoringFactors.length * 0.5 ? "partial" : "unverified";
-
-  return { totalScore, tier, breakdown, verificationStatus };
-}
-
-function scoreFactor(factor: ConfidenceFactor, input: DetectedSignalInput): { rawScore: number; rationale: string } {
-  const name = factor.factorName.toLowerCase();
-
-  // Entity resolution / classification confidence
-  if (name.includes("entity_resolution") || name.includes("entity_classification")) {
-    const n = input.sampleSize || input.recordCount || 0;
-    if (n >= 1000) return { rawScore: 95, rationale: `Entity pool ${n} — excellent resolution confidence` };
-    if (n >= 100) return { rawScore: 75, rationale: `Entity pool ${n} — good resolution confidence` };
-    if (n >= 10) return { rawScore: 50, rationale: `Entity pool ${n} — minimum resolution confidence` };
-    return { rawScore: 20, rationale: `Entity pool ${n} — low resolution confidence` };
-  }
-
-  // Temporal density
-  if (name.includes("temporal")) {
-    const span = input.temporalSpan || 0;
-    if (span >= 365) return { rawScore: 90, rationale: `Temporal span ${span} days — long-term density` };
-    if (span >= 90) return { rawScore: 70, rationale: `Temporal span ${span} days — medium-term density` };
-    if (span >= 30) return { rawScore: 50, rationale: `Temporal span ${span} days — short-term density` };
-    return { rawScore: 25, rationale: `Temporal span ${span} days — insufficient density` };
-  }
-
-  // Complaint severity consistency / data quality
-  if (name.includes("severity") || name.includes("quality")) {
-    const quality = input.dataQuality || 50;
-    return { rawScore: quality, rationale: `Data quality/severity consistency score: ${quality}/100` };
-  }
-
-  // Geographic dispersion
-  if (name.includes("geographic")) {
-    const scope = input.geographicScope || input.jurisdictionScope || "unknown";
-    if (scope === "national" || scope === "statewide") return { rawScore: 90, rationale: `Geographic scope: ${scope}` };
-    if (scope === "regional" || scope === "multi_county") return { rawScore: 70, rationale: `Geographic scope: ${scope}` };
-    if (scope === "local" || scope === "county") return { rawScore: 50, rationale: `Geographic scope: ${scope}` };
-    return { rawScore: 30, rationale: `Geographic scope: ${scope} — limited` };
-  }
-
-  // Baseline adjustment / statistical significance
-  if (name.includes("baseline")) {
-    const ctx = input.statisticalContext as any;
-    if (ctx?.deviation && ctx.deviation >= 3) return { rawScore: 95, rationale: `Deviation ${ctx.deviation}σ — highly significant` };
-    if (ctx?.deviation && ctx.deviation >= 2) return { rawScore: 75, rationale: `Deviation ${ctx.deviation}σ — significant` };
-    if (ctx?.deviation && ctx.deviation >= 1.5) return { rawScore: 55, rationale: `Deviation ${ctx.deviation}σ — marginally significant` };
-    if (ctx?.percentChange && Math.abs(ctx.percentChange) >= 50) return { rawScore: 70, rationale: `${ctx.percentChange}% change — notable` };
-    return { rawScore: 40, rationale: "Statistical significance not determinable from available context" };
-  }
-
-  // Donor disclosure gap / expenditure timing / corroboration
-  if (name.includes("disclosure") || name.includes("expenditure") || name.includes("network")) {
-    if (input.hasCorroboration) return { rawScore: 85, rationale: "Signal corroborated by additional data source" };
-    return { rawScore: 35, rationale: "No cross-dataset corroboration available" };
-  }
-
-  // Default
-  return { rawScore: 50, rationale: `Default score for factor: ${factor.factorName}` };
+export function assign_signal_review(input: DetectedSignalInput): signal_review_assignment {
+  return {
+    tier: HUMAN_REVIEW_TIER,
+    measured_facts: {
+      records_analyzed: input.sampleSize ?? null,
+      pattern_count: input.recordCount ?? null,
+      days_covered: input.temporalSpan ?? null,
+      geographic_scope: input.geographicScope ?? null,
+      corroboration_recorded: input.hasCorroboration ?? null,
+    },
+  };
 }
 
 // ─── T2. Dataset Provenance ─────────────────────────────────────
@@ -330,8 +195,8 @@ export async function storeGovernedSignal(
   const signalId = generateSignalId();
   const now = Date.now();
 
-  // T1. Calculate confidence
-  const confidence = await calculateSignalConfidence(input);
+  // T1. Review tier (no confidence score)
+  const review = assign_signal_review(input);
 
   // T5. Find matching template
   const template = await findTemplate(input.signalType);
@@ -340,7 +205,7 @@ export async function storeGovernedSignal(
     : (input.explanation || `${input.signalType} signal detected in dataset ${input.datasetId}`);
 
   // T4. Determine escalation tier
-  const escalationTier = confidence.tier.tierName;
+  const escalationTier = review.tier.tierName;
 
   // Store the signal — detected_signals has BOTH camelCase and snake_case columns (both NOT NULL)
   // We must populate both sets to avoid NOT NULL constraint violations
@@ -353,39 +218,30 @@ export async function storeGovernedSignal(
        signalType, datasetId, confidenceScore, severity, title, explanation,
        jurisdiction, detectedAt, createdAt, sunam_status)
     VALUES
-      (${signalId}, ${input.signalType}, ${input.datasetId}, ${now}, ${confidence.totalScore},
+      (${signalId}, ${input.signalType}, ${input.datasetId}, ${now}, ${null},
        ${JSON.stringify(input.sourceRecordIds || [])}, ${now},
        ${input.jurisdictionScope || null}, ${input.severityLevel},
        ${explanation}, ${escalationTier}, ${now}, ${now},
        ${input.gateLogId},
-       ${input.signalType}, ${input.datasetId || ''}, ${confidence.totalScore}, ${input.severityLevel}, ${input.title}, ${explanation},
+       ${input.signalType}, ${input.datasetId || ''}, ${null}, ${input.severityLevel}, ${input.title}, ${explanation},
        ${input.jurisdictionScope || null}, ${now}, ${now}, ${'governed'})
   `);
 
   // T3. Log generation steps using actual DB column names
-  await logGenerationStep(signalId, "confidence_calculation", template?.templateId || null, {
-    inputFactors: {
-      sampleSize: input.sampleSize,
-      temporalSpan: input.temporalSpan,
-      geographicScope: input.geographicScope,
-      dataQuality: input.dataQuality,
-      hasCorroboration: input.hasCorroboration,
-    },
-  }, confidence.verificationStatus, confidence.breakdown);
+  await logGenerationStep(signalId, "measured_facts", template?.templateId || null, {
+    measured_facts: review.measured_facts,
+  }, "unverified", null);
 
-  await logGenerationStep(signalId, "escalation_assignment", null, {
-    confidenceScore: confidence.totalScore,
-    assignedTier: escalationTier,
-    tierAction: confidence.tier.action,
-  }, "verified", null);
+  await logGenerationStep(signalId, "review_assignment", null, {
+    assigned_tier: escalationTier,
+    tier_action: review.tier.action,
+  }, "unverified", null);
 
   if (template) {
     await logGenerationStep(signalId, "template_rendering", template.templateId, {
       signalType: input.signalType,
       datasetId: input.datasetId,
-      confidenceRequired: template.confidenceRequired,
-      meetsThreshold: confidence.totalScore >= template.confidenceRequired,
-    }, confidence.totalScore >= template.confidenceRequired ? "verified" : "partial", null);
+    }, "unverified", null);
   }
 
   // T2. Update provenance
@@ -400,7 +256,7 @@ export async function storeGovernedSignal(
     ingestRunId: input.ingestRunId || null,
     title: input.title,
     explanation,
-    confidenceScore: confidence.totalScore,
+    confidenceScore: null,
     severityLevel: input.severityLevel,
     jurisdictionScope: input.jurisdictionScope || null,
     statisticalContext: input.statisticalContext || null,
@@ -616,7 +472,9 @@ export async function getSignalAuditTrail(signalId: string): Promise<{
 }
 
 /**
- * Get escalation tier summary — count of signals per tier.
+ * Count signals by the review status actually stored on them. New signals
+ * all go to human review; any status written under the earlier score tiers
+ * is still counted under its own name, so no stored assignment drops out.
  */
 export async function getEscalationSummary(): Promise<Array<{
   tierName: string;
@@ -624,20 +482,29 @@ export async function getEscalationSummary(): Promise<Array<{
   signalCount: number;
   autoEscalate: boolean;
 }>> {
-  const tiers = await loadTiers();
-  const results = [];
+  const result = await db.execute(
+    sql`SELECT escalation_status, COUNT(*) as cnt FROM detected_signals
+        WHERE escalation_status IS NOT NULL
+        GROUP BY escalation_status`
+  );
+  const counts = new Map<string, number>();
+  for (const row of rowsFromExecuteResult(result)) {
+    counts.set(String(row.escalation_status), Number(row.cnt ?? 0));
+  }
 
-  for (const tier of tiers) {
-    const result = await db.execute(
-      sql`SELECT COUNT(*) as cnt FROM detected_signals
-          WHERE escalation_status = ${tier.tierName}`
-    );
-    const [countRow] = rowsFromExecuteResult(result);
+  const results = [{
+    tierName: HUMAN_REVIEW_TIER.tierName,
+    action: HUMAN_REVIEW_TIER.action,
+    signalCount: counts.get(HUMAN_REVIEW_TIER.tierName) ?? 0,
+    autoEscalate: HUMAN_REVIEW_TIER.autoEscalate,
+  }];
+  for (const [tierName, signalCount] of Array.from(counts.entries())) {
+    if (tierName === HUMAN_REVIEW_TIER.tierName) continue;
     results.push({
-      tierName: tier.tierName,
-      action: tier.action,
-      signalCount: Number(countRow?.cnt ?? 0),
-      autoEscalate: tier.autoEscalate,
+      tierName,
+      action: "Assigned under the earlier score tiers (no longer used for new signals)",
+      signalCount,
+      autoEscalate: false,
     });
   }
 

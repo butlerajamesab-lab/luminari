@@ -51,7 +51,7 @@ vi.mock("@/lib/trpc", () => ({
   },
 }));
 
-import StructuralDiagnosticsLens, { formatRecordedConfidence, formatTimeAgo } from "./StructuralDiagnosticsLens";
+import StructuralDiagnosticsLens, { formatTimeAgo } from "./StructuralDiagnosticsLens";
 
 beforeEach(() => {
   state.reads = {};
@@ -220,11 +220,7 @@ it("renders a verified canonical edge count when the governed graph is available
   expect(html).not.toContain("canonical graph summary timed out");
 });
 
-it("distinguishes absent confidence and dates from a recorded zero", () => {
-  expect(formatRecordedConfidence(null)).toBe("Not recorded");
-  expect(formatRecordedConfidence("null")).toBe("Not recorded");
-  expect(formatRecordedConfidence("0")).toBe("0%");
-  expect(formatRecordedConfidence("0.8")).toBe("80%");
+it("distinguishes absent dates from unresolved ones", () => {
   expect(formatTimeAgo(null)).toBe("Date not recorded");
   expect(formatTimeAgo("invalid")).toBe("Date unresolved");
 });

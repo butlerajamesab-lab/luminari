@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/select";
 import {
   Shield, CheckCircle2, XCircle, Clock, AlertTriangle,
-  RefreshCw, Loader2, BarChart3, Eye,
+  RefreshCw, Loader2, Eye,
 } from "lucide-react";
 
 const DECISION_COLORS: Record<string, string> = {
@@ -32,22 +32,6 @@ const DECISION_COLORS: Record<string, string> = {
   REJECT: "bg-red-500/10 text-red-400 border-red-500/30",
   ESCALATE_REVIEW: "bg-violet-500/10 text-violet-400 border-violet-500/30",
 };
-
-function ScoreBar({ value, label, color = "bg-blue-500" }: { value: number; label: string; color?: string }) {
-  const pct = Math.round(value * 100);
-  return (
-    <div className="flex items-center gap-2 text-[10px]">
-      <span className="text-slate-500 w-28 truncate">{label}</span>
-      <div className="flex-1 bg-slate-800 rounded-full h-1.5">
-        <div
-          className={`h-1.5 rounded-full ${color}`}
-          style={{ width: `${pct}%` }}
-        />
-      </div>
-      <span className="text-slate-400 w-8 text-right font-mono">{pct}%</span>
-    </div>
-  );
-}
 
 export function GateReviewPanel() {
   const [decisionFilter, setDecisionFilter] = useState<string>("all");
@@ -220,21 +204,15 @@ export function GateReviewPanel() {
                     {/* Score Breakdown */}
                     {expandedId === d.gate_log_id && (
                       <div className="mt-3 pt-3 border-t border-slate-700/50 space-y-1.5">
-                        <div className="text-[10px] text-slate-500 uppercase tracking-wide mb-2 flex items-center gap-1">
-                          <BarChart3 className="h-3 w-3" /> Score Breakdown
+                        <div className="text-[10px] text-slate-500 uppercase tracking-wide mb-2">
+                          Why the gate decided this
                         </div>
-                        <ScoreBar value={d.score_provenance_confidence} label="Provenance Confidence" color="bg-blue-500" />
-                        <ScoreBar value={d.score_source_trust_tier} label="Source Trust Tier" color="bg-cyan-500" />
-                        <ScoreBar value={d.score_jurisdiction_validity} label="Jurisdiction Validity" color="bg-teal-500" />
-                        <ScoreBar value={d.score_temporal_relevance} label="Temporal Relevance" color="bg-green-500" />
-                        <ScoreBar value={d.score_schema_validity} label="Schema Validity" color="bg-emerald-500" />
-                        <ScoreBar value={d.score_extraction_completeness} label="Extraction Completeness" color="bg-violet-500" />
-                        <ScoreBar value={1 - d.score_duplicate_probability} label="Duplicate Resistance" color="bg-amber-500" />
-                        <ScoreBar value={1 - d.score_contradiction_flags} label="Contradiction Resistance" color="bg-orange-500" />
-                        {d.decision_reason && (
-                          <div className="mt-2 text-[10px] text-slate-400 bg-slate-800/50 rounded p-2">
+                        {d.decision_reason ? (
+                          <div className="text-[10px] text-slate-400 bg-slate-800/50 rounded p-2">
                             {d.decision_reason}
                           </div>
+                        ) : (
+                          <div className="text-[10px] text-slate-500">No reason was recorded for this decision.</div>
                         )}
                       </div>
                     )}
@@ -299,9 +277,6 @@ export function GateReviewPanel() {
                       </div>
                       <div className="text-right shrink-0">
                         <div className="text-xs font-mono text-amber-300">{s.age_hours.toFixed(1)}h old</div>
-                        <div className="text-[10px] text-slate-500">
-                          {(s.confidence_score * 100).toFixed(0)}% conf
-                        </div>
                       </div>
                     </div>
                   </CardContent>

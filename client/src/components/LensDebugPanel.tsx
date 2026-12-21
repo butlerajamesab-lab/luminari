@@ -7,7 +7,7 @@
  * Sections:
  * 1. Header: pipeline type, category, registry version
  * 2. Stage Pipeline: visual funnel showing lens counts at each stage
- * 3. Active Lenses: expandable cards with source, signals, priority, confidence
+ * 3. Active Lenses: expandable cards with source, signals, priority (no confidence score shown)
  * 4. Conflict Resolution: events showing which lenses were eliminated and why
  * 5. Manual Overrides: toggle controls for activating/deactivating lenses
  */
@@ -130,24 +130,6 @@ const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>
   interpretive: Microscope,
 };
 
-function confidenceBar(confidence: number | null) {
-  if (confidence === null) return null;
-  const pct = Math.round(confidence * 100);
-  const color =
-    pct >= 90 ? "bg-emerald-500" :
-    pct >= 70 ? "bg-amber-500" :
-    pct >= 50 ? "bg-orange-500" :
-    "bg-red-500";
-  return (
-    <div className="flex items-center gap-2 min-w-[120px]">
-      <div className="flex-1 h-1.5 bg-muted rounded-full overflow-hidden">
-        <div className={`h-full rounded-full transition-all ${color}`} style={{ width: `${pct}%` }} />
-      </div>
-      <span className="text-xs font-mono text-muted-foreground w-8 text-right">{pct}%</span>
-    </div>
-  );
-}
-
 // ── Stage Pipeline Visualization ──
 
 function StagePipeline({ counts }: { counts: ActivationTrace["stage_counts"] }) {
@@ -209,7 +191,6 @@ function LensCard({ lens, isManuallyActive, onToggle }: {
               </Badge>
             </div>
             <div className="flex items-center gap-3 shrink-0">
-              {confidenceBar(lens.confidence)}
               <span className="text-xs font-mono text-muted-foreground w-6 text-right">P{lens.priority}</span>
             </div>
           </button>

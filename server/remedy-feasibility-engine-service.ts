@@ -1,16 +1,19 @@
 /**
  * Remedy Feasibility Engine Service
  *
- * Assesses the feasibility of legal remedy strategies based on:
- * - Evidence confidence score
- * - Available resources (budget, time, attorney access)
- * - Prerequisites met/unmet
- * - Risk flags
+ * Compares a remedy strategy's stored requirements with a person's resources:
+ * cost against budget, time needed against time available, attorney need,
+ * prerequisites met and unmet, and the rule's risk flags.
+ *
+ * No scores (Alexander's rule: no confidence scores; if not sure, don't write
+ * it). The old "evidence confidence score" input, the weighted 0-100
+ * feasibility score, the viable / not-viable verdict, the "best option" pick
+ * and the stored success-rate guess are removed.
  *
  * Functions:
- *   assessRemedyFeasibility(claimType, strategyType, evidenceScore, resources)
- *   scoreFeasibility(rule, evidenceScore, resources)
- *   compareRemedyOptions(strategyTypes, evidenceScore, resources)
+ *   measure_remedy_fit(rule, resources)
+ *   assessRemedyFeasibility(strategyType, resources)
+ *   compareRemedyOptions(strategyTypes, resources)
  *   getRemedyFeasibilityDashboard()
  *   getAvailableStrategies()
  *   getStrategyDetail(strategyType)
@@ -29,20 +32,20 @@ export interface ResourceProfile {
   prerequisitesMet: string[];
 }
 
-export interface FeasibilityScore {
-  overall: number;
-  evidenceAdequacy: number;
-  costFeasibility: number;
-  timeFeasibility: number;
-  prerequisiteCompletion: number;
-  riskLevel: "low" | "medium" | "high";
+export interface remedy_fit {
+  cost_needed: number;
+  budget_covers_cost: boolean;
+  time_needed_days: number;
+  time_available_covers_need: boolean;
+  attorney_required: boolean;
+  has_attorney: boolean;
+  prerequisites_met: string[];
 }
 
 export interface FeasibilityResult {
   strategyType: string;
-  feasibilityScore: FeasibilityScore;
-  viable: boolean;
-  recommendedAlternative: string | null;
+  fit: remedy_fit;
+  alternative_path: string | null;
   resourceRequirements: {
     estimatedCost: number;
     costRange: { low: number; high: number };
@@ -56,12 +59,10 @@ export interface FeasibilityResult {
   unmetPrerequisites: string[];
   riskFlags: string[];
   complexityLevel: string;
-  successRateEstimate: string;
 }
 
 export interface ComparisonResult {
   strategies: FeasibilityResult[];
-  bestOption: FeasibilityResult | null;
   cheapestOption: FeasibilityResult | null;
   fastestOption: FeasibilityResult | null;
   summary: string;
@@ -79,64 +80,31 @@ export interface RemedyFeasibilityDashboard {
 
 // ─── Core Functions ──────────────────────────────────────────────────────────
 
+function parse_rule_list(value: unknown): string[] {
+  if (Array.isArray(value)) return value.map(String);
+  if (typeof value === "string" && value.trim()) {
+    const parsed = JSON.parse(value);
+    return Array.isArray(parsed) ? parsed.map(String) : [];
+  }
+  return [];
+}
+
 /**
- * Score feasibility of a strategy given evidence score and resources.
- * Returns a composite score 0-100.
+ * Plain comparison of a rule's requirements with the person's resources.
+ * Every field is a stored number or a yes/no read straight from it.
  */
-export function scoreFeasibility(
-  rule: any,
-  evidenceScore: number,
-  resources: ResourceProfile
-): FeasibilityScore {
-  // 1. Evidence adequacy (0-100): how well evidence meets minimum threshold
-  const minConf = Number(rule.minimum_evidence_confidence || 50);
-  const evidenceAdequacy = evidenceScore >= minConf
-    ? Math.min(100, 50 + ((evidenceScore - minConf) / (100 - minConf)) * 50)
-    : Math.max(0, (evidenceScore / minConf) * 50);
-
-  // 2. Cost feasibility (0-100): can the person afford it?
-  const estCost = Number(rule.estimated_cost || 0) + Number(rule.filing_fee || 0);
-  const costFeasibility = estCost === 0
-    ? 100
-    : resources.budget >= estCost
-      ? 100
-      : Math.max(0, (resources.budget / estCost) * 100);
-
-  // 3. Time feasibility (0-100): does the person have enough time?
-  const reqDays = Number(rule.time_requirement_days || 90);
-  const timeFeasibility = resources.timeAvailableDays >= reqDays
-    ? 100
-    : Math.max(0, (resources.timeAvailableDays / reqDays) * 100);
-
-  // 4. Prerequisite completion (0-100)
-  const prereqs: string[] = typeof rule.prerequisites === "string"
-    ? JSON.parse(rule.prerequisites) : (rule.prerequisites || []);
-  const metPrereqs = prereqs.filter(p => resources.prerequisitesMet.includes(p));
-  const prerequisiteCompletion = prereqs.length === 0
-    ? 100
-    : (metPrereqs.length / prereqs.length) * 100;
-
-  // 5. Risk level from risk flags
-  const riskFlagsArr: string[] = typeof rule.risk_flags === "string"
-    ? JSON.parse(rule.risk_flags) : (rule.risk_flags || []);
-  const riskLevel: "low" | "medium" | "high" =
-    riskFlagsArr.length >= 3 ? "high" : riskFlagsArr.length >= 2 ? "medium" : "low";
-
-  // Weighted overall: evidence 35%, cost 25%, time 20%, prerequisites 20%
-  const overall = Math.round(
-    evidenceAdequacy * 0.35 +
-    costFeasibility * 0.25 +
-    timeFeasibility * 0.20 +
-    prerequisiteCompletion * 0.20
-  );
-
+export function measure_remedy_fit(rule: any, resources: ResourceProfile): remedy_fit {
+  const cost_needed = Number(rule.estimated_cost || 0) + Number(rule.filing_fee || 0);
+  const time_needed_days = Number(rule.time_requirement_days || 0);
+  const prerequisites = parse_rule_list(rule.prerequisites);
   return {
-    overall: Math.max(0, Math.min(100, overall)),
-    evidenceAdequacy: Math.round(evidenceAdequacy),
-    costFeasibility: Math.round(costFeasibility),
-    timeFeasibility: Math.round(timeFeasibility),
-    prerequisiteCompletion: Math.round(prerequisiteCompletion),
-    riskLevel,
+    cost_needed,
+    budget_covers_cost: resources.budget >= cost_needed,
+    time_needed_days,
+    time_available_covers_need: resources.timeAvailableDays >= time_needed_days,
+    attorney_required: Boolean(rule.attorney_required),
+    has_attorney: resources.hasAttorney,
+    prerequisites_met: prerequisites.filter((item) => resources.prerequisitesMet.includes(item)),
   };
 }
 
@@ -145,7 +113,6 @@ export function scoreFeasibility(
  */
 export async function assessRemedyFeasibility(
   strategyType: string,
-  evidenceScore: number,
   resources: ResourceProfile
 ): Promise<FeasibilityResult> {
   const [rows] = await db.execute(
@@ -156,16 +123,8 @@ export async function assessRemedyFeasibility(
   if (!rule) {
     return {
       strategyType,
-      feasibilityScore: {
-        overall: 0,
-        evidenceAdequacy: 0,
-        costFeasibility: 0,
-        timeFeasibility: 0,
-        prerequisiteCompletion: 0,
-        riskLevel: "high",
-      },
-      viable: false,
-      recommendedAlternative: null,
+      fit: measure_remedy_fit({}, resources),
+      alternative_path: null,
       resourceRequirements: {
         estimatedCost: 0,
         costRange: { low: 0, high: 0 },
@@ -179,11 +138,10 @@ export async function assessRemedyFeasibility(
       unmetPrerequisites: [],
       riskFlags: [],
       complexityLevel: "unknown",
-      successRateEstimate: "unknown",
     };
   }
 
-  const score = scoreFeasibility(rule, evidenceScore, resources);
+  const fit = measure_remedy_fit(rule, resources);
 
   const prereqs: string[] = typeof rule.prerequisites === "string"
     ? JSON.parse(rule.prerequisites) : (rule.prerequisites || []);
@@ -192,14 +150,10 @@ export async function assessRemedyFeasibility(
   const riskFlags: string[] = typeof rule.risk_flags === "string"
     ? JSON.parse(rule.risk_flags) : (rule.risk_flags || []);
 
-  // Strategy is viable if overall score >= 50 and evidence meets minimum
-  const viable = score.overall >= 50 && evidenceScore >= Number(rule.minimum_evidence_confidence || 50);
-
   return {
     strategyType,
-    feasibilityScore: score,
-    viable,
-    recommendedAlternative: viable ? null : (rule.alternative_path || null),
+    fit,
+    alternative_path: rule.alternative_path || null,
     resourceRequirements: {
       estimatedCost: Number(rule.estimated_cost || 0),
       costRange: { low: Number(rule.cost_range_low || 0), high: Number(rule.cost_range_high || 0) },
@@ -213,7 +167,6 @@ export async function assessRemedyFeasibility(
     unmetPrerequisites,
     riskFlags,
     complexityLevel: rule.complexity_level || "medium",
-    successRateEstimate: rule.success_rate_estimate || "medium",
   };
 }
 
@@ -222,22 +175,14 @@ export async function assessRemedyFeasibility(
  */
 export async function compareRemedyOptions(
   strategyTypes: string[],
-  evidenceScore: number,
   resources: ResourceProfile
 ): Promise<ComparisonResult> {
   const strategies: FeasibilityResult[] = [];
 
   for (const st of strategyTypes) {
-    const result = await assessRemedyFeasibility(st, evidenceScore, resources);
+    const result = await assessRemedyFeasibility(st, resources);
     strategies.push(result);
   }
-
-  // Sort by overall feasibility score descending
-  const sorted = [...strategies].sort(
-    (a, b) => b.feasibilityScore.overall - a.feasibilityScore.overall
-  );
-
-  const bestOption = sorted[0] || null;
 
   const cheapestOption = [...strategies].sort(
     (a, b) => a.resourceRequirements.estimatedCost - b.resourceRequirements.estimatedCost
@@ -247,12 +192,12 @@ export async function compareRemedyOptions(
     (a, b) => a.resourceRequirements.estimatedTimeDays - b.resourceRequirements.estimatedTimeDays
   )[0] || null;
 
-  const viableCount = strategies.filter(s => s.viable).length;
-  const summary = viableCount === 0
-    ? `No viable strategies found. Consider gathering more evidence or exploring alternative paths.`
-    : `${viableCount} of ${strategies.length} strategies are viable. Best option: ${bestOption?.strategyType} (score: ${bestOption?.feasibilityScore.overall}).`;
+  const within_budget_and_time = strategies.filter(
+    (strategy) => strategy.fit.budget_covers_cost && strategy.fit.time_available_covers_need,
+  ).length;
+  const summary = `${within_budget_and_time} of ${strategies.length} strategies fit within the budget and time given.`;
 
-  return { strategies, bestOption, cheapestOption, fastestOption, summary };
+  return { strategies, cheapestOption, fastestOption, summary };
 }
 
 /**
@@ -265,7 +210,7 @@ export async function saveAssessmentResult(
   const [insertResult] = await db.execute(
     sql`INSERT INTO remedy_feasibility_results 
       (case_id, strategy_type, feasibility_score, recommended_alternative, resource_requirements, unmet_prerequisites, risk_flags, estimated_total_cost, estimated_time_days, attorney_needed)
-      VALUES (${caseId}, ${result.strategyType}, ${result.feasibilityScore.overall}, ${result.recommendedAlternative}, ${JSON.stringify(result.resourceRequirements)}, ${JSON.stringify(result.unmetPrerequisites)}, ${JSON.stringify(result.riskFlags)}, ${result.resourceRequirements.estimatedCost}, ${result.resourceRequirements.estimatedTimeDays}, ${result.resourceRequirements.attorneyRequired ? 1 : 0})`
+      VALUES (${caseId}, ${result.strategyType}, null, ${result.alternative_path}, ${JSON.stringify(result.resourceRequirements)}, ${JSON.stringify(result.unmetPrerequisites)}, ${JSON.stringify(result.riskFlags)}, ${result.resourceRequirements.estimatedCost}, ${result.resourceRequirements.estimatedTimeDays}, ${result.resourceRequirements.attorneyRequired ? 1 : 0})`
   );
   return (insertResult as any).insertId;
 }
@@ -337,7 +282,6 @@ export async function getStrategyDetail(strategyType: string): Promise<any | nul
 
   return {
     strategyType: rule.strategy_type,
-    minimumEvidenceConfidence: Number(rule.minimum_evidence_confidence),
     estimatedCost: Number(rule.estimated_cost),
     costRange: { low: Number(rule.cost_range_low), high: Number(rule.cost_range_high) },
     timeRequirementDays: Number(rule.time_requirement_days),
@@ -347,7 +291,6 @@ export async function getStrategyDetail(strategyType: string): Promise<any | nul
     filingFee: Number(rule.filing_fee),
     serviceRequired: rule.service_required,
     complexityLevel: rule.complexity_level,
-    successRateEstimate: rule.success_rate_estimate,
     alternativePath: rule.alternative_path,
     prerequisites: typeof rule.prerequisites === "string" ? JSON.parse(rule.prerequisites) : rule.prerequisites,
     riskFlags: typeof rule.risk_flags === "string" ? JSON.parse(rule.risk_flags) : rule.risk_flags,

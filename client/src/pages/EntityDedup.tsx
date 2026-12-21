@@ -27,12 +27,6 @@ const typeIcon: Record<string, typeof User> = {
   location: MapPin,
 };
 
-function confidenceBadge(confidence: number) {
-  if (confidence >= 0.9) return <Badge className="bg-red-500/15 text-red-400 border-red-500/30 text-[10px]">High ({(confidence * 100).toFixed(0)}%)</Badge>;
-  if (confidence >= 0.7) return <Badge className="bg-amber-500/15 text-amber-400 border-amber-500/30 text-[10px]">Medium ({(confidence * 100).toFixed(0)}%)</Badge>;
-  return <Badge className="bg-blue-500/15 text-blue-400 border-blue-500/30 text-[10px]">Low ({(confidence * 100).toFixed(0)}%)</Badge>;
-}
-
 export default function EntityDedup() {
   const { currentCaseId } = useCase();
   const [, setLocation] = useLocation();
@@ -219,7 +213,6 @@ export default function EntityDedup() {
                 <CardContent className="p-4">
                   <div className="flex items-start justify-between gap-3 mb-3">
                     <div className="flex items-center gap-2">
-                      {confidenceBadge(s.confidence)}
                       <Badge variant="outline" className="text-[10px] capitalize">
                         {source?.type || "unknown"}
                       </Badge>

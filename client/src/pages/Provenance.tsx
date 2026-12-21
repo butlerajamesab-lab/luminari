@@ -492,7 +492,6 @@ function FindingDetailPanel({ findingId, onReRun, onMarkSynthesis, onFlagReview,
         </div>
         <div className="flex gap-2 mt-2">
           <Badge variant="outline" className="text-[9px]">{finding.findingType}</Badge>
-          <Badge variant="outline" className="text-[9px]">{finding.confidence}</Badge>
           <Badge variant="outline" className="text-[9px]">{finding.evidentiaryWeight}</Badge>
           <Badge
             variant="outline"

@@ -209,12 +209,6 @@ export function StrategyProjectionPanel() {
                       </div>
                     )}
                   </div>
-                  <div className="text-right shrink-0">
-                    <div className="text-sm font-mono font-bold text-white">
-                      {(s.confidence_score * 100).toFixed(0)}%
-                    </div>
-                    <div className="text-[10px] text-slate-500">confidence</div>
-                  </div>
                 </div>
               </CardContent>
             </Card>

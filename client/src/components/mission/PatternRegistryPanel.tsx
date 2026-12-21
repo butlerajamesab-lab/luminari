@@ -185,9 +185,6 @@ export function PatternRegistryPanel() {
               {inferences.slice(0, 10).map((inf: any, i: number) => (
                 <div key={i} className="py-2 border-b border-slate-800 last:border-0">
                   <p className="text-sm text-slate-300">{inf.inference ?? inf.description ?? JSON.stringify(inf)}</p>
-                  {inf.confidence && (
-                    <span className="text-xs text-slate-500">Confidence: {Math.round(Number(inf.confidence) * 100)}%</span>
-                  )}
                 </div>
               ))}
             </div>

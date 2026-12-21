@@ -527,7 +527,7 @@ function StrategyReviewPanel({ caseId }: { caseId: number }) {
                       {p.strategy_name || p.strategy_id}
                     </div>
                     <div style={{ fontFamily: fontMono, fontSize: 10, color: wb.muted, marginTop: 2 }}>
-                      {p.status?.replace("_", " ")} · Prob: {p.success_probability || "—"}%
+                      {p.status?.replace("_", " ")}
                     </div>
                   </div>
                   <ChevronRight size={14} color={wb.muted} />
@@ -718,10 +718,8 @@ function StrategyReviewPanel({ caseId }: { caseId: number }) {
                 )}
 
                 {/* Strategy Detail Cards */}
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginBottom: 16 }}>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 8, marginBottom: 16 }}>
                   {[
-                    { label: "Confidence", value: `${detail.path?.confidence_score || 0}%`, color: wb.teal },
-                    { label: "Success Prob", value: `${detail.path?.success_probability || 0}%`, color: wb.green },
                     { label: "Est. Cost", value: detail.path?.estimated_cost ? `$${detail.path.estimated_cost}` : "\u2014", color: wb.amber },
                   ].map(m => (
                     <div key={m.label} style={{ background: `${m.color}08`, border: `1px solid ${m.color}20`, borderRadius: 6, padding: "8px 10px", textAlign: "center" }}>
@@ -877,34 +875,24 @@ function StrategyReviewPanel({ caseId }: { caseId: number }) {
               <span style={{ fontFamily: fontSans, fontSize: 12, color: wb.cream }}>
                 <strong style={{ color: wb.gold }}>Next:</strong> {primaryAction.action}
               </span>
-              {primaryAction.confidence && (
-                <span style={{ fontFamily: fontMono, fontSize: 9, color: wb.muted, marginLeft: "auto" }}>
-                  {Math.round(primaryAction.confidence * 100)}% confidence
-                </span>
-              )}
             </div>
           )}
         </div>
       )}
 
-      {/* Evidence Confidence */}
+      {/* Evidence on file (no confidence score shown) */}
       {evConf && evConf.items && evConf.items.length > 0 && (
         <div style={{ marginTop: 16, background: wb.cardBg, border: `1px solid ${wb.cardBorder}`, borderRadius: 8, padding: 16 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
             <Gauge size={14} color={wb.purple} />
             <span style={{ fontFamily: fontMono, fontSize: 10, letterSpacing: "0.1em", textTransform: "uppercase" as const, color: wb.muted }}>
-              Evidence Confidence ({Math.round((evConf.overallScore || 0) * 100)}%)
+              Evidence on file ({evConf.items.length})
             </span>
-          </div>
-          <div style={{ height: 6, borderRadius: 3, background: `${wb.muted}20`, marginBottom: 10 }}>
-            <div style={{ height: "100%", borderRadius: 3, background: (evConf.overallScore || 0) > 0.7 ? wb.green : (evConf.overallScore || 0) > 0.4 ? wb.amber : wb.red, width: `${(evConf.overallScore || 0) * 100}%`, transition: "width 0.3s" }} />
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 6 }}>
             {evConf.items.slice(0, 6).map((item: any, i: number) => (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 6, padding: "4px 8px", borderRadius: 4, background: "rgba(255,255,255,0.015)" }}>
-                <div style={{ width: 6, height: 6, borderRadius: "50%", background: item.confidence > 0.7 ? wb.green : item.confidence > 0.4 ? wb.amber : wb.red }} />
                 <span style={{ fontFamily: fontMono, fontSize: 10, color: wb.cream, flex: 1 }}>{item.title?.slice(0, 30)}</span>
-                <span style={{ fontFamily: fontMono, fontSize: 9, color: wb.muted }}>{Math.round(item.confidence * 100)}%</span>
               </div>
             ))}
           </div>
@@ -1826,12 +1814,6 @@ function RemedyGeneratorPanel({ caseId }: { caseId: number }) {
                     <span style={{ fontFamily: fontSans, fontSize: 12, color: wb.cream }}>{ev.title}</span>
                     <span style={{ fontFamily: fontMono, fontSize: 9, color: wb.muted, marginLeft: 8 }}>{ev.evidenceType}</span>
                   </div>
-                  <span style={{
-                    fontFamily: fontMono, fontSize: 8, letterSpacing: "0.06em", textTransform: "uppercase" as const,
-                    color: ev.confidence === "high" ? wb.green : ev.confidence === "medium" ? wb.amber : wb.muted,
-                    background: `${ev.confidence === "high" ? wb.green : ev.confidence === "medium" ? wb.amber : wb.muted}15`,
-                    padding: "2px 6px", borderRadius: 100,
-                  }}>{ev.confidence}</span>
                 </div>
               ))}
               <button onClick={() => {
@@ -1936,21 +1918,11 @@ function RemedyGeneratorPanel({ caseId }: { caseId: number }) {
                   </div>
                 </div>
               )}
-              {/* Confidence */}
-              {calcQ.data.confidenceLevel && (
+              {calcQ.data.statutoryBasis && calcQ.data.statutoryBasis.length > 0 && (
                 <div style={{ marginTop: 12, display: "flex", alignItems: "center", gap: 8 }}>
-                  <span style={{ fontFamily: fontMono, fontSize: 9, letterSpacing: "0.08em", textTransform: "uppercase" as const, color: wb.muted }}>Confidence</span>
-                  <span style={{
-                    fontFamily: fontMono, fontSize: 10, letterSpacing: "0.06em", textTransform: "uppercase" as const,
-                    color: calcQ.data.confidenceLevel === "high" ? wb.green : calcQ.data.confidenceLevel === "medium" ? wb.amber : wb.muted,
-                    background: `${calcQ.data.confidenceLevel === "high" ? wb.green : calcQ.data.confidenceLevel === "medium" ? wb.amber : wb.muted}15`,
-                    padding: "3px 10px", borderRadius: 100,
-                  }}>{calcQ.data.confidenceLevel}</span>
-                  {calcQ.data.statutoryBasis && calcQ.data.statutoryBasis.length > 0 && (
-                    <span style={{ fontFamily: fontMono, fontSize: 9, color: wb.muted, marginLeft: 8 }}>
-                      Basis: {calcQ.data.statutoryBasis.join(", ")}
-                    </span>
-                  )}
+                  <span style={{ fontFamily: fontMono, fontSize: 9, color: wb.muted }}>
+                    Basis: {calcQ.data.statutoryBasis.join(", ")}
+                  </span>
                 </div>
               )}
             </div>
@@ -2105,12 +2077,6 @@ function RemedyGeneratorPanel({ caseId }: { caseId: number }) {
                             padding: "2px 8px", borderRadius: 100, minWidth: 24, textAlign: "center",
                           }}>#{idx + 1}</span>
                           <span style={{ fontFamily: fontMono, fontSize: 16, fontWeight: 700, color: wb.cream }}>{jur.jurisdiction}</span>
-                          <span style={{
-                            fontFamily: fontMono, fontSize: 8, letterSpacing: "0.06em", textTransform: "uppercase" as const,
-                            color: jur.confidenceLevel === "high" ? wb.green : jur.confidenceLevel === "medium" ? wb.amber : wb.muted,
-                            background: `${jur.confidenceLevel === "high" ? wb.green : jur.confidenceLevel === "medium" ? wb.amber : wb.muted}15`,
-                            padding: "2px 6px", borderRadius: 100,
-                          }}>{jur.confidenceLevel}</span>
                         </div>
                         <span style={{ fontFamily: fontMono, fontSize: 18, fontWeight: 700, color: isTop ? wb.gold : wb.cream }}>
                           ${jur.totalDemand.toLocaleString()}
@@ -2867,7 +2833,6 @@ function CasePatternBridgePanel({ caseId }: { caseId: number }) {
                     <span style={{ fontFamily: fontMono, fontSize: 9, padding: "2px 6px", borderRadius: 4, background: `${wb.cyan}15`, color: wb.cyan }}>{sig.signalType.replace(/_/g, " ")}</span>
                     {sig.entityName && <span style={{ fontFamily: fontSans, fontSize: 12, fontWeight: 600, color: wb.cream }}>{sig.entityName}</span>}
                   </div>
-                  <span style={{ fontFamily: fontMono, fontSize: 10, color: wb.gold }}>{(Number(sig.confidenceScore) * 100).toFixed(0)}%</span>
                 </div>
                 <p style={{ fontFamily: fontSans, fontSize: 12, color: wb.muted, margin: "6px 0 0", lineHeight: 1.4 }}>{sig.title}</p>
                 {sig.patternCandidateId && (
@@ -2902,7 +2867,6 @@ function CasePatternBridgePanel({ caseId }: { caseId: number }) {
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                     <span style={{ fontFamily: fontMono, fontSize: 10, color: wb.muted }}>{p.signalCount} signals</span>
                     <span style={{ fontFamily: fontMono, fontSize: 10, color: wb.muted }}>{p.caseCount} cases</span>
-                    <span style={{ fontFamily: fontMono, fontSize: 10, color: wb.gold }}>{(Number(p.confidenceScore) * 100).toFixed(0)}%</span>
                   </div>
                 </div>
                 <div style={{ display: "flex", gap: 8, marginTop: 6 }}>
@@ -3399,11 +3363,6 @@ function WorkbenchContent({ caseId }: { caseId: number }) {
                               claim.severity === "high" ? "#f59e0b" : wb.muted,
                           }}>
                             {claim.severity}
-                          </span>
-                        )}
-                        {claim.confidence && (
-                          <span style={{ fontFamily: fontMono, fontSize: 8, color: wb.muted }}>
-                            {Math.round(Number(claim.confidence) * 100)}%
                           </span>
                         )}
                       </div>

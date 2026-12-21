@@ -698,11 +698,6 @@ export default function SignalRegistry() {
                   <div style={{ textAlign: "right", fontSize: 12 }}>
                     <div style={{ color }}>{record.status}</div>
                     {record.severity && <div style={{ marginTop: 4 }}>severity: {record.severity}</div>}
-                    {record.confidence_score != null && (
-                      <div style={{ marginTop: 4 }}>
-                        confidence: {(record.confidence_score * 100).toFixed(1)}%
-                      </div>
-                    )}
                     <div style={{ marginTop: 5, color: palette.muted }}>
                       {format_date(record.occurred_at)}
                     </div>

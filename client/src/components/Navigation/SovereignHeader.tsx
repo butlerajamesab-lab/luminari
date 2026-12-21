@@ -15,7 +15,7 @@ import { Shield, AlertCircle, Loader2 } from "lucide-react";
  * - If no jurisdiction: Hidden
  */
 export function SovereignHeader() {
-  const { activeJurisdiction, isSovereign, isProcessing, confidence } = useInterfaceStore();
+  const { activeJurisdiction, isSovereign, isProcessing } = useInterfaceStore();
 
   // Show loading state while processing
   if (isProcessing) {
@@ -47,17 +47,12 @@ export function SovereignHeader() {
 
   return (
     <div className="flex items-center gap-2 px-4 py-2 bg-muted/50 border-b border-border">
-      {/* Jurisdiction ID Display with Confidence */}
+      {/* Jurisdiction ID Display */}
       <div className="flex items-center gap-2 flex-1">
         <Shield className="h-4 w-4 text-muted-foreground" />
         <span className="text-sm font-medium text-foreground">
           {activeJurisdiction}
         </span>
-        {confidence && confidence > 0 && (
-          <span className="text-xs text-muted-foreground opacity-75">
-            {Math.round(confidence)}% match
-          </span>
-        )}
       </div>
 
       {/* Sovereign Status Badge */}
