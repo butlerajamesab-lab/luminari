@@ -65,11 +65,15 @@ export function find_terms_links(html: string, page_url: string | null): terms_l
   return [...found.values()];
 }
 
-/** Text a visitor sees: scripts, styles and tags removed. */
+/**
+ * Text a visitor sees: scripts, styles and tags removed, and every run of
+ * white space made one space, so a phrase split across source lines or
+ * wrapped in emphasis tags still reads as the visitor reads it.
+ */
 export function visible_text(html: string): string {
   return decode_entities(
     html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " "),
-  );
+  ).replace(/\s+/g, " ").trim();
 }
 
 /** Passages of visible text that speak of permission, copying or automated reading. */

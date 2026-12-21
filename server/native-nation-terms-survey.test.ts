@@ -48,6 +48,12 @@ describe("permission wording", () => {
     expect(passages).toHaveLength(3);
     expect(passages[0]).toContain("automated means");
   });
+
+  it("reads a phrase split across source lines or wrapped in emphasis tags", () => {
+    // The same Cowlitz clause, with the line breaks and inline tags a page can carry.
+    const wrapped = "<p>through any automated\nmeans (including, but not limited to, use of scripts, <strong>web</strong> <em>crawlers</em> or screen\n  scrapers)</p>";
+    expect(find_permission_wording(wrapped)).toHaveLength(3);
+  });
 });
 
 describe("survey of one nation", () => {
