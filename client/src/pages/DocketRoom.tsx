@@ -37,7 +37,7 @@ const dk = {
   steel: "#4a8cc7",
   steelSoft: "rgba(74,140,199,0.12)",
   steelBorder: "rgba(74,140,199,0.20)",
-  steelBright: "#58a6ff",
+  steel_bright: "#58a6ff",
   copper: "#d29922",
   copperSoft: "rgba(210,153,34,0.12)",
   green: "#3fb950",
@@ -117,7 +117,7 @@ const STATUS_LABELS: Record<string, { label: string; color: string }> = {
   enacted: { label: "Enacted", color: dk.green },
   proposed: { label: "Proposed", color: dk.amber },
   repealed: { label: "Repealed", color: dk.red },
-  amended: { label: "Amended", color: dk.steelBright },
+  amended: { label: "Amended", color: dk.steel_bright },
   under_review: { label: "Under Review", color: dk.purple },
 };
 
@@ -658,7 +658,7 @@ function DocketBillFeed({ level = "", keyword = "" }: { level?: string; keyword?
         {[
           ["Federal", "Connected", dk.teal],
           ["State", "50 states + DC", dk.teal],
-          ["City", "Seattle (live from Legistar)", dk.steelBright],
+          ["City", "Seattle (live from Legistar)", dk.steel_bright],
           ["County", "Source not connected", dk.muted],
           ["Tribal", "Source not connected", dk.muted],
         ].map(([level, state, color]) => (
@@ -670,7 +670,7 @@ function DocketBillFeed({ level = "", keyword = "" }: { level?: string; keyword?
       </div>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap", marginBottom: "0.75rem" }}>
         <div>
-          <div style={{ fontFamily: fontMono, fontSize: "0.75rem", color: dk.steelBright, fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase" }}>{selected_state === "US" ? "Federal legislation" : "Preserved Docket legislation"}</div>
+          <div style={{ fontFamily: fontMono, fontSize: "0.75rem", color: dk.steel_bright, fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase" }}>{selected_state === "US" ? "Federal legislation" : "Preserved Docket legislation"}</div>
           <p style={{ fontFamily: fontSans, fontSize: "0.82rem", color: dk.muted, margin: "0.25rem 0 0" }}>Browse preserved official-provider bill records, including those awaiting Genome projection or Rosetta analysis.</p>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexWrap: "wrap" }}>
@@ -680,7 +680,7 @@ function DocketBillFeed({ level = "", keyword = "" }: { level?: string; keyword?
               {(level === "federal" ? ["US"] : ["ALL", ...docket_states.filter(state => level === "state" ? state !== "US" : true)]).map(state => <option key={state} value={state}>{state === "ALL" ? "All jurisdictions" : state}</option>)}
             </select>
           </label>
-          <a href={selected_state === "ALL" || selected_state === "US" ? "/legislators" : `/legislators?state=${encodeURIComponent(selected_state)}`} style={{ fontFamily: fontMono, fontSize: "0.72rem", color: dk.steelBright, textDecoration: "none", whiteSpace: "nowrap" }}>
+          <a href={selected_state === "ALL" || selected_state === "US" ? "/legislators" : `/legislators?state=${encodeURIComponent(selected_state)}`} style={{ fontFamily: fontMono, fontSize: "0.72rem", color: dk.steel_bright, textDecoration: "none", whiteSpace: "nowrap" }}>
             {selected_state === "ALL" || selected_state === "US" ? "Who represents you →" : `Who represents you in ${selected_state} →`}
           </a>
           {!search_active && <>
@@ -761,12 +761,12 @@ function DocketBillFeed({ level = "", keyword = "" }: { level?: string; keyword?
               return (
                 <button key={bill.bill_id} onClick={() => load_bill_detail(bill.bill_id)} style={{ textAlign: "left", background: dk.cardBg, border: `1px solid ${selected_bill_id === bill.bill_id ? dk.steel : dk.cardBorder}`, borderLeft: `4px solid ${lifecycle_ui.color}`, borderRadius: "8px", padding: "0.85rem", cursor: "pointer" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", gap: "0.5rem", alignItems: "center", marginBottom: "0.35rem" }}>
-                    <span style={{ fontFamily: fontMono, fontSize: "0.68rem", color: dk.steelBright }}>{bill.number || `Bill ${bill.bill_id}`}</span>
+                    <span style={{ fontFamily: fontMono, fontSize: "0.68rem", color: dk.steel_bright }}>{bill.number || `Bill ${bill.bill_id}`}</span>
                     <span style={{ fontFamily: fontMono, fontSize: "0.62rem", color: lifecycle_ui.color, background: lifecycle_ui.background, borderRadius: 999, padding: "0.2rem 0.45rem" }}>{lifecycle_ui.label}</span>
                   </div>
                   <div style={{ fontFamily: fontSerif, fontSize: "1rem", color: dk.paper, lineHeight: 1.25, marginBottom: "0.5rem" }}>{bill.title || "title_unavailable"}</div>
                   <div style={{ display: "grid", gap: "0.25rem", fontFamily: fontMono, fontSize: "0.66rem", color: dk.muted }}>
-                    {bill.search_context && <span style={{ color: dk.steelBright }}>{bill.search_context.state} · {bill.search_context.session_title ?? "session not reported"} · {bill.search_context.corpus_source.replace("_", " ")}</span>}
+                    {bill.search_context && <span style={{ color: dk.steel_bright }}>{bill.search_context.state} · {bill.search_context.session_title ?? "session not reported"} · {bill.search_context.corpus_source.replace("_", " ")}</span>}
                     <span>{bill.last_action || "Latest action not reported"}</span>
                     <span>{readable_date(bill.last_action_date || bill.status_date)}{is_future_date(bill.last_action_date || bill.status_date) && " · date set ahead by the legislature, not yet reached"}</span>
                     {resolution.effective_state === "effective_immediately" && <span style={{ color: dk.green }}>Effective immediately</span>}
@@ -776,8 +776,8 @@ function DocketBillFeed({ level = "", keyword = "" }: { level?: string; keyword?
                     {bill.radar?.next_event_date && <span style={{ color: dk.amber }}>{bill.radar.next_event_class?.replaceAll("_", " ")} · {readable_date(bill.radar.next_event_date)}</span>}
                     {bill.radar?.structural_state === "quarantined" && <span>Structural comparison unavailable</span>}
                     {bill.radar?.drift_coverage && bill.radar.drift.filter(item => item.delta !== 0).map(item => <span key={item.trait_class}>{item.trait_class} {item.base_count} → {item.latest_count} ({item.delta > 0 ? "+" : ""}{item.delta})</span>)}
-                    <span><a href={`/civic-genome/bill/${bill.bill_id}`} onClick={event => event.stopPropagation()} style={{ color: dk.steelBright }}>View in Civic Genome (source ID {bill.bill_id})</a></span>
-                    {bill_url && <span><a href={bill_url} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()} style={{ color: dk.steelBright }}>Source record</a></span>}
+                    <span><a href={`/civic-genome/bill/${bill.bill_id}`} onClick={event => event.stopPropagation()} style={{ color: dk.steel_bright }}>View in Civic Genome (source ID {bill.bill_id})</a></span>
+                    {bill_url && <span><a href={bill_url} target="_blank" rel="noopener noreferrer" onClick={event => event.stopPropagation()} style={{ color: dk.steel_bright }}>Source record</a></span>}
                   </div>
                 </button>
               );
@@ -799,7 +799,7 @@ function DocketBillFeed({ level = "", keyword = "" }: { level?: string; keyword?
               style={{
                 marginTop: "1rem", padding: "0.65rem 1rem",
                 background: dk.steelSoft, border: `1px solid ${dk.steelBorder}`,
-                borderRadius: 6, color: dk.steelBright, cursor: "pointer"
+                borderRadius: 6, color: dk.steel_bright, cursor: "pointer"
               }}
             >
               {archive_loading ? "Loading next page…" : "Load more records"}
@@ -807,7 +807,7 @@ function DocketBillFeed({ level = "", keyword = "" }: { level?: string; keyword?
           )}
           {selected_bill_id && (
             <div style={{ marginTop: "1rem", background: dk.slate, border: `1px solid ${dk.rule}`, borderRadius: "8px", padding: "0.85rem" }}>
-              <div style={{ fontFamily: fontMono, fontSize: "0.72rem", color: dk.steelBright, marginBottom: "0.5rem" }}>bill_detail_click_through bill_id {selected_bill_id}</div>
+              <div style={{ fontFamily: fontMono, fontSize: "0.72rem", color: dk.steel_bright, marginBottom: "0.5rem" }}>bill_detail_click_through bill_id {selected_bill_id}</div>
               {bill_detail_loading ? <div style={{ fontFamily: fontMono, fontSize: "0.72rem", color: dk.muted }}>loading_bill_detail</div> : bill_detail_error ? <div style={{ fontFamily: fontMono, fontSize: "0.72rem", color: dk.red }}>error {bill_detail_error}</div> : bill_detail ? <DocketBillDetailWorkspace payload={bill_detail} session_current={null} /> : null}
             </div>
           )}
@@ -865,12 +865,12 @@ function LegistarLiveFeed({ keyword }: { keyword?: string }) {
           display: "flex", alignItems: "center", justifyContent: "center",
           flexShrink: 0,
         }}>
-          <Radio size={14} style={{ color: dk.steelBright }} />
+          <Radio size={14} style={{ color: dk.steel_bright }} />
         </div>
         <div style={{ flex: 1 }}>
           <span style={{
             fontFamily: fontMono, fontSize: "0.75rem",
-            color: dk.steelBright, fontWeight: 600,
+            color: dk.steel_bright, fontWeight: 600,
             letterSpacing: "0.04em", textTransform: "uppercase",
           }}>
             Seattle City Council — Live Legislative Feed
@@ -1041,7 +1041,7 @@ function DocketList({ onSelect }: { onSelect: (id: string) => void }) {
               <span><strong style={{ color: dk.paper }}>{stats.total}</strong> curated analysis records (official source bills are browsed below)</span>
               {Object.entries(stats.byLevel || {}).map(([level, count]) => (
                 <span key={level}>
-                  <strong style={{ color: dk.steelBright }}>{count as number}</strong> {JURISDICTION_LEVEL_LABELS[level] || level}
+                  <strong style={{ color: dk.steel_bright }}>{count as number}</strong> {JURISDICTION_LEVEL_LABELS[level] || level}
                 </span>
               ))}
             </div>
@@ -1109,7 +1109,7 @@ function DocketList({ onSelect }: { onSelect: (id: string) => void }) {
               borderRadius: "4px",
               border: `1px solid ${filterLevel === level ? dk.steel : dk.rule}`,
               background: filterLevel === level ? dk.steelSoft : "transparent",
-              color: filterLevel === level ? dk.steelBright : dk.muted,
+              color: filterLevel === level ? dk.steel_bright : dk.muted,
               cursor: "pointer",
               transition: "all 0.15s",
             }}
@@ -1206,7 +1206,7 @@ function DocketList({ onSelect }: { onSelect: (id: string) => void }) {
                     display: "flex", alignItems: "center", justifyContent: "center",
                     flexShrink: 0, marginTop: "0.1rem",
                   }}>
-                    <Scale size={18} style={{ color: dk.steelBright }} />
+                    <Scale size={18} style={{ color: dk.steel_bright }} />
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
@@ -1297,7 +1297,7 @@ function Section({ id, children, defaultOpen = true }: { id: string; children: R
           background: dk.steelSoft,
           display: "flex", alignItems: "center", justifyContent: "center",
         }}>
-          <Icon size={16} style={{ color: dk.steelBright }} />
+          <Icon size={16} style={{ color: dk.steel_bright }} />
         </div>
         <span style={{
           fontFamily: fontSerif,
@@ -1407,7 +1407,7 @@ function DocketDetail({ id, onBack }: { id: string; onBack: () => void }) {
             </span>
             <span style={{
               padding: "0.2rem 0.6rem", borderRadius: "3px",
-              background: dk.steelSoft, color: dk.steelBright,
+              background: dk.steelSoft, color: dk.steel_bright,
               border: `1px solid ${dk.steelBorder}`,
             }}>
               {JURISDICTION_LEVEL_LABELS[entry.jurisdictionLevel] || entry.jurisdictionLevel}
@@ -1479,7 +1479,7 @@ function DocketDetail({ id, onBack }: { id: string; onBack: () => void }) {
                 display: "inline-flex", alignItems: "center", gap: "0.4rem",
                 fontFamily: fontMono, fontSize: "0.72rem",
                 padding: "0.35rem 0.75rem", borderRadius: "4px",
-                background: dk.steelSoft, color: dk.steelBright,
+                background: dk.steelSoft, color: dk.steel_bright,
                 border: `1px solid ${dk.steelBorder}`,
                 cursor: "pointer", transition: "all 0.15s",
               }}
@@ -1709,7 +1709,7 @@ function DocketDetail({ id, onBack }: { id: string; onBack: () => void }) {
         <Section id="implementation" defaultOpen={false}>
           <div style={{ paddingTop: "1rem" }}>
             <JsonArrayList label="Implementing Agencies" items={entry.implementationAgencies as string[] | null} icon={Building2} color={dk.green} />
-            <JsonArrayList label="Administrative Steps" items={entry.adminSteps as string[] | null} icon={FileText} color={dk.steelBright} />
+            <JsonArrayList label="Administrative Steps" items={entry.adminSteps as string[] | null} icon={FileText} color={dk.steel_bright} />
             <JsonArrayList label="Compliance Obligations" items={entry.complianceObligations as string[] | null} icon={Shield} color={dk.copper} />
             <JsonArrayList label="Rollout Timeline" items={entry.rolloutTimeline as string[] | null} icon={ScrollText} color={dk.teal} />
           </div>
@@ -1797,7 +1797,7 @@ function DocketDetail({ id, onBack }: { id: string; onBack: () => void }) {
             ) : null}
 
             {/* Implementation Variations */}
-            <JsonArrayList label="Implementation Variations" items={entry.implementationVariations as string[] | null} icon={GitCompare} color={dk.steelBright} />
+            <JsonArrayList label="Implementation Variations" items={entry.implementationVariations as string[] | null} icon={GitCompare} color={dk.steel_bright} />
           </div>
         </Section>
 
@@ -1823,7 +1823,7 @@ function DocketDetail({ id, onBack }: { id: string; onBack: () => void }) {
                       <span style={{
                         fontFamily: fontMono, fontSize: "0.65rem",
                         padding: "0.1rem 0.4rem", borderRadius: "3px",
-                        background: dk.steelSoft, color: dk.steelBright,
+                        background: dk.steelSoft, color: dk.steel_bright,
                         textTransform: "uppercase",
                       }}>
                         {src.sourceType.replace(/_/g, " ")}
