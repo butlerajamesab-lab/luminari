@@ -69,6 +69,36 @@ describe("architecture-map exact-live read compatibility", () => {
     expect(values).toEqual(["CRO", "civil_rights"]);
   });
 
+  it("shows one copy of identical investigation guides (the table holds each guide three times)", async () => {
+    const body = {
+      agency: "Equal Employment Opportunity Commission",
+      agency_short: "EEOC",
+      claim_type: "employment_discrimination",
+      pipeline_category: "employment",
+      investigation_focus: "focus",
+      typical_questions: "[]",
+      critical_evidence: "[]",
+      secondary_evidence: "[]",
+      common_mistakes: "[]",
+      recommended_preparation: "[]",
+      investigation_stages: "[]",
+      notes: null,
+    };
+    query_with_diagnostics_mock.mockResolvedValue({
+      rows: [
+        { id: 1, ...body, created_at: "1776197586298", updated_at: null },
+        { id: 6, ...body, created_at: "1776197623326", updated_at: null },
+        { id: 11, ...body, created_at: "1776197653376", updated_at: null },
+        { id: 12, ...body, investigation_focus: "a different focus", created_at: "1776197653376", updated_at: null },
+      ],
+      rowCount: 4,
+    });
+
+    const rows = await list_live_investigation_guidance();
+
+    expect(rows.map((row) => row.id)).toEqual([1, 12]);
+  });
+
   it("maps exact filing_generator text columns into the existing client DTO", async () => {
     query_with_diagnostics_mock.mockResolvedValue({
       rows: [

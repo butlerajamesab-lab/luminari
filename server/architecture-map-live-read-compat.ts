@@ -145,7 +145,17 @@ export async function list_live_investigation_guidance(
     [options.agencyShort ?? null, options.pipelineCategory ?? null],
     { label: "architecture_live_investigation_guidance" },
   );
-  return rows.map(map_investigation_guidance);
+  // The table holds each guide three times (three identical seed runs on
+  // 2026-04-14, ids 1-15). Show one copy of each identical guide, the lowest
+  // id; rows that differ in any field still show.
+  const seen = new Set<string>();
+  return rows.filter((row) => {
+    const { id: _id, created_at: _created, updated_at: _updated, ...body } = row;
+    const body_key = JSON.stringify(body);
+    if (seen.has(body_key)) return false;
+    seen.add(body_key);
+    return true;
+  }).map(map_investigation_guidance);
 }
 
 export async function get_live_investigation_guidance(id: number) {

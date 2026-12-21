@@ -286,6 +286,14 @@ const readable_date = (value?: string | null): string => {
   return date ? date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "Not reported";
 };
 
+// Some legislatures (e.g. Oklahoma, Indiana prefiles) record a first-reading
+// or authored date on the first day of the coming session. Keep the source's
+// date, and say plainly that it has not happened yet.
+const is_future_date = (value?: string | null): boolean => {
+  const date = valid_date(value);
+  return Boolean(date && date.getTime() > Date.now());
+};
+
 const snapshot_is_fresh = (fetched_at?: string | null): boolean => {
   const parsed = fetched_at ? new Date(fetched_at) : null;
   return Boolean(parsed && Number.isFinite(parsed.getTime()) && Date.now() - parsed.getTime() < 24 * 60 * 60 * 1000);
@@ -650,7 +658,7 @@ function DocketBillFeed({ level = "", keyword = "" }: { level?: string; keyword?
         {[
           ["Federal", "Connected", dk.teal],
           ["State", "50 states + DC", dk.teal],
-          ["City", "Seattle connected", dk.steelBright],
+          ["City", "Seattle (live from Legistar)", dk.steelBright],
           ["County", "Source not connected", dk.muted],
           ["Tribal", "Source not connected", dk.muted],
         ].map(([level, state, color]) => (
@@ -760,11 +768,11 @@ function DocketBillFeed({ level = "", keyword = "" }: { level?: string; keyword?
                   <div style={{ display: "grid", gap: "0.25rem", fontFamily: fontMono, fontSize: "0.66rem", color: dk.muted }}>
                     {bill.search_context && <span style={{ color: dk.steelBright }}>{bill.search_context.state} · {bill.search_context.session_title ?? "session not reported"} · {bill.search_context.corpus_source.replace("_", " ")}</span>}
                     <span>{bill.last_action || "Latest action not reported"}</span>
-                    <span>{readable_date(bill.last_action_date || bill.status_date)}</span>
+                    <span>{readable_date(bill.last_action_date || bill.status_date)}{is_future_date(bill.last_action_date || bill.status_date) && " · date set ahead by the legislature, not yet reached"}</span>
                     {resolution.effective_state === "effective_immediately" && <span style={{ color: dk.green }}>Effective immediately</span>}
                     {resolution.effective_state === "effective_now" && <span style={{ color: dk.green }}>Effective now</span>}
                     {resolution.effective_state === "effective_future" && resolution.effective_date && <span style={{ color: dk.green }}>Takes effect {readable_date(resolution.effective_date)}</span>}
-                    {bill.radar && bill.radar.velocity_score > 0 && <span style={{ color: dk.teal }}>Movement {bill.radar.velocity_score.toFixed(1)} · {bill.radar.events_14d} events in 14 days</span>}
+                    {bill.radar && bill.radar.velocity_score > 0 && <span style={{ color: dk.teal }}>Movement {bill.radar.velocity_score.toFixed(1)} · {bill.radar.events_14d} source updates seen in the last 14 days</span>}
                     {bill.radar?.next_event_date && <span style={{ color: dk.amber }}>{bill.radar.next_event_class?.replaceAll("_", " ")} · {readable_date(bill.radar.next_event_date)}</span>}
                     {bill.radar?.structural_state === "quarantined" && <span>Structural comparison unavailable</span>}
                     {bill.radar?.drift_coverage && bill.radar.drift.filter(item => item.delta !== 0).map(item => <span key={item.trait_class}>{item.trait_class} {item.base_count} → {item.latest_count} ({item.delta > 0 ? "+" : ""}{item.delta})</span>)}
@@ -890,7 +898,7 @@ function LegistarLiveFeed({ keyword }: { keyword?: string }) {
             </div>
           ) : data?.error ? (
             <p style={{ fontFamily: fontMono, fontSize: "0.75rem", color: dk.red, padding: "0.5rem 0" }}>
-              ⚠ {data.error}
+              ⚠ Seattle's Legistar service did not answer ({data.error}). No Seattle items are shown until it answers; nothing stored in Lighthouse is affected.
             </p>
           ) : data?.matters.length === 0 ? (
             <p style={{ fontFamily: fontMono, fontSize: "0.75rem", color: dk.muted, padding: "0.5rem 0" }}>
