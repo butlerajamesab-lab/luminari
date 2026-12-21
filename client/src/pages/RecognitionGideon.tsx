@@ -53,7 +53,7 @@ const six_gideon_pillars = [
 type source_field = {
   label: string;
   value: string | string[];
-  source_posture: "verbatim_tribal_source" | "structured_extraction_from_tribal_source";
+  source_posture: "verbatim_tribal_source" | "structured_extraction_from_tribal_source" | "held_for_tribal_review";
   citation_url: string;
 };
 
@@ -97,7 +97,10 @@ function verbatim_source_fields(profile: route_to_recognition_profile): source_f
       { label: "tribe_self_name", value: muwekma_truth_seed.layer_0_identity.tribe_self_name, source_posture: "structured_extraction_from_tribal_source", citation_url: source_url },
       { label: "name_meaning", value: muwekma_truth_seed.layer_0_identity.name_meaning, source_posture: "structured_extraction_from_tribal_source", citation_url: source_url },
       { label: "primary_declaration", value: muwekma_truth_seed.layer_0_identity.primary_declaration, source_posture: "verbatim_tribal_source", citation_url: muwekma_truth_seed.layer_0_identity.primary_declaration_citation ?? source_url },
-      { label: "territorial_declaration", value: muwekma_truth_seed.layer_0_identity.territorial_declaration === "requires_tribal_review" ? "Requires tribal review" : muwekma_truth_seed.layer_0_identity.territorial_declaration, source_posture: "verbatim_tribal_source", citation_url: source_url },
+      muwekma_truth_seed.layer_0_identity.territorial_declaration === "requires_tribal_review"
+        // A held field is a placeholder, not the tribe's words: never label it verbatim.
+        ? { label: "territorial_declaration", value: "Held for tribal review (no tribal wording shown yet)", source_posture: "held_for_tribal_review", citation_url: source_url }
+        : { label: "territorial_declaration", value: muwekma_truth_seed.layer_0_identity.territorial_declaration, source_posture: "verbatim_tribal_source", citation_url: source_url },
       { label: "homeland_waters", value: muwekma_truth_seed.layer_0_identity.homeland_waters, source_posture: "structured_extraction_from_tribal_source", citation_url: source_url },
       { label: "present_day_member_territory", value: muwekma_truth_seed.layer_0_identity.present_day_member_territory, source_posture: "structured_extraction_from_tribal_source", citation_url: source_url },
     ];

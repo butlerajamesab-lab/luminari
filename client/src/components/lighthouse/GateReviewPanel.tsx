@@ -206,12 +206,6 @@ export function GateReviewPanel() {
                         </div>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <div className="text-right">
-                          <div className="text-sm font-mono font-bold text-white">
-                            {(d.composite_score * 100).toFixed(0)}%
-                          </div>
-                          <div className="text-[10px] text-slate-500">composite</div>
-                        </div>
                         <Button
                           variant="ghost"
                           size="sm"

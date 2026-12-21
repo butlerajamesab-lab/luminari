@@ -9,7 +9,7 @@ import type {
   RouteCatalogItem,
   TransitionPayload,
 } from "../types";
-import { format_confidence, readable, short_hash } from "../utils";
+import { readable, short_hash } from "../utils";
 import { CorroborationSection } from "./CorroborationSection";
 import { DraftSection } from "./DraftSection";
 import { EvidenceForm } from "./EvidenceForm";
@@ -53,7 +53,6 @@ export function CandidateDetail({
                 <Badge variant="outline">{readable(detail.candidate.candidate_type)}</Badge>
                 <Badge variant="outline">{detail.candidate.jurisdiction_id ?? "jurisdiction unknown"}</Badge>
                 <Badge variant="outline">Atlas {readable(detail.atlas_projection.verification_state)}</Badge>
-                <Badge variant="outline">confidence {format_confidence(detail.atlas_projection.confidence_score)}</Badge>
               </div>
             </div>
             <div className="text-right font-mono text-xs text-muted-foreground">
