@@ -14,6 +14,10 @@ const migration = readFileSync(new URL(
   "../supabase/verification/held_migrations/20261124110000_native_nation_site_capture_v1.sql",
   import.meta.url,
 ), "utf8");
+const terms_hold_migration = readFileSync(new URL(
+  "../supabase/proposals/20261221_native_nation_site_terms_hold.proposal.sql",
+  import.meta.url,
+), "utf8");
 let database: PGlite;
 
 beforeAll(async () => {
@@ -33,6 +37,7 @@ beforeAll(async () => {
   `);
   await database.exec(migration);
   await database.exec(migration);
+  await database.exec(terms_hold_migration);
 });
 
 afterAll(async () => {
