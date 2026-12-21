@@ -13,6 +13,12 @@ import type { RuntimeUser } from "./user-resolver";
  * readers. This gate looks at the caller's own session before any
  * fallback user is attached.
  *
+ * While LIGHTHOUSE_INVITE_ONLY is on, the invite-only gate in front of
+ * /api already refuses anyone who is not signed in with an admitted role
+ * (checked on the live site 2026-12-21: anonymous tRPC calls get 401).
+ * This gate is what keeps the rule true once that door opens, or once a
+ * non-admin role is admitted.
+ *
  * Measured values (counts, completeness, freshness, coverage, event
  * velocity) are not estimates and are not listed here.
  */
