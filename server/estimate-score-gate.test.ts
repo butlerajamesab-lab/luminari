@@ -84,6 +84,39 @@ describe("withholding estimate scores from an answer", () => {
     expect(matcher.resources[0].name).toBe("Legal aid");
   });
 
+  it("withholds the remedy memory averages in the shape the resolver returns", () => {
+    // Shape of memoryOverlay.remedyContext (server/routers/memory-strategy-overlay-router.ts).
+    const answer = {
+      top_strategies: [{ strategyId: 3, strategyName: "Demand letter", successRate: 0.4, avgCost: 120, sample_size: 9 }],
+      jurisdiction_comparison: [{ jurisdiction: "WA", avg_score: 61.5, total_samples: 12, avgCost: 90 }],
+    };
+    const out = withhold_estimate_scores("memoryOverlay.remedyContext", answer) as typeof answer;
+    expect(out.jurisdiction_comparison[0].avg_score).toBeNull();
+    expect(out.jurisdiction_comparison[0].total_samples).toBe(12);
+    expect(out.top_strategies[0]).toEqual(answer.top_strategies[0]);
+    const summary = withhold_estimate_scores("memoryOverlay.summary", { overall_avg_score: 58, rows: [{ avg_score: 40 }] }) as {
+      overall_avg_score: number | null; rows: { avg_score: number | null }[];
+    };
+    expect(summary.overall_avg_score).toBeNull();
+    expect(summary.rows[0].avg_score).toBeNull();
+  });
+
+  it("withholds snake_case names as well as camelCase ones", () => {
+    const out = withhold_estimate_scores("x.y", {
+      avg_success_score: 70, success_score: 1, match_score: 2, priority_score: 3, impact_score: 4,
+      effectiveness_score: 5, escalation_probability: 6, risk_score: 7, kept: "yes",
+    }) as Record<string, unknown>;
+    for (const key of Object.keys(out)) {
+      if (key === "kept") expect(out[key]).toBe("yes");
+      else expect(out[key]).toBeNull();
+    }
+  });
+
+  it("keeps a generic avg_score outside the listed routers", () => {
+    const answer = { distribution: { avg_score: 3.2 } };
+    expect(withhold_estimate_scores("adminMaintenance.backfillStats", answer)).toBe(answer);
+  });
+
   it("leaves dates and other non-plain values alone", () => {
     const when = new Date("2026-12-21T00:00:00Z");
     const out = withhold_estimate_scores("x.y", { when, impactScore: 50 }) as { when: Date; impactScore: number | null };

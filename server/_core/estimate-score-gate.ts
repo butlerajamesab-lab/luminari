@@ -41,6 +41,19 @@ export const ESTIMATE_SCORE_FIELD_NAMES: ReadonlySet<string> = new Set([
   "matchScore",
   "avgMatchScore",
   "riskScore",
+  // The same estimates under their snake_case names: several resolvers
+  // return database column names as they are.
+  "weighted_score",
+  "raw_score",
+  "effectiveness_score",
+  "impact_score",
+  "escalation_probability",
+  "avg_success_score",
+  "success_score",
+  "priority_score",
+  "match_score",
+  "avg_match_score",
+  "risk_score",
 ]);
 
 /**
@@ -51,8 +64,15 @@ export const ESTIMATE_SCORE_FIELD_NAMES: ReadonlySet<string> = new Set([
 export const ESTIMATE_SCORE_FIELDS_BY_PATH: Readonly<Record<string, readonly string[]>> = {
   "supportMatcher.match": ["score"],
   "supportMatcher.matchForCase": ["score"],
-  "operationalWorkflow.aggregateMemory": ["avgScore"],
-  "memoryOverlay.remedyContext": ["avgScore"],
+  "operationalWorkflow.aggregateMemory": ["avgScore", "avg_score"],
+};
+
+/**
+ * Every procedure under these routers averages the strategy memory's
+ * success estimate (AVG(avg_success_score)), under generic names.
+ */
+export const ESTIMATE_SCORE_FIELDS_BY_PREFIX: Readonly<Record<string, readonly string[]>> = {
+  "memoryOverlay.": ["avgScore", "avg_score", "overall_avg_score"],
 };
 
 /** Procedures whose whole answer is an estimate score. */
@@ -114,9 +134,12 @@ function withhold_in(value: unknown, names: ReadonlySet<string>): unknown {
  * as the same reference.
  */
 export function withhold_estimate_scores(path: string, data: unknown): unknown {
-  const by_path = ESTIMATE_SCORE_FIELDS_BY_PATH[path];
-  const names = by_path
-    ? new Set<string>([...ESTIMATE_SCORE_FIELD_NAMES, ...by_path])
+  const extra: string[] = [...(ESTIMATE_SCORE_FIELDS_BY_PATH[path] ?? [])];
+  for (const [prefix, fields] of Object.entries(ESTIMATE_SCORE_FIELDS_BY_PREFIX)) {
+    if (path.startsWith(prefix)) extra.push(...fields);
+  }
+  const names = extra.length > 0
+    ? new Set<string>([...ESTIMATE_SCORE_FIELD_NAMES, ...extra])
     : ESTIMATE_SCORE_FIELD_NAMES;
   return withhold_in(data, names);
 }
