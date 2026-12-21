@@ -1310,9 +1310,6 @@ function IngestionPanel() {
                     <div className="text-xs text-muted-foreground mt-1 flex items-center gap-2 flex-wrap">
                       {card.jurisdiction_raw_value && <span>{card.jurisdiction_raw_value}</span>}
                       {card.geography_key && <span>{card.geography_key}</span>}
-                      {card.confidence_score !== null && card.confidence_score !== undefined && (
-                        <span>Confidence: {(Number(card.confidence_score) * 100).toFixed(0)}%</span>
-                      )}
                       {card.severity_score !== null && card.severity_score !== undefined && (
                         <span>Severity score: {Number(card.severity_score).toFixed(2)}</span>
                       )}
@@ -1378,8 +1375,6 @@ function IngestionPanel() {
                     : sig.title;
                   const entType = (sig as any).entityType;
                   const entRole = (sig as any).entityRole as string | null;
-                  const entConfidence = (sig as any).entityConfidenceScore;
-                  const roleConf = (sig as any).roleConfidence;
                   const aliases = (sig as any).entityAliasesJson as string[] | null;
                   const roleLabel = entRole === "business" || entRole === "respondent" ? "Company" : entRole === "agency" ? "Agency" : entRole === "organization" ? "Organization" : null;
                   const stConfig = signalTypeConfig[sig.signal_type] ?? { label: sig.signal_type, icon: "\u26A0\uFE0F", color: "text-gray-400" };
@@ -1412,20 +1407,6 @@ function IngestionPanel() {
                       <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{sig.explanation}</p>
                       <div className="text-xs text-muted-foreground mt-1 flex items-center gap-2 flex-wrap">
                         <span>{sig.jurisdiction}</span>
-                        <span>\u00B7</span>
-                        <span>Confidence: {(Number(sig.confidence_score) * 100).toFixed(0)}%</span>
-                        {isRepeatEntity && entConfidence && (
-                          <>
-                            <span>\u00B7</span>
-                            <span>Entity Score: {(Number(entConfidence) * 100).toFixed(0)}%</span>
-                          </>
-                        )}
-                        {isRepeatEntity && roleConf && (
-                          <>
-                            <span>\u00B7</span>
-                            <span>Role: {(Number(roleConf) * 100).toFixed(0)}%</span>
-                          </>
-                        )}
                         <span>\u00B7</span>
                         <span>{sig.detected_at ? new Date(sig.detected_at).toLocaleDateString() : "—"}</span>
                       </div>
@@ -2125,9 +2106,6 @@ function SignalGovernancePanel() {
                   <div className="text-xs font-medium mt-1 capitalize">
                     {tier.tierName.replace(/_/g, " ")}
                   </div>
-                  <div className="text-[10px] text-muted-foreground mt-0.5">
-                    {tier.minScore}–{tier.maxScore} confidence
-                  </div>
                 </CardContent>
               </Card>
             );
@@ -2205,16 +2183,6 @@ function SignalGovernancePanel() {
                         <span className="flex items-center gap-1"><Clock className="h-3 w-3" />{sig.detected_at ? new Date(sig.detected_at).toLocaleString() : ""}</span>
                       </div>
                     </div>
-                    <div className="text-right flex-shrink-0">
-                      <div className={`text-lg font-bold ${
-                        sig.confidence_score >= 0.85 ? "text-red-400" :
-                        sig.confidence_score >= 0.70 ? "text-orange-400" :
-                        sig.confidence_score >= 0.51 ? "text-yellow-400" : "text-slate-400"
-                      }`}>
-                        {Math.round(sig.confidence_score * 100)}%
-                      </div>
-                      <div className="text-[10px] text-muted-foreground">confidence</div>
-                    </div>
                   </div>
 
                   {/* Expanded Audit Trail */}
@@ -2264,12 +2232,12 @@ function SignalGovernancePanel() {
         </CardContent>
       </Card>
 
-      {/* Confidence Factors Reference */}
+      {/* Review tiers (score numbers are not shown: no confidence scores on pages) */}
       <Card>
         <CardHeader className="pb-3">
           <CardTitle className="text-sm flex items-center gap-2">
             <BarChart3 className="h-4 w-4 text-primary" />
-            Confidence Scoring Model
+            Review tiers
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -2278,7 +2246,6 @@ function SignalGovernancePanel() {
               <div key={tier.tierName} className={`p-3 rounded-lg border ${tierColors[tier.tierName] || "border-border"}`}>
                 <div className="font-medium text-sm capitalize mb-1">{tier.tierName.replace(/_/g, " ")}</div>
                 <div className="text-xs text-muted-foreground">{tier.action}</div>
-                <div className="text-[10px] mt-1">Score range: {tier.minScore}–{tier.maxScore}</div>
                 {tier.autoEscalate && <Badge className="text-[10px] mt-1 bg-red-500/20 text-red-300">Auto-escalate</Badge>}
               </div>
             ))}

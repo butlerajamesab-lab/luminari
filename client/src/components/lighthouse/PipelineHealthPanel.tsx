@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import {
   Activity, CheckCircle2, XCircle, AlertTriangle,
   RefreshCw, Loader2, Shield, GitBranch, TrendingUp,
-  Target, Clock, Database, Zap, Lock, BarChart3,
+  Target, Clock, Database, Zap, Lock,
 } from "lucide-react";
 
 const HEALTH_COLORS: Record<string, { bg: string; text: string; icon: React.ReactNode }> = {
@@ -205,12 +205,6 @@ export function PipelineHealthPanel() {
                 status={health.staged_or_held > 5 ? "degraded" : "healthy"}
                 value={health.staged_or_held}
                 icon={<AlertTriangle className="h-4 w-4" />}
-              />
-              <HealthCard
-                label="Avg Gate Score"
-                status="no_data"
-                value={health.avg_gate_score != null ? `${(health.avg_gate_score * 100).toFixed(0)}%` : "—"}
-                icon={<BarChart3 className="h-4 w-4 text-slate-400" />}
               />
             </div>
           </div>

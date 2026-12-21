@@ -204,10 +204,8 @@ export function SignalLineagePanel() {
                     <th className="text-left py-2 px-3 text-slate-400 font-medium">Type</th>
                     <th className="text-left py-2 px-3 text-slate-400 font-medium">Jurisdiction</th>
                     <th className="text-left py-2 px-3 text-slate-400 font-medium">Gate Decision</th>
-                    <th className="text-right py-2 px-3 text-slate-400 font-medium">Gate Score</th>
                     <th className="text-left py-2 px-3 text-slate-400 font-medium">Pattern</th>
                     <th className="text-left py-2 px-3 text-slate-400 font-medium">Trend</th>
-                    <th className="text-right py-2 px-3 text-slate-400 font-medium">Confidence</th>
                     <th className="text-left py-2 px-3 text-slate-400 font-medium">Detected</th>
                   </tr>
                 </thead>
@@ -239,11 +237,6 @@ export function SignalLineagePanel() {
                           <span className="text-slate-600">—</span>
                         )}
                       </td>
-                      <td className="py-2 px-3 text-right font-mono text-slate-300">
-                        {l.gate_composite_score != null
-                          ? (l.gate_composite_score * 100).toFixed(0) + "%"
-                          : "—"}
-                      </td>
                       <td className="py-2 px-3">
                         {l.pattern_name ? (
                           <span className="text-blue-400 truncate max-w-[120px] block">{l.pattern_name}</span>
@@ -259,9 +252,6 @@ export function SignalLineagePanel() {
                         ) : (
                           <span className="text-slate-600">—</span>
                         )}
-                      </td>
-                      <td className="py-2 px-3 text-right font-mono text-slate-300">
-                        {(l.confidence_score * 100).toFixed(0)}%
                       </td>
                       <td className="py-2 px-3 text-slate-500">
                         {l.detected_at
