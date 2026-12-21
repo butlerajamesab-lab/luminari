@@ -13,6 +13,11 @@ import { background_feature_enabled } from "./runtime-role";
  * honored (a disallowed page is recorded as not read), same-site links only,
  * and at most MAX_LINKED_PAGES linked pages per nation.
  *
+ * A nation's own terms come before robots.txt: a nation with an open row in
+ * public.native_nation_site_terms_hold_v1 is never selected, so no request
+ * goes to its site. The hold list is read on every selection; if it cannot be
+ * read, the selection fails and no site is read.
+ *
  * Off unless NATIVE_NATION_SITE_CAPTURE_ENABLED is exactly "true" on a worker.
  */
 export const CAPTURE_USER_AGENT =
@@ -35,6 +40,11 @@ export const NEXT_NATION_SQL = `
   select r.nation_key, r.website_url
   from public.native_nation_registry_v1 r
   where nullif(btrim(r.website_url), '') is not null
+    and not exists (
+      select 1 from public.native_nation_site_terms_hold_v1 h
+      where h.nation_key = r.nation_key
+        and h.released_at is null
+    )
     and not exists (
       select 1 from public.native_nation_site_capture_v1 c
       where c.nation_key = r.nation_key
