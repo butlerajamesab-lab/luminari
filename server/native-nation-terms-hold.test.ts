@@ -4,7 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { NEXT_NATION_SQL } from "./native-nation-site-capture";
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
-const registry_migration = read("../supabase/verification/held_migrations/20261124110000_native_nation_site_capture_v1.sql");
+const registry_migration = read("../supabase/migrations/20261124110000_native_nation_site_capture_v1.sql");
 const hold_migration = read("../supabase/proposals/20261221_native_nation_site_terms_hold.proposal.sql");
 const hold_rollback = read("../supabase/proposals/20261221_native_nation_site_terms_hold.rollback.sql");
 const hold_seed = read("../supabase/proposals/20261221_native_nation_site_terms_hold.seed.sql");

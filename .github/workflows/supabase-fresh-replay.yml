@@ -10,6 +10,7 @@ on:
       - "supabase/seed.sql"
       - "supabase/verification/**"
       - "scripts/audit-supabase-migration-ledger-parity.py"
+      - "scripts/stage-production-migration-identities-20261128.py"
   push:
     branches: [main]
     paths:
@@ -19,6 +20,7 @@ on:
       - "supabase/seed.sql"
       - "supabase/verification/**"
       - "scripts/audit-supabase-migration-ledger-parity.py"
+      - "scripts/stage-production-migration-identities-20261128.py"
   workflow_dispatch:
 
 concurrency:
@@ -40,26 +42,13 @@ jobs:
         with:
           version: 2.116.0
 
-      - name: Stage active identities and observed dependencies for disposable behavior tests
+      - name: Stage the full active migration directory for disposable behavior tests
         run: |
-          python3 scripts/stage-production-migration-identities-20261128.py --include-forward --output "$RUNNER_TEMP/fresh-observed-replay/supabase/migrations"
+          python3 scripts/stage-production-migration-identities-20261128.py --include-forward --include-reconciled --output "$RUNNER_TEMP/fresh-observed-replay/supabase/migrations"
           cp supabase/config.toml "$RUNNER_TEMP/fresh-observed-replay/supabase/config.toml"
-          python3 - <<'PY'
-          import csv, os, shutil
-          from pathlib import Path
-          verification = Path("supabase/verification")
-          with (verification / "production_unrecorded_candidate_observations_20261129.tsv").open() as f:
-              observed = {r["version"] for r in csv.DictReader(f, delimiter="\t") if r["catalog_observation"] == "observed"}
-          with (verification / "production_unrecorded_repository_migrations_20261128.tsv").open() as f:
-              files = [r["filename"] for r in csv.DictReader(f, delimiter="\t") if r["version"] in observed]
-          assert len(observed) == len(files) == 15
-          destination = Path(os.environ["RUNNER_TEMP"]) / "fresh-observed-replay/supabase/migrations"
-          for filename in files:
-              shutil.copyfile(verification / "held_migrations" / filename, destination / filename)
-          with (verification / "forward_migration_candidates.tsv").open() as f:
-              forward = list(csv.DictReader(f, delimiter="\t"))
-          assert len(list(destination.glob("*.sql"))) == 662 + len(forward)
-          PY
+          # The staged set must be exactly the active directory: what a preview
+          # or a new environment builds is what this job tests.
+          diff <(ls supabase/migrations) <(ls "$RUNNER_TEMP/fresh-observed-replay/supabase/migrations")
 
       - name: Start isolated Supabase database
         working-directory: ${{ runner.temp }}/fresh-observed-replay

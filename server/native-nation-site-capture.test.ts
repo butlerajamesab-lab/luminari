@@ -11,7 +11,7 @@ import {
 } from "./native-nation-site-capture";
 
 const migration = readFileSync(new URL(
-  "../supabase/verification/held_migrations/20261124110000_native_nation_site_capture_v1.sql",
+  "../supabase/migrations/20261124110000_native_nation_site_capture_v1.sql",
   import.meta.url,
 ), "utf8");
 const terms_hold_migration = readFileSync(new URL(

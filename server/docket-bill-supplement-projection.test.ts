@@ -14,7 +14,7 @@ const fixture = JSON.parse(readFileSync(
   "utf8",
 ));
 const migration = readFileSync(new URL(
-  "../supabase/verification/held_migrations/20261124090000_docket_bill_supplement_v1.sql",
+  "../supabase/migrations/20261124090000_docket_bill_supplement_v1.sql",
   import.meta.url,
 ), "utf8");
 let database: PGlite;
