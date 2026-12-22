@@ -4,7 +4,7 @@
  * Single-responsibility service for all Lighthouse Supabase reads.
  *
  * Architectural contract:
- *   - Consumes ONLY canonical governed views (v_active_patterns, v_active_trends, etc.)
+ *   - Consumes ONLY canonical governed views (v_active_trends, v_gate_decisions, etc.)
  *   - NEVER reads from substrate tables directly
  *   - NEVER writes to Lighthouse from this client
  *   - Credentials are server-side only
@@ -14,27 +14,6 @@
 import { ENV } from "../_core/env.js";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
-
-export interface LighthousePattern {
-  pattern_id: string;
-  pattern_name: string;
-  pattern_type: string;
-  domain: string | null;
-  jurisdiction: string;
-  signal_count: number;
-  confidence_score: number;
-  geographic_spread: number | null;
-  time_span_days: number | null;
-  decay_status: string;
-  first_detected: string;
-  last_confirmed: string;
-  harm_domains: string[] | null;
-  related_laws: string[] | null;
-  related_agencies: string[] | null;
-  metadata: Record<string, unknown> | null;
-  created_at: string;
-  updated_at: string;
-}
 
 export interface LighthouseTrend {
   trend_id: string;
@@ -277,20 +256,6 @@ async function fetchSingleRow<T>(viewName: string, params: Record<string, string
 }
 
 // ── Public API — governed view reads only ────────────────────────────────────
-
-export async function getActivePatterns(opts: {
-  jurisdiction?: string;
-  signalType?: string;
-  limit?: number;
-} = {}): Promise<LighthousePattern[]> {
-  const params: Record<string, string> = {
-    order: "signal_count.desc,confidence_score.desc",
-    limit: String(opts.limit ?? 100),
-  };
-  if (opts.jurisdiction) params["jurisdiction"] = `eq.${opts.jurisdiction}`;
-  if (opts.signalType) params["pattern_type"] = `eq.${opts.signalType}`;
-  return fetchView<LighthousePattern>("v_active_patterns", params);
-}
 
 export async function getActiveTrends(opts: {
   jurisdiction?: string;

@@ -1,61 +1,62 @@
 /**
  * lighthouse/patterns.ts
  *
- * tRPC procedures for the Pattern Registry surface.
- * Reads exclusively from v_active_patterns canonical view via lighthouseClient.
- * All procedures are read-only.
+ * Read-only patterns counted from official records: one count beside its total
+ * for each place, with the counting rule and the source. No scores or ranks.
+ * Admin only until Alexander says these can be public.
  */
-import { z } from "zod";
-import { router, publicProcedure } from "../../_core/trpc.js";
-import { getActivePatterns } from "../../services/lighthouseClient.js";
+import { sql } from "drizzle-orm";
+import { adminProcedure, router } from "../../_core/trpc.js";
+import { db } from "../../db.js";
+
+export interface CountedPatternPlace {
+  place_code: string;
+  /** Null means the source does not raise this for the place. It is not a zero. */
+  counted: number | null;
+  total: number;
+}
+
+export interface CountedPattern {
+  pattern_key: string;
+  subject: string;
+  pattern_id: string;
+  part: number;
+  name: string;
+  unit: string;
+  count_rule: string;
+  total_rule: string;
+  note: string | null;
+  missing_piece: string | null;
+  is_candidate: boolean;
+  source_name: string;
+  source_release: string;
+  source_seal: string;
+  rules_version: string;
+  rules_written_on: string;
+  places: CountedPatternPlace[];
+}
 
 export const lighthousePatternsRouter = router({
-  /** List active patterns with optional filters */
-  list: publicProcedure
-    .input(
-      z.object({
-        jurisdiction: z.string().optional(),
-        signalType: z.string().optional(),
-        limit: z.number().int().min(1).max(500).default(100),
-      })
-    )
-    .query(async ({ input }) => {
-      const patterns = await getActivePatterns({
-        jurisdiction: input.jurisdiction,
-        signalType: input.signalType,
-        limit: input.limit,
-      });
-      return { patterns, count: patterns.length };
-    }),
-
-  /** Get a single pattern by pattern_id */
-  getById: publicProcedure
-    .input(z.object({ patternId: z.string() }))
-    .query(async ({ input }) => {
-      const all = await getActivePatterns({ limit: 500 });
-      const pattern = all.find((p) => p.pattern_id === input.patternId) ?? null;
-      return { pattern };
-    }),
-
-  /** Summary stats across all active patterns */
-  summary: publicProcedure.query(async () => {
-    const patterns = await getActivePatterns({ limit: 500 });
-    const byJurisdiction: Record<string, number> = {};
-    const byPatternType: Record<string, number> = {};
-    let totalSignals = 0;
-    let avgConfidence = 0;
-    for (const p of patterns) {
-      byJurisdiction[p.jurisdiction] = (byJurisdiction[p.jurisdiction] ?? 0) + 1;
-      byPatternType[p.pattern_type] = (byPatternType[p.pattern_type] ?? 0) + 1;
-      totalSignals += p.signal_count;
-      avgConfidence += p.confidence_score;
-    }
-    return {
-      total_patterns: patterns.length,
-      totalSignals,
-      avg_confidence: patterns.length > 0 ? Math.round(avgConfidence / patterns.length) : 0,
-      byJurisdiction,
-      byPatternType,
-    };
+  counted: adminProcedure.query(async () => {
+    const result = await db.execute(sql`
+      select pattern.pattern_key, pattern.subject, pattern.pattern_id, pattern.part,
+             pattern.name, pattern.unit, pattern.count_rule, pattern.total_rule,
+             pattern.note, pattern.missing_piece, pattern.is_candidate,
+             pattern.source_name, pattern.source_release, pattern.source_seal,
+             pattern.rules_version, pattern.rules_written_on::text as rules_written_on,
+             jsonb_agg(
+               jsonb_build_object(
+                 'place_code', place.place_code,
+                 'counted', place.counted,
+                 'total', place.total
+               ) order by place.place_code
+             ) as places
+        from public.counted_pattern pattern
+        join public.counted_pattern_place place using (pattern_key)
+       group by pattern.pattern_key
+       order by pattern.subject, pattern.pattern_id, pattern.part
+    `);
+    const rows = Array.isArray(result) ? result : (result as { rows: unknown[] }).rows;
+    return { patterns: rows as CountedPattern[] };
   }),
 });
