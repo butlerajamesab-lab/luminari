@@ -1,0 +1,73 @@
+name: Live schema capture (one time, this branch only)
+
+# Read-only. Exports definitions, never rows, from the live database and from a
+# database built from the files here, so the two can be compared. The result is
+# encrypted before it reaches the log, because this repository is public and
+# nothing has been scanned yet. This file is removed before the branch merges.
+
+on:
+  push:
+    branches: ['claude/live-schema-capture-*']
+    paths: ['.github/workflows/live_schema_capture_once.yml']
+
+permissions:
+  contents: read
+
+env:
+  schemas: public private compat codex_readonly checkpoint_contact_phase2 sais_import tribal_council_gate
+
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.116.0
+      - name: Install Postgres 17 client
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -q && sudo apt-get install -y -q postgresql-client-17
+          echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
+      - name: Export live definitions (no rows)
+        env:
+          LUMINARI_BACKUP_DATABASE_URL: ${{ secrets.LUMINARI_BACKUP_DATABASE_URL }}
+          PGOPTIONS: -c default_transaction_read_only=on
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          args=(); for s in $schemas; do args+=(--schema="$s"); done
+          pg_dump --schema-only "${args[@]}" --file="$RUNNER_TEMP/out/live.sql" "$LUMINARI_BACKUP_DATABASE_URL"
+      - name: Build a database from the files and export the same definitions
+        run: |
+          work="$RUNNER_TEMP/files_db"
+          python3 scripts/stage-production-migration-identities-20261128.py --include-forward --include-reconciled --output "$work/supabase/migrations"
+          cp supabase/config.toml "$work/supabase/config.toml"
+          diff <(ls supabase/migrations) <(ls "$work/supabase/migrations")
+          cd "$work" && supabase db start && supabase db reset --local --no-seed
+          args=(); for s in $schemas; do args+=(--schema="$s"); done
+          pg_dump --schema-only "${args[@]}" --file="$RUNNER_TEMP/out/files.sql" postgresql://postgres:postgres@127.0.0.1:54322/postgres
+      - name: Encrypt and print
+        run: |
+          cd "$RUNNER_TEMP" && wc -c out/*.sql
+          cat > pub.pem <<'EOF'
+          -----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAsrqaXr7hI2GNs6eEaEC+
+          VePDLY+FTHyMBhW1AP1IS9gOtlZi7MqKtk8nrG0j4gvP7rbHErU7sZw0ldR8Vcb/
+          f5cKO/e5KAHhAJC13r5bZU2/XdjkM3spczjPrzbj8WTYba0v9uTFHFykbWJZpuA6
+          EJzD7EebP5g6hZAfhljXT+v+aQOhKekQB5cebtzfP5d6MN5fJzGuAnyWfUxieoUS
+          B8CYAtFnUZwd6B6dNl7CWsNLVKsxZj1/Ah9CvMM/ZQXcvvzCRcRcKy0qtgJW8p/c
+          nGtpqN1sv+JVl6S76mGQHC2R87eIUjg8EEyKEZLacN3fyBzNadQnTPmPxZEo8jVN
+          lY5v1gEcWeKDZgb4KVMdqkVhD8CPKWwLTCziuDs2ufNnA3rDH4dJSpxE7vksFojj
+          M3JhgalPSt87XokOvl8kWrAxHUu9mmZJMHJzTT/UrPe8sInlb3goRHF6Dc94Fshv
+          utwubwZlasJ5AWETHb5lTczYmeyBYb8YaoRtVXMaO8olAgMBAAE=
+          -----END PUBLIC KEY-----
+          EOF
+          sed -i 's/^ *//' pub.pem
+          openssl rand -hex 32 > pass
+          tar -C out -cJf out.tar.xz live.sql files.sql
+          openssl enc -aes-256-cbc -pbkdf2 -in out.tar.xz -out out.enc -pass file:pass
+          echo "KEY $(openssl pkeyutl -encrypt -pubin -inkey pub.pem -in pass | base64 -w0)"
+          base64 -w 4000 out.enc | sed 's/^/DATA /'
