@@ -52,6 +52,12 @@ import {
   type official_print_html,
 } from "./official-print-html-observation";
 import {
+  keepable_official_print_pdf,
+  official_print_pdf_originals_enabled,
+  record_official_print_pdf,
+  type official_print_pdf,
+} from "./official-print-pdf-observation";
+import {
   resolve_amendment_base,
   type amendment_base_candidate,
   type amendment_base_resolution,
@@ -185,6 +191,11 @@ export type extracted_legislative_source = {
   // brackets), when it encodes back to exactly the fetched bytes.
   official_html?: official_print_html | null;
   official_html_fetched_at?: string | null;
+  // The original official PDF, kept with its marks (underline, strike,
+  // bold), when the print's own bytes are a PDF fetched from the official
+  // source. Its sha256 is source_byte_hash.
+  official_pdf?: official_print_pdf | null;
+  official_pdf_fetched_at?: string | null;
 };
 
 type provider_copy_contract = {
@@ -1157,10 +1168,15 @@ export async function extract_version_source(
   // different print is never registered under this label.
   if (new_york_print) assert_new_york_print_identity(source_text, new_york_print);
   const source_content_hash = sha256(source_text);
+  const official_pdf = is_pdf
+    ? keepable_official_print_pdf(official.bytes, source_fetch_mode).pdf
+    : null;
 
   return {
     official_html,
     official_html_fetched_at: official_html ? official_fetched_at : null,
+    official_pdf,
+    official_pdf_fetched_at: official_pdf ? official_fetched_at : null,
     source_text,
     source_content_hash,
     source_byte_hash,
@@ -1886,6 +1902,16 @@ export async function refresh_verified_docket_operational_authority(
       fetched_at: source.official_html_fetched_at ?? new Date().toISOString(),
     });
   }
+  // The same for a PDF print: its original bytes keep the marks.
+  if (source.official_pdf && official_print_pdf_originals_enabled()) {
+    await record_official_print_pdf({
+      source_content_id: durable.source_content_id,
+      source_url: source.source_url,
+      byte_sha256: source.source_byte_hash,
+      pdf: source.official_pdf,
+      fetched_at: source.official_pdf_fetched_at ?? new Date().toISOString(),
+    });
+  }
 
   const prior_source_content_hash = String(
     version.receipt_json.source_content_hash ?? "",
@@ -2033,6 +2059,17 @@ export async function process_legislative_version(
       byte_sha256: source.source_byte_hash,
       html: source.official_html,
       fetched_at: source.official_html_fetched_at ?? new Date().toISOString(),
+    });
+  }
+  // The same for a PDF print, and for the same reason recorded before
+  // record_source_ingested. The upload and the record both replay.
+  if (source.official_pdf && official_print_pdf_originals_enabled()) {
+    await record_official_print_pdf({
+      source_content_id: content.source_content_id,
+      source_url: source.source_url,
+      byte_sha256: source.source_byte_hash,
+      pdf: source.official_pdf,
+      fetched_at: source.official_pdf_fetched_at ?? new Date().toISOString(),
     });
   }
   await record_source_ingested(
