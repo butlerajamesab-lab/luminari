@@ -74,6 +74,12 @@ def drop_statements(live, built):
             out.append(f"drop view if exists {key[1]}.{key[2]} cascade;")
         elif key[0] == "MATERIALIZED VIEW":
             out.append(f"drop materialized view if exists {key[1]}.{key[2]} cascade;")
+    # A name that is a table here and a view in live (or the reverse).
+    relations = ("TABLE", "VIEW", "MATERIALIZED VIEW")
+    live_kinds = {key[1:]: key[0] for key in live if key[0] in relations}
+    for key in only_built:
+        if key[0] in relations and key[1:] in live_kinds:
+            out.append(f"drop {key[0].lower()} if exists {key[1]}.{key[2]} cascade;")
     out += [f"drop table if exists {s}.{t} cascade;" for s, t in sorted(drop_tables)]
     for key in only_built + different:
         if table_of(key) not in live_tables or table_of(key) in drop_tables:
