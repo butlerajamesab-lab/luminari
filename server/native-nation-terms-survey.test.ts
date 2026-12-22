@@ -83,7 +83,7 @@ describe("survey storage", () => {
       insert into public.tribal_leaders values
         ('57ddeb41-4742-46ed-816e-ffabad9ce535', 'Cowlitz Indian Tribe', 'https://www.cowlitz.org/', '2026-10-28');
     `);
-    await database.exec(read("../supabase/verification/held_migrations/20261124110000_native_nation_site_capture_v1.sql"));
+    await database.exec(read("../supabase/migrations/20261124110000_native_nation_site_capture_v1.sql"));
     await database.exec(read("../supabase/proposals/20261221_native_nation_site_terms_survey.proposal.sql"));
     await database.exec(read("../supabase/proposals/20261221_native_nation_site_terms_survey.proposal.sql"));
   });
