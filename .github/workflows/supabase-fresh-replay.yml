@@ -1,6 +1,8 @@
 name: Supabase Fresh Replay
 
 on:
+  push:
+    branches: ['claude/replay-probe-*']
   pull_request:
     branches: [main, perf/promote-amendment-candidate-index]
     paths:
@@ -11,18 +13,6 @@ on:
       - "supabase/verification/**"
       - "scripts/audit-supabase-migration-ledger-parity.py"
       - "scripts/stage-production-migration-identities-20261128.py"
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/supabase-fresh-replay.yml"
-      - "supabase/config.toml"
-      - "supabase/migrations/**"
-      - "supabase/seed.sql"
-      - "supabase/verification/**"
-      - "scripts/audit-supabase-migration-ledger-parity.py"
-      - "scripts/stage-production-migration-identities-20261128.py"
-  workflow_dispatch:
-
 concurrency:
   group: supabase-fresh-replay-${{ github.ref }}
   cancel-in-progress: true
@@ -59,27 +49,34 @@ jobs:
         run: supabase db reset --local --no-seed --debug
 
       - name: Verify original backfill and forward-only candidate equivalence
+        if: always()
         run: >-
           psql postgresql://postgres:postgres@127.0.0.1:54322/postgres
           --set=ON_ERROR_STOP=1
           --file=supabase/verification/20261129_genome_parity_backfill_cte.verify.sql
 
       - name: Verify forward amendment index after fresh replay
+        if: always()
         run: psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 --file=supabase/verification/20261129_amendment_candidate_index.verify.sql
 
       - name: Verify installed Viewfinder replacement and concurrent refresh
+        if: always()
         run: psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 --file=supabase/verification/20261129_viewfinder_forward_install.verify.sql
 
       - name: Verify ingestion membership and lease indexes against a large completed backlog
+        if: always()
         run: psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 --file=supabase/verification/20261129_ingestion_membership.verify.sql
 
       - name: Verify concurrent original ingestion claims and rollback
+        if: always()
         run: python3 supabase/verification/20261129_ingestion_concurrency.py
 
       - name: Verify targeted Genome version autovacuum proposal and rollback (disposable only)
+        if: always()
         run: psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 --file=supabase/verification/20261129_genome_version_autovacuum.verify.sql
 
       - name: Verify additive corpus observation reader contract (disposable only)
+        if: always()
         run: psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 --file=supabase/verification/20261129_corpus_observation_reader_contract.verify.sql
 
       - name: Lint replayed database with tested forward candidate
@@ -90,6 +87,7 @@ jobs:
             | python3 "$GITHUB_WORKSPACE/scripts/database_lint/check_lint_against_known.py"
 
       - name: Verify Prism 2.4 receipt projection and bounded replay
+        if: always()
         run: >-
           psql
           postgresql://postgres:postgres@127.0.0.1:54322/postgres
@@ -97,6 +95,7 @@ jobs:
           --file=supabase/verification/20260910040000_prism_v24_generation_reconciliation_verify.sql
 
       - name: Verify reviewed participant assertion runtime and access boundary
+        if: always()
         run: >-
           psql
           postgresql://postgres:postgres@127.0.0.1:54322/postgres
@@ -104,11 +103,13 @@ jobs:
           --file=supabase/verification/20260910021000_intake_message_participant_assertions_verify.sql
 
       - name: Verify Lighthouse runtime contract and idempotent migration
+        if: always()
         run: |
           psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 --file=supabase/verification/20260909143000_lighthouse_runtime_postgres_contract_v1_verify.sql
           psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 --single-transaction --file=supabase/migrations/20260909143000_lighthouse_runtime_postgres_contract_v1.sql --file=supabase/verification/20260909143000_lighthouse_runtime_postgres_contract_v1_verify.sql
 
       - name: Verify real Civic Genome lifecycle triggers at 3/21/53/66 events (disposable replay only)
+        if: always()
         run: >-
           psql
           postgresql://postgres:postgres@127.0.0.1:54322/postgres
@@ -116,18 +117,21 @@ jobs:
           --file=supabase/verification/20261116_docket_genome_real_lifecycle_trigger_3_21_53_66.verify.sql
 
       - name: Verify installed Docket SHA256 migration with real triggers (disposable only)
+        if: always()
         run: |
           psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 --file=supabase/verification/20261117_docket_history_sha256_identity_vectors.verify.sql
           psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 --file=supabase/verification/20261117_docket_history_canonical_sha256_3_21_53_66.verify.sql
           psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 --file=supabase/verification/20261117_docket_history_generic_function_plan.verify.sql
 
       - name: Verify installed forward-only indexed Genome upsert trigger source reads (disposable only)
+        if: always()
         run: |
           psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 --file=supabase/verification/20261118_docket_genome_trigger_scoped_reads.verify.sql
           psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 --file=supabase/verification/20261116_docket_genome_real_lifecycle_trigger_3_21_53_66.verify.sql
           psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 --file=supabase/verification/20261117_docket_history_canonical_sha256_3_21_53_66.verify.sql
 
       - name: Verify amendment base from evidence on real Docket bills (disposable only)
+        if: always()
         run: >-
           psql
           postgresql://postgres:postgres@127.0.0.1:54322/postgres
@@ -135,6 +139,7 @@ jobs:
           --file=supabase/verification/20261122_docket_amendment_base_evidence_v1_real_bills.verify.sql
 
       - name: Verify source-scoped Docket lifecycle trigger candidate (disposable only)
+        if: always()
         run: |
           psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 --file=supabase/proposals/20261118_docket_lifecycle_full_source_scope.proposal.sql
           psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 --file=supabase/verification/20261117_docket_history_canonical_sha256_3_21_53_66.verify.sql
@@ -142,6 +147,7 @@ jobs:
           psql postgresql://postgres:postgres@127.0.0.1:54322/postgres --set=ON_ERROR_STOP=1 --file=supabase/verification/20261118_docket_genome_trigger_scoped_reads.verify.sql
 
       - name: Verify retired Atlas bridge is fail-closed
+        if: always()
         run: >-
           psql
           postgresql://postgres:postgres@127.0.0.1:54322/postgres
@@ -149,6 +155,7 @@ jobs:
           --file=supabase/verification/20260505074842_retired_atlas_signal_chain_verify.sql
 
       - name: Verify private Lighthouse case details are fail-closed
+        if: always()
         run: >-
           psql
           postgresql://postgres:postgres@127.0.0.1:54322/postgres
@@ -156,6 +163,7 @@ jobs:
           --file=supabase/verification/20260829093000_lighthouse_case_detail_client_lockdown_verify.sql
 
       - name: Verify legacy function resolution bridges
+        if: always()
         run: >-
           psql
           postgresql://postgres:postgres@127.0.0.1:54322/postgres
