@@ -63,7 +63,7 @@ const layer_slug_to_key: Record<layer_slug, string> = {
 };
 
 const muwekma_layer_configs: Record<layer_slug, layer_preview_config> = {
-  identity: { key: "layer_0_identity", title: "Identity Core", subtitle: "Muwékma · Those Who Walk Forward", description: "Muwékma identity, homeland, and present-day community territory render here as a cited admin-preview review packet pending tribal review." },
+  identity: { key: "layer_0_identity", title: "Identity Core", subtitle: "Muwékma · The People", description: "Muwékma identity, homeland, and present-day community territory render here as a cited admin-preview review packet pending tribal review." },
   treaty: { key: "layer_1_treaty", title: "Treaty / Political Relationship", subtitle: "Verona Band / federal identification and omission", description: "Political relationship and treaty-status fields render from the Muwékma source seed with citation and source posture." },
   dispossession: { key: "layer_2_dispossession", title: "Dispossession Record", subtitle: "Continuity-impacting events and administrative omission", description: "Each event renders as a cited source-packet row. This is not a summary and not a recognition determination." },
   timeline: { key: "layer_3_recognition_timeline", title: "Recognition Timeline", subtitle: "Prior federal identification, omission, petition, denial, and litigation", description: "Recognition events render with year, label, outcome, and agent from the Muwékma source seed." },
@@ -271,12 +271,11 @@ function get_muwekma_layer_fields(active_layer_slug: layer_slug): preview_field[
   const layer_fields: Record<layer_slug, preview_field[]> = {
     identity: [
       { label: "tribe_self_name", value: seed.layer_0_identity.tribe_self_name, source: source(seed.layer_0_identity.source) },
-      { label: "name_meaning", value: seed.layer_0_identity.name_meaning, source: source(seed.layer_0_identity.source) },
+      { label: "name_meaning", value: seed.layer_0_identity.name_meaning, source: { ...source(seed.layer_0_identity.source), url: seed.layer_0_identity.name_meaning_citation, source_posture: "tribe_affiliated_source" } },
       { label: "anglicized_name", value: seed.layer_0_identity.anglicized_name, source: source(seed.layer_0_identity.source) },
       { label: "primary_declaration", value: seed.layer_0_identity.primary_declaration, source: source(seed.layer_0_identity.source) },
       { label: "territorial_declaration", value: seed.layer_0_identity.territorial_declaration, source: source(seed.layer_0_identity.source) },
       { label: "territorial_basis", value: seed.layer_0_identity.territorial_basis, source: source(seed.layer_0_identity.source) },
-      { label: "oral_tradition_anchor", value: seed.layer_0_identity.oral_tradition_anchor, source: source(seed.layer_0_identity.source) },
       { label: "homeland_waters", value: seed.layer_0_identity.homeland_waters.join(" · "), source: source(seed.layer_0_identity.source) },
       { label: "homeland_geography", value: seed.layer_0_identity.homeland_geography, source: source(seed.layer_0_identity.source) },
       { label: "present_day_member_territory", value: seed.layer_0_identity.present_day_member_territory.join(" · "), source: source(seed.layer_0_identity.source) },
@@ -311,18 +310,12 @@ function get_muwekma_layer_fields(active_layer_slug: layer_slug): preview_field[
       { label: "language_program", value: seed.layer_5_living_culture.language.program_name, source: source(seed.layer_5_living_culture.language.source) },
       { label: "program_established", value: String(seed.layer_5_living_culture.language.program_established), source: source(seed.layer_5_living_culture.language.source) },
       { label: "program_purpose", value: seed.layer_5_living_culture.language.program_purpose, source: source(seed.layer_5_living_culture.language.source) },
-      { label: "living_practices", value: seed.layer_5_living_culture.living_practices.map((practice) => `${practice.practice_name}: ${practice.description} — ${practice.cultural_significance}`).join(" · "), source: source(seed.layer_5_living_culture.source) },
-      { label: "physical_home_name", value: seed.layer_5_living_culture.physical_home.name, source: source(seed.layer_5_living_culture.physical_home.source) },
-      { label: "physical_home_address", value: seed.layer_5_living_culture.physical_home.address, source: source(seed.layer_5_living_culture.physical_home.source) },
-      { label: "physical_home_historical_note", value: seed.layer_5_living_culture.physical_home.historical_note, source: source(seed.layer_5_living_culture.physical_home.source) },
-      { label: "physical_home_hours", value: seed.layer_5_living_culture.physical_home.hours, source: source(seed.layer_5_living_culture.physical_home.source) },
-      { label: "physical_home_public_access", value: String(seed.layer_5_living_culture.physical_home.public_access), source: source(seed.layer_5_living_culture.physical_home.source) },
-      { label: "physical_home_functions", value: seed.layer_5_living_culture.physical_home.functions.join(" · "), source: source(seed.layer_5_living_culture.physical_home.source) },
+      { label: "living_practices", value: seed.layer_5_living_culture.living_practices.map((practice) => `${practice.practice_name}: ${practice.description}`).join(" · "), source: source(seed.layer_5_living_culture.source) },
       { label: "enrolled_members_approx", value: String(seed.layer_5_living_culture.enrolled_members_approx), source: source(seed.layer_5_living_culture.source) },
       { label: "environmental_coalition", value: seed.layer_5_living_culture.environmental_coalition, source: source(seed.layer_5_living_culture.source) },
     ],
     "ally-call": [
-      { label: "land_acknowledgement_template", value: seed.layer_6_ally_call.template_text, source: source(seed.layer_6_ally_call.source) },
+      { label: "land_acknowledgement_page", value: seed.layer_6_ally_call.land_acknowledgement_url, source: source(seed.layer_6_ally_call.source) },
       { label: "land_status", value: seed.layer_6_ally_call.land_status, source: source(seed.layer_6_ally_call.source) },
       { label: "closing_statement", value: seed.layer_6_ally_call.closing_statement, source: source(seed.layer_6_ally_call.source) },
       { label: "ally_actions", value: seed.layer_6_ally_call.ally_actions.map((action) => `${action.action_label}: ${action.description}${action.url ? ` — ${action.url}` : ""}`).join(" · "), source: source(seed.layer_6_ally_call.source) },
@@ -380,7 +373,7 @@ function get_chinook_layer_fields(active_layer_slug: layer_slug): preview_field[
       { label: "case_name", value: seed.layer_4_lawsuit.case_name, source: source(seed.layer_4_lawsuit.source) },
       { label: "filed_date", value: seed.layer_4_lawsuit.filed_date, source: source(seed.layer_4_lawsuit.source) },
       { label: "defendant", value: seed.layer_4_lawsuit.defendant, source: source(seed.layer_4_lawsuit.source) },
-      { label: "current_procedural_status", value: seed.layer_4_lawsuit.current_procedural_status, source: source(seed.layer_4_lawsuit.source) },
+      { label: "current_procedural_status", value: seed.layer_4_lawsuit.current_procedural_status, source: source(seed.layer_4_lawsuit.current_procedural_status_source) },
       ...seed.layer_4_lawsuit.claims.map((claim) => ({
         label: claim.claim_label,
         value: claim.legal_basis,

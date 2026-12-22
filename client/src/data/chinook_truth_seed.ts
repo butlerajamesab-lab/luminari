@@ -8,7 +8,7 @@ export type chinook_source_posture =
 export type chinook_source_ref = {
   url: string;
   page_title: string;
-  source_domain: "chinooknation.org" | "chinookjustice.org" | "treaties.okstate.edu" | "federalregister.gov";
+  source_domain: "chinooknation.org" | "chinookjustice.org" | "treaties.okstate.edu" | "federalregister.gov" | "supremecourt.gov";
   retrieved_date: string;
   authored_by: "chinook_tribe" | "federal_record" | "external_treaty_archive" | "luminari";
   source_posture: chinook_source_posture;
@@ -45,6 +45,12 @@ const political_history_source = make_source(
   "verbatim_tribal_source",
 );
 
+// Same page, for entries whose wording is condensed from it rather than copied word for word.
+const political_history_condensed_source: chinook_source_ref = {
+  ...political_history_source,
+  source_posture: "structured_extraction_from_tribal_source",
+};
+
 const government_source = make_source(
   "https://chinooknation.org/government/",
   "Government — Chinook Indian Nation",
@@ -58,7 +64,7 @@ const treaty_source = make_source(
   "Treaty with the Lower Band of the Chinook, 1851",
   "treaties.okstate.edu",
   "external_treaty_archive",
-  "verbatim_tribal_source",
+  "external_source",
 );
 
 const federal_register_2001_source = make_source(
@@ -84,6 +90,17 @@ const chinook_justice_source = make_source(
   "chinook_tribe",
   "structured_extraction_from_tribal_source",
 );
+
+const supreme_court_docket_source: chinook_source_ref = {
+  ...make_source(
+    "https://www.supremecourt.gov/docket/docketfiles/html/public/25-313.html",
+    "Chinook Indian Nation v. Burgum, No. 25-313, docket",
+    "supremecourt.gov",
+    "federal_record",
+    "structured_extraction_from_public_record",
+  ),
+  retrieved_date: "2026-12-22",
+};
 
 export const chinook_truth_seed = {
   tribe_id: "chinook",
@@ -136,7 +153,7 @@ export const chinook_truth_seed = {
           "Governor Stevens insisted the tribes relocate to a single reservation far to the north; Chinook and neighbors refused and Stevens left the treaty grounds.",
         verbatim_quote:
           "We are willing to sell our land, but we do not want to go away from our homes. Our fathers, and mothers, and ancestors are buried there and by them we wish to bury our dead and be buried ourselves.",
-        source_posture: "verbatim_tribal_source",
+        source_posture: "structured_extraction_from_tribal_source",
         citation: recognition_source.url,
       },
       {
@@ -152,7 +169,7 @@ export const chinook_truth_seed = {
         event_label: "court_of_indian_claims_unconscionable_compensation_suit",
         description:
           "The Chinook Nation sues in the Court of Indian Claims arguing that the $26,308 awarded in 1912 for the 762,000 acres relinquished was unconscionable.",
-        source_posture: "verbatim_tribal_source",
+        source_posture: "structured_extraction_from_tribal_source",
         citation: political_history_source.url,
       },
       {
@@ -173,16 +190,16 @@ export const chinook_truth_seed = {
     status_statement:
       "The Chinook Indian Nation is not a Federally Recognized Tribe despite years of recognition and interaction with the federal government, Chinook status still remains unclear.",
     events: [
-      { year: 1805, event_label: "lewis_and_clark_arrive_in_chinook_territory", description: "Lewis & Clark arrive in Chinook territory on the North side of the Columbia. Ten days later they moved to Clatsop land on the South side to build Ft. Clatsop.", source: political_history_source },
+      { year: 1805, event_label: "lewis_and_clark_arrive_in_chinook_territory", description: "Lewis & Clark arrive in Chinook territory on the North side of the Columbia. Ten days later they moved to Clatsop land on the South side to build Ft. Clatsop.", source: political_history_condensed_source },
       { year: 1848, event_label: "oregon_territorial_good_faith_land_consent_assurance", description: "Oregon Territorial status assures that the government will deal with Natives in good faith and never take their land without consent.", source: political_history_source },
       { year: 1851, event_label: "tansy_point_treaties_negotiated", description: "Superintendent of Indian Affairs Anson Dart negotiates the Tansy Point treaties. The treaties allow the Chinook to remain in their homelands and promise both provisions and annuities.", source: political_history_source },
-      { year: 1852, event_label: "tansy_point_treaties_read_into_congressional_record_not_ratified", description: "The Tansy Point Treaties are read into the Congressional record, but they are not ratified at that time.", source: political_history_source },
-      { year: 1853, event_label: "chinookan_peoples_artificially_divided_by_washington_territory", description: "Chinookan peoples living on opposite sides of the river are artificially divided when the government creates Washington Territory.", source: political_history_source },
+      { year: 1852, event_label: "tansy_point_treaties_read_into_congressional_record_not_ratified", description: "The Tansy Point Treaties are read into the Congressional record, but they are not ratified at that time.", source: political_history_condensed_source },
+      { year: 1853, event_label: "chinookan_peoples_artificially_divided_by_washington_territory", description: "Chinookan peoples living on opposite sides of the river are artificially divided when the government creates Washington Territory.", source: political_history_condensed_source },
       { year: 1855, event_label: "governor_stevens_relocation_demand_refused", description: "Governor Stevens insists the tribes relocate to a single reservation far to the north. When the Chinook and their neighbors refused Stevens left the treaty grounds.", source: political_history_source },
       { year: 1864, event_label: "secretary_of_interior_takes_chinookan_territory", description: "By order of the Secretary of the Interior, the U.S. government takes the whole of Chinookan territory in Southwest Washington.", source: political_history_source },
-      { year: 1899, event_label: "chinook_petition_claims_commission_tansy_point_treaties", description: "Chinook petition the Claims Commission seeking damages under the Tansy Point treaties. The claim results in annuity payments in 1912.", source: political_history_source },
-      { year: 1951, event_label: "court_of_indian_claims_suit_docket_234", description: "The Chinook Nation sues in the Court of Indian Claims arguing that the $26,308 awarded in 1912 for the 762,000 acres relinquished was unconscionable.", source: political_history_source },
-      { year: 1970, event_label: "claims_commission_awards_final_judgment_48692", description: "The Claims Commission awarded $75,000 for the aboriginal Clatsop and Lower Chinook lands after which after deducting the previous balance results in a final judgment of $48,692 (10¢ an acre).", source: political_history_source },
+      { year: 1899, event_label: "chinook_petition_claims_commission_tansy_point_treaties", description: "Chinook petition the Claims Commission seeking damages under the Tansy Point treaties. The claim results in annuity payments in 1912.", source: political_history_condensed_source },
+      { year: 1951, event_label: "court_of_indian_claims_suit_docket_234", description: "The Chinook Nation sues in the Court of Indian Claims arguing that the $26,308 awarded in 1912 for the 762,000 acres relinquished was unconscionable.", source: political_history_condensed_source },
+      { year: 1970, event_label: "claims_commission_awards_final_judgment_48692", description: "The Claims Commission awarded $75,000 for the aboriginal Clatsop and Lower Chinook lands after which after deducting the previous balance results in a final judgment of $48,692 (10¢ an acre).", source: political_history_condensed_source },
       { year: 1982, event_label: "petition_for_federal_acknowledgment_under_new_process", description: "In 1982 the Chinook Indian Nation petitioned the United States for federal acknowledgment under a newly created process for doing so.", source: recognition_source },
       { year: 1994, event_label: "placed_on_active_consideration_and_preliminary_negative_determination", description: "After petitioning the government under a new process created in late 1970s, Chinook is finally placed on active consideration by the Office of Federal Acknowledgment. After several months Chinook receives a preliminary negative determination.", source: political_history_source },
       { year: 1999, event_label: "kevin_gover_independent_scholar_assessment", description: "Assistant Secretary of Indian Affairs, Kevin Gover, hires an independent scholar to assess Chinook history and advise on the tribe's federal relationship.", source: political_history_source },
@@ -191,7 +208,7 @@ export const chinook_truth_seed = {
       { year: 2012, event_label: "bia_quit_sending_trust_fund_statements", description: "Chinook received quarterly statements on our trust fund, that has grown significantly, until 2012 when the BIA simply quit sending them without explanation or notification.", source: recognition_source },
       { year: 2015, event_label: "chairman_tony_johnson_denied_trust_fund_statements", description: "When Chairman Tony A. Johnson requested statements in 2015, he was denied and informed that because the Chinook Indian Nation is not federally acknowledged, the trust funds now did not belong to the Tribe.", source: recognition_source },
       { year: 2015, event_label: "chinook_executive_recognition_justice_project", description: "The Chinook Tribal Council initiates the Chinook Executive Recognition Justice Project and begins writing President Obama a letter a day asking for an Executive Order granting Federal Recognition.", source: political_history_source },
-      { year: 2017, event_label: "chinook_indian_nation_v_zinke_filed", outcome: "filed", description: "The Chinook Indian Nation Sues for Federal Recognition in Federal Court. Chinook Indian Nation v. Zinke.", source: political_history_source },
+      { year: 2017, event_label: "chinook_indian_nation_v_zinke_filed", outcome: "filed", description: "The Chinook Indian Nation Sues for Federal Recognition in Federal Court. Chinook Indian Nation v. Zinke.", source: political_history_condensed_source },
       { year: 2018, event_label: "seven_of_eight_zinke_claims_move_forward", description: "The U.S. District Court rules that seven of eight claims brought by the Chinook Indian Nation in Chinook v. Zinke will move forward.", source: political_history_source },
     ],
     current_status: "not_federally_recognized_status_unclear",
@@ -202,7 +219,8 @@ export const chinook_truth_seed = {
     case_name: "Chinook Indian Nation v. Zinke",
     filed_date: "2017-08",
     defendant: "U.S. Department of Interior",
-    current_procedural_status: "As of the tribal recognition page source packet, the case is ongoing.",
+    current_procedural_status: "Closed in the courts. The U.S. Supreme Court denied review on March 23, 2026 (Chinook Indian Nation v. Burgum, No. 25-313).",
+    current_procedural_status_source: supreme_court_docket_source,
     claims: [
       {
         claim_label: "constructive_ratification_and_constructive_federal_acknowledgment",
@@ -249,10 +267,10 @@ export const chinook_truth_seed = {
   meta: {
     schema_version: "1.0",
     truth_layer_version: "1.0",
-    all_data_authored_by: "chinook_tribe_or_public_record",
+    all_data_authored_by: "luminari_draft_pending_tribal_review",
     schema_convention: "snake_case",
     last_sourced: "2026-06-11",
-    publication_gate: "tribe_approved",
+    publication_gate: "locked_pending_tribal_review",
     tribal_review_status: "locked_pending_tribal_review",
   },
 } as const;
