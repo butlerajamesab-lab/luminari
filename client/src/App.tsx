@@ -104,6 +104,8 @@ import CaseResolutionLens from "./pages/CaseResolutionLens";
 import StructuralDiagnosticsLens from "./pages/StructuralDiagnosticsLens";
 import Mudroom from "./pages/Mudroom";
 import Login from "./pages/Login";
+import two_step_sign_in_page from "./pages/TwoStepSignIn";
+import { TWO_STEP_SIGN_IN_PATH, two_step_sign_in_enabled } from "./lib/two-step-sign-in";
 import OAuthConsent from "./pages/OAuthConsent";
 import WorkshopFloor from "./pages/WorkshopFloor";
 import WorkbenchDashboard from "./pages/WorkbenchDashboard";
@@ -249,6 +251,7 @@ function App() {
                 <Route path="/diagnostics" component={StructuralDiagnosticsLens} />
                 <Route path="/mudroom" component={Mudroom} />
                 <Route path="/login" component={Login} />
+                {two_step_sign_in_enabled(import.meta.env) && <Route path={TWO_STEP_SIGN_IN_PATH} component={two_step_sign_in_page} />}
                 <Route path="/workshop" component={WorkshopFloor} />
                 <Route path="/workbench/:caseId" component={WorkbenchDashboard} />
                 <Route path="/workbench" component={WorkbenchDashboard} />
