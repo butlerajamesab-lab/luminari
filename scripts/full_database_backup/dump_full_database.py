@@ -151,6 +151,8 @@ def main():
 
         tables = list_tables(cursor)
         extension_tables = list_extension_tables(cursor)
+        cursor.execute("select rolname from pg_roles where rolname not like 'pg\\_%' order by 1")
+        roles = [row[0] for row in cursor.fetchall()]
         source_counts = {}
         count_started = time.monotonic()
         for schema, table in tables:
@@ -184,6 +186,7 @@ def main():
         "dump_bytes": sum(p["bytes"] for p in pieces),
         "source_row_counts": source_counts,
         "extension_tables": extension_tables,
+        "roles": roles,
         "dump_row_counts": dump_counts,
         "source_vs_dump_mismatches": mismatches,
         "files": pieces,
