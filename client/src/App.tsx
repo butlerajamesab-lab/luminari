@@ -80,6 +80,7 @@ import VaFacilities from "./pages/VaFacilities";
 import recognition_atlas_page from "./pages/RecognitionAtlas";
 import recognition_atlas_tribe_page from "./pages/RecognitionAtlasTribe";
 import recognition_atlas_layer_page from "./pages/RecognitionAtlasLayer";
+import recognition_atlas_gate_page from "./pages/RecognitionAtlasGate";
 import recognition_gideon_page from "./pages/RecognitionGideon";
 import MentalHealth from "./pages/MentalHealth";
 import CategoryLanding from "./pages/CategoryLanding";
@@ -105,6 +106,7 @@ import StructuralDiagnosticsLens from "./pages/StructuralDiagnosticsLens";
 import Mudroom from "./pages/Mudroom";
 import Login from "./pages/Login";
 import two_step_sign_in_page from "./pages/TwoStepSignIn";
+import { RECOGNITION_ATLAS_GATE_PATH } from "./lib/recognition-atlas-gate";
 import { TWO_STEP_SIGN_IN_PATH, two_step_sign_in_enabled } from "./lib/two-step-sign-in";
 import OAuthConsent from "./pages/OAuthConsent";
 import WorkshopFloor from "./pages/WorkshopFloor";
@@ -223,6 +225,8 @@ function App() {
                 <Route path="/find-an-office" component={FindAnOffice} />
                 <Route path="/veterans/facilities" component={VaFacilities} />
                 <Route path="/recognition-gideon" component={recognition_gideon_page} />
+                <Route path={`${RECOGNITION_ATLAS_GATE_PATH}/:nation_key`} component={recognition_atlas_gate_page} />
+                <Route path={RECOGNITION_ATLAS_GATE_PATH} component={recognition_atlas_gate_page} />
                 <Route path="/recognition-atlas/:tribe_id/:layer_slug" component={recognition_atlas_layer_page} />
                 <Route path="/recognition-atlas/:tribe_id" component={recognition_atlas_tribe_page} />
                 <Route path="/recognition-atlas" component={recognition_atlas_page} />
