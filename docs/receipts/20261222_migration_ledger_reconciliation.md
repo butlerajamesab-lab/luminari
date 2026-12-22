@@ -23,3 +23,15 @@ This continues `20261129_production_migration_directory_cutover_candidate.md`.
 ## Order that matters
 
 The sixteen versions must be recorded in the live ledger BEFORE this change is merged. Otherwise the integration on `main` would see them as pending and could run them again. The ledger rows are bookkeeping only: they run none of the migrations' SQL, and each says it was recorded afterwards, not when it ran.
+
+## Evidence
+
+- All 665 live ledger rows were compared with the files by version, name and SQL text (whitespace and semicolons ignored). 64 rows carry no SQL to compare. 59 files differ in text: 54 were already documented in `scripts/audit-supabase-migration-ledger-parity.py`; the other five differ only in comments, transaction wrappers, `analyze` and lock-timeout lines, or a guard for databases without pg_cron.
+- `supabase/verification/20261222_reconciled_identity_catalog.readonly.sql` was run on production and on this PR's preview, built from empty. Every column, index, trigger and view it covers matches, and so does every function present in both, including `register_docket_legislative_version_spine`. The remaining differences are not made by the sixteen files:
+  - table grants on ten tables, because production's default grants are wider than a new project's;
+  - `docket_bill_processing_queue` allows the state `retired` in production only;
+  - three signal functions exist in production only (see below).
+
+## Still open: live objects no migration creates
+
+Counting tables, views and functions outside the Supabase-managed schemas, production has 712, 367 and 338. A database built from these files has 513, 182 and 288. So at least 199 tables, 185 views and 50 functions are live without any migration in the ledger or in GitHub. This change does not touch them.
