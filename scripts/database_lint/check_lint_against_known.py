@@ -1,7 +1,10 @@
 """Fail when `supabase db lint` reports an error that is not on the known list.
 
-Usage: supabase db lint --local --schema public --level error 2>&1 \
+Usage: supabase db lint --local --schema public --level warning 2>&1 \
          | python check_lint_against_known.py [--known FILE]
+
+Ask for warnings too: at `--level error` the tool prints nothing when only
+warnings exist, which looks the same as a lint that never ran.
 
 The list names each function, how many overloads fail, and the exact messages.
 It also fails when a listed function stops failing, so the list only shrinks.

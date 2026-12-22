@@ -86,7 +86,7 @@ jobs:
         working-directory: ${{ runner.temp }}/fresh-observed-replay
         run: |
           set -o pipefail
-          supabase db lint --local --schema public --level error 2>&1 \
+          supabase db lint --local --schema public --level warning 2>&1 \
             | python3 "$GITHUB_WORKSPACE/scripts/database_lint/check_lint_against_known.py"
 
       - name: Verify Prism 2.4 receipt projection and bounded replay
