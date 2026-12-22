@@ -22,7 +22,9 @@ guard = """begin;
 -- so it stops, before changing anything, wherever live objects or accounts exist.
 do $guard$
 begin
-  if to_regclass('public.legislators') is not null
+  if to_regclass('public.deadlines') is not null
+     or to_regclass('public.registry_contacts') is not null
+     or to_regclass('public.va_facilities') is not null
      or to_regnamespace('compat') is not null
      or exists (select 1 from auth.users) then
     raise exception 'live_schema_alignment_refused: this database already holds live objects or accounts';
