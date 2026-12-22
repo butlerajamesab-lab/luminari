@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { RECOGNITION_ATLAS_GATE_PATH } from "@/lib/recognition-atlas-gate";
 import {
   ArrowRight,
   EyeOff,
@@ -36,6 +37,7 @@ const atlas_links = [
   ["Duwamish Tribal Card", "/recognition-atlas/duwamish", "Open the dedicated Duwamish parent page. This is where Duwamish-specific depth belongs."],
   ["Muwékma Tribal Card", "/recognition-atlas/muwekma", "Open the dedicated Muwékma parent page. This is where Muwékma-specific depth belongs."],
   ["Chinook Tribal Card", "/recognition-atlas/chinook", "Open the dedicated Chinook Indian Nation parent page and seven-layer source packet."],
+  ["Council review sets", RECOGNITION_ATLAS_GATE_PATH, "Read each nation's own words as loaded for its council to review. Admins only, after two-step sign-in."],
   ["Recognition Gideon / RTR Matrix", "/recognition-gideon", "Open the system-analysis layer for recognition conditions, weak joints, and Route to Recognition comparison."],
   ["Native Nations Hub", "/native-nations", "Return to the gentle entryway for Native Nations pathways and support routing."],
 ];
