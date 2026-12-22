@@ -8,7 +8,7 @@ export type chinook_source_posture =
 export type chinook_source_ref = {
   url: string;
   page_title: string;
-  source_domain: "chinooknation.org" | "chinookjustice.org" | "treaties.okstate.edu" | "federalregister.gov";
+  source_domain: "chinooknation.org" | "chinookjustice.org" | "treaties.okstate.edu" | "federalregister.gov" | "supremecourt.gov";
   retrieved_date: string;
   authored_by: "chinook_tribe" | "federal_record" | "external_treaty_archive" | "luminari";
   source_posture: chinook_source_posture;
@@ -90,6 +90,17 @@ const chinook_justice_source = make_source(
   "chinook_tribe",
   "structured_extraction_from_tribal_source",
 );
+
+const supreme_court_docket_source: chinook_source_ref = {
+  ...make_source(
+    "https://www.supremecourt.gov/docket/docketfiles/html/public/25-313.html",
+    "Chinook Indian Nation v. Burgum, No. 25-313, docket",
+    "supremecourt.gov",
+    "federal_record",
+    "structured_extraction_from_public_record",
+  ),
+  retrieved_date: "2026-12-22",
+};
 
 export const chinook_truth_seed = {
   tribe_id: "chinook",
@@ -208,7 +219,8 @@ export const chinook_truth_seed = {
     case_name: "Chinook Indian Nation v. Zinke",
     filed_date: "2017-08",
     defendant: "U.S. Department of Interior",
-    current_procedural_status: "As of the tribal recognition page source packet, the case is ongoing.",
+    current_procedural_status: "Closed in the courts. The U.S. Supreme Court denied review on March 23, 2026 (Chinook Indian Nation v. Burgum, No. 25-313).",
+    current_procedural_status_source: supreme_court_docket_source,
     claims: [
       {
         claim_label: "constructive_ratification_and_constructive_federal_acknowledgment",

@@ -373,7 +373,7 @@ function get_chinook_layer_fields(active_layer_slug: layer_slug): preview_field[
       { label: "case_name", value: seed.layer_4_lawsuit.case_name, source: source(seed.layer_4_lawsuit.source) },
       { label: "filed_date", value: seed.layer_4_lawsuit.filed_date, source: source(seed.layer_4_lawsuit.source) },
       { label: "defendant", value: seed.layer_4_lawsuit.defendant, source: source(seed.layer_4_lawsuit.source) },
-      { label: "current_procedural_status", value: seed.layer_4_lawsuit.current_procedural_status, source: source(seed.layer_4_lawsuit.source) },
+      { label: "current_procedural_status", value: seed.layer_4_lawsuit.current_procedural_status, source: source(seed.layer_4_lawsuit.current_procedural_status_source) },
       ...seed.layer_4_lawsuit.claims.map((claim) => ({
         label: claim.claim_label,
         value: claim.legal_basis,
