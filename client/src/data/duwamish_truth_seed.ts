@@ -45,7 +45,7 @@ export const duwamish_truth_seed: duwamish_truth_layer = {
       source: make_source("https://www.duwamishtribe.org/chief-siahl", "Chief Si'ahl — Duwamish Tribe"),
     },
     largest_village_location: "Across from current Duwamish Longhouse site",
-    village_fate: "Burned by settlers in 1895",
+    village_fate: "Burned by settlers in 1893",
     source: make_source("https://www.duwamishtribe.org/treaty-of-point-elliott", "Treaty of Point Elliott — Duwamish Tribe"),
   },
 
@@ -68,7 +68,7 @@ export const duwamish_truth_seed: duwamish_truth_layer = {
       },
       {
         event_label: "largest_village_burned",
-        date_approx: "1895",
+        date_approx: "1893",
         agent: "Settlers",
         description: "Situated across from present-day Duwamish Longhouse site",
       },
@@ -171,13 +171,13 @@ export const duwamish_truth_seed: duwamish_truth_layer = {
     physical_home: {
       name: "Duwamish Longhouse and Cultural Center",
       address: "4705 W Marginal Way SW, Seattle, WA 98106",
-      historical_note: "Situated across from their largest historical village, which was burned by settlers in 1895",
+      historical_note: "Situated across from one of their largest villages, which was burned by settlers in 1893",
       hours: "Tuesday–Saturday 10AM–5PM",
       public_access: true,
       functions: ["tribal_headquarters", "museum", "art_gallery", "ceremonial_space", "cultural_center"],
       source: make_source("https://www.duwamishtribe.org/visit-longhouse", "Visit the Longhouse — Duwamish Tribe"),
     },
-    enrolled_members_approx: 600,
+    enrolled_members_approx: 777,
     canoe_journey_active: true,
     environmental_coalition: "Duwamish River Community Coalition (DRCC) — founding member",
     mmiw_work_active: true,
@@ -220,7 +220,7 @@ export const duwamish_truth_seed: duwamish_truth_layer = {
   meta: {
     schema_version: "1.0.0",
     truth_layer_version: "duwamish_seed_v1",
-    all_data_authored_by: "duwamish_tribe",
+    all_data_authored_by: "luminari_draft_pending_tribal_review",
     schema_convention: "snake_case",
     last_sourced: "2026-05-30",
     recovered_thread_unverified: true,

@@ -108,7 +108,7 @@ export const route_to_recognition_profiles: route_to_recognition_profile[] = [
         required_showing: "The tribe maintains community continuity over time, with present members and continuing cultural/community life.",
         tribe_evidence: [
           "Duwamish Longhouse and Cultural Center",
-          "approximately 600 enrolled members",
+          "approximately 777 enrolled members",
           "living practices, canoe journey, language program, environmental work, MMIW work",
         ],
         government_barrier_or_contradiction: [

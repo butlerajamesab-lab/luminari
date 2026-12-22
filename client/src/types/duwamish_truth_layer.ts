@@ -158,7 +158,7 @@ export type duwamish_truth_layer = {
   meta: {
     schema_version: string;
     truth_layer_version: string;
-    all_data_authored_by: "duwamish_tribe";
+    all_data_authored_by: "duwamish_tribe" | "luminari_draft_pending_tribal_review";
     schema_convention: "snake_case";
     last_sourced: string;
     recovered_thread_unverified: boolean;

@@ -43,7 +43,6 @@ export type language_entry_config = {
 
 export const duwamish_language_entries: language_entry_config[] = [
   duwamish_language_seed.self_identifier_entry,
-  duwamish_language_seed.primary_declaration_entry,
   ...duwamish_language_seed.entries,
 ].map((entry) => ({
   entry_id: entry.entry_id,
