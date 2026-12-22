@@ -24,7 +24,6 @@ import { registerHealerRoutes } from "../healer-routes";
 import { startHealer } from "../autonomous-healer";
 import { start_quarterly_export_timer } from "../quarterly-export-cron";
 import { initSunamExecutor, shutdownSunamExecutor } from "../sunam-executor";
-import { startPipelineRunner, stopPipelineRunner } from "../pipeline-runner";
 import { runIntegrityLockdown } from "../services/integrity-lockdown";
 import { createContext } from "./context";
 import { sessionMiddleware } from "./session-middleware";
@@ -37,8 +36,6 @@ import { systemVisibilityRouter } from "../routes/system-visibility-router";
 import { conveyorRouter } from "../routes/conveyor-router";
 import { civicMapRouter } from "../routes/civic-map-router";
 import { officesRouter } from "../routes/offices-router";
-
-let pipelineRunnerInterval: NodeJS.Timer | null = null;
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -162,18 +159,12 @@ async function startServer() {
     console.log("[Startup] Sunam autonomous executor disabled (backfill job undefined)");
     // ─── INTEGRITY LOCKDOWN ─── validate all canonical tables are populated
     runIntegrityLockdown(false).catch(err => console.error("[IntegrityLockdown] Error:", err));
-    // Start automatic pipeline runner (every 5 minutes)
-    pipelineRunnerInterval = startPipelineRunner(5 * 60 * 1000);
-    console.log("[Startup] Automatic pipeline runner started");
     // Quarterly spine export timer (dev only; production uses its own Render cron job)
     start_quarterly_export_timer();
     // Graceful shutdown
     process.on("SIGTERM", () => {
       console.log("[Shutdown] SIGTERM received, shutting down...");
       shutdownSunamExecutor();
-      if (pipelineRunnerInterval) {
-        stopPipelineRunner(pipelineRunnerInterval);
-      }
       server.close(() => {
         console.log("[Shutdown] Server closed");
         process.exit(0);
