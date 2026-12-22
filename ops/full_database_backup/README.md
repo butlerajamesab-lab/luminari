@@ -26,6 +26,15 @@ Production load: the dump reads the whole database once, and the source count re
    A Google service account can't be used here, because service accounts have no storage of their own in a personal My Drive.
 3. Optional **variable `LUMINARI_BACKUP_DRIVE_FOLDER`** (default `luminari_database_backups`).
 
+## Test a stored backup again
+
+Run the workflow by hand with `restore_stamp` set to the backup's folder name in Drive. It makes no new backup and does not read production.
+
+Two things a plain dump does not hold:
+
+- **Roles.** `manifest.json` lists their names. On a new server, create the missing ones (`codex_readonly_user` on Supabase) before restoring, or the grants to them fail.
+- **The key that unlocks `vault.secrets`.** The rows are restored still encrypted. Only a server with the same Supabase root key can read them, so keep those values somewhere else too.
+
 ## Restore for real
 
 1. `rclone copy luminari_drive:luminari_database_backups/<stamp> ./backup`

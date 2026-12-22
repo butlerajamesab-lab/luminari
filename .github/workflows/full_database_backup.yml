@@ -14,6 +14,9 @@ on:
       jobs:
         description: 'pg_dump / pg_restore parallel workers (keep low on Small compute)'
         default: '2'
+      restore_stamp:
+        description: 'Only re-test a backup already in Google Drive: its folder name, such as 2026-12-22T12-31-14Z (empty = new backup)'
+        default: ''
 
 permissions:
   contents: read
@@ -28,9 +31,12 @@ env:
   drive_folder: ${{ vars.LUMINARI_BACKUP_DRIVE_FOLDER || 'luminari_database_backups' }}
   scratch_image: supabase/postgres:17.6.1.104
 
+# ubuntu-24.04 on purpose: ubuntu-latest moved to 26.04, whose Python has no
+# psycopg-binary 3.2.3 build, so the install step failed (run 51057074189).
 jobs:
   dump_and_store:
-    runs-on: ubuntu-latest
+    if: ${{ !inputs.restore_stamp }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 300
     outputs:
       stamp: ${{ steps.stamp.outputs.stamp }}
@@ -76,8 +82,12 @@ jobs:
 
   restore_test:
     needs: dump_and_store
-    runs-on: ubuntu-latest
+    if: ${{ !cancelled() && (needs.dump_and_store.result == 'success' || inputs.restore_stamp) }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 300
+    env:
+      stamp: ${{ inputs.restore_stamp || needs.dump_and_store.outputs.stamp }}
+      scratch_url: postgresql://supabase_admin:postgres@127.0.0.1:54329
     steps:
       - uses: actions/checkout@v4
       - name: Free runner disk
@@ -98,28 +108,38 @@ jobs:
         run: mkdir -p ~/.config/rclone && printf '%s\n' "$rclone_config" > ~/.config/rclone/rclone.conf
       - name: Start scratch database (same Supabase Postgres build as production)
         run: |
-          docker run -d --name scratch -p 54329:5432 -e POSTGRES_PASSWORD=postgres "$scratch_image" \
-            || docker run -d --name scratch -p 54329:5432 -e POSTGRES_PASSWORD=postgres postgres:17
-          for i in $(seq 1 60); do pg_isready -h 127.0.0.1 -p 54329 -U postgres && break; sleep 2; done
-          psql "postgresql://postgres:postgres@127.0.0.1:54329/postgres" -c "create database restore_check"
+          for i in 1 2 3; do docker pull -q "$scratch_image" && break; sleep 30; done
+          docker run -d --name scratch -p 54329:5432 -e POSTGRES_PASSWORD=postgres "$scratch_image"
+          wait_ready() { for i in $(seq 1 60); do psql "$scratch_url/postgres" -qAtc "select 1" >/dev/null 2>&1 && return 0; sleep 2; done; docker logs --tail 50 scratch; return 1; }
+          wait_ready
+          psql "$scratch_url/postgres" -v ON_ERROR_STOP=1 -c "create database restore_check"
+          # pg_cron installs only in the database named here. Restored cron jobs
+          # must never run in the scratch copy: one of them calls a live service.
+          psql "$scratch_url/postgres" -v ON_ERROR_STOP=1 \
+            -c "alter system set cron.database_name = 'restore_check'" \
+            -c "alter system set cron.launch_active_jobs = off"
+          docker restart scratch
+          wait_ready
+          test "$(psql "$scratch_url/postgres" -qAtc "select current_setting('cron.launch_active_jobs')||' '||current_setting('cron.database_name')")" = "off restore_check"
       - name: Fetch the stored copy back from Google Drive
         run: |
-          rclone copy "$drive_remote:$drive_folder/${{ needs.dump_and_store.outputs.stamp }}" "$RUNNER_TEMP/backup" --transfers 4
+          rclone copy "$drive_remote:$drive_folder/$stamp" "$RUNNER_TEMP/backup" --transfers 4
+          rm -f "$RUNNER_TEMP/backup/restore_report.json"  # an earlier test's report must not pass for this one
           du -sh "$RUNNER_TEMP/backup"
       - name: Restore and compare row counts table by table
         run: |
           python3 scripts/full_database_backup/verify_restore.py --backup "$RUNNER_TEMP/backup" \
-            --scratch-url "postgresql://postgres:postgres@127.0.0.1:54329/restore_check" --jobs "$backup_jobs"
+            --scratch-url "$scratch_url/restore_check" --jobs "$backup_jobs"
       - name: Store the restore report next to the backup
         if: always()
         run: |
           test -f "$RUNNER_TEMP/backup/restore_report.json" && \
             rclone copyto "$RUNNER_TEMP/backup/restore_report.json" \
-              "$drive_remote:$drive_folder/${{ needs.dump_and_store.outputs.stamp }}/restore_report.json" || true
+              "$drive_remote:$drive_folder/$stamp/restore_report.json" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: restore_report_${{ needs.dump_and_store.outputs.stamp }}
+          name: restore_report_${{ env.stamp }}
           path: ${{ runner.temp }}/backup/restore_report.json
           retention-days: 90
           if-no-files-found: ignore
@@ -127,7 +147,7 @@ jobs:
   alert_on_failure:
     needs: [dump_and_store, restore_test]
     if: failure()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       issues: write
     steps:

@@ -8,7 +8,9 @@ snapshot. Writes restore_report.json and exits non-zero on any mismatch.
 Any pg_restore error fails the check (a restore that loads every row but
 misses an index, constraint or function is not a complete restore), unless
 the error matches a pattern in expected_restore_errors.txt next to this
-script, where each accepted pattern carries the reason it is harmless.
+script, where each accepted pattern carries the reason it is harmless. In the
+same way, expected_restore_differences.txt names the tables whose rows pg_dump
+leaves out by design.
 
 Usage: python verify_restore.py --backup DIR --scratch-url URL [--jobs 2]
 """
@@ -23,6 +25,10 @@ import time
 
 import psycopg
 from psycopg import sql
+
+# For backups made before the manifest recorded roles (2026-12-22): the
+# production roles that the scratch image does not come with.
+roles_before_manifest = ["codex_readonly_user", "supabase_functions_admin", "supabase_realtime_admin"]
 
 
 def sha256_of(path):
@@ -43,6 +49,27 @@ def read_expected_errors():
         if line and not line.startswith("#"):
             patterns.append(re.compile(line))
     return patterns
+
+
+def read_expected_differences():
+    path = pathlib.Path(__file__).with_name("expected_restore_differences.txt")
+    lines = path.read_text().splitlines() if path.exists() else []
+    return {line.strip() for line in lines if line.strip() and not line.startswith("#")}
+
+
+def create_missing_roles(scratch_url, role_names):
+    """pg_dump does not hold roles, so grants to them fail on a blank server.
+    Creates each missing one without login; returns the names it created."""
+    created = []
+    with psycopg.connect(scratch_url, autocommit=True) as connection:
+        cursor = connection.cursor()
+        cursor.execute("select rolname from pg_roles")
+        present = {row[0] for row in cursor.fetchall()}
+        for name in role_names:
+            if name not in present:
+                cursor.execute(sql.SQL("create role {} nologin").format(sql.Identifier(name)))
+                created.append(name)
+    return created
 
 
 def check_and_rejoin(dump_dir, files):
@@ -88,6 +115,8 @@ def main():
         print("\n".join(problems), file=sys.stderr)
         sys.exit(1)
 
+    created_roles = create_missing_roles(args.scratch_url, manifest.get("roles", roles_before_manifest))
+
     restore_started = time.monotonic()
     restore = subprocess.run(
         ["pg_restore", f"--jobs={args.jobs}", "--no-owner", "--dbname", args.scratch_url, str(dump_dir)],
@@ -114,10 +143,17 @@ def main():
         for name, rows in manifest["source_row_counts"].items()
         if restored_counts.get(name) != rows
     }
+    # Accepted only when the scratch copy is empty: rows that differ in number
+    # are always a failure.
+    accepted_differences = {
+        name: mismatches.pop(name)
+        for name in sorted(read_expected_differences() & mismatches.keys())
+        if mismatches[name]["restored"] == 0
+    }
     report = {
         "snapshot_at": manifest["snapshot_at"],
         "table_count": manifest["table_count"],
-        "tables_matching": manifest["table_count"] - len(mismatches),
+        "tables_matching": manifest["table_count"] - len(mismatches) - len(accepted_differences),
         "total_rows_source": manifest["total_rows"],
         "total_rows_restored": sum(v for v in restored_counts.values() if isinstance(v, int)),
         "restore_seconds": restore_seconds,
@@ -125,6 +161,8 @@ def main():
         "restore_error_count": len(restore_errors),
         "unexpected_restore_error_count": len(unexpected_errors),
         "restore_errors": restore_errors[:200],
+        "accepted_differences": accepted_differences,
+        "roles_created_in_scratch": created_roles,
         "mismatches": mismatches,
     }
     (backup / "restore_report.json").write_text(json.dumps(report, indent=2, sort_keys=True))

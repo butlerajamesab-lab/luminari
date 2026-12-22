@@ -1,0 +1,6 @@
+# Tables whose rows pg_dump leaves out by design, so the restored copy is empty.
+# Each needs a comment saying why. Reviewed with Alexander before it is merged.
+
+# pg_net's own log of replies to outgoing web calls. It belongs to the extension,
+# which does not mark it for dumping, and pg_net deletes rows after 6 hours.
+net._http_response
