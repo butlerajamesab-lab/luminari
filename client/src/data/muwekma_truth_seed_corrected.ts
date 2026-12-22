@@ -21,7 +21,7 @@ const home_source = make_source("https://www.muwekma.org", "Muwekma Ohlone Tribe
 const recognition_source = make_source("https://www.muwekma.org/recognition-process.html", "Federal Recognition Process — Muwekma Ohlone Tribe");
 const timeline_source = make_source("https://www.muwekma.org/historical-timeline.html", "Historical Timeline — Muwekma Ohlone Tribe");
 const land_acknowledgement_source = make_source("https://www.muwekmafoundation.org/land-acknowledgements", "Land Acknowledgements — Muwekma Ohlone Preservation Foundation", "muwekmafoundation.org", "muwekma_affiliated_source");
-const cultural_revitalization_source = make_source("https://www.muwekmafoundation.org/cultural-revitalization", "Cultural Revitalization — Muwekma Ohlone Preservation Foundation", "muwekmafoundation.org", "muwekma_affiliated_source");
+const tribal_entities_source = make_source("https://www.muwekmafoundation.org/tribal-entities", "Tribal Entities — Muwekma Ohlone Preservation Foundation", "muwekmafoundation.org", "muwekma_affiliated_source");
 const appeals_court_source = make_source("https://www.govinfo.gov/content/pkg/USCOURTS-caDC-11-05328/pdf/USCOURTS-caDC-11-05328-0.pdf", "Muwekma Ohlone Tribe v. Salazar, No. 11-5328 (D.C. Cir. Mar. 1, 2013)", "govinfo.gov", "external_source");
 const foundation_source = make_source("https://www.muwekmafoundation.org", "Muwekma Ohlone Preservation Foundation", "muwekmafoundation.org", "muwekma_affiliated_source");
 
@@ -121,7 +121,7 @@ export const muwekma_truth_seed_corrected: muwekma_truth_layer = {
       program_name: "Chochenyo Language Revitalization Committee",
       program_established: 2002,
       program_purpose: "Revitalize language and cultural practices; incorporate into community life and education",
-      source: cultural_revitalization_source,
+      source: tribal_entities_source,
     },
     living_practices: [
       { practice_name: "cultural_revitalization", description: "Language, art, culinary practices, dance, regalia, and other aspects" },
