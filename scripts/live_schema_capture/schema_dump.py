@@ -26,8 +26,21 @@ def read_objects(path):
     return objects
 
 
+def one_array_form(text):
+    """Postgres prints one varchar-list check in two ways, depending on whether it
+    was first written or reloaded. Turn the reloaded form into the first one."""
+    item = r"\('[^']*'::character varying\)::text"
+
+    def rewrite(match):
+        items = re.findall(r"'[^']*'::character varying", match[0])
+        return f"((ARRAY[{', '.join(items)}])::text[])"
+
+    return re.sub(rf"\(ARRAY\[{item}(?:, {item})*\]\)", rewrite, text)
+
+
 def comparable(key, text):
     """Drop session settings and blank lines. Grant order carries no meaning."""
+    text = one_array_form(text)
     lines = [
         line for line in text.split("\n")
         if line.strip() not in ("", "--", "-- PostgreSQL database dump complete")

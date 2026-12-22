@@ -67,7 +67,7 @@ jobs:
           psql "$url" -f "$out/migration.sql" > "$out/guard.log" 2>&1 || true
           pg_dump --schema-only "${args[@]}" --file="$RUNNER_TEMP/again.sql" "$url"
           grep -c live_schema_alignment_refused "$out/guard.log" || true
-          diff <(grep -v '^.\\*restrict' "$out/final.sql") <(grep -v '^.\\*restrict' "$RUNNER_TEMP/again.sql") > /dev/null && echo "guard: second run changed nothing" || echo "guard: CHANGED"
+          diff <(grep -v 'restrict ' "$out/final.sql") <(grep -v 'restrict ' "$RUNNER_TEMP/again.sql") > /dev/null && echo "guard: second run changed nothing" || echo "guard: CHANGED"
       - name: Encrypt and print
         run: |
           cd "$RUNNER_TEMP" && wc -c out/*

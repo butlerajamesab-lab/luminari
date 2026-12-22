@@ -145,10 +145,11 @@ def full_migration(live, built, after):
             continue
         if target and target != "SCHEMA public":
             out.append(f"REVOKE ALL ON {target} FROM PUBLIC, {client_roles};")
+        callable_by_all = f"REVOKE ALL ON {target} FROM PUBLIC" not in live.get(key, "")
+        if target and target.startswith(("FUNCTION", "PROCEDURE")) and callable_by_all:
+            out.append(f"GRANT ALL ON {target} TO PUBLIC;")  # pg_dump leaves this default unsaid
         if key in live:
             out.append(live[key])
-        elif target and target.startswith(("FUNCTION", "PROCEDURE")):
-            out.append(f"GRANT EXECUTE ON {target} TO PUBLIC;")
     for key in live:
         if key[0] == "DEFAULT ACL":
             out += [line for line in live[key].split("\n") if "FOR ROLE postgres" in line]
