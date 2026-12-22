@@ -27,7 +27,7 @@ type place_count = { place_code: string; counted: number | null; total: number }
 function CountBesideTotal({ place, unit }: { place: place_count | undefined; unit: string }) {
   if (!place) return <span className="text-slate-400">No count for this place</span>;
   if (place.counted === null) {
-    return <span className="text-slate-300">Not raised by the source ({place.total.toLocaleString()} {unit})</span>;
+    return <span className="text-slate-300">Not raised by the source (total {place.total.toLocaleString()})</span>;
   }
   return (
     <span>
