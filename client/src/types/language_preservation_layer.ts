@@ -102,7 +102,7 @@ export type language_preservation_layer = {
   entries: language_entry[];
   place_names: place_name_entry[];
   self_identifier_entry: language_entry;
-  primary_declaration_entry: language_entry;
+  primary_declaration_entry?: language_entry;
   meta: {
     layer_purpose: "permanent_language_preservation";
     write_authority: write_authority;

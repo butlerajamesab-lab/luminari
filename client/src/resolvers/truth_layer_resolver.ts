@@ -171,7 +171,7 @@ export function resolve_truth_layer(
     living_practices_count: make_truth_field(seed.layer_5_living_culture.living_practices.length, culture_url),
     physical_home_address: make_truth_field(seed.layer_5_living_culture.physical_home.address, home_url),
     physical_home_public_access: make_truth_field(seed.layer_5_living_culture.physical_home.public_access, home_url),
-    enrolled_members_approx: make_truth_field(seed.layer_5_living_culture.enrolled_members_approx, history_url),
+    enrolled_members_approx: make_truth_field(seed.layer_5_living_culture.enrolled_members_approx, "https://www.duwamishtribe.org/faqs"),
     canoe_journey_active: make_truth_field(seed.layer_5_living_culture.canoe_journey_active, culture_url),
     mmiw_work_active: make_truth_field(seed.layer_5_living_culture.mmiw_work_active, culture_url),
     land_status: make_truth_field(seed.layer_6_ally_call.land_status, ally_url),
