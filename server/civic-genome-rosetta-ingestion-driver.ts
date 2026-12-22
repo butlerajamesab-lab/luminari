@@ -1,4 +1,8 @@
 import { record_official_print_html } from "./official-print-html-observation";
+import {
+  official_print_pdf_originals_enabled,
+  record_official_print_pdf,
+} from "./official-print-pdf-observation";
 import { create_idle_backoff, type idle_backoff } from "./_core/idle-backoff";
 import { randomUUID } from "node:crypto";
 import { query_with_diagnostics } from "./db";
@@ -544,6 +548,16 @@ async function ingest_version_source(
       byte_sha256: source.source_byte_hash,
       html: source.official_html,
       fetched_at: source.official_html_fetched_at ?? new Date().toISOString(),
+    });
+  }
+  // The same for a PDF print: its original bytes keep the marks.
+  if (source.official_pdf && official_print_pdf_originals_enabled()) {
+    await record_official_print_pdf({
+      source_content_id: content.source_content_id,
+      source_url: source.source_url,
+      byte_sha256: source.source_byte_hash,
+      pdf: source.official_pdf,
+      fetched_at: source.official_pdf_fetched_at ?? new Date().toISOString(),
     });
   }
   await record_ingestion(job, source_document_id, source, content);
