@@ -177,7 +177,6 @@ function muwekma_page(): tribal_card_page {
     language_title: "Chochenyo language and living culture",
     language_children: [
       ["Chochenyo greeting", seed.layer_0_identity.chochenyo_greeting?.chochenyo_greeting ?? ""],
-      ["Greeting phonetic", seed.layer_0_identity.chochenyo_greeting?.phonetic ?? ""],
       ["Greeting meaning", seed.layer_0_identity.chochenyo_greeting?.meaning ?? ""],
       ["Language", seed.layer_5_living_culture.language.language_name],
       ["Program", seed.layer_5_living_culture.language.program_name],
@@ -195,7 +194,7 @@ function muwekma_page(): tribal_card_page {
       conflict_note: readable(flag.value),
     })),
     layers: layer_cards("muwekma", {
-      layer_0_identity: "Muwékma · Those Who Walk Forward",
+      layer_0_identity: "Muwékma · The People",
       layer_1_treaty: "Verona Band / federal identification and omission",
       layer_5_language_vault: "Chochenyo language and cultural revitalization",
     }),

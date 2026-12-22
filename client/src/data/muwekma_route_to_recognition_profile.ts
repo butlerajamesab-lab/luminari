@@ -4,7 +4,7 @@ export const muwekma_route_to_recognition_profile: route_to_recognition_profile 
   tribe_id: "muwekma",
   tribe_name: "Muwekma Ohlone Tribe",
   tribe_self_name: "Muwékma",
-  name_meaning: "Those Who Walk Forward",
+  name_meaning: "The People",
   recognition_status: "previously_identified_then_omitted_denied",
   current_forums: ["department_of_interior", "federal_court", "congress", "luminari_atlas_private_review"],
   tribal_review_status: "private_draft",
@@ -41,7 +41,7 @@ export const muwekma_route_to_recognition_profile: route_to_recognition_profile 
       tribe_evidence: [
         "tribe_self_name: Muwékma",
         "anglicized_name: Muwekma Ohlone",
-        "primary_declaration: We are Muwekma and we are still here.",
+        "primary_declaration: We Are Muwekma and We Are Still Here",
         "territorial_declaration: requires_tribal_review",
         "chochenyo_greeting: Makkin Mak Muwekma Wolwoolum, 'Akkoy Mak-Warep, Manne Mak Hiswi!",
       ],
@@ -86,7 +86,7 @@ export const muwekma_route_to_recognition_profile: route_to_recognition_profile 
         "Muwékma Tribal Council resolution to petition passed in 1989",
         "petition submitted to BIA on January 25, 1995",
         "BIA positive determination of previous unambiguous federal recognition on May 24, 1996",
-        "litigation beginning in 2009",
+        "litigation filed in 1999 and in 2003, with the appeal decided in 2013",
         "Muwekma Ohlone Preservation Foundation established in 2021",
         "Trail of Truth ride and public advocacy in 2024",
       ],
@@ -123,9 +123,8 @@ export const muwekma_route_to_recognition_profile: route_to_recognition_profile 
       condition_label: "Descent from historical tribe",
       required_showing: "Present members descend from a historical tribe or historical tribal community.",
       tribe_evidence: [
-        "Federal agents identified Verona Band around 1900",
         "Verona Band of Alameda County federally recognized in 1905 according to supplied timeline",
-        "Interior concluded Muwékma is historic and previously recognized in 1990 according to supplied timeline",
+        "BIA positive determination of previous unambiguous federal recognition on May 24, 1996",
       ],
       government_barrier_or_contradiction: [
         "The recognition process treated the tribe as denied despite prior federal identification and historical-recognition findings.",
@@ -157,8 +156,7 @@ export const muwekma_route_to_recognition_profile: route_to_recognition_profile 
       condition_label: "No congressional termination",
       required_showing: "Congress has not expressly terminated the federal relationship.",
       tribe_evidence: [
-        "Lawsuit claim: Congress never terminated tribal sovereignty",
-        "Muwékma claim seeks compel listing and judicial declaration under historical-recognition frame",
+        "Lawsuit claim: Interior's Final Determination unlawfully withdrew recognition",
       ],
       government_barrier_or_contradiction: [
         "Omission and denial are functioning like termination despite no express congressional termination in the supplied frame.",

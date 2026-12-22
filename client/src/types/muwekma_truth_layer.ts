@@ -10,7 +10,7 @@ export type source_posture =
 export type source_ref = {
   url: string;
   page_title: string;
-  source_domain: "muwekma.org" | "muwekmafoundation.org" | "unicornriot.ninja" | "bia.gov";
+  source_domain: "muwekma.org" | "muwekmafoundation.org" | "unicornriot.ninja" | "bia.gov" | "govinfo.gov";
   retrieved_date: string;
   authored_by: "muwekma_tribe" | "muwekma_affiliated_source" | "external_source";
   source_posture?: source_posture;
@@ -18,7 +18,6 @@ export type source_ref = {
 
 export type chochenyo_greeting_record = {
   chochenyo_greeting: string;
-  phonetic: string;
   meaning: string;
   source_posture: source_posture;
   citation: string;
@@ -28,6 +27,7 @@ export type identity_core = {
   tribe_self_name: string;
   tribe_self_name_source_posture?: source_posture;
   name_meaning: string;
+  name_meaning_citation: string;
   anglicized_name: string;
   primary_declaration: string;
   primary_declaration_source_posture?: source_posture;
@@ -35,7 +35,6 @@ export type identity_core = {
   territorial_declaration: string;
   territorial_declaration_note?: string;
   territorial_basis: string;
-  oral_tradition_anchor: string;
   homeland_waters: string[];
   homeland_geography: string;
   present_day_member_territory: string[];
@@ -130,27 +129,13 @@ export type language_record = {
 export type living_practice = {
   practice_name: string;
   description: string;
-  cultural_significance: string;
-};
-
-export type physical_home = {
-  name: string;
-  address: string;
-  historical_note: string;
-  hours: string;
-  public_access: boolean;
-  functions: string[];
-  source: source_ref;
 };
 
 export type culture_record = {
   language: language_record;
   living_practices: living_practice[];
-  physical_home: physical_home;
   enrolled_members_approx: number;
-  canoe_journey_active: boolean;
   environmental_coalition: string;
-  mmiw_work_active: boolean;
   source: source_ref;
 };
 
@@ -161,7 +146,7 @@ export type ally_action = {
 };
 
 export type land_acknowledgement_record = {
-  template_text: string;
+  land_acknowledgement_url: string;
   land_status: "unceded";
   ally_actions: ally_action[];
   closing_statement: string;
@@ -179,7 +164,7 @@ export type muwekma_truth_layer = {
   meta: {
     schema_version: string;
     truth_layer_version: string;
-    all_data_authored_by: "muwekma_tribe";
+    all_data_authored_by: "luminari_draft_pending_tribal_review";
     schema_convention: "snake_case";
     last_sourced: string;
     recovered_thread_unverified: boolean;
