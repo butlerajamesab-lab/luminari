@@ -8,7 +8,7 @@ name: Live schema capture (one time, this branch only)
 on:
   push:
     branches: ['claude/live-schema-capture-*']
-    paths: ['.github/workflows/live_schema_capture_once.yml']
+    paths: ['.github/workflows/live_schema_capture_once.yml', 'scripts/live_schema_capture/**']
 
 permissions:
   contents: read
@@ -49,9 +49,28 @@ jobs:
           cd "$work" && supabase db start && supabase db reset --local --no-seed
           args=(); for s in $schemas; do args+=(--schema="$s"); done
           pg_dump --schema-only "${args[@]}" --file="$RUNNER_TEMP/out/files.sql" postgresql://postgres:postgres@127.0.0.1:54322/postgres
+      - name: Build the alignment file, apply it from zero, and compare
+        run: |
+          out="$RUNNER_TEMP/out"; work="$RUNNER_TEMP/files_db"; tools="$PWD/scripts/live_schema_capture"
+          url=postgresql://postgres:postgres@127.0.0.1:54322/postgres
+          args=(); for s in $schemas; do args+=(--schema="$s"); done
+          python3 "$tools/build_alignment.py" drops "$out/live.sql" "$out/files.sql" > "$out/drops.sql"
+          grep -oE '^drop table if exists [^ ]+' "$out/drops.sql" | awk '{print $5}' | while read -r t; do
+            echo "$t $(psql "$url" -qAtc "select count(*) from $t")"; done > "$out/rows_in_dropped.txt"
+          psql "$url" -qf "$out/drops.sql" > "$out/drops.log" 2>&1 || true
+          pg_dump --schema-only "${args[@]}" --file="$out/after.sql" "$url"
+          python3 "$tools/build_alignment.py" full "$out/live.sql" "$out/files.sql" "$out/after.sql" > "$out/migration.sql"
+          cp "$out/migration.sql" "$work/supabase/migrations/20261222140000_live_schema_alignment.sql"
+          (cd "$work" && supabase db reset --local --no-seed > "$out/reset.log" 2>&1) && echo "alignment applied from zero" || echo "alignment FAILED"
+          pg_dump --schema-only "${args[@]}" --file="$out/final.sql" "$url"
+          python3 "$tools/compare_schemas.py" "$out/live.sql" "$out/final.sql" --names "$out/names.json"
+          psql "$url" -f "$out/migration.sql" > "$out/guard.log" 2>&1 || true
+          pg_dump --schema-only "${args[@]}" --file="$RUNNER_TEMP/again.sql" "$url"
+          grep -c live_schema_alignment_refused "$out/guard.log" || true
+          diff <(grep -v '^.\\*restrict' "$out/final.sql") <(grep -v '^.\\*restrict' "$RUNNER_TEMP/again.sql") > /dev/null && echo "guard: second run changed nothing" || echo "guard: CHANGED"
       - name: Encrypt and print
         run: |
-          cd "$RUNNER_TEMP" && wc -c out/*.sql
+          cd "$RUNNER_TEMP" && wc -c out/*
           cat > pub.pem <<'EOF'
           -----BEGIN PUBLIC KEY-----
           MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAsrqaXr7hI2GNs6eEaEC+
@@ -67,7 +86,7 @@ jobs:
           EOF
           sed -i 's/^ *//' pub.pem
           openssl rand -hex 32 > pass
-          tar -C out -cJf out.tar.xz live.sql files.sql
+          tar -C out -cJf out.tar.xz $(ls out)
           openssl enc -aes-256-cbc -pbkdf2 -in out.tar.xz -out out.enc -pass file:pass
           echo "KEY $(openssl pkeyutl -encrypt -pubin -inkey pub.pem -in pass | base64 -w0)"
           base64 -w 4000 out.enc | sed 's/^/DATA /'
