@@ -5,8 +5,12 @@
 begin;
 
 -- This file only rebuilds an empty database. It drops and recreates objects,
--- so it stops, before changing anything, wherever live objects or accounts exist.
+-- so it stops, before changing anything, wherever live objects or accounts
+-- exist, or any table it drops holds more rows than the earlier files add.
 do $guard$
+declare
+  dropped record;
+  found_rows bigint;
 begin
   if to_regclass('public.deadlines') is not null
      or to_regclass('public.registry_contacts') is not null
@@ -15,6 +19,85 @@ begin
      or exists (select 1 from auth.users) then
     raise exception 'live_schema_alignment_refused: this database already holds live objects or accounts';
   end if;
+
+  for dropped in
+    select * from (values
+      ('detected_signals', 0),
+      ('entities', 0),
+      ('unified_resources', 0),
+      ('advocacy_organizations', 46),
+      ('advocacy_targets', 16),
+      ('atlas_lighthouse_signal_bridge_v1', 0),
+      ('batch_rerun_runs', 0),
+      ('bill_lineage_edge', 0),
+      ('campaigns', 0),
+      ('cases', 0),
+      ('cda_comparison_matrix', 0),
+      ('cda_contradictions', 0),
+      ('cda_denial_reasons', 0),
+      ('cda_policy_clauses', 0),
+      ('cda_runs', 0),
+      ('civic_genome_family', 0),
+      ('claims', 0),
+      ('coalition_advocacy_orgs', 46),
+      ('coalition_agencies', 29),
+      ('coalition_legislators', 28),
+      ('coalition_media', 0),
+      ('conveyor_promotion_accounting', 0),
+      ('coordinate_enrichment_queue_v1', 0),
+      ('damages_matrix', 24),
+      ('data_stream_registry', 0),
+      ('docket_bill_processing_queue', 0),
+      ('doctrine_registry', 0),
+      ('documents', 0),
+      ('entity_merge_suggestions', 0),
+      ('family_momentum_snapshot', 0),
+      ('findings', 0),
+      ('foia_agencies', 0),
+      ('foia_requests', 0),
+      ('foia_statutes', 0),
+      ('governance_log', 0),
+      ('ingest_runs', 0),
+      ('ingested_records', 0),
+      ('legal_statutes', 0),
+      ('legislator_contacts', 28),
+      ('litigation_barriers', 0),
+      ('lumensend_templates', 0),
+      ('missing_records', 0),
+      ('nonprofit_registry', 0),
+      ('normalized_civic_resource', 0),
+      ('notifications', 0),
+      ('pattern_aggregation_runs', 0),
+      ('pattern_feedback_loop', 0),
+      ('pattern_occurrences', 0),
+      ('pattern_registry', 0),
+      ('pattern_types', 6),
+      ('patterns', 0),
+      ('presentation_slides', 0),
+      ('presentations', 0),
+      ('proof_frameworks', 0),
+      ('quotes', 0),
+      ('registry_programs', 0),
+      ('remedy_templates', 1),
+      ('share_links', 0),
+      ('signal_events', 0),
+      ('state_enriched_directory_v3_13', 0),
+      ('strategy_memory', 0),
+      ('strategy_registry', 0),
+      ('sunam_gate_log', 0),
+      ('trend_registry', 0),
+      ('user_feedback', 0),
+      ('users', 0),
+      ('workflow_steps', 0)
+    ) as t(table_name, starter_rows)
+  loop
+    continue when to_regclass(format('public.%I', dropped.table_name)) is null;
+    execute format('select count(*) from public.%I', dropped.table_name) into found_rows;
+    if found_rows > dropped.starter_rows then
+      raise exception 'live_schema_alignment_refused: public.% holds % rows, and the earlier files add only %',
+        dropped.table_name, found_rows, dropped.starter_rows;
+    end if;
+  end loop;
 end
 $guard$;
 
