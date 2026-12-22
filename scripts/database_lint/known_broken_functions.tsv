@@ -1,10 +1,2 @@
-# Live functions that fail when called, as of 2026-12-22. One row per failing overload.
+# Live functions that fail when called. One row per failing overload. Empty since 2026-12-22.
 # Remove a row when its function is fixed. Do not add one to get a check to pass.
-public.detect_signals_from_stream	column "signalType" of relation "live_signals" does not exist
-public.run_pattern_engine	column ds.jurisdiction_raw_value does not exist
-public.run_trend_engine	column pr.domain does not exist
-public.seal_pattern_engine_run	column "run_id" does not exist
-public.seal_pattern_engine_run	operator does not exist: bigint <= timestamp with time zone
-public.seal_strategy_engine_run	column "run_id" does not exist
-public.seal_trend_engine_run	column "run_id" does not exist
-public.seal_trend_engine_run	operator does not exist: bigint <= timestamp with time zone
