@@ -1,6 +1,6 @@
 """Fail when `supabase db lint` reports an error that is not on the known list.
 
-Usage: supabase db lint --local --schema public --level error \
+Usage: supabase db lint --local --schema public --level error 2>&1 \
          | python check_lint_against_known.py [--known FILE]
 
 The list names each function, how many overloads fail, and the exact messages.
@@ -9,18 +9,19 @@ It also fails when a listed function stops failing, so the list only shrinks.
 import argparse
 import collections
 import json
+import re
 import sys
 from pathlib import Path
 
 
 def findings(text):
     """Count (function, message) pairs in the lint output."""
-    start = text.find("[")
-    if start < 0:
+    start = re.search(r"^\[", text, re.M)
+    if start is None:
         if "No schema errors found" in text:
             return collections.Counter()
         raise SystemExit("lint printed no result")
-    report, _ = json.JSONDecoder().raw_decode(text[start:])
+    report, _ = json.JSONDecoder().raw_decode(text[start.start():])
     return collections.Counter(
         (entry["function"], issue["message"])
         for entry in report
