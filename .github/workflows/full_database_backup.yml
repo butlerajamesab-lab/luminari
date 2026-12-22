@@ -28,9 +28,11 @@ env:
   drive_folder: ${{ vars.LUMINARI_BACKUP_DRIVE_FOLDER || 'luminari_database_backups' }}
   scratch_image: supabase/postgres:17.6.1.104
 
+# ubuntu-24.04 on purpose: ubuntu-latest moved to 26.04, whose Python has no
+# psycopg-binary 3.2.3 build, so the install step failed (run 51057074189).
 jobs:
   dump_and_store:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 300
     outputs:
       stamp: ${{ steps.stamp.outputs.stamp }}
@@ -76,7 +78,7 @@ jobs:
 
   restore_test:
     needs: dump_and_store
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
@@ -127,7 +129,7 @@ jobs:
   alert_on_failure:
     needs: [dump_and_store, restore_test]
     if: failure()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       issues: write
     steps:
