@@ -1,0 +1,62 @@
+name: Live schema parity
+
+# Read-only on the live database. Exports its definitions (never rows), builds a
+# throwaway database from supabase/migrations, and fails when live holds
+# something the files don't create, or holds it in a different shape.
+# Names of differing objects are printed; their definitions are not.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 13 * * 1'
+  pull_request:
+    paths: ['.github/workflows/live_schema_parity.yml', 'scripts/live_schema_parity/**']
+
+permissions:
+  contents: read
+
+env:
+  schemas: public private compat codex_readonly checkpoint_contact_phase2 sais_import tribal_council_gate
+
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.116.0
+      - name: Install Postgres 17 client
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -q && sudo apt-get install -y -q postgresql-client-17
+          echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
+      - name: Export live definitions (no rows)
+        env:
+          LUMINARI_BACKUP_DATABASE_URL: ${{ secrets.LUMINARI_BACKUP_DATABASE_URL }}
+          PGOPTIONS: -c default_transaction_read_only=on
+        run: |
+          args=(); for s in $schemas; do args+=(--schema="$s"); done
+          pg_dump --schema-only "${args[@]}" --file="$RUNNER_TEMP/live.sql" "$LUMINARI_BACKUP_DATABASE_URL"
+      - name: Build a database from the files and export the same definitions
+        run: |
+          work="$RUNNER_TEMP/files_db"
+          python3 scripts/stage-production-migration-identities-20261128.py --include-forward --include-reconciled --output "$work/supabase/migrations"
+          cp supabase/config.toml "$work/supabase/config.toml"
+          diff <(ls supabase/migrations) <(ls "$work/supabase/migrations")
+          (cd "$work" && supabase db start && supabase db reset --local --no-seed)
+          args=(); for s in $schemas; do args+=(--schema="$s"); done
+          pg_dump --schema-only "${args[@]}" --file="$RUNNER_TEMP/files.sql" postgresql://postgres:postgres@127.0.0.1:54322/postgres
+      - name: Compare
+        run: python3 scripts/live_schema_parity/compare_schemas.py "$RUNNER_TEMP/live.sql" "$RUNNER_TEMP/files.sql" --fail-on-missing
+      - name: Check that the alignment file refuses a database that already has live objects
+        run: |
+          psql postgresql://postgres:postgres@127.0.0.1:54322/postgres \
+            -f supabase/migrations/20261222140000_live_schema_alignment.sql > "$RUNNER_TEMP/guard.log" 2>&1 || true
+          grep -q live_schema_alignment_refused "$RUNNER_TEMP/guard.log"
+          args=(); for s in $schemas; do args+=(--schema="$s"); done
+          pg_dump --schema-only "${args[@]}" --file="$RUNNER_TEMP/again.sql" postgresql://postgres:postgres@127.0.0.1:54322/postgres
+          diff <(grep -v '^.restrict \|^.unrestrict ' "$RUNNER_TEMP/files.sql") <(grep -v '^.restrict \|^.unrestrict ' "$RUNNER_TEMP/again.sql") > /dev/null

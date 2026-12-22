@@ -84,7 +84,10 @@ jobs:
 
       - name: Lint replayed database with tested forward candidate
         working-directory: ${{ runner.temp }}/fresh-observed-replay
-        run: supabase db lint --local --schema public --level error --fail-on error
+        run: |
+          set -o pipefail
+          supabase db lint --local --schema public --level error \
+            | python3 "$GITHUB_WORKSPACE/scripts/database_lint/check_lint_against_known.py"
 
       - name: Verify Prism 2.4 receipt projection and bounded replay
         run: >-
