@@ -4,6 +4,7 @@ import { useAuth } from "@/core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { SpeakButton } from "@/components/SpeakButton";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -653,6 +654,9 @@ export default function GuidedIntake() {
                       className="min-h-[80px] max-h-[200px] resize-none text-sm"
                       rows={3}
                     />
+                    <div className="mt-3">
+                      <SpeakButton value={currentInput} on_change={setCurrentInput} max_length={8_000} />
+                    </div>
                     <div className="flex items-center justify-between mt-3">
                       <p className="text-[10px] text-muted-foreground/50">
                         Press Enter to continue, Shift+Enter for a new line

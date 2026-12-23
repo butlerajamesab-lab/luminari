@@ -23,6 +23,7 @@ import {
   read_case_intake_origin_context,
 } from "@/lib/caseIntakeContinuity";
 import { Switch } from "@/components/ui/switch";
+import { SpeakButton } from "@/components/SpeakButton";
 
 const SITUATION_LABELS: Record<string, string> = {
   // Personal Crisis
@@ -775,6 +776,9 @@ export default function Intake() {
               <Send className="h-4 w-4" />
             )}
           </Button>
+        </div>
+        <div className="mx-auto mt-2 max-w-2xl">
+          <SpeakButton value={input} on_change={setInput} max_length={20_000} disabled={isThinking} />
         </div>
         <p className="text-[10px] text-center text-muted-foreground/50 mt-2">
           Press Enter to send, Shift+Enter for a new line
