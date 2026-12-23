@@ -109,6 +109,7 @@ router.get("/routes", async (_req: Request, res: Response) => {
     { path: "/", component_slug: "home", layer: "L0" },
     { path: "/welcome", component_slug: "welcome", layer: "L0" },
     { path: "/login", component_slug: "login", layer: "L0" },
+    { path: "/login/reset", component_slug: "password_reset", layer: "L0" },
     { path: "/intake", component_slug: "intake", layer: "L0" },
     { path: "/luminari-intake", component_slug: "guided_intake_new", layer: "L0" },
     { path: "/guided-intake", component_slug: "guided_intake_new", layer: "L0" },

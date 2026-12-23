@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useLocation } from "wouter";
 import { supabase } from "@/lib/supabase";
 import { trpc } from "@/lib/trpc";
+import { PASSWORD_RESET_PATH } from "@/lib/password-reset";
 import { safe_return_to } from "@/lib/shared-session-storage";
 import {
   ACCESS_LEVEL_CHOICES,
@@ -227,6 +228,14 @@ export default function Login() {
         >
           {busy ? "Please wait..." : mode === "signup" ? "Create Account" : "Sign In"}
         </button>
+        {mode === "signin" && (
+          <a
+            href={`${PASSWORD_RESET_PATH}${window.location.search}`}
+            className="block text-sm text-teal-300 hover:text-teal-200 text-center"
+          >
+            Forgot your password?
+          </a>
+        )}
         <button
           type="button"
           disabled={busy}

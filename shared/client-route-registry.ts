@@ -106,6 +106,7 @@ export const REGISTERED_CLIENT_ROUTE_PATTERNS = [
   "/mudroom",
   "/oauth/consent",
   "/login",
+  "/login/reset",
   "/workshop",
   "/workbench/:caseId",
   "/workbench",
