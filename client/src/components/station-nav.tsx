@@ -43,6 +43,7 @@ export const STATION_LINKS = [
   { label: "LumenSend", href: "/lumensend", icon: Send, station: "Shop Office" },
   { label: "Filing Generator", href: "/filing-generator", icon: ClipboardList, station: "Shop Office" },
   { label: "Case Dashboard", href: "/workbench", icon: Building2, station: "Case workspace" },
+  { label: "Find Help", href: "/find-help", icon: HelpCircle, station: "Community Board" },
   { label: "Find an Office", href: "/find-an-office", icon: MapPin, station: "Community Board" },
   { label: "Legislators", href: "/legislators", icon: Vote, station: "Community Board" },
 ];

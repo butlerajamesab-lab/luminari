@@ -74,6 +74,7 @@ export const REGISTERED_CLIENT_ROUTE_PATTERNS = [
   "/native-nations",
   "/legislators",
   "/find-an-office",
+  "/find-help",
   "/veterans/facilities",
   "/recognition-gideon",
   "/recognition-atlas/:tribe_id/:layer_slug",

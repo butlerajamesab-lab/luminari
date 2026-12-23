@@ -3073,6 +3073,7 @@ import { caseRepairRouter } from "./routers/case-repair";
 import { cdaRouter } from "./routers/cda";
 import { lighthouseRouter } from "./routers/lighthouse";
 import { lighthouseLineageRouter } from "./routers/lighthouse/lineage";
+import { lighthouseFindHelpRouter } from "./routers/lighthouse/find-help";
 import { lighthousePatternsRouter } from "./routers/lighthouse/patterns";
 import { lighthouseTrendsRouter } from "./routers/lighthouse/trends";
 import { lighthouseStrategiesRouter } from "./routers/lighthouse/strategies";
@@ -3694,6 +3695,7 @@ export const appRouter = router({
   legalRegistry: legal_registry_router,
   lighthouse: lighthouseRouter,
   lighthouseLineage: lighthouseLineageRouter,
+  lighthouseFindHelp: lighthouseFindHelpRouter,
   lighthousePatterns: lighthousePatternsRouter,
   lighthouseTrends: lighthouseTrendsRouter,
   lighthouseStrategies: lighthouseStrategiesRouter,
