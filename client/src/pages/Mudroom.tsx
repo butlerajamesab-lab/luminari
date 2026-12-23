@@ -14,6 +14,7 @@ import {
   Send, Info, ExternalLink,
 } from "lucide-react";
 import { CommunityBoardPreview } from "@/components/lighthouse/CommunityBoardPreview";
+import { COMMUNITY_BOARD_OPEN } from "@shared/community-board";
 import { toast } from "sonner";
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -273,13 +274,15 @@ export default function Mudroom() {
               <div className="space-y-2.5">
                 <CommunityBoardPreview />
               </div>
-              <button
-                className="flex items-center gap-1 text-xs mt-3 transition-colors"
-                style={{ color: mr.gold }}
-                onClick={() => navigate("/lighthouse")}
-              >
-                View full board <ChevronRight className="h-3 w-3" />
-              </button>
+              {COMMUNITY_BOARD_OPEN && (
+                <button
+                  className="flex items-center gap-1 text-xs mt-3 transition-colors"
+                  style={{ color: mr.gold }}
+                  onClick={() => navigate("/lighthouse")}
+                >
+                  View full board <ChevronRight className="h-3 w-3" />
+                </button>
+              )}
             </CardContent>
           </Card>
 
