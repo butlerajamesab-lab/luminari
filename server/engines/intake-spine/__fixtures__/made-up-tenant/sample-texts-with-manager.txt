@@ -1,0 +1,11 @@
+Text messages between Dana Whitfield and Martin Reyes, Example Harbor Property Management
+
+11/21/2026 8:12 AM Dana Whitfield: Hi Martin, the heat in apartment 12 stopped working yesterday, November 20, 2026. My kids are cold. Please send someone.
+11/21/2026 4:40 PM Martin Reyes: I will put in a ticket.
+12/01/2026 7:55 AM Dana Whitfield: The heat is still out. This is my second written request.
+12/03/2026 9:10 AM Dana Whitfield: My hours were cut in October. Can I pay November and December rent on a payment plan?
+12/03/2026 1:22 PM Martin Reyes: No. We do not do payment plans. Pay in full or you will get a notice.
+12/15/2026 5:30 PM Dana Whitfield: You taped a 14-day notice to my door today for $3,350. I owe $2,900. What is the extra $450?
+12/15/2026 6:02 PM Martin Reyes: Late fees and legal costs.
+
+(Made-up sample for a software walkthrough. Not a real notice, person or company.)

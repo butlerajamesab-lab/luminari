@@ -54,8 +54,8 @@ export interface MessageAuthorBinding {
   verification_state: 'verified';
 }
 
-export const LAYER_VERSION = '2.6.5';
-export const RULE_VERSION = '2.6.5';
+export const LAYER_VERSION = '2.7.0';
+export const RULE_VERSION = '2.7.0';
 
 const CARE_PERSON_NAME = "[A-Z][a-z]+(?:[’'-][A-Z]?[a-z]+)*(?:[ \\t]+[A-Z][a-z]+(?:[’'-][A-Z]?[a-z]+)*){0,3}";
 const CARE_DECLARANT = `(?:I|${CARE_PERSON_NAME})`;
@@ -187,6 +187,18 @@ export const RULE_MANIFEST = {
   semantic_substrate_version: SEMANTIC_SUBSTRATE_VERSION,
   source_aware_projection: 'exclude_transport_metadata_reactions_and_content_duplicate_archive_members',
   message_author_binding: 'explicit_verified_participant_author_mapping_only',
+  declared_author_pattern: { source: `\\b[Mm]y name(?: is|['’]s)[ \\t]+(${CARE_PERSON_NAME})\\b`, flags: 'g' },
+  declared_author_binding: 'one_name_the_writer_gives_in_the_same_declared_intake_first_person_outside_quotes',
+  declared_landlord_pattern: {
+    source: "\\b[Mm]y landlord(?: is|['’]s name is|,)?[ \\t]+([A-Z][A-Za-z'’&-]+(?:[ \\t]+(?:[A-Z][A-Za-z'’&-]+|&)){0,6})",
+    flags: 'g',
+  },
+  declared_landlord_business_pattern: {
+    source: '\\b(?:Management|Properties|Property|Apartments|Realty|Rentals?|Residential|Housing|Homes|Group|Partners|Holdings|Associates|Trust|Authority|Company|Corporation|Corp|Inc|LLC|LLP|LP)$',
+    flags: '',
+  },
+  declared_landlord_type: 'organization_when_the_name_ends_in_a_business_word_else_unknown',
+  contained_name_policy: 'drop_unknown_mention_inside_a_full_person_name_already_read_at_the_same_place',
   message_author_agreement: 'one_normalized_author_identity_with_all_distinct_provenance_refs',
 } as const;
 
@@ -202,6 +214,9 @@ const CLINICAL_NONHUMAN_SUBJECT = regexFromManifest(RULE_MANIFEST.clinical_nonhu
 const CLINICAL_EPONYM_PATTERN = regexFromManifest(RULE_MANIFEST.clinical_eponym_pattern);
 const CLINICAL_UNCERTAIN_REMAINDER = regexFromManifest(RULE_MANIFEST.clinical_uncertain_remainder);
 const CLINICAL_BUSINESS_SUFFIX = regexFromManifest(RULE_MANIFEST.clinical_business_suffix_pattern);
+const DECLARED_AUTHOR_PATTERN = regexFromManifest(RULE_MANIFEST.declared_author_pattern);
+const DECLARED_LANDLORD_PATTERN = regexFromManifest(RULE_MANIFEST.declared_landlord_pattern);
+const DECLARED_LANDLORD_BUSINESS = regexFromManifest(RULE_MANIFEST.declared_landlord_business_pattern);
 const AMBIGUOUS_NAME_PATTERNS = RULE_MANIFEST.ambiguous_name_patterns.map(regexFromManifest);
 const ORG_PATTERNS = RULE_MANIFEST.organization_patterns.map(regexFromManifest);
 const ADDRESS_PATTERN = regexFromManifest(RULE_MANIFEST.address_pattern);
@@ -297,8 +312,31 @@ export function processLayer6(input: Layer6Input): EngineResult<Entity[]> {
       continue;
     }
 
+    const declaredAuthors = declaredIntakeAuthors(artifact);
+    if (declaredAuthors.length > 1) {
+      unresolved.push({
+        field: `artifact:${artifact.artifact_key}:declared_author`,
+        reason: 'unresolved',
+        detail: 'The intake gives more than one name for the person writing it',
+      });
+    }
+
     for (const span of semanticSpans) {
       const text = span.text;
+
+      if (span.source_kind === 'declared_statement') {
+        for (const match of text.matchAll(DECLARED_LANDLORD_PATTERN)) {
+          const rawName = match[1];
+          if (isExcludedPersonMention(rawName)) continue;
+          addEntity(
+            entityMap,
+            rawName,
+            DECLARED_LANDLORD_BUSINESS.test(rawName) ? 'organization' : 'unknown',
+            artifact.artifact_key,
+            span.start_offset + match.index + match[0].length - rawName.length,
+          );
+        }
+      }
 
       for (const mention of [...explicitCareRecipientMentions(text), ...explicitClinicalSubjectMentions(span, artifact)]) {
         const names = personEvidenceByArtifact.get(artifact.artifact_key) ?? new Set<string>();
@@ -307,12 +345,15 @@ export function processLayer6(input: Layer6Input): EngineResult<Entity[]> {
         addEntity(entityMap, mention.raw_name, 'person', artifact.artifact_key, span.start_offset + mention.offset);
       }
 
-      const authorBindings = authorBindingsForSpan(span, artifact.artifact_key, input.message_author_bindings);
+      const authorBindings = span.source_kind === 'declared_statement'
+        ? declaredAuthors.length === 1 ? declaredAuthors : []
+        : authorBindingsForSpan(span, artifact.artifact_key, input.message_author_bindings);
       if (authorBindings.length === 1) {
         const authorBinding = authorBindings[0];
         const firstPersonPattern = /\b(?:I|me|my|mine|myself)\b/gi;
         let firstPersonMatch: RegExpExecArray | null;
         while ((firstPersonMatch = firstPersonPattern.exec(text)) !== null) {
+          if (span.source_kind === 'declared_statement' && isInsideQuotes(text, firstPersonMatch.index)) continue;
           addBoundEntity(entityMap, authorBinding.author_canonical_name, firstPersonMatch[0], artifact.artifact_key, span.start_offset + firstPersonMatch.index, authorBinding.provenance_refs);
         }
       } else if (span.source_kind === 'sms_message' && /\b(?:I|me|my|mine|myself)\b/i.test(text)) {
@@ -397,6 +438,21 @@ export function processLayer6(input: Layer6Input): EngineResult<Entity[]> {
       addEntity(entityMap, mention.raw_text, 'person', mention.artifact_key, mention.span_offset);
       return false;
     });
+    if (entity.raw_mentions.length === 0) entityMap.delete(key);
+  }
+
+  // "Dana Whitfield is" also reads as a bare "Whitfield is". That is the same
+  // mention, not a second person. A single name standing alone stays.
+  const fullPersonMentions = Array.from(entityMap.values())
+    .filter(entity => entity.type === 'person')
+    .flatMap(entity => entity.raw_mentions.filter(mention => !mention.binding_provenance_refs));
+  for (const [key, entity] of entityMap) {
+    if (entity.type !== 'unknown') continue;
+    entity.raw_mentions = entity.raw_mentions.filter(mention => !fullPersonMentions.some(full =>
+      full.artifact_key === mention.artifact_key
+      && full.raw_text.length > mention.raw_text.length
+      && full.span_offset <= mention.span_offset
+      && full.span_offset + full.raw_text.length >= mention.span_offset + mention.raw_text.length));
     if (entity.raw_mentions.length === 0) entityMap.delete(key);
   }
 
@@ -563,6 +619,29 @@ function normalizedAuthorBindings(bindings: MessageAuthorBinding[] | undefined):
     || (a.source_contact_name ?? '').localeCompare(b.source_contact_name ?? '')
     || a.author_canonical_name.localeCompare(b.author_canonical_name)
     || a.provenance_ref.localeCompare(b.provenance_ref));
+}
+
+/** The name the person gives for themselves in what they typed into the intake. */
+function declaredIntakeAuthors(
+  artifact: ParsedArtifact,
+): Array<{ author_canonical_name: string; provenance_refs: string[] }> {
+  const authors = new Map<string, string[]>();
+  for (const span of artifact.spans) {
+    if (span.source_kind !== 'declared_statement') continue;
+    for (const match of span.text.matchAll(DECLARED_AUTHOR_PATTERN)) {
+      if (isExcludedPersonMention(match[1]) || isInsideQuotes(span.text, match.index)) continue;
+      const name = normalizeEntityName(match[1], 'person');
+      const provenanceRef = `declared_name:${artifact.artifact_key}:${span.start_offset + match.index}`;
+      authors.set(name, [...(authors.get(name) ?? []), provenanceRef]);
+    }
+  }
+  return Array.from(authors, ([author_canonical_name, provenance_refs]) => ({ author_canonical_name, provenance_refs }));
+}
+
+/** Words inside double quotes may be someone else's "I". */
+function isInsideQuotes(text: string, offset: number): boolean {
+  const before = text.slice(0, offset);
+  return (before.match(/"/g) ?? []).length % 2 === 1 || before.lastIndexOf('“') > before.lastIndexOf('”');
 }
 
 function authorBindingsForSpan(

@@ -1,3 +1,4 @@
+import { CHECKED_STEP_LISTS } from './config/checked-step-lists';
 import { getPool } from './db';
 import { connectSourceWorkflows, SOURCE_WORKFLOW_QUERY } from './engines/intake-spine/source-workflow-registry';
 import {
@@ -218,7 +219,10 @@ export async function load_governed_legal_registry(
     steps: steps_by_workflow.get(Number(row.id)) || [],
   }));
 
-  const source_workflows = connectSourceWorkflows(source_workflows_result.rows);
+  const source_workflows = connectSourceWorkflows(
+    source_workflows_result.rows,
+    new Map((CHECKED_STEP_LISTS.housing_violation ?? []).flatMap(record => record.id ? [[record.id, record.steps] as const] : [])),
+  );
   const manifest = normalizeGovernedLegalRegistry({
     contract_version: GOVERNED_LEGAL_REGISTRY_CONTRACT_VERSION,
     source_tables: [

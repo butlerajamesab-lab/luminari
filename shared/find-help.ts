@@ -256,3 +256,11 @@ export interface CheckedStepList {
 export type FindHelpStepListResult =
   | { status: "checked"; list: CheckedStepList }
   | { status: "not_checked" };
+
+/** The start of a case page: the dates the person gave and the way to their next step. */
+export interface CaseFootholdData {
+  dates: Array<{ description: string; date: string }>;
+  find_help_path: string;
+  /** Where the problem came from: the evidence review, the typed story, or nowhere yet. */
+  found_in: "eviction" | "story" | null;
+}
