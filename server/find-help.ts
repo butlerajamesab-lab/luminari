@@ -15,13 +15,26 @@ function to_office({ office, serves, phone, web }: StepListContact): StepListOff
   return { name: serves ? `${office} (${serves})` : office, phone, url: web };
 }
 
+function long_date(date: string): string {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
+    timeZone: "UTC", year: "numeric", month: "long", day: "numeric",
+  });
+}
+
+/** The first office to call, saying so while it is closed. */
+function main_office(record: StepListRecord, today: string): StepListOffice {
+  const [main_contact] = record.contacts;
+  const office = to_office(main_contact);
+  const closure = record.contacts.find(contact =>
+    contact.role === "legal_aid_closed" && contact.office === main_contact.office && contact.expires && today < contact.expires);
+  return closure?.expires ? { ...office, name: `${office.name} (closed until ${long_date(closure.expires)})` } : office;
+}
+
 /** The text without any sentence that names a date already past. */
 function drop_past_dates(text: string, contacts: StepListContact[], today: string): string {
   const past_dates = contacts
     .flatMap(contact => contact.expires && contact.expires < today ? [contact.expires] : [])
-    .map(date => new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
-      timeZone: "UTC", year: "numeric", month: "long", day: "numeric",
-    }));
+    .map(long_date);
   if (past_dates.length === 0) return text;
   return text
     .split("\n")
@@ -53,7 +66,7 @@ export function find_checked_step_list(
     status: "checked",
     list: {
       // Which benefits office to call depends on the benefit, so step 3 says it instead.
-      office: problem === "benefits_denial" || main_contact.status !== "VERIFIED" ? null : to_office(main_contact),
+      office: problem === "benefits_denial" || main_contact.status !== "VERIFIED" ? null : main_office(record, today),
       confirmed: {
         offices: record.contacts
           .filter(({ role, status }) => status === "VERIFIED" && !NATIONAL_ROLES.has(role) && !FACT_ROLES.has(role))

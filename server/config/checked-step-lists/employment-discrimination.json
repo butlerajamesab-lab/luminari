@@ -30,7 +30,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for an Alaska agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Alaska State Commission for Human Rights. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -121,7 +121,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for an Alabama agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nWe did not find a state agency for Alabama on the EEOC's list, so plan on 180 days. When you call the EEOC at 800-669-4000, ask, \"Is there a city or county office I can file with?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -221,7 +221,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for an Arkansas agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nWe did not find a state agency for Arkansas on the EEOC's list, so plan on 180 days. When you call the EEOC at 800-669-4000, ask, \"Is there a city or county office I can file with?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -321,7 +321,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for an Arizona agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Arizona Attorney General's Office, Civil Rights Division. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -412,7 +412,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a California agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: California Civil Rights Department. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -493,7 +493,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Colorado agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Colorado Civil Rights Commission. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -584,7 +584,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Connecticut agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Connecticut Commission on Human Rights and Opportunities. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -598,12 +598,13 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nStatewide Legal Services of Connecticut: 800-453-3320\nStatewide Legal Services of Connecticut (central Connecticut): 860-344-0380\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Statewide Legal Services of Connecticut: 800-453-3320\nStatewide Legal Services of Connecticut (central Connecticut): 860-344-0380",
     "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
+   "https://info.ctlawhelp.org/?p=1084",
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
@@ -629,6 +630,24 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Statewide Legal Services of Connecticut",
+    "phone": "800-453-3320",
+    "web": null,
+    "source": "https://info.ctlawhelp.org/?p=1084",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Statewide Legal Services of Connecticut (central Connecticut)",
+    "phone": "860-344-0380",
+    "web": null,
+    "source": "https://info.ctlawhelp.org/?p=1084",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -746,7 +765,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Delaware agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Delaware Department of Labor, Office of Anti-Discrimination. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -945,7 +964,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Georgia agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Georgia Commission on Equal Opportunity. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -959,14 +978,16 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nAtlanta Legal Aid Society (metro Atlanta): 404-524-5811\nGeorgia Legal Services Program: 833-457-7529\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Atlanta Legal Aid Society (metro Atlanta): 404-524-5811\nGeorgia Legal Services Program: 833-457-7529",
     "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
+   "https://atlantalegalaid.org/",
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
+   "https://www.glsp.org/",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
@@ -990,6 +1011,24 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Atlanta Legal Aid Society (metro Atlanta)",
+    "phone": "404-524-5811",
+    "web": null,
+    "source": "https://atlantalegalaid.org/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Georgia Legal Services Program",
+    "phone": "833-457-7529",
+    "web": null,
+    "source": "https://www.glsp.org/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -1026,7 +1065,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Hawaii agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Hawaii Civil Rights Commission. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -1126,7 +1165,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for an Iowa agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Iowa Office of Civil Rights. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -1217,7 +1256,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for an Idaho agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Idaho Human Rights Commission. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -1231,14 +1270,15 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nIdaho Legal Aid Services, advice line: 208-746-7541\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Idaho Legal Aid Services, advice line: 208-746-7541",
     "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
+   "https://www.idaholegalaid.org/ContactUs",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
@@ -1262,6 +1302,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Idaho Legal Aid Services, advice line",
+    "phone": "208-746-7541",
+    "web": null,
+    "source": "https://www.idaholegalaid.org/ContactUs",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -1298,7 +1347,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for an Illinois agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Illinois Department of Human Rights. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -1379,7 +1428,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for an Indiana agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Indiana Civil Rights Commission. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -1393,12 +1442,13 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nIndiana Legal Services: 844-243-8570\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Indiana Legal Services: 844-243-8570",
     "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
+   "https://indianalegalservices.org/apply",
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
@@ -1424,6 +1474,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Indiana Legal Services",
+    "phone": "844-243-8570",
+    "web": null,
+    "source": "https://indianalegalservices.org/apply",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -1460,7 +1519,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Kansas agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Kansas Human Rights Commission. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -1551,7 +1610,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Kentucky agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Kentucky Commission on Human Rights. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -1565,14 +1624,15 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nAppalReD Legal Aid (Prestonsburg office): 866-277-5733\nKentucky Legal Aid (Bowling Green office): 270-782-1924\nLegal Aid of the Bluegrass (Covington office): 859-431-8200\nLegal Aid Society (Louisville office): 502-584-1254\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "AppalReD Legal Aid (Prestonsburg office): 866-277-5733\nKentucky Legal Aid (Bowling Green office): 270-782-1924\nLegal Aid of the Bluegrass (Covington office): 859-431-8200\nLegal Aid Society (Louisville office): 502-584-1254",
     "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
+   "https://www.kyjustice.org/",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
@@ -1596,6 +1656,42 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "AppalReD Legal Aid (Prestonsburg office)",
+    "phone": "866-277-5733",
+    "web": null,
+    "source": "https://www.kyjustice.org/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Kentucky Legal Aid (Bowling Green office)",
+    "phone": "270-782-1924",
+    "web": null,
+    "source": "https://www.kyjustice.org/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Aid of the Bluegrass (Covington office)",
+    "phone": "859-431-8200",
+    "web": null,
+    "source": "https://www.kyjustice.org/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Aid Society (Louisville office)",
+    "phone": "502-584-1254",
+    "web": null,
+    "source": "https://www.kyjustice.org/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -1632,7 +1728,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Louisiana agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Louisiana Commission on Human Rights. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -1713,7 +1809,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Massachusetts agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Massachusetts Commission Against Discrimination. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -1794,7 +1890,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Maryland agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Maryland Commission on Civil Rights. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -1885,7 +1981,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Maine agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Maine Human Rights Commission. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -1899,15 +1995,17 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nPine Tree Legal Assistance: 207-942-8322\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help\nPine Tree Legal Assistance is closed to new cases until noon on January 4, 2027.",
+    "agency___contact": "Pine Tree Legal Assistance: 207-942-8322",
     "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
-   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
+   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+   "https://www.ptla.org/",
+   "https://www.ptla.org/contact-us"
   ],
   "not_verified": [
    "Whether 180 or 300 days applies to each kind of discrimination in this state",
@@ -1932,6 +2030,25 @@
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Pine Tree Legal Assistance",
+    "phone": "207-942-8322",
+    "web": null,
+    "source": "https://www.ptla.org/contact-us",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid_closed",
+    "office": "Pine Tree Legal Assistance",
+    "phone": null,
+    "web": "https://www.ptla.org/",
+    "source": "https://www.ptla.org/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23",
+    "expires": "2027-01-04"
    }
   ]
  },
@@ -1966,7 +2083,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Michigan agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Michigan Department of Civil Rights. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -2047,7 +2164,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Minnesota agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Minnesota Department of Human Rights. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -2138,7 +2255,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Missouri agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Missouri Commission on Human Rights. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -2238,7 +2355,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Mississippi agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nWe did not find a state agency for Mississippi on the EEOC's list, so plan on 180 days. When you call the EEOC at 800-669-4000, ask, \"Is there a city or county office I can file with?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -2252,8 +2369,8 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nMississippi Legal Services: 800-498-1804\nMississippi Center for Justice: 228-702-9983\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Mississippi Legal Services: 800-498-1804\nMississippi Center for Justice: 228-702-9983",
+    "action_required": "Get free legal help\nNorth Mississippi Rural Legal Services (north Mississippi): 800-898-8731\nMississippi Center for Legal Services (southern Mississippi): 800-519-2915\nMississippi Center for Justice: 228-702-9983\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "North Mississippi Rural Legal Services (north Mississippi): 800-898-8731\nMississippi Center for Legal Services (southern Mississippi): 800-519-2915\nMississippi Center for Justice: 228-702-9983",
     "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
@@ -2261,7 +2378,8 @@
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
    "https://www.hud.gov/states/mississippi",
-   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
+   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+   "https://www.mslegalservices.org/"
   ],
   "not_verified": [
    "Whether 180 or 300 days applies to each kind of discrimination in this state",
@@ -2289,10 +2407,19 @@
    },
    {
     "role": "legal_aid",
-    "office": "Mississippi Legal Services",
-    "phone": "800-498-1804",
+    "office": "North Mississippi Rural Legal Services (north Mississippi)",
+    "phone": "800-898-8731",
     "web": null,
-    "source": "https://www.hud.gov/states/mississippi",
+    "source": "https://www.mslegalservices.org/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Mississippi Center for Legal Services (southern Mississippi)",
+    "phone": "800-519-2915",
+    "web": null,
+    "source": "https://www.mslegalservices.org/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
@@ -2338,7 +2465,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Montana agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Montana Human Rights Bureau. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -2352,15 +2479,16 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nMontana Legal Services Association HelpLine: 800-666-6899\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help\nThe Montana HelpLine is closed until January 4, 2027.",
+    "agency___contact": "Montana Legal Services Association HelpLine: 800-666-6899",
     "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
-   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
+   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+   "https://www.montanalawhelp.org/apply-legal-services"
   ],
   "not_verified": [
    "Whether 180 or 300 days applies to each kind of discrimination in this state",
@@ -2385,6 +2513,25 @@
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Montana Legal Services Association HelpLine",
+    "phone": "800-666-6899",
+    "web": null,
+    "source": "https://www.montanalawhelp.org/apply-legal-services",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid_closed",
+    "office": "Montana Legal Services Association HelpLine",
+    "phone": null,
+    "web": "https://www.montanalawhelp.org/apply-legal-services",
+    "source": "https://www.montanalawhelp.org/apply-legal-services",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23",
+    "expires": "2027-01-04"
    }
   ]
  },
@@ -2419,7 +2566,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a North Carolina agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: North Carolina Office of Administrative Hearings, Civil Rights Division. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -2433,12 +2580,13 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nLegal Aid of North Carolina: 866-219-5262\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Legal Aid of North Carolina: 866-219-5262",
     "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
+   "https://legalaidnc.org/cta/legal-aid-helpline/",
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
@@ -2464,6 +2612,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Aid of North Carolina",
+    "phone": "866-219-5262",
+    "web": null,
+    "source": "https://legalaidnc.org/cta/legal-aid-helpline/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -2500,7 +2657,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a North Dakota agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: North Dakota Department of Labor and Human Rights. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -2600,7 +2757,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Nebraska agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Nebraska Equal Opportunity Commission. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -2691,7 +2848,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a New Hampshire agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: New Hampshire Commission for Human Rights. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -2782,7 +2939,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a New Jersey agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: New Jersey Division on Civil Rights. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -2873,7 +3030,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a New Mexico agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: New Mexico Human Rights Bureau. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -2964,7 +3121,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Nevada agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Nevada Equal Rights Commission. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -3073,7 +3230,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a New York agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: New York State Division of Human Rights. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -3087,14 +3244,15 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nLegal Services NYC (New York City only): 917-661-4500\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Legal Services NYC (New York City only): 917-661-4500",
     "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
+   "https://www.lawhelpny.org/hotlines",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
@@ -3118,6 +3276,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Services NYC (New York City only)",
+    "phone": "917-661-4500",
+    "web": null,
+    "source": "https://www.lawhelpny.org/hotlines",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -3154,7 +3321,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for an Ohio agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Ohio Civil Rights Commission. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -3235,7 +3402,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for an Oklahoma agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Oklahoma Attorney General, Office of Civil Rights Enforcement. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -3249,12 +3416,13 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nLegal Aid Services of Oklahoma: 888-534-5243\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Legal Aid Services of Oklahoma: 888-534-5243",
     "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
+   "https://legalaidok.org/apply/",
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
@@ -3280,6 +3448,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Aid Services of Oklahoma",
+    "phone": "888-534-5243",
+    "web": null,
+    "source": "https://legalaidok.org/apply/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -3316,7 +3493,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for an Oregon agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Oregon Bureau of Labor and Industries, Civil Rights Division. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -3397,7 +3574,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Pennsylvania agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Pennsylvania Human Relations Commission. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -3559,7 +3736,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Rhode Island agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Rhode Island Commission for Human Rights. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -3659,7 +3836,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a South Carolina agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: South Carolina Human Affairs Commission. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -3673,12 +3850,13 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nSouth Carolina Legal Services: 888-346-5592\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "South Carolina Legal Services: 888-346-5592",
     "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
+   "https://sclegal.org/contact-us/",
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
@@ -3704,6 +3882,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "South Carolina Legal Services",
+    "phone": "888-346-5592",
+    "web": null,
+    "source": "https://sclegal.org/contact-us/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -3740,7 +3927,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a South Dakota agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: South Dakota Department of Labor and Regulation. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -3849,7 +4036,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Tennessee agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Tennessee Attorney General, Civil Rights Enforcement Division. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -3940,7 +4127,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Texas agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Texas Workforce Commission, Civil Rights Division. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -3954,12 +4141,14 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nTexas RioGrande Legal Aid (68 counties in southwest Texas): 833-329-8752\nLegal Aid of NorthWest Texas (114 counties in north and west Texas): 888-529-5277\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Texas RioGrande Legal Aid (68 counties in southwest Texas): 833-329-8752\nLegal Aid of NorthWest Texas (114 counties in north and west Texas): 888-529-5277",
     "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
+   "https://texaslawhelp.org/directory/lanwt",
+   "https://texaslawhelp.org/directory/texas-riogrande-legal-aid",
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
@@ -3985,6 +4174,24 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Texas RioGrande Legal Aid (68 counties in southwest Texas)",
+    "phone": "833-329-8752",
+    "web": null,
+    "source": "https://texaslawhelp.org/directory/texas-riogrande-legal-aid",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Aid of NorthWest Texas (114 counties in north and west Texas)",
+    "phone": "888-529-5277",
+    "web": null,
+    "source": "https://texaslawhelp.org/directory/lanwt",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -4021,7 +4228,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Utah agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Utah Anti-Discrimination and Labor Division. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -4035,15 +4242,16 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nUtah Legal Services: 801-328-8891\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Utah Legal Services: 801-328-8891",
     "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
-   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
+   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+   "https://www.utahlegalservices.org/contact"
   ],
   "not_verified": [
    "Whether 180 or 300 days applies to each kind of discrimination in this state",
@@ -4066,6 +4274,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Utah Legal Services",
+    "phone": "801-328-8891",
+    "web": null,
+    "source": "https://www.utahlegalservices.org/contact",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -4102,7 +4319,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Virginia agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Virginia Attorney General, Office of Civil Rights. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -4193,7 +4410,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Vermont agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Vermont Attorney General's Office, Civil Rights Unit. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -4384,7 +4601,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Wisconsin agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Wisconsin Equal Rights Division. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -4475,7 +4692,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a West Virginia agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: West Virginia Human Rights Commission. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },
@@ -4575,7 +4792,7 @@
    {
     "step": "3",
     "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nWe have not confirmed a phone number for a Wyoming agency yet. When you call the EEOC at 800-669-4000, ask, \"Is there a state or city office I can file with, and what is its last day?\"",
+    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Wyoming Fair Employment Program. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
     "agency___contact": "EEOC: 800-669-4000",
     "documents_needed": "Your notes from step 1"
    },

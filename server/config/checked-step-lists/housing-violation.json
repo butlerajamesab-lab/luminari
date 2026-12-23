@@ -740,8 +740,8 @@
    {
     "step": "3",
     "deadline": "Today",
-    "action_required": "Get free legal help\nFind the legal help office for your area here:\nhttps://ctlawhelp.org/en/evictions-process-laws-connecticut\nWe have not confirmed a legal aid phone number for Connecticut yet. To reach a HUD-approved housing counselor, call 800-569-4287. Ask them for the legal aid office near you.",
-    "agency___contact": "HUD-approved housing counselor: 800-569-4287",
+    "action_required": "Call for free legal help\nStatewide Legal Services of Connecticut: 800-453-3320\nStatewide Legal Services of Connecticut (central Connecticut): 860-344-0380\nMore help online: https://ctlawhelp.org/en/evictions-process-laws-connecticut\nIf you cannot get through, call a HUD-approved housing counselor: 800-569-4287.",
+    "agency___contact": "Statewide Legal Services of Connecticut: 800-453-3320\nStatewide Legal Services of Connecticut (central Connecticut): 860-344-0380",
     "documents_needed": "The notice or court paper\nYour income, or the benefits you get"
    },
    {
@@ -767,6 +767,7 @@
    }
   ],
   "official_sources": [
+   "https://info.ctlawhelp.org/?p=1084",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
@@ -775,18 +776,27 @@
   "not_verified": [
    "How many days each notice gives in this state, and how to count them",
    "State court answer deadline and hearing times",
-   "State repair time limits",
-   "A legal aid phone number"
+   "State repair time limits"
   ],
   "contacts": [
    {
-    "role": "legal_aid_web",
-    "office": "Connecticut legal help website",
-    "phone": null,
+    "role": "legal_aid",
+    "office": "Statewide Legal Services of Connecticut",
+    "phone": "800-453-3320",
     "web": "https://ctlawhelp.org/en/evictions-process-laws-connecticut",
-    "source": "https://www.hud.gov/states/connecticut",
+    "source": "https://info.ctlawhelp.org/?p=1084",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Statewide Legal Services of Connecticut",
+    "phone": "860-344-0380",
+    "web": "https://ctlawhelp.org/en/evictions-process-laws-connecticut",
+    "source": "https://info.ctlawhelp.org/?p=1084",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23",
+    "serves": "central Connecticut"
    },
    {
     "role": "housing_counselor",
@@ -1218,8 +1228,8 @@
    {
     "step": "3",
     "deadline": "Today",
-    "action_required": "Get free legal help\nFind the legal help office for your area here:\nhttps://www.georgialegalaid.org/eviction\nWe have not confirmed a legal aid phone number for Georgia yet. To reach a HUD-approved housing counselor, call 800-569-4287. Ask them for the legal aid office near you.",
-    "agency___contact": "HUD-approved housing counselor: 800-569-4287",
+    "action_required": "Call for free legal help\nAtlanta Legal Aid Society (metro Atlanta): 404-524-5811\nGeorgia Legal Services Program: 833-457-7529\nMore help online: https://www.georgialegalaid.org/eviction\nIf you cannot get through, call a HUD-approved housing counselor: 800-569-4287.",
+    "agency___contact": "Atlanta Legal Aid Society (metro Atlanta): 404-524-5811\nGeorgia Legal Services Program: 833-457-7529",
     "documents_needed": "The notice or court paper\nYour income, or the benefits you get"
    },
    {
@@ -1245,7 +1255,9 @@
    }
   ],
   "official_sources": [
+   "https://atlantalegalaid.org/",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
+   "https://www.glsp.org/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
    "https://www.hud.gov/states/georgia"
@@ -1253,16 +1265,25 @@
   "not_verified": [
    "How many days each notice gives in this state, and how to count them",
    "State court answer deadline and hearing times",
-   "State repair time limits",
-   "A legal aid phone number"
+   "State repair time limits"
   ],
   "contacts": [
    {
-    "role": "legal_aid_web",
-    "office": "Georgia legal help website",
-    "phone": null,
+    "role": "legal_aid",
+    "office": "Atlanta Legal Aid Society",
+    "phone": "404-524-5811",
     "web": "https://www.georgialegalaid.org/eviction",
-    "source": "https://www.hud.gov/states/georgia",
+    "source": "https://atlantalegalaid.org/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23",
+    "serves": "metro Atlanta"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Georgia Legal Services Program",
+    "phone": "833-457-7529",
+    "web": "https://www.georgialegalaid.org/eviction",
+    "source": "https://www.glsp.org/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
@@ -1570,8 +1591,8 @@
    {
     "step": "3",
     "deadline": "Today",
-    "action_required": "Get free legal help\nFind the legal help office for your area here:\nhttps://www.idaholegalaid.org/\nWe have not confirmed a legal aid phone number for Idaho yet. To reach a HUD-approved housing counselor, call 800-569-4287. Ask them for the legal aid office near you.\nIdaho Housing Counseling: 208-331-4700",
-    "agency___contact": "HUD-approved housing counselor: 800-569-4287",
+    "action_required": "Call for free legal help\nIdaho Legal Aid Services, advice line: 208-746-7541\nMore help online: https://www.idaholegalaid.org/\nIf you cannot get through, call a HUD-approved housing counselor: 800-569-4287.",
+    "agency___contact": "Idaho Legal Aid Services, advice line: 208-746-7541",
     "documents_needed": "The notice or court paper\nYour income, or the benefits you get"
    },
    {
@@ -1600,21 +1621,21 @@
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
-   "https://www.hud.gov/states/idaho"
+   "https://www.hud.gov/states/idaho",
+   "https://www.idaholegalaid.org/ContactUs"
   ],
   "not_verified": [
    "How many days each notice gives in this state, and how to count them",
    "State court answer deadline and hearing times",
-   "State repair time limits",
-   "A legal aid phone number"
+   "State repair time limits"
   ],
   "contacts": [
    {
-    "role": "legal_aid_web",
-    "office": "Idaho legal help website",
-    "phone": null,
+    "role": "legal_aid",
+    "office": "Idaho Legal Aid Services, advice line",
+    "phone": "208-746-7541",
     "web": "https://www.idaholegalaid.org/",
-    "source": "https://www.hud.gov/states/idaho",
+    "source": "https://www.idaholegalaid.org/ContactUs",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
@@ -1804,8 +1825,8 @@
    {
     "step": "3",
     "deadline": "Today",
-    "action_required": "Get free legal help\nFind the legal help office for your area here:\nhttps://indianalegalhelp.org/\nWe have not confirmed a legal aid phone number for Indiana yet. To reach a HUD-approved housing counselor, call 800-569-4287. Ask them for the legal aid office near you.",
-    "agency___contact": "HUD-approved housing counselor: 800-569-4287",
+    "action_required": "Call for free legal help\nIndiana Legal Services: 844-243-8570\nMore help online: https://indianalegalhelp.org/\nIf you cannot get through, call a HUD-approved housing counselor: 800-569-4287.",
+    "agency___contact": "Indiana Legal Services: 844-243-8570",
     "documents_needed": "The notice or court paper\nYour income, or the benefits you get"
    },
    {
@@ -1831,6 +1852,7 @@
    }
   ],
   "official_sources": [
+   "https://indianalegalservices.org/apply",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
@@ -1839,16 +1861,15 @@
   "not_verified": [
    "How many days each notice gives in this state, and how to count them",
    "State court answer deadline and hearing times",
-   "State repair time limits",
-   "A legal aid phone number"
+   "State repair time limits"
   ],
   "contacts": [
    {
-    "role": "legal_aid_web",
-    "office": "Indiana legal help website",
-    "phone": null,
+    "role": "legal_aid",
+    "office": "Indiana Legal Services",
+    "phone": "844-243-8570",
     "web": "https://indianalegalhelp.org/",
-    "source": "https://www.hud.gov/states/indiana",
+    "source": "https://indianalegalservices.org/apply",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
@@ -2029,8 +2050,8 @@
    {
     "step": "3",
     "deadline": "Today",
-    "action_required": "Get free legal help\nFind the legal help office for your area here:\nhttps://www.kyjustice.org/topics/housing/evictions\nWe have not confirmed a legal aid phone number for Kentucky yet. To reach a HUD-approved housing counselor, call 800-569-4287. Ask them for the legal aid office near you.",
-    "agency___contact": "HUD-approved housing counselor: 800-569-4287",
+    "action_required": "Call for free legal help\nAppalReD Legal Aid (Prestonsburg office): 866-277-5733\nKentucky Legal Aid (Bowling Green office): 270-782-1924\nLegal Aid of the Bluegrass (Covington office): 859-431-8200\nLegal Aid Society (Louisville office): 502-584-1254\nMore help online: https://www.kyjustice.org/topics/housing/evictions\nIf you cannot get through, call a HUD-approved housing counselor: 800-569-4287.",
+    "agency___contact": "AppalReD Legal Aid (Prestonsburg office): 866-277-5733\nKentucky Legal Aid (Bowling Green office): 270-782-1924\nLegal Aid of the Bluegrass (Covington office): 859-431-8200\nLegal Aid Society (Louisville office): 502-584-1254",
     "documents_needed": "The notice or court paper\nYour income, or the benefits you get"
    },
    {
@@ -2059,23 +2080,54 @@
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
-   "https://www.hud.gov/states/kentucky"
+   "https://www.hud.gov/states/kentucky",
+   "https://www.kyjustice.org/"
   ],
   "not_verified": [
    "How many days each notice gives in this state, and how to count them",
    "State court answer deadline and hearing times",
-   "State repair time limits",
-   "A legal aid phone number"
+   "State repair time limits"
   ],
   "contacts": [
    {
-    "role": "legal_aid_web",
-    "office": "Kentucky legal help website",
-    "phone": null,
+    "role": "legal_aid",
+    "office": "AppalReD Legal Aid",
+    "phone": "866-277-5733",
     "web": "https://www.kyjustice.org/topics/housing/evictions",
-    "source": "https://www.hud.gov/states/kentucky",
+    "source": "https://www.kyjustice.org/",
     "status": "VERIFIED",
-    "date_checked": "2026-12-23"
+    "date_checked": "2026-12-23",
+    "serves": "Prestonsburg office"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Kentucky Legal Aid",
+    "phone": "270-782-1924",
+    "web": "https://www.kyjustice.org/topics/housing/evictions",
+    "source": "https://www.kyjustice.org/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23",
+    "serves": "Bowling Green office"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Aid of the Bluegrass",
+    "phone": "859-431-8200",
+    "web": "https://www.kyjustice.org/topics/housing/evictions",
+    "source": "https://www.kyjustice.org/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23",
+    "serves": "Covington office"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Aid Society",
+    "phone": "502-584-1254",
+    "web": "https://www.kyjustice.org/topics/housing/evictions",
+    "source": "https://www.kyjustice.org/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23",
+    "serves": "Louisville office"
    },
    {
     "role": "housing_counselor",
@@ -2489,8 +2541,8 @@
    {
     "step": "3",
     "deadline": "Today",
-    "action_required": "Get free legal help\nFind the legal help office for your area here:\nhttps://www.ptla.org/eviction\nWe have not confirmed a legal aid phone number for Maine yet. To reach a HUD-approved housing counselor, call 800-569-4287. Ask them for the legal aid office near you.\nLegal Services for Maine Elders (older adults only): 800-750-5353\nPine Tree Legal Assistance is closed to new cases until noon on January 4, 2027.",
-    "agency___contact": "HUD-approved housing counselor: 800-569-4287",
+    "action_required": "Call for free legal help\nPine Tree Legal Assistance: 207-942-8322\nLegal Services for Maine Elders (older adults only): 800-750-5353\nMore help online: https://www.ptla.org/eviction\nIf you cannot get through, call a HUD-approved housing counselor: 800-569-4287.\nPine Tree Legal Assistance is closed to new cases until noon on January 4, 2027.",
+    "agency___contact": "Pine Tree Legal Assistance: 207-942-8322",
     "documents_needed": "The notice or court paper\nYour income, or the benefits you get"
    },
    {
@@ -2520,21 +2572,21 @@
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
    "https://www.hud.gov/states/maine",
-   "https://www.ptla.org/"
+   "https://www.ptla.org/",
+   "https://www.ptla.org/contact-us"
   ],
   "not_verified": [
    "How many days each notice gives in this state, and how to count them",
    "State court answer deadline and hearing times",
-   "State repair time limits",
-   "A legal aid phone number"
+   "State repair time limits"
   ],
   "contacts": [
    {
-    "role": "legal_aid_web",
-    "office": "Maine legal help website",
-    "phone": null,
+    "role": "legal_aid",
+    "office": "Pine Tree Legal Assistance",
+    "phone": "207-942-8322",
     "web": "https://www.ptla.org/eviction",
-    "source": "https://www.hud.gov/states/maine",
+    "source": "https://www.ptla.org/contact-us",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
@@ -2975,8 +3027,8 @@
    {
     "step": "3",
     "deadline": "Today",
-    "action_required": "Call for free legal help\nMississippi Legal Services: 800-498-1804\nMississippi Center for Justice: 228-702-9983\nMore help online: https://www.mslegalservices.org/resource/landlord-tenant-law-in-mississippi\nIf you cannot get through, call a HUD-approved housing counselor: 800-569-4287.",
-    "agency___contact": "Mississippi Legal Services: 800-498-1804\nMississippi Center for Justice: 228-702-9983",
+    "action_required": "Call for free legal help\nNorth Mississippi Rural Legal Services (north Mississippi): 800-898-8731\nMississippi Center for Legal Services (southern Mississippi): 800-519-2915\nMississippi Center for Justice: 228-702-9983\nMore help online: https://www.mslegalservices.org/resource/landlord-tenant-law-in-mississippi\nIf you cannot get through, call a HUD-approved housing counselor: 800-569-4287.",
+    "agency___contact": "North Mississippi Rural Legal Services (north Mississippi): 800-898-8731\nMississippi Center for Legal Services (southern Mississippi): 800-519-2915\nMississippi Center for Justice: 228-702-9983",
     "documents_needed": "The notice or court paper\nYour income, or the benefits you get"
    },
    {
@@ -3005,7 +3057,8 @@
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
-   "https://www.hud.gov/states/mississippi"
+   "https://www.hud.gov/states/mississippi",
+   "https://www.mslegalservices.org/"
   ],
   "not_verified": [
    "How many days each notice gives in this state, and how to count them",
@@ -3015,12 +3068,23 @@
   "contacts": [
    {
     "role": "legal_aid",
-    "office": "Mississippi Legal Services",
-    "phone": "800-498-1804",
+    "office": "North Mississippi Rural Legal Services",
+    "phone": "800-898-8731",
     "web": "https://www.mslegalservices.org/resource/landlord-tenant-law-in-mississippi",
-    "source": "https://www.hud.gov/states/mississippi",
+    "source": "https://www.mslegalservices.org/",
     "status": "VERIFIED",
-    "date_checked": "2026-12-23"
+    "date_checked": "2026-12-23",
+    "serves": "north Mississippi"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Mississippi Center for Legal Services",
+    "phone": "800-519-2915",
+    "web": "https://www.mslegalservices.org/resource/landlord-tenant-law-in-mississippi",
+    "source": "https://www.mslegalservices.org/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23",
+    "serves": "southern Mississippi"
    },
    {
     "role": "legal_aid",
@@ -3091,8 +3155,8 @@
    {
     "step": "3",
     "deadline": "Today",
-    "action_required": "Get free legal help\nFind the legal help office for your area here:\nhttps://www.montanalawhelp.org/issues/housing/evictions\nWe have not confirmed a legal aid phone number for Montana yet. To reach a HUD-approved housing counselor, call 800-569-4287. Ask them for the legal aid office near you.",
-    "agency___contact": "HUD-approved housing counselor: 800-569-4287",
+    "action_required": "Call for free legal help\nMontana Legal Services Association HelpLine: 800-666-6899\nMore help online: https://www.montanalawhelp.org/issues/housing/evictions\nIf you cannot get through, call a HUD-approved housing counselor: 800-569-4287.\nThe Montana HelpLine is closed until January 4, 2027.",
+    "agency___contact": "Montana Legal Services Association HelpLine: 800-666-6899",
     "documents_needed": "The notice or court paper\nYour income, or the benefits you get"
    },
    {
@@ -3121,23 +3185,33 @@
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
-   "https://www.hud.gov/states/montana"
+   "https://www.hud.gov/states/montana",
+   "https://www.montanalawhelp.org/apply-legal-services"
   ],
   "not_verified": [
    "How many days each notice gives in this state, and how to count them",
    "State court answer deadline and hearing times",
-   "State repair time limits",
-   "A legal aid phone number"
+   "State repair time limits"
   ],
   "contacts": [
    {
-    "role": "legal_aid_web",
-    "office": "Montana legal help website",
-    "phone": null,
+    "role": "legal_aid",
+    "office": "Montana Legal Services Association HelpLine",
+    "phone": "800-666-6899",
     "web": "https://www.montanalawhelp.org/issues/housing/evictions",
-    "source": "https://www.hud.gov/states/montana",
+    "source": "https://www.montanalawhelp.org/apply-legal-services",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid_closed",
+    "office": "Montana Legal Services Association HelpLine",
+    "phone": null,
+    "web": "https://www.montanalawhelp.org/apply-legal-services",
+    "source": "https://www.montanalawhelp.org/apply-legal-services",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23",
+    "expires": "2027-01-04"
    },
    {
     "role": "housing_counselor",
@@ -3217,8 +3291,8 @@
    {
     "step": "3",
     "deadline": "Today",
-    "action_required": "Get free legal help\nFind the legal help office for your area here:\nhttps://legalaidnc.org/resource/eviction-guide/\nWe have not confirmed a legal aid phone number for North Carolina yet. To reach a HUD-approved housing counselor, call 800-569-4287. Ask them for the legal aid office near you.",
-    "agency___contact": "HUD-approved housing counselor: 800-569-4287",
+    "action_required": "Call for free legal help\nLegal Aid of North Carolina: 866-219-5262\nMore help online: https://legalaidnc.org/resource/eviction-guide/\nIf you cannot get through, call a HUD-approved housing counselor: 800-569-4287.",
+    "agency___contact": "Legal Aid of North Carolina: 866-219-5262",
     "documents_needed": "The notice or court paper\nYour income, or the benefits you get"
    },
    {
@@ -3244,6 +3318,7 @@
    }
   ],
   "official_sources": [
+   "https://legalaidnc.org/cta/legal-aid-helpline/",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
@@ -3252,16 +3327,15 @@
   "not_verified": [
    "How many days each notice gives in this state, and how to count them",
    "State court answer deadline and hearing times",
-   "State repair time limits",
-   "A legal aid phone number"
+   "State repair time limits"
   ],
   "contacts": [
    {
-    "role": "legal_aid_web",
-    "office": "North Carolina legal help website",
-    "phone": null,
+    "role": "legal_aid",
+    "office": "Legal Aid of North Carolina",
+    "phone": "866-219-5262",
     "web": "https://legalaidnc.org/resource/eviction-guide/",
-    "source": "https://www.hud.gov/states/north-carolina",
+    "source": "https://legalaidnc.org/cta/legal-aid-helpline/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
@@ -4054,8 +4128,8 @@
    {
     "step": "3",
     "deadline": "Today",
-    "action_required": "Get free legal help\nFind the legal help office for your area here:\nhttps://www.lawhelpny.org/issues/housing\nWe have not confirmed a legal aid phone number for New York yet. To reach a HUD-approved housing counselor, call 800-569-4287. Ask them for the legal aid office near you.",
-    "agency___contact": "HUD-approved housing counselor: 800-569-4287",
+    "action_required": "Call for free legal help\nLegal Services NYC (New York City only): 917-661-4500\nMore help online: https://www.lawhelpny.org/issues/housing\nIf you cannot get through, call a HUD-approved housing counselor: 800-569-4287.",
+    "agency___contact": "Legal Services NYC (New York City only): 917-661-4500",
     "documents_needed": "The notice or court paper\nYour income, or the benefits you get"
    },
    {
@@ -4084,23 +4158,24 @@
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
-   "https://www.hud.gov/states/new-york"
+   "https://www.hud.gov/states/new-york",
+   "https://www.lawhelpny.org/hotlines"
   ],
   "not_verified": [
    "How many days each notice gives in this state, and how to count them",
    "State court answer deadline and hearing times",
-   "State repair time limits",
-   "A legal aid phone number"
+   "State repair time limits"
   ],
   "contacts": [
    {
-    "role": "legal_aid_web",
-    "office": "New York legal help website",
-    "phone": null,
+    "role": "legal_aid",
+    "office": "Legal Services NYC",
+    "phone": "917-661-4500",
     "web": "https://www.lawhelpny.org/issues/housing",
-    "source": "https://www.hud.gov/states/new-york",
+    "source": "https://www.lawhelpny.org/hotlines",
     "status": "VERIFIED",
-    "date_checked": "2026-12-23"
+    "date_checked": "2026-12-23",
+    "serves": "New York City only"
    },
    {
     "role": "housing_counselor",
@@ -4279,8 +4354,8 @@
    {
     "step": "3",
     "deadline": "Today",
-    "action_required": "Get free legal help\nFind the legal help office for your area here:\nhttps://www.legalaidok.org/\nWe have not confirmed a legal aid phone number for Oklahoma yet. To reach a HUD-approved housing counselor, call 800-569-4287. Ask them for the legal aid office near you.",
-    "agency___contact": "HUD-approved housing counselor: 800-569-4287",
+    "action_required": "Call for free legal help\nLegal Aid Services of Oklahoma: 888-534-5243\nMore help online: https://www.legalaidok.org/\nIf you cannot get through, call a HUD-approved housing counselor: 800-569-4287.",
+    "agency___contact": "Legal Aid Services of Oklahoma: 888-534-5243",
     "documents_needed": "The notice or court paper\nYour income, or the benefits you get"
    },
    {
@@ -4306,6 +4381,7 @@
    }
   ],
   "official_sources": [
+   "https://legalaidok.org/apply/",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
@@ -4314,16 +4390,15 @@
   "not_verified": [
    "How many days each notice gives in this state, and how to count them",
    "State court answer deadline and hearing times",
-   "State repair time limits",
-   "A legal aid phone number"
+   "State repair time limits"
   ],
   "contacts": [
    {
-    "role": "legal_aid_web",
-    "office": "Oklahoma legal help website",
-    "phone": null,
+    "role": "legal_aid",
+    "office": "Legal Aid Services of Oklahoma",
+    "phone": "888-534-5243",
     "web": "https://www.legalaidok.org/",
-    "source": "https://www.hud.gov/states/oklahoma",
+    "source": "https://legalaidok.org/apply/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
@@ -4863,8 +4938,8 @@
    {
     "step": "3",
     "deadline": "Today",
-    "action_required": "Get free legal help\nFind the legal help office for your area here:\nhttps://sclegal.org/\nWe have not confirmed a legal aid phone number for South Carolina yet. To reach a HUD-approved housing counselor, call 800-569-4287. Ask them for the legal aid office near you.",
-    "agency___contact": "HUD-approved housing counselor: 800-569-4287",
+    "action_required": "Call for free legal help\nSouth Carolina Legal Services: 888-346-5592\nMore help online: https://sclegal.org/\nIf you cannot get through, call a HUD-approved housing counselor: 800-569-4287.",
+    "agency___contact": "South Carolina Legal Services: 888-346-5592",
     "documents_needed": "The notice or court paper\nYour income, or the benefits you get"
    },
    {
@@ -4890,6 +4965,7 @@
    }
   ],
   "official_sources": [
+   "https://sclegal.org/contact-us/",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
@@ -4898,16 +4974,15 @@
   "not_verified": [
    "How many days each notice gives in this state, and how to count them",
    "State court answer deadline and hearing times",
-   "State repair time limits",
-   "A legal aid phone number"
+   "State repair time limits"
   ],
   "contacts": [
    {
-    "role": "legal_aid_web",
-    "office": "South Carolina legal help website",
-    "phone": null,
+    "role": "legal_aid",
+    "office": "South Carolina Legal Services",
+    "phone": "888-346-5592",
     "web": "https://sclegal.org/",
-    "source": "https://www.hud.gov/states/south-carolina",
+    "source": "https://sclegal.org/contact-us/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
@@ -5232,8 +5307,8 @@
    {
     "step": "3",
     "deadline": "Today",
-    "action_required": "Get free legal help\nFind the legal help office for your area here:\nhttps://texaslawhelp.org/eviction-referral\nWe have not confirmed a legal aid phone number for Texas yet. To reach a HUD-approved housing counselor, call 800-569-4287. Ask them for the legal aid office near you.",
-    "agency___contact": "HUD-approved housing counselor: 800-569-4287",
+    "action_required": "Call for free legal help\nTexas RioGrande Legal Aid (68 counties in southwest Texas): 833-329-8752\nLegal Aid of NorthWest Texas (114 counties in north and west Texas): 888-529-5277\nMore help online: https://texaslawhelp.org/eviction-referral\nIf you cannot get through, call a HUD-approved housing counselor: 800-569-4287.",
+    "agency___contact": "Texas RioGrande Legal Aid (68 counties in southwest Texas): 833-329-8752\nLegal Aid of NorthWest Texas (114 counties in north and west Texas): 888-529-5277",
     "documents_needed": "The notice or court paper\nYour income, or the benefits you get"
    },
    {
@@ -5259,6 +5334,8 @@
    }
   ],
   "official_sources": [
+   "https://texaslawhelp.org/directory/lanwt",
+   "https://texaslawhelp.org/directory/texas-riogrande-legal-aid",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
@@ -5267,18 +5344,28 @@
   "not_verified": [
    "How many days each notice gives in this state, and how to count them",
    "State court answer deadline and hearing times",
-   "State repair time limits",
-   "A legal aid phone number"
+   "State repair time limits"
   ],
   "contacts": [
    {
-    "role": "legal_aid_web",
-    "office": "Texas legal help website",
-    "phone": null,
+    "role": "legal_aid",
+    "office": "Texas RioGrande Legal Aid",
+    "phone": "833-329-8752",
     "web": "https://texaslawhelp.org/eviction-referral",
-    "source": "https://www.hud.gov/states/texas",
+    "source": "https://texaslawhelp.org/directory/texas-riogrande-legal-aid",
     "status": "VERIFIED",
-    "date_checked": "2026-12-23"
+    "date_checked": "2026-12-23",
+    "serves": "68 counties in southwest Texas"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Aid of NorthWest Texas",
+    "phone": "888-529-5277",
+    "web": "https://texaslawhelp.org/eviction-referral",
+    "source": "https://texaslawhelp.org/directory/lanwt",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23",
+    "serves": "114 counties in north and west Texas"
    },
    {
     "role": "housing_counselor",
@@ -5358,8 +5445,8 @@
    {
     "step": "3",
     "deadline": "Today",
-    "action_required": "Get free legal help\nFind the legal help office for your area here:\nhttps://www.utahlegalservices.org/contact\nWe have not confirmed a legal aid phone number for Utah yet. To reach a HUD-approved housing counselor, call 800-569-4287. Ask them for the legal aid office near you.",
-    "agency___contact": "HUD-approved housing counselor: 800-569-4287",
+    "action_required": "Call for free legal help\nUtah Legal Services: 801-328-8891\nMore help online: https://www.utahlegalservices.org/contact\nIf you cannot get through, call a HUD-approved housing counselor: 800-569-4287.",
+    "agency___contact": "Utah Legal Services: 801-328-8891",
     "documents_needed": "The notice or court paper\nYour income, or the benefits you get"
    },
    {
@@ -5388,21 +5475,21 @@
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
-   "https://www.hud.gov/states/utah"
+   "https://www.hud.gov/states/utah",
+   "https://www.utahlegalservices.org/contact"
   ],
   "not_verified": [
    "How many days each notice gives in this state, and how to count them",
    "State court answer deadline and hearing times",
-   "State repair time limits",
-   "A legal aid phone number"
+   "State repair time limits"
   ],
   "contacts": [
    {
-    "role": "legal_aid_web",
-    "office": "Utah legal help website",
-    "phone": null,
+    "role": "legal_aid",
+    "office": "Utah Legal Services",
+    "phone": "801-328-8891",
     "web": "https://www.utahlegalservices.org/contact",
-    "source": "https://www.hud.gov/states/utah",
+    "source": "https://www.utahlegalservices.org/contact",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },

@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { Router } from "wouter";
 import { FIND_HELP_BY_SITUATION } from "@shared/find-help";
-import { HELP_CONTACTS, HELP_LINKS, STATE_OFFICES, STATE_OFFICE_NAMES, find_help_link, welcome_link_path } from "./help-links";
+import { HELP_CONTACTS, HELP_LINKS, STATE_OFFICES, STATE_OFFICE_NAMES, closed_note, find_help_link, welcome_link_path } from "./help-links";
 
 vi.mock("@/components/station-nav", () => ({ StationNav: () => null }));
 vi.mock("@/lib/trpc", () => ({ trpc: {} }));
@@ -67,6 +67,21 @@ describe("Welcome help links", () => {
     expect(page).toContain(HELP_LINKS.insurance_claim_denial.notice.replace("'", "&#x27;"));
     expect(page).toContain("Your appeal deadline.");
     expect(open_page("debt_collection_harassment")).toContain("within 30 days");
+  });
+
+  it("shows a closure only until the office opens again", () => {
+    const [office] = STATE_OFFICES.legal_aid.MT ?? [];
+    expect(closed_note(office, "2027-01-03")).toBe("The Montana HelpLine is closed until January 4, 2027.");
+    expect(closed_note(office, "2027-01-04")).toBeNull();
+    const [open_office] = STATE_OFFICES.legal_aid.WA ?? [];
+    expect(closed_note(open_office, "2026-12-23")).toBeNull();
+  });
+
+  it("gives the state's own child abuse report line, or who takes reports", () => {
+    expect(open_page("child_abuse_investigation", "state=WA")).toContain('href="tel:866-363-4276"');
+    const county = open_page("child_abuse_investigation", "state=WY");
+    expect(county).toContain("county Department of Family Services");
+    expect(county).toContain('href="tel:911"');
   });
 
   it("shows the hotline panel once for domestic violence", () => {
