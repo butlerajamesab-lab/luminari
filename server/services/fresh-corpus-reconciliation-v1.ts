@@ -440,9 +440,32 @@ function detectStateCode(text: string): string | null {
   return null;
 }
 
-function jurisdictionState(artifact: SourceArtifact, excerpt: string): { stateCode: string | null; jurisdiction: string | null; state: string } {
+const STATE_CODE_BY_LABEL = new Map<string, string>([
+  ...Object.entries(STATE_NAMES).map(([name, code]): [string, string] => [name.toLowerCase(), code]),
+  ...Object.values(STATE_NAMES).map((code): [string, string] => [code.toLowerCase(), code]),
+  ["washington dc", "DC"],
+  ["us virgin islands", "VI"],
+]);
+
+/**
+ * The state a record names for itself. Only a whole value that is exactly a
+ * state name or code counts, because some sheets reuse these columns for
+ * benefit amounts, file names or "ALL". Returns null when nothing is
+ * recognized or the columns disagree, and the caller falls back to the text.
+ */
+export function recordStateCode(record: Record<string, unknown>): string | null {
+  const codes = new Set<string>();
+  for (const key of ["state", "state_code", "jurisdiction", "jurisdiction_name", "jurisdiction_code"]) {
+    const value = record[key];
+    const code = typeof value === "string" ? STATE_CODE_BY_LABEL.get(compact(value).toLowerCase()) : undefined;
+    if (code) codes.add(code);
+  }
+  return codes.size === 1 ? [...codes][0] : null;
+}
+
+function jurisdictionState(artifact: SourceArtifact, excerpt: string, ownStateCode: string | null = null): { stateCode: string | null; jurisdiction: string | null; state: string } {
   const artifactState = artifact.jurisdiction_hint && VALID_STATE_CODES.has(artifact.jurisdiction_hint) ? artifact.jurisdiction_hint : null;
-  const contentState = detectStateCode(excerpt);
+  const contentState = ownStateCode ?? detectStateCode(excerpt);
   if (artifactState && contentState && artifactState !== contentState) return { stateCode: null, jurisdiction: artifactState, state: "conflict" };
   const resolved = contentState ?? artifactState;
   if (resolved) return { stateCode: resolved, jurisdiction: resolved, state: contentState ? "content_consistent" : "artifact_inferred" };
@@ -450,9 +473,9 @@ function jurisdictionState(artifact: SourceArtifact, excerpt: string): { stateCo
   return { stateCode: null, jurisdiction: null, state: "unresolved" };
 }
 
-function candidate(ctx: ParseContext, input: Omit<Candidate, "candidate_key" | "run_id" | "artifact_key" | "parser_version" | "candidate_hash" | "source_content_sha256" | "jurisdiction_resolution_state" | "candidate_state" | "jurisdiction" | "state_code"> & { excerptForJurisdiction?: string; candidateState?: string }): Candidate {
+function candidate(ctx: ParseContext, input: Omit<Candidate, "candidate_key" | "run_id" | "artifact_key" | "parser_version" | "candidate_hash" | "source_content_sha256" | "jurisdiction_resolution_state" | "candidate_state" | "jurisdiction" | "state_code"> & { excerptForJurisdiction?: string; ownStateCode?: string | null; candidateState?: string }): Candidate {
   const excerpt = compact(input.excerptForJurisdiction ?? input.raw_excerpt ?? input.name ?? "").slice(0, 2000);
-  const jurisdiction = jurisdictionState(ctx.artifact, excerpt);
+  const jurisdiction = jurisdictionState(ctx.artifact, excerpt, input.ownStateCode);
   const material = {
     artifact_key: ctx.artifact.artifact_key,
     source_content_sha256: ctx.contentSha256,
@@ -1026,6 +1049,7 @@ function structuredRecordCandidate(ctx: ParseContext, type: string, sourceLocato
     description: nullable(record.description ?? record.role ?? record.current_office, 5000), raw_excerpt: excerpt,
     payload: { record, parser_rule: "structured_record_identity" },
     excerptForJurisdiction: `${state ?? ""} ${name} ${excerpt.slice(0, 600)}`,
+    ownStateCode: recordStateCode(record),
     candidateState: IDENTITY_TYPES.has(type) ? "unresolved" : "typed_preserved",
   });
 }
@@ -1075,7 +1099,7 @@ function parseCsvCandidates(ctx: ParseContext): Candidate[] {
   return out;
 }
 
-function xlsxCandidate(ctx: ParseContext, row: XlsxSourceRow): Candidate {
+export function xlsxCandidate(ctx: ParseContext, row: XlsxSourceRow): Candidate {
   const normalized: Record<string, string> = {};
   for (const [key, value] of Object.entries(row.values)) normalized[key.toLowerCase().replace(/[^a-z0-9]+/g, "_")] = value;
   const sheetRoute = workbookSheetRoute(row.sheet);
@@ -1129,6 +1153,7 @@ function xlsxCandidate(ctx: ParseContext, row: XlsxSourceRow): Candidate {
       source_preservation: "immutable_workbook_plus_decoded_cells",
     },
     excerptForJurisdiction: `${normalized.state || normalized.state_code || normalized.jurisdiction || ""} ${name} ${normalized.address || ""} ${stable(row.values)}`,
+    ownStateCode: recordStateCode(normalized),
     candidateState: row.row_role === "data" && route.candidateType === "resource" ? "unresolved" : "typed_preserved",
   });
 }
