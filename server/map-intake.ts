@@ -12,7 +12,7 @@
 
 import { STATE_CENTROIDS } from "./geocoding";
 import { buildMapLayers, type MapResource, type MapPatternSignal } from "./civic-map";
-import { autoDetect, buildSignalProfiles, type PipelineSuggestion } from "./intake-autodetect";
+import { autoDetect, intake_topic_for, type PipelineSuggestion } from "./intake-autodetect";
 
 // ─── Geographic Context Detection ───────────────────────────────────
 
@@ -203,12 +203,13 @@ export function suggestPipelines(
   nearbySignals: NearbySignalSummary[],
   detectedState: string | null,
 ): MapIntakeSuggestion[] {
-  const profiles = buildSignalProfiles();
+  // Every score is kept under the intake's current topic id, whichever name came in.
   const scores = new Map<string, { score: number; reasons: string[]; source: "geographic" | "signal" | "default" }>();
+  const topic_id = (name: string) => intake_topic_for(name)?.pipeline_id ?? name;
 
   // Phase 1: Baseline — add the 4 default pipelines
   for (const pid of MAP_INTAKE_PIPELINES) {
-    scores.set(pid, { score: 0.3, reasons: ["Default pipeline for map-based intake"], source: "default" });
+    scores.set(topic_id(pid), { score: 0.3, reasons: ["Default pipeline for map-based intake"], source: "default" });
   }
 
   // Phase 2: Boost from nearby resource categories
@@ -243,7 +244,7 @@ export function suggestPipelines(
   for (const [cat, count] of categoryCounts) {
     const pipelineCat = CATEGORY_TO_PIPELINE_CAT[cat];
     if (!pipelineCat) continue;
-    const boostPipelines = SIGNAL_PIPELINE_BOOST[pipelineCat] || [];
+    const boostPipelines = new Set((SIGNAL_PIPELINE_BOOST[pipelineCat] || []).map(topic_id));
     const boost = Math.min(count * 0.1, 0.3); // cap at 0.3 boost
 
     for (const pid of boostPipelines) {
@@ -264,14 +265,15 @@ export function suggestPipelines(
 
   // Phase 3: Boost from pattern signals
   for (const signal of nearbySignals) {
-    const existing = scores.get(signal.pipeline);
+    const signal_topic = topic_id(signal.pipeline);
+    const existing = scores.get(signal_topic);
     const signalBoost = Math.min(signal.count * 0.05, 0.4);
     if (existing) {
       existing.score += signalBoost;
       existing.reasons.push(`${signal.count} pattern signal${signal.count > 1 ? "s" : ""} in area`);
       existing.source = "signal";
     } else {
-      scores.set(signal.pipeline, {
+      scores.set(signal_topic, {
         score: 0.1 + signalBoost,
         reasons: [`${signal.count} pattern signal${signal.count > 1 ? "s" : ""} in area`],
         source: "signal",
@@ -282,8 +284,8 @@ export function suggestPipelines(
   // Phase 4: Build suggestions with profile labels
   const suggestions: MapIntakeSuggestion[] = [];
   for (const [pid, data] of scores) {
-    const profile = profiles.get(pid);
-    if (!profile) continue;
+    const topic = intake_topic_for(pid);
+    if (!topic) continue;
 
     const confidence = Math.min(data.score, 1.0);
     const confidenceLabel: "high" | "medium" | "low" =
@@ -292,7 +294,7 @@ export function suggestPipelines(
 
     suggestions.push({
       pipeline_id: pid,
-      label: profile.label,
+      label: topic.label,
       confidence: Math.round(confidence * 100) / 100,
       confidence_label: confidenceLabel,
       match_reasons: data.reasons,

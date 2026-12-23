@@ -30,7 +30,7 @@ export function registerSecurityHeaders(app: Express) {
     res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
     res.setHeader(
       "Permissions-Policy",
-      "camera=(), geolocation=(), microphone=(), payment=(), usb=()",
+      "camera=(), geolocation=(), microphone=(self), payment=(), usb=()",
     );
     res.setHeader("X-Permitted-Cross-Domain-Policies", "none");
     next();
