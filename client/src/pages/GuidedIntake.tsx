@@ -655,7 +655,7 @@ export default function GuidedIntake() {
                       rows={3}
                     />
                     <div className="mt-3">
-                      <SpeakButton value={currentInput} on_change={setCurrentInput} max_length={8_000} />
+                      <SpeakButton key={currentQuestion.id} value={currentInput} on_change={setCurrentInput} max_length={8_000} />
                     </div>
                     <div className="flex items-center justify-between mt-3">
                       <p className="text-[10px] text-muted-foreground/50">

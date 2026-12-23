@@ -778,7 +778,7 @@ export default function Intake() {
           </Button>
         </div>
         <div className="mx-auto mt-2 max-w-2xl">
-          <SpeakButton value={input} on_change={setInput} max_length={20_000} disabled={isThinking} />
+          <SpeakButton key={userStatementCount} value={input} on_change={setInput} max_length={20_000} disabled={isThinking} />
         </div>
         <p className="text-[10px] text-center text-muted-foreground/50 mt-2">
           Press Enter to send, Shift+Enter for a new line

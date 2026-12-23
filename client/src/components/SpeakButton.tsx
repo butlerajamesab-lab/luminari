@@ -18,8 +18,12 @@ interface SpeakButtonProps {
   disabled?: boolean;
 }
 
+/** Kept for the page's life, so a person who agreed isn't asked again at every question. */
+let agreed_to_speech_service = false;
+
 /**
- * Talk instead of type. Words land in the text box for the person to read over;
+ * Talk instead of type. Give it a new `key` for each answer: that ends the
+ * session, so late words can't land in the next one. Words land in the text box for the person to read over;
  * nothing is sent. Speech is kept on the device where the browser can do that,
  * and the person is told and asked first where it can't.
  */
@@ -29,7 +33,6 @@ export function SpeakButton({ value, on_change, max_length, disabled = false }: 
   const [on_device, set_on_device] = useState(false);
   const [message, set_message] = useState<string | null>(null);
   const recognizer_ref = useRef<SpeechRecognizer | null>(null);
-  const agreed_ref = useRef(false);
   const mounted_ref = useRef(true);
   const latest_ref = useRef({ value, on_change });
   latest_ref.current = { value, on_change };
@@ -38,7 +41,9 @@ export function SpeakButton({ value, on_change, max_length, disabled = false }: 
     mounted_ref.current = true;
     return () => {
       mounted_ref.current = false;
-      recognizer_ref.current?.abort();
+      if (!recognizer_ref.current) return;
+      recognizer_ref.current.onresult = null;
+      recognizer_ref.current.abort();
     };
   }, []);
 
@@ -89,7 +94,7 @@ export function SpeakButton({ value, on_change, max_length, disabled = false }: 
     const support = await local_speech_support(recognizer_class, navigator.language || "en-US");
     if (!mounted_ref.current) return;
     if (support === "ready") return listen(true);
-    if (agreed_ref.current) return listen(false);
+    if (agreed_to_speech_service) return listen(false);
     set_can_download(support === "can_download");
     set_state("ask");
   };
@@ -138,7 +143,7 @@ export function SpeakButton({ value, on_change, max_length, disabled = false }: 
                 Download once and keep my voice on this device
               </Button>
             )}
-            <Button type="button" variant="outline" className="min-h-11" onClick={() => { agreed_ref.current = true; listen(false); }}>
+            <Button type="button" variant="outline" className="min-h-11" onClick={() => { agreed_to_speech_service = true; listen(false); }}>
               Use the speech service
             </Button>
             <Button type="button" variant="ghost" className="min-h-11" onClick={() => set_state("idle")}>
