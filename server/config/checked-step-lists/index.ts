@@ -1,6 +1,9 @@
 import type { FindHelpProblemKey } from "../../../shared/find-help";
+import benefits_denial from "./benefits-denial.json";
 import elder_abuse from "./elder-abuse.json";
+import employment_discrimination from "./employment-discrimination.json";
 import housing_violation from "./housing-violation.json";
+import insurance_denial from "./insurance-denial.json";
 import wage_theft from "./wage-theft.json";
 
 interface StepListContact {
@@ -40,10 +43,15 @@ export interface StepListRecord {
   /** Extra help in one county or city, shown with the state's own list. */
   local?: Array<{ place: string; applies_to: string; steps: string[]; contacts: StepListContact[] }>;
   official_sources: string[];
+  /** State facts nobody has confirmed yet, in words a person can read. */
+  not_verified?: string[];
 }
 
 export const CHECKED_STEP_LISTS: Partial<Record<FindHelpProblemKey, readonly StepListRecord[]>> = {
+  benefits_denial,
   elder_abuse,
+  employment_discrimination,
   housing_violation,
+  insurance_denial,
   wage_theft,
 };
