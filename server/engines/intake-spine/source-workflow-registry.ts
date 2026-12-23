@@ -91,13 +91,17 @@ function stepsFromSource(value: unknown, id: string): GovernedWorkflowStep[] | n
  * stored steps are right.
  */
 export const MISFILED_WORKFLOW_IDS: ReadonlySet<string> = new Set([
+  'sdw_as_wage_theft', // job loss, health and other problems mixed in
   'sdw_ca_elder_abuse', // in-home care hours appeals
   'sdw_fl_benefits_denial', // wage claims
   'sdw_fl_housing_violation', // unemployment claims
   'sdw_fl_insurance_denial', // eviction
   'sdw_fl_wage_theft', // benefits fair hearings
+  'sdw_gu_wage_theft', // housing, health and other problems mixed in
+  'sdw_mp_wage_theft', // other problems mixed in; no step files a wage claim
   'sdw_tx_housing_violation', // unemployment claims
   'sdw_tx_insurance_denial', // workers' compensation
+  'sdw_vi_wage_theft', // housing, health and other problems mixed in
 ]);
 
 /** Source text is a procedural candidate, never a verified deadline or legal conclusion. */
