@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { useAuth } from "@/core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
 import { useLocation } from "wouter";
+import { StateHelpLookup } from "@/components/lighthouse/StateHelpLookup";
 import { trpc } from "@/lib/trpc";
 import {
   Lightbulb,
@@ -37,10 +38,7 @@ import {
   Filter,
   Send,
   Library,
-  AlertTriangle,
   Info,
-  AlertCircle,
-  ChevronDown,
   Wrench,
   Compass,
   DoorOpen,
@@ -169,7 +167,7 @@ const stations: StationCard[] = [
     description: "Pre-built templates for the most common filings. Pick your situation, fill in the details, and get a document ready to submit — powered by LumenSend.",
     color: lh.red,
     items: [
-      { label: "Eviction Defense", description: "Answer to unlawful detainer, habitability complaints", icon: Home, action: "lumensend:appeal" },
+      { label: "Eviction Defense", description: "Court papers, a notice to leave, or a lockout", icon: Home, action: "find-help:housing_violation" },
       { label: "Wage Theft Complaint", description: "Unpaid wages, overtime violations, final paycheck", icon: Briefcase, action: "lumensend:complaint" },
       { label: "Benefits Appeal", description: "SNAP denial, Medicaid termination, TANF reduction", icon: Shield, action: "lumensend:appeal" },
       { label: "Insurance Claim Denial", description: "Health, auto, homeowner claim disputes", icon: FileText, action: "lumensend:complaint" },
@@ -489,6 +487,8 @@ function StationDetail({ station, onClose }: { station: StationCard; onClose: ()
                   e.stopPropagation();
                   if (item.href) {
                     window.open(item.href, "_blank");
+                  } else if (item.action?.startsWith("find-help:")) {
+                    navigate(`/find-help?problem=${item.action.split(":")[1]}`);
                   } else if (item.action?.startsWith("lumensend:")) {
                     const docType = item.action.split(":")[1];
                     navigate(`/lumensend?type=${docType}`);
@@ -1255,23 +1255,6 @@ function CommunityBoardPanel({ onClose }: { onClose: () => void }) {
   );
 }
 
-// ── State Quick Lookup — Layer 0 Critical Alerts ──────────────────────
-
-const STATE_NAMES: Record<string, string> = {
-  AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California",
-  CO: "Colorado", CT: "Connecticut", DE: "Delaware", FL: "Florida", GA: "Georgia",
-  HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa",
-  KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland",
-  MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri",
-  MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey",
-  NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio",
-  OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina",
-  SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont",
-  VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming",
-  DC: "District of Columbia", PR: "Puerto Rico", GU: "Guam", VI: "US Virgin Islands",
-  AS: "American Samoa", MP: "Northern Mariana Islands",
-};
-
 function CanonicalCoreStats() {
   const { nodes, edges, isLoading, jurisdictions } = useWorldIndex();
   if (isLoading) return null;
@@ -1322,303 +1305,6 @@ function CanonicalCoreStats() {
           </div>
         ))}
       </div>
-    </div>
-  );
-}
-
-function StateQuickLookup() {
-  const [selectedState, setSelectedState] = useState<string>("");
-  const [expanded, setExpanded] = useState(false);
-  const [, navigate] = useLocation();
-
-  const profileQuery = trpc.lighthouse.registry.stateProfile.useQuery(
-    { stateCode: selectedState },
-    { enabled: selectedState.length === 2 }
-  );
-
-  const profile = profileQuery.data;
-  const flags = profile?.layer0Flags || [];
-  const alertFlags = flags.filter((f: any) => f.severity === "alert");
-  const warningFlags = flags.filter((f: any) => f.severity === "warning");
-  const infoFlags = flags.filter((f: any) => f.severity === "info");
-
-  const severityIcon = (sev: string) => {
-    if (sev === "alert") return <AlertCircle size={14} color="#ef4444" />;
-    if (sev === "warning") return <AlertTriangle size={14} color="#f59e0b" />;
-    return <Info size={14} color="#3b82f6" />;
-  };
-  const severityBg = (sev: string) => {
-    if (sev === "alert") return "rgba(239,68,68,0.08)";
-    if (sev === "warning") return "rgba(245,158,11,0.08)";
-    return "rgba(59,130,246,0.06)";
-  };
-  const severityBorder = (sev: string) => {
-    if (sev === "alert") return "rgba(239,68,68,0.25)";
-    if (sev === "warning") return "rgba(245,158,11,0.25)";
-    return "rgba(59,130,246,0.15)";
-  };
-  const severityText = (sev: string) => {
-    if (sev === "alert") return "#fca5a5";
-    if (sev === "warning") return "#fcd34d";
-    return "#93c5fd";
-  };
-
-  return (
-    <div style={{
-      background: lh.cardBg,
-      border: `1px solid ${lh.cardBorder}`,
-      borderRadius: 10,
-      padding: "24px 28px",
-      marginBottom: 40,
-    }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <Shield size={18} color={lh.gold} />
-          <span style={{ fontFamily: fontMono, fontSize: 10, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: lh.gold }}>Critical Alerts</span>
-        </div>
-        <span style={{ fontFamily: fontSans, fontSize: 12, color: lh.muted }}>Know before you file</span>
-      </div>
-
-      <p style={{ fontFamily: fontSans, fontSize: 13, color: lh.muted, lineHeight: 1.6, marginBottom: 16 }}>
-        Select a state to see its critical policy alerts — filing deadlines, benefit traps, disqualification windows, and structural barriers that could affect your case.
-      </p>
-
-      <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 16 }}>
-        <select
-          value={selectedState}
-          onChange={(e) => { setSelectedState(e.target.value); setExpanded(false); }}
-          style={{
-            background: "rgba(255,255,255,0.05)",
-            border: `1px solid ${lh.cardBorder}`,
-            borderRadius: 6,
-            padding: "8px 12px",
-            color: lh.paper,
-            fontFamily: fontSans,
-            fontSize: 13,
-            minWidth: 220,
-            cursor: "pointer",
-          }}
-        >
-          <option value="" style={{ background: lh.bg }}>Select a state or territory...</option>
-          {Object.entries(STATE_NAMES).sort((a, b) => a[1].localeCompare(b[1])).map(([code, name]) => (
-            <option key={code} value={code} style={{ background: lh.bg }}>{name} ({code})</option>
-          ))}
-        </select>
-        {profileQuery.isLoading && <Loader2 size={16} color={lh.gold} style={{ animation: "spin 1s linear infinite" }} />}
-      </div>
-
-      {profile && (
-        <div>
-          {/* State header */}
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
-            <h3 style={{ fontFamily: fontSerif, fontSize: 20, fontWeight: 600, color: lh.paper }}>
-              {profile.stateName}
-            </h3>
-            <div style={{ display: "flex", gap: 12, fontFamily: fontMono, fontSize: 11, color: lh.muted }}>
-              <span>{profile.programCount} programs</span>
-              <span>{flags.length} flags</span>
-              {profile.workflowCount > 0 && <span>{profile.workflowCount} workflows</span>}
-            </div>
-          </div>
-
-          {/* Alert flags — always visible */}
-          {alertFlags.length > 0 && (
-            <div style={{ marginBottom: 12 }}>
-              <div style={{ fontFamily: fontMono, fontSize: 9, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "#ef4444", marginBottom: 8 }}>Critical Alerts</div>
-              {alertFlags.map((f: any, i: number) => (
-                <div key={i} style={{
-                  background: severityBg("alert"),
-                  border: `1px solid ${severityBorder("alert")}`,
-                  borderRadius: 6,
-                  padding: "10px 14px",
-                  marginBottom: 6,
-                  display: "flex",
-                  alignItems: "flex-start",
-                  gap: 10,
-                }}>
-                  {severityIcon("alert")}
-                  <div>
-                    <div style={{ fontFamily: fontSans, fontSize: 13, fontWeight: 600, color: severityText("alert"), marginBottom: 2 }}>{f.label}</div>
-                    {f.detail && <div style={{ fontFamily: fontSans, fontSize: 12, color: lh.muted, lineHeight: 1.5 }}>{f.detail}</div>}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Warning flags — always visible */}
-          {warningFlags.length > 0 && (
-            <div style={{ marginBottom: 12 }}>
-              <div style={{ fontFamily: fontMono, fontSize: 9, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "#f59e0b", marginBottom: 8 }}>Warnings</div>
-              {warningFlags.map((f: any, i: number) => (
-                <div key={i} style={{
-                  background: severityBg("warning"),
-                  border: `1px solid ${severityBorder("warning")}`,
-                  borderRadius: 6,
-                  padding: "10px 14px",
-                  marginBottom: 6,
-                  display: "flex",
-                  alignItems: "flex-start",
-                  gap: 10,
-                }}>
-                  {severityIcon("warning")}
-                  <div>
-                    <div style={{ fontFamily: fontSans, fontSize: 13, fontWeight: 600, color: severityText("warning"), marginBottom: 2 }}>{f.label}</div>
-                    {f.detail && <div style={{ fontFamily: fontSans, fontSize: 12, color: lh.muted, lineHeight: 1.5 }}>{f.detail}</div>}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Info flags — collapsible */}
-          {infoFlags.length > 0 && (
-            <div style={{ marginBottom: 12 }}>
-              <button
-                onClick={() => setExpanded(!expanded)}
-                style={{
-                  background: "none",
-                  border: "none",
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 6,
-                  padding: 0,
-                  marginBottom: 8,
-                }}
-              >
-                <span style={{ fontFamily: fontMono, fontSize: 9, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: "#3b82f6" }}>Information ({infoFlags.length})</span>
-                <ChevronDown size={12} color="#3b82f6" style={{ transform: expanded ? "rotate(180deg)" : "rotate(0)", transition: "transform 0.2s" }} />
-              </button>
-              {expanded && infoFlags.map((f: any, i: number) => (
-                <div key={i} style={{
-                  background: severityBg("info"),
-                  border: `1px solid ${severityBorder("info")}`,
-                  borderRadius: 6,
-                  padding: "10px 14px",
-                  marginBottom: 6,
-                  display: "flex",
-                  alignItems: "flex-start",
-                  gap: 10,
-                }}>
-                  {severityIcon("info")}
-                  <div>
-                    <div style={{ fontFamily: fontSans, fontSize: 13, fontWeight: 600, color: severityText("info"), marginBottom: 2 }}>{f.label}</div>
-                    {f.detail && <div style={{ fontFamily: fontSans, fontSize: 12, color: lh.muted, lineHeight: 1.5 }}>{f.detail}</div>}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* No flags */}
-          {flags.length === 0 && (
-            <div style={{ fontFamily: fontSans, fontSize: 13, color: lh.muted, padding: "12px 0" }}>
-              No critical alerts registered for this state yet. Registry data is being enriched continuously.
-            </div>
-          )}
-
-          {/* Action buttons */}
-          <div style={{ display: "flex", gap: 10, marginTop: 16, flexWrap: "wrap" }}>
-            <button
-              onClick={() => navigate(`/benefits?state=${selectedState}`)}
-              style={{
-                background: "rgba(14,116,144,0.12)",
-                border: `1px solid rgba(14,116,144,0.3)`,
-                borderRadius: 6,
-                padding: "8px 16px",
-                color: lh.teal,
-                fontFamily: fontMono,
-                fontSize: 11,
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                gap: 6,
-              }}
-            >
-              <BookOpen size={12} /> Browse Programs
-            </button>
-            <button
-              onClick={() => navigate(`/lumensend?state=${selectedState}`)}
-              style={{
-                background: "rgba(52,211,153,0.12)",
-                border: `1px solid rgba(52,211,153,0.3)`,
-                borderRadius: 6,
-                padding: "8px 16px",
-                color: "#34d399",
-                fontFamily: fontMono,
-                fontSize: 11,
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                gap: 6,
-              }}
-            >
-              <Send size={12} /> Draft Letter
-            </button>
-            <button
-              onClick={() => navigate(`/viewfinder`)}
-              style={{
-                background: "rgba(232,168,32,0.12)",
-                border: `1px solid rgba(232,168,32,0.3)`,
-                borderRadius: 6,
-                padding: "8px 16px",
-                color: "#E8A820",
-                fontFamily: fontMono,
-                fontSize: 11,
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                gap: 6,
-              }}
-            >
-              <Eye size={12} /> View Anomalies
-            </button>
-            <button
-              onClick={() => navigate(`/signals`)}
-              style={{
-                background: "rgba(52,211,153,0.12)",
-                border: `1px solid rgba(52,211,153,0.3)`,
-                borderRadius: 6,
-                padding: "8px 16px",
-                color: "#34d399",
-                fontFamily: fontMono,
-                fontSize: 11,
-                cursor: "pointer",
-                display: "flex",
-                alignItems: "center",
-                gap: 6,
-              }}
-            >
-              <BookOpen size={12} /> Published Signals
-            </button>
-          </div>
-
-          {/* Help contacts preview */}
-          {profile.helpContacts.length > 0 && (
-            <div style={{ marginTop: 16 }}>
-              <div style={{ fontFamily: fontMono, fontSize: 9, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: lh.muted, marginBottom: 8 }}>Quick Contacts</div>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 8 }}>
-                {profile.helpContacts.slice(0, 6).map((c: any, i: number) => (
-                  <div key={i} style={{
-                    background: "rgba(255,255,255,0.03)",
-                    border: `1px solid ${lh.cardBorder}`,
-                    borderRadius: 6,
-                    padding: "8px 12px",
-                  }}>
-                    <div style={{ fontFamily: fontSans, fontSize: 12, fontWeight: 600, color: lh.paper, marginBottom: 2 }}>{c.name || c.organization}</div>
-                    {c.phone && <div style={{ fontFamily: fontMono, fontSize: 11, color: lh.teal }}>{c.phone}</div>}
-                    {c.type && <div style={{ fontFamily: fontMono, fontSize: 9, color: lh.muted, textTransform: "uppercase" as const, letterSpacing: "0.08em", marginTop: 2 }}>{c.type}</div>}
-                  </div>
-                ))}
-              </div>
-              {profile.helpContacts.length > 6 && (
-                <div style={{ fontFamily: fontSans, fontSize: 12, color: lh.muted, marginTop: 6 }}>+ {profile.helpContacts.length - 6} more contacts</div>
-              )}
-            </div>
-          )}
-        </div>
-      )}
     </div>
   );
 }
@@ -2246,8 +1932,7 @@ export default function Lighthouse() {
 
         {/* ── Canonical Core Stats — connected to world index ── */}
         <CanonicalCoreStats />
-        {/* ── State Quick Lookup — Layer 0 Critical Alerts ── */}
-        <StateQuickLookup />
+        <StateHelpLookup />
 
         {/* ── What is Luminari? (for newcomers) ── */}
         {!isAuthenticated && !authLoading && (
