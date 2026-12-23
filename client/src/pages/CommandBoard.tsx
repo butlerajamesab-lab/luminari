@@ -1,3 +1,4 @@
+import { WorkflowWithoutSteps } from "@/components/lighthouse/WorkflowWithoutSteps";
 import { useState, useMemo, useEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import { safeArray, safeObject, safeText } from "@/lib/data-guard";
@@ -508,6 +509,9 @@ function WorkflowsTab() {
                       ))}
                     </div>
                   </div>
+                )}
+                {safeArray(safeObject<any>(workflowDetail.data).steps).length === 0 && (
+                  <WorkflowWithoutSteps domain={safeObject<any>(workflowDetail.data).domain} />
                 )}
                 {workflowDetail.data.evidenceProfile && (
                   <div>

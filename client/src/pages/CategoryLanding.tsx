@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import { useLocation, useRoute } from "wouter";
+import { category_find_help_path } from "@shared/find-help";
 import { useAuth } from "@/core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
@@ -305,12 +306,12 @@ export default function CategoryLanding() {
           <Button
             variant="outline"
             className="h-auto py-3 justify-start"
-            onClick={() => setLocation("/lighthouse")}
+            onClick={() => setLocation(category_find_help_path(categoryId))}
           >
             <MapPin className="w-4 h-4 mr-2 text-primary" />
             <div className="text-left">
               <div className="text-sm font-medium">Find Help</div>
-              <div className="text-[10px] text-muted-foreground">Local resources & legal aid</div>
+              <div className="text-[10px] text-muted-foreground">Who to call, by problem and state</div>
             </div>
           </Button>
           <Button

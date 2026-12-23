@@ -11,8 +11,9 @@ import {
   Lamp, ArrowRight, ChevronRight, Users, Heart,
   MessageCircle, Lightbulb, MapPin, Compass,
   Wrench, BookOpen, Eye, Shield, Scale,
-  Sparkles, Send, Info, ExternalLink,
+  Send, Info, ExternalLink,
 } from "lucide-react";
+import { CommunityBoardPreview } from "@/components/lighthouse/CommunityBoardPreview";
 import { toast } from "sonner";
 
 /* ═══════════════════════════════════════════════════════════════════════
@@ -56,15 +57,6 @@ const DID_YOU_KNOW = [
   { text: "Tenants in most states can withhold rent for uninhabitable conditions — but the process matters.", color: mr.navy },
   { text: "Administrative appeals for denied benefits have higher success rates than most people expect.", color: mr.purple },
   { text: "Free legal clinics exist in every state. Many handle eviction defense, benefits appeals, and wage claims.", color: mr.green },
-];
-
-// ── Community preview items ───────────────────────────────────────────
-
-const COMMUNITY_PREVIEW = [
-  { type: "help", text: "Looking for help understanding my lease termination notice in Phoenix", time: "2h ago" },
-  { type: "resource", text: "Free HVAC certification prep — no experience needed (MO, PA, AZ)", time: "5h ago" },
-  { type: "success", text: "Got my denied disability benefits reversed after filing an appeal", time: "1d ago" },
-  { type: "help", text: "Has anyone dealt with wage theft from a staffing agency in WA?", time: "1d ago" },
 ];
 
 // ── Pipeline category previews ────────────────────────────────────────
@@ -279,28 +271,7 @@ export default function Mudroom() {
                 </span>
               </div>
               <div className="space-y-2.5">
-                {COMMUNITY_PREVIEW.map((item, i) => (
-                  <div
-                    key={i}
-                    className="flex items-start gap-2 p-2 rounded-md transition-colors cursor-pointer"
-                    style={{ background: "rgba(255,255,255,0.02)" }}
-                    onClick={() => navigate("/lighthouse")}
-                  >
-                    <div className="mt-0.5">
-                      {item.type === "help" && <Users className="h-3.5 w-3.5 text-blue-400" />}
-                      {item.type === "resource" && <Sparkles className="h-3.5 w-3.5 text-emerald-400" />}
-                      {item.type === "success" && <Heart className="h-3.5 w-3.5 text-rose-400" />}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-xs leading-relaxed line-clamp-2" style={{ color: mr.cream }}>
-                        {item.text}
-                      </p>
-                      <p className="text-[10px] mt-0.5" style={{ color: mr.muted }}>
-                        {item.time}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+                <CommunityBoardPreview />
               </div>
               <button
                 className="flex items-center gap-1 text-xs mt-3 transition-colors"

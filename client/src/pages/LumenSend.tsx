@@ -113,6 +113,7 @@ interface ComposeFormProps {
   initialProgramId?: string | null;
   initialOversight?: string | null;
   initialSituation?: string | null;
+  topic?: string | null;
 }
 
 function ComposeForm({
@@ -123,12 +124,14 @@ function ComposeForm({
   initialProgramId,
   initialOversight,
   initialSituation,
+  topic,
 }: ComposeFormProps) {
   const { user } = useAuth();
   const [step, setStep] = useState<"type" | "context" | "compose" | "preflight">(
     initialDocType ? "context" : "type"
   );
   const [docType, setDocType] = useState(initialDocType || "");
+  const picked_type = DOC_TYPES.find(item => item.value === docType);
   const [contextType, setContextType] = useState(initialContext || "");
   const [stateCode, setStateCode] = useState(initialState || "WA");
   const [selectedProgram, setSelectedProgram] = useState(initialProgramId || "");
@@ -198,7 +201,7 @@ function ComposeForm({
   const generateMutation = trpc.lumensend.generate.useMutation({
     onSuccess: (data) => {
       toast.success("Letter generated — your draft is ready for review.");
-      onDraftCreated(data.draftId);
+      onDraftCreated(data.draft_id);
     },
     onError: (err) => {
       toast.error("Generation failed", { description: err.message });
@@ -266,6 +269,12 @@ function ComposeForm({
         <button onClick={() => setStep("type")} className="text-sm text-muted-foreground hover:text-foreground flex items-center gap-1">
           <ArrowLeft className="w-3 h-3" /> Back
         </button>
+        {picked_type && (
+          <p className="rounded-lg border border-border p-3 text-sm text-foreground">
+            {topic && <><strong>{topic}</strong>. </>}You're writing: <strong>{picked_type.label}</strong>. {picked_type.desc}.{" "}
+            <button type="button" onClick={() => setStep("type")} className="underline underline-offset-4">Choose a different kind</button>
+          </p>
+        )}
         <h2 className="text-lg font-semibold text-foreground">What is this about?</h2>
         <p className="text-sm text-muted-foreground">Select the context so LumenSend can pull the right agency info and eligibility data.</p>
 
@@ -745,45 +754,37 @@ function DraftsList({ onSelectDraft, onCompose }: { onSelectDraft: (id: number) 
   );
 }
 
+/** What the page that sent the person here asked for. Values the letter writer can't use are left for the person to choose. */
+export function read_letter_link(search: string) {
+  const params = new URLSearchParams(search);
+  const requested_type = params.get("documentType") || params.get("type") || params.get("actionType");
+  const requested_context = params.get("context");
+  const requested_state = params.get("state");
+  return {
+    document_type: DOC_TYPES.find(item => item.value === requested_type)?.value ?? null,
+    context: CONTEXT_TYPES.find(item => item.value === requested_context)?.value ?? null,
+    state: US_STATES.find(item => item.code === requested_state)?.code ?? null,
+    program_id: params.get("programId"),
+    oversight: params.get("oversight"),
+    situation: params.get("situation"),
+    topic: params.get("topic"),
+  };
+}
+
 // ─── Main Page ───
 export default function LumenSendPage() {
   const { user } = useAuth();
-  const [view, setView] = useState<"list" | "compose" | "draft">("list");
+  const [link] = useState(() => read_letter_link(window.location.search));
+  const [view, setView] = useState<"list" | "compose" | "draft">(link.document_type ? "compose" : "list");
   const [selectedDraftId, setSelectedDraftId] = useState<number | null>(null);
-  const [initialDocType, setInitialDocType] = useState<string | null>(null);
-  const [initialState, setInitialState] = useState<string | null>(null);
-  const [initialContext, setInitialContext] = useState<string | null>(null);
-  const [initialProgramId, setInitialProgramId] = useState<string | null>(null);
-  const [initialOversight, setInitialOversight] = useState<string | null>(null);
-  const [initialSituation, setInitialSituation] = useState<string | null>(null);
 
-  // Parse URL parameters for deep-linking from Lighthouse / Civic Map / etc.
+  // The kind of letter stays in the address so a refresh or sign-in keeps it.
+  // The person's own words do not.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const type = params.get("type") || params.get("actionType");
-    const state = params.get("state");
-    const ctx = params.get("context");
-    const pid = params.get("programId");
-    const ob = params.get("oversight");
-    const docType = params.get("documentType");
-    const sit = params.get("situation");
-    if (type) {
-      setInitialDocType(type);
-      setView("compose");
-    }
-    if (state) setInitialState(state);
-    if (ctx) setInitialContext(ctx);
-    if (pid) setInitialProgramId(pid);
-    if (ob) setInitialOversight(ob);
-    if (docType) {
-      setInitialDocType(docType);
-      setView("compose");
-    }
-    if (sit) setInitialSituation(sit);
-    // Clean URL params after reading
-    if (type || state || ctx || pid || ob || docType || sit) {
-      window.history.replaceState({}, "", window.location.pathname);
-    }
+    if (!params.has("situation")) return;
+    params.delete("situation");
+    window.history.replaceState({}, "", `${window.location.pathname}?${params}`);
   }, []);
 
   return (
@@ -823,12 +824,13 @@ export default function LumenSendPage() {
             </button>
             <ComposeForm
               onDraftCreated={(id) => { setSelectedDraftId(id); setView("draft"); }}
-              initialDocType={initialDocType}
-              initialState={initialState}
-              initialContext={initialContext}
-              initialProgramId={initialProgramId}
-              initialOversight={initialOversight}
-              initialSituation={initialSituation}
+              initialDocType={link.document_type}
+              initialState={link.state}
+              initialContext={link.context}
+              initialProgramId={link.program_id}
+              initialOversight={link.oversight}
+              initialSituation={link.situation}
+              topic={link.topic}
             />
           </div>
         )}
