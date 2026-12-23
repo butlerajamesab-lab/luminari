@@ -9,6 +9,8 @@ type source_correction = {
   id: string;
   authority: string;
   source_document: string;
+  // Some sheets drop the document name and keep only the state code.
+  jurisdiction_code: string;
   replacements: ReadonlyArray<readonly [string, string]>;
 };
 
@@ -18,6 +20,7 @@ export const CORPUS_SOURCE_CORRECTIONS: ReadonlyArray<source_correction> = [
     // The files give everyone the employer's 7 days.
     authority: "New Jersey P.L. 2022, c. 120, amending N.J.S.A. 43:21-6(b)(1): worker, 21 calendar days after mailing; employer, 7 calendar days after confirmed receipt. https://pub.njleg.gov/Bills/2022/PL22/120_.HTM",
     source_document: "luminari-new-jersey-ENRICHED-PASS3-2026",
+    jurisdiction_code: "NJ",
     // Applied in order: longer sentences come before the phrases inside them.
     replacements: [
       ["UI — $875/WEEK HIGHEST IN REGISTRY, 7-DAY APPEAL: TIED SHORTEST",
@@ -69,8 +72,9 @@ type correctable = { [field in typeof CORRECTED_FIELDS[number]]?: string | null 
 export function apply_source_corrections<T extends correctable>(artifact_key: string, input: T): T {
   const row = input.payload.row as Record<string, unknown> | undefined;
   const documents = [artifact_key, row?.source_document_id, row?._source_file];
-  const correction = CORPUS_SOURCE_CORRECTIONS.find(({ source_document }) =>
-    documents.some(value => typeof value === "string" && value.includes(source_document)));
+  const correction = CORPUS_SOURCE_CORRECTIONS.find(({ source_document, jurisdiction_code }) =>
+    row?.jurisdiction_code === jurisdiction_code
+    || documents.some(value => typeof value === "string" && value.includes(source_document)));
   if (!correction) return input;
 
   let changed = false;
