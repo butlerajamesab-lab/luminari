@@ -1,0 +1,5938 @@
+{
+ "checked_on": "2026-12-23",
+ "links": {
+  "insurance_claim_denial": {
+   "label": "Insurance Claim Denial",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find the denial letter, your policy and your claim number. Ask the company for its reason in writing.",
+   "contacts": [
+    "state_consumer",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "insurance_department"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your appeal deadline. It is in the denial letter. If this is health insurance, choose Health Insurance Denial."
+   ]
+  },
+  "medical_malpractice": {
+   "label": "Medical Malpractice",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Ask for a copy of your medical records. Write down dates, names, medicines and what happened.",
+   "contacts": [
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's time limit to sue. It can be short, so ask a lawyer soon."
+   ]
+  },
+  "consumer_fraud": {
+   "label": "Consumer Fraud",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Stop sending money. If a bank or card was used, call the bank now. Keep messages, receipts and account numbers.",
+   "contacts": [
+    "ftc",
+    "state_consumer",
+    "state_ag",
+    "cfpb",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "auto_insurance_dispute": {
+   "label": "Auto Insurance Dispute",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find the denial letter, your policy and your claim number. Ask the company for its reason in writing.",
+   "contacts": [
+    "state_consumer",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "insurance_department"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's time limits for insurance claims."
+   ]
+  },
+  "homeowner_insurance": {
+   "label": "Homeowner Insurance",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find the denial letter, your policy and your claim number. Ask the company for its reason in writing.",
+   "contacts": [
+    "state_consumer",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "insurance_department"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's time limits for insurance claims."
+   ]
+  },
+  "life_insurance_dispute": {
+   "label": "Life Insurance Dispute",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find the denial letter, your policy and your claim number. Ask the company for its reason in writing.",
+   "contacts": [
+    "state_consumer",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "insurance_department"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's time limits for insurance claims."
+   ]
+  },
+  "product_liability": {
+   "label": "Product Liability",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "cpsc",
+    "nhtsa",
+    "fda",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's time limit to sue."
+   ]
+  },
+  "identity_theft": {
+   "label": "Identity Theft",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Stop sending money. If a bank or card was used, call the bank now. Keep messages, receipts and account numbers.",
+   "contacts": [
+    "identity_theft",
+    "cfpb",
+    "state_ag",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "debt_collection_harassment": {
+   "label": "Debt Collection Harassment",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "cfpb",
+    "legal_aid",
+    "state_ag",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [
+    {
+     "text": "Dispute the debt in writing within 30 days after you get the collector's validation notice.",
+     "label": "12 CFR 1006.34",
+     "source": "https://www.ecfr.gov/current/title-12/section-1006.34"
+    },
+    {
+     "text": "A lawsuit against a debt collector under federal law must be filed within one year of the violation.",
+     "label": "15 U.S.C. 1692k",
+     "source": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap41-subchapV-sec1692k.htm"
+    }
+   ],
+   "not_confirmed": [
+    "Your state's own debt collection limits."
+   ]
+  },
+  "lemon_law": {
+   "label": "Lemon Law",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Keep the contract, receipts, messages and photos. Write down who you talked to and when.",
+   "contacts": [
+    "state_ag",
+    "state_consumer",
+    "nhtsa",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's lemon law, and how long you have to use it."
+   ]
+  },
+  "personal_injury": {
+   "label": "Personal Injury",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Ask for a copy of your medical records. Write down dates, names, medicines and what happened.",
+   "contacts": [
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's time limit to sue."
+   ]
+  },
+  "property_damage": {
+   "label": "Property Damage",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "legal_aid",
+    "state_consumer",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid",
+    "insurance_department"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's time limit to sue."
+   ]
+  },
+  "contract_dispute": {
+   "label": "Contract Dispute",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Keep the contract, receipts, messages and photos. Write down who you talked to and when.",
+   "contacts": [
+    "state_consumer",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's time limit to sue."
+   ]
+  },
+  "small_claims": {
+   "label": "Small Claims",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "legal_aid",
+    "state_consumer",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's small claims dollar limit, fee and time limit. Ask the court clerk in your county."
+   ]
+  },
+  "warranty_dispute": {
+   "label": "Warranty Dispute",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Keep the contract, receipts, messages and photos. Write down who you talked to and when.",
+   "contacts": [
+    "state_consumer",
+    "state_ag",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's warranty law."
+   ]
+  },
+  "utility_dispute": {
+   "label": "Utility Dispute",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find the date on your notice and the last day it gives to answer. Keep the envelope.",
+   "contacts": [
+    "local_help",
+    "state_consumer",
+    "legal_aid"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's utility commission, and its shutoff limits."
+   ]
+  },
+  "custody_dispute": {
+   "label": "Custody & Family Court",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "legal_aid",
+    "dv_hotline",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's custody court steps."
+   ]
+  },
+  "domestic_violence": {
+   "label": "Domestic Violence Documentation",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911.",
+   "contacts": [
+    "dv_hotline",
+    "strong_hearts",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "child_welfare_investigation": {
+   "label": "Child Welfare Investigation",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "child_welfare_info",
+    "legal_aid",
+    "childhelp",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Whether the court gives you a lawyer. Ask the court at the first hearing."
+   ]
+  },
+  "foster_care_records": {
+   "label": "Foster Care Records",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "child_welfare_info",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's foster care records office."
+   ]
+  },
+  "child_support_enforcement": {
+   "label": "Child Support Enforcement",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "child_support",
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "adoption_records": {
+   "label": "Adoption Records",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "child_welfare_info",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's adoption records office and its law on who can see them."
+   ]
+  },
+  "parental_rights_termination": {
+   "label": "Parental Rights Termination",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "legal_aid",
+    "bia_icwa",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's appeal deadline, and whether the court gives you a lawyer. Ask the court right away."
+   ]
+  },
+  "juvenile_justice": {
+   "label": "Juvenile Justice",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your county's public defender. Ask the court for a lawyer for the child."
+   ]
+  },
+  "family_court_general": {
+   "label": "Family Court General",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's family court steps."
+   ]
+  },
+  "guardianship_dispute": {
+   "label": "Guardianship Dispute",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "legal_aid",
+    "eldercare",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's guardianship court steps."
+   ]
+  },
+  "paternity_dispute": {
+   "label": "Paternity Dispute",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "child_support",
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's time limits on paternity."
+   ]
+  },
+  "child_abuse_investigation": {
+   "label": "Child Abuse Investigation",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911.",
+   "contacts": [
+    "child_welfare_info",
+    "childhelp",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's child abuse report line. In an emergency, call 911."
+   ]
+  },
+  "family_preservation": {
+   "label": "Family Preservation",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "child_welfare_info",
+    "local_help",
+    "legal_aid",
+    "samhsa"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's family preservation program."
+   ]
+  },
+  "kinship_care": {
+   "label": "Kinship Care",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "child_welfare_info",
+    "local_help",
+    "legal_aid",
+    "eldercare"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's kinship care program."
+   ]
+  },
+  "ssdi_denial": {
+   "label": "SSDI Denial",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find the date on your notice and the last day it gives to answer. Keep the envelope.",
+   "contacts": [
+    "social_security",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [
+    {
+     "text": "Ask for a reconsideration within 60 days after you get the decision.",
+     "label": "20 CFR 404.909 and 416.1409",
+     "source": "https://www.ecfr.gov/current/title-20/section-404.909"
+    },
+    {
+     "text": "If the notice says your disability has ended, ask within 10 days of getting it to keep your benefits while you appeal. If you lose, you may have to pay them back.",
+     "label": "20 CFR 404.1597a",
+     "source": "https://www.ecfr.gov/current/title-20/section-404.1597a"
+    }
+   ],
+   "not_confirmed": []
+  },
+  "ssi_denial": {
+   "label": "SSI Denial",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find the date on your notice and the last day it gives to answer. Keep the envelope.",
+   "contacts": [
+    "social_security",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [
+    {
+     "text": "Ask for a reconsideration within 60 days after you get the decision.",
+     "label": "20 CFR 404.909 and 416.1409",
+     "source": "https://www.ecfr.gov/current/title-20/section-404.909"
+    },
+    {
+     "text": "If your notice says SSI will be cut or stopped, appeal within 10 days of getting it to keep the same payment while you wait. There are exceptions, so ask Social Security.",
+     "label": "20 CFR 416.1336",
+     "source": "https://www.ecfr.gov/current/title-20/section-416.1336"
+    }
+   ],
+   "not_confirmed": []
+  },
+  "va_benefits_denial": {
+   "label": "VA Benefits Denial",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find the date on your notice and the last day it gives to answer. Keep the envelope.",
+   "contacts": [
+    "va_benefits",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [
+    {
+     "text": "Generally, ask for a review within one year of the date on the VA decision. A contested claim has only 60 days.",
+     "label": "38 CFR 3.2500",
+     "source": "https://www.ecfr.gov/current/title-38/section-3.2500"
+    }
+   ],
+   "not_confirmed": []
+  },
+  "section_8_denial": {
+   "label": "Section 8 / Housing Voucher",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find the date on your notice and the last day it gives to answer. Keep the envelope.",
+   "contacts": [
+    "legal_aid",
+    "housing_counselor",
+    "fair_housing",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "How many days your housing agency gives you to ask for a hearing. The notice should say."
+   ]
+  },
+  "elder_financial_exploitation": {
+   "label": "Elder Financial Exploitation",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911. Write down dates, names and what you saw.",
+   "contacts": [
+    "elder_fraud",
+    "eldercare",
+    "cfpb",
+    "state_ag",
+    "local_help"
+   ],
+   "state_offices": [
+    "adult_protective_services"
+   ],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "guardianship_abuse": {
+   "label": "Guardianship Abuse",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911. Write down dates, names and what you saw.",
+   "contacts": [
+    "eldercare",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "adult_protective_services",
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "How to ask your state's court to review a guardian."
+   ]
+  },
+  "medicare_fraud": {
+   "label": "Medicare Fraud",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "senior_medicare_patrol",
+    "medicare",
+    "hhs_oig",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "assisted_living_complaint": {
+   "label": "Assisted Living Complaint",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911. Write down dates, names and what you saw.",
+   "contacts": [
+    "eldercare",
+    "local_help"
+   ],
+   "state_offices": [
+    "long_term_care_ombudsman",
+    "adult_protective_services"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "The office that licenses assisted living in your state. The ombudsman can tell you."
+   ]
+  },
+  "long_term_care_insurance": {
+   "label": "Long-Term Care Insurance",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find the denial letter, your policy and your claim number. Ask the company for its reason in writing.",
+   "contacts": [
+    "eldercare",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "insurance_department"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your policy's appeal deadline. Look in the denial letter."
+   ]
+  },
+  "elder_self_neglect": {
+   "label": "Elder Self-Neglect",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911. Write down dates, names and what you saw.",
+   "contacts": [
+    "eldercare",
+    "lifeline_988",
+    "local_help"
+   ],
+   "state_offices": [
+    "adult_protective_services"
+   ],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "power_of_attorney_abuse": {
+   "label": "Power of Attorney Abuse",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911. Write down dates, names and what you saw.",
+   "contacts": [
+    "eldercare",
+    "legal_aid",
+    "cfpb",
+    "local_help"
+   ],
+   "state_offices": [
+    "adult_protective_services",
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "How your state's court can cancel a power of attorney."
+   ]
+  },
+  "elder_scam_recovery": {
+   "label": "Elder Scam Recovery",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Stop sending money. If a bank or card was used, call the bank now. Keep messages, receipts and account numbers.",
+   "contacts": [
+    "elder_fraud",
+    "eldercare",
+    "identity_theft",
+    "state_ag",
+    "local_help"
+   ],
+   "state_offices": [
+    "adult_protective_services"
+   ],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "hospice_care_complaint": {
+   "label": "Hospice Care Complaint",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911. Write down dates, names and what you saw.",
+   "contacts": [
+    "medicare",
+    "eldercare",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's hospice complaint line. Ask Medicare for it."
+   ]
+  },
+  "immigration_detention": {
+   "label": "Immigration Detention",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find every notice and write down the next court date. Don't sign anything you don't understand. Talk to a lawyer first.",
+   "contacts": [
+    "ice_locator",
+    "immigration_court",
+    "immigration_legal_list",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "education_discrimination": {
+   "label": "Education Discrimination",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "education_civil_rights",
+    "doj_civil_rights",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "disability_rights_office",
+    "legal_aid"
+   ],
+   "deadlines": [
+    {
+     "text": "For discrimination by a program that gets federal money, file within 180 days of what happened. The office can allow more time.",
+     "label": "34 CFR 100.7 and 45 CFR 80.7",
+     "source": "https://www.ecfr.gov/current/title-34/section-100.7"
+    }
+   ],
+   "not_confirmed": []
+  },
+  "disability_rights": {
+   "label": "Disability Rights",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "ada",
+    "doj_civil_rights",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "disability_rights_office",
+    "legal_aid"
+   ],
+   "deadlines": [
+    {
+     "text": "To complain about disability discrimination by a state or local government, file within 180 days of what happened.",
+     "label": "28 CFR 35.170",
+     "source": "https://www.ecfr.gov/current/title-28/section-35.170"
+    }
+   ],
+   "not_confirmed": []
+  },
+  "language_access_violation": {
+   "label": "Language Access Violation",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "doj_civil_rights",
+    "hhs_civil_rights",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [
+    {
+     "text": "For discrimination by a program that gets federal money, file within 180 days of what happened. The office can allow more time.",
+     "label": "34 CFR 100.7 and 45 CFR 80.7",
+     "source": "https://www.ecfr.gov/current/title-34/section-100.7"
+    }
+   ],
+   "not_confirmed": []
+  },
+  "refugee_asylum": {
+   "label": "Refugee & Asylum",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find every notice and write down the next court date. Don't sign anything you don't understand. Talk to a lawyer first.",
+   "contacts": [
+    "immigration_court",
+    "immigration_legal_list",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your deadline to ask for asylum. Ask a lawyer right away."
+   ]
+  },
+  "immigration_fraud": {
+   "label": "Immigration Fraud",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find every notice and write down the next court date. Don't sign anything you don't understand. Talk to a lawyer first.",
+   "contacts": [
+    "ftc",
+    "immigration_legal_list",
+    "state_ag",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": [
+    "The immigration service's own scam report page."
+   ]
+  },
+  "visa_denial": {
+   "label": "Visa Denial",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find every notice and write down the next court date. Don't sign anything you don't understand. Talk to a lawyer first.",
+   "contacts": [
+    "immigration_legal_list",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": [
+    "The deadline to challenge the denial. Look on the notice and ask a lawyer."
+   ]
+  },
+  "deportation_defense": {
+   "label": "Deportation Defense",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find every notice and write down the next court date. Don't sign anything you don't understand. Talk to a lawyer first.",
+   "contacts": [
+    "immigration_court",
+    "immigration_legal_list",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your own filing dates. Court orders have changed some of them this month, so ask a lawyer."
+   ]
+  },
+  "daca_renewal": {
+   "label": "DACA Renewal",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find every notice and write down the next court date. Don't sign anything you don't understand. Talk to a lawyer first.",
+   "contacts": [
+    "immigration_legal_list",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": [
+    "Whether renewals are open today, and when to file."
+   ]
+  },
+  "unaccompanied_minor": {
+   "label": "Unaccompanied Minor",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find every notice and write down the next court date. Don't sign anything you don't understand. Talk to a lawyer first.",
+   "contacts": [
+    "orr",
+    "immigration_court",
+    "immigration_legal_list",
+    "childhelp",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "human_trafficking_victim": {
+   "label": "Human Trafficking Victim",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911.",
+   "contacts": [
+    "trafficking",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "migrant_worker_exploitation": {
+   "label": "Migrant Worker Exploitation",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "wage_hour",
+    "trafficking",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "state_labor_office",
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "workers_compensation": {
+   "label": "Workers' Compensation",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Ask for a copy of your medical records. Write down dates, names, medicines and what happened. Tell your employer about the injury in writing today.",
+   "contacts": [
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "workers_compensation",
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's deadline to report the injury and file.."
+   ]
+  },
+  "wrongful_conviction": {
+   "label": "Wrongful Conviction",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "innocence",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your court deadlines, and which local innocence group covers your state."
+   ]
+  },
+  "police_misconduct": {
+   "label": "Police Misconduct",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "doj_civil_rights",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your city's complaint office, and the deadline to give notice of a claim. It can be short."
+   ]
+  },
+  "bankruptcy_fraud": {
+   "label": "Bankruptcy & Debt Defense",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "us_trustee",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "wrongful_termination": {
+   "label": "Wrongful Termination",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "eeoc",
+    "nlrb",
+    "osha_whistleblower",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid",
+    "state_labor_office"
+   ],
+   "deadlines": [
+    {
+     "text": "File with the EEOC within 180 days of what happened. That becomes 300 days if a state or local agency enforces a law against the same kind of discrimination.",
+     "label": "EEOC",
+     "source": "https://www.eeoc.gov/time-limits-filing-charge"
+    },
+    {
+     "text": "File a charge with the National Labor Relations Board within 6 months of what happened.",
+     "label": "29 U.S.C. 160(b)",
+     "source": "https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap7-subchapII-sec160.htm"
+    },
+    {
+     "text": "If you were punished for reporting unsafe work, file with OSHA within 30 days. Other laws can give a longer limit, so ask.",
+     "label": "29 CFR 1977.15",
+     "source": "https://www.ecfr.gov/current/title-29/section-1977.15"
+    }
+   ],
+   "not_confirmed": [
+    "Your state's own limits."
+   ]
+  },
+  "sexual_harassment_workplace": {
+   "label": "Sexual Harassment",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "eeoc",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [
+    {
+     "text": "File with the EEOC within 180 days of what happened. That becomes 300 days if a state or local agency enforces a law against the same kind of discrimination.",
+     "label": "EEOC",
+     "source": "https://www.eeoc.gov/time-limits-filing-charge"
+    }
+   ],
+   "not_confirmed": [
+    "Your state's own limits."
+   ]
+  },
+  "retaliation_claim": {
+   "label": "Retaliation Claim",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "osha_whistleblower",
+    "eeoc",
+    "nlrb",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [
+    {
+     "text": "If you were punished for reporting unsafe work, file with OSHA within 30 days. Other laws can give a longer limit, so ask.",
+     "label": "29 CFR 1977.15",
+     "source": "https://www.ecfr.gov/current/title-29/section-1977.15"
+    },
+    {
+     "text": "File with the EEOC within 180 days of what happened. That becomes 300 days if a state or local agency enforces a law against the same kind of discrimination.",
+     "label": "EEOC",
+     "source": "https://www.eeoc.gov/time-limits-filing-charge"
+    },
+    {
+     "text": "File a charge with the National Labor Relations Board within 6 months of what happened.",
+     "label": "29 U.S.C. 160(b)",
+     "source": "https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap7-subchapII-sec160.htm"
+    }
+   ],
+   "not_confirmed": [
+    "Your state's own limits."
+   ]
+  },
+  "union_grievance": {
+   "label": "Union Grievance",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos. Ask your steward today. Contract deadlines can be only days.",
+   "contacts": [
+    "nlrb",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [
+    {
+     "text": "File a charge with the National Labor Relations Board within 6 months of what happened.",
+     "label": "29 U.S.C. 160(b)",
+     "source": "https://www.govinfo.gov/content/pkg/USCODE-2023-title29/html/USCODE-2023-title29-chap7-subchapII-sec160.htm"
+    }
+   ],
+   "not_confirmed": [
+    "Your contract's grievance deadline. Government workers use other offices."
+   ]
+  },
+  "osha_violation": {
+   "label": "OSHA Violation",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "osha",
+    "osha_whistleblower",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [
+    {
+     "text": "If you were punished for reporting unsafe work, file with OSHA within 30 days. Other laws can give a longer limit, so ask.",
+     "label": "29 CFR 1977.15",
+     "source": "https://www.ecfr.gov/current/title-29/section-1977.15"
+    }
+   ],
+   "not_confirmed": []
+  },
+  "prison_conditions": {
+   "label": "Prison Conditions",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos. Ask for the grievance form now. The deadline can be short.",
+   "contacts": [
+    "doj_civil_rights",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "disability_rights_office",
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "The jail or prison's own grievance deadline.."
+   ]
+  },
+  "parole_violation": {
+   "label": "Parole Violation Defense",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your public defender or parole board. Ask at the first hearing for a lawyer."
+   ]
+  },
+  "civil_rights_violation": {
+   "label": "Civil Rights Violation",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "doj_civil_rights",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "The time limit for your own kind of case."
+   ]
+  },
+  "excessive_force": {
+   "label": "Excessive Force",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "doj_civil_rights",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "The deadline to give your city or state notice of a claim. It can be short."
+   ]
+  },
+  "false_arrest": {
+   "label": "False Arrest",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "doj_civil_rights",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "The deadline to give your city or state notice of a claim. It can be short."
+   ]
+  },
+  "environmental_contamination": {
+   "label": "Environmental Contamination",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "epa",
+    "spill_center",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's environment office."
+   ]
+  },
+  "hoa_dispute": {
+   "label": "HOA Dispute",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Keep the contract, receipts, messages and photos. Write down who you talked to and when.",
+   "contacts": [
+    "legal_aid",
+    "state_ag",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's homeowner association law."
+   ]
+  },
+  "tax_dispute": {
+   "label": "Tax Dispute",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find the date on your notice and the last day it gives to answer. Keep the envelope.",
+   "contacts": [
+    "taxpayer_advocate",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": [
+    "The last day to answer. It is on your IRS notice. State taxes have their own office."
+   ]
+  },
+  "medical_billing_dispute": {
+   "label": "Medical Billing Dispute",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Ask for an itemized bill in writing. Keep the bill, any estimate and your insurance papers.",
+   "contacts": [
+    "no_surprises",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "insurance_department",
+    "legal_aid"
+   ],
+   "deadlines": [
+    {
+     "text": "If you had no insurance or paid yourself, and the bill is far above the estimate you were given, start a dispute within 120 days of getting the first bill.",
+     "label": "45 CFR 149.620",
+     "source": "https://www.ecfr.gov/current/title-45/section-149.620"
+    }
+   ],
+   "not_confirmed": []
+  },
+  "school_district_complaint": {
+   "label": "School District Complaint",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "education_civil_rights",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "disability_rights_office",
+    "legal_aid"
+   ],
+   "deadlines": [
+    {
+     "text": "For discrimination by a program that gets federal money, file within 180 days of what happened. The office can allow more time.",
+     "label": "34 CFR 100.7 and 45 CFR 80.7",
+     "source": "https://www.ecfr.gov/current/title-34/section-100.7"
+    }
+   ],
+   "not_confirmed": [
+    "Your state education office's complaint steps."
+   ]
+  },
+  "zoning_dispute": {
+   "label": "Zoning Dispute",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find the date on your notice and the last day it gives to answer. Keep the envelope. Call the zoning office named on the notice today.",
+   "contacts": [
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your city or county's appeal deadline.."
+   ]
+  },
+  "eminent_domain": {
+   "label": "Eminent Domain",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope. Don't sign an offer before you talk to a lawyer.",
+   "contacts": [
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's deadline to answer.."
+   ]
+  },
+  "public_records_denial": {
+   "label": "Public Records Denial",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find the date on your notice and the last day it gives to answer. Keep the envelope.",
+   "contacts": [
+    "ogis",
+    "state_ag",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's appeal deadline for state and local records."
+   ]
+  },
+  "government_contract_fraud": {
+   "label": "Government Contract Fraud",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "fraudnet",
+    "hhs_oig",
+    "state_ag",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "predatory_lending": {
+   "label": "Predatory Lending",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "cfpb",
+    "housing_counselor",
+    "state_ag",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "The time limit for your own kind of loan."
+   ]
+  },
+  "whistleblower_retaliation": {
+   "label": "Whistleblower Retaliation",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "osha_whistleblower",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [
+    {
+     "text": "If you were punished for reporting unsafe work, file with OSHA within 30 days. Other laws can give a longer limit, so ask.",
+     "label": "29 CFR 1977.15",
+     "source": "https://www.ecfr.gov/current/title-29/section-1977.15"
+    }
+   ],
+   "not_confirmed": [
+    "The limit under the law that covers your case. It runs from 30 to 180 days."
+   ]
+  },
+  "nonprofit_fraud": {
+   "label": "Nonprofit Fraud",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "state_ag",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": [
+    "The IRS complaint form for nonprofits."
+   ]
+  },
+  "securities_fraud": {
+   "label": "Securities Fraud",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Stop sending money. If a bank or card was used, call the bank now. Keep messages, receipts and account numbers.",
+   "contacts": [
+    "sec",
+    "state_ag",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "antitrust_violation": {
+   "label": "Antitrust Violation",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "antitrust",
+    "state_ag",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "corporate_fraud": {
+   "label": "Corporate Fraud",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "sec",
+    "ftc",
+    "state_ag",
+    "state_consumer",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "insurance_fraud_investigation": {
+   "label": "Insurance Fraud Investigation",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "state_ag",
+    "local_help"
+   ],
+   "state_offices": [
+    "insurance_department"
+   ],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "money_laundering": {
+   "label": "Money Laundering",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "state_ag",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": [
+    "The federal tip line for money laundering."
+   ]
+  },
+  "price_fixing": {
+   "label": "Price Fixing",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "antitrust",
+    "state_ag",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "market_manipulation": {
+   "label": "Market Manipulation",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "sec",
+    "state_ag",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "agricultural_exploitation": {
+   "label": "Agricultural Exploitation",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "wage_hour",
+    "trafficking",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "state_labor_office",
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "icwa_compliance": {
+   "label": "ICWA Compliance",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope. Call the child's tribe today.",
+   "contacts": [
+    "bia_icwa",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [
+    {
+     "text": "No foster care or parental rights hearing may be held until at least 10 days after the parent and the tribe get notice. You can ask for up to 20 more days to prepare.",
+     "label": "25 U.S.C. 1912(a)",
+     "source": "https://www.govinfo.gov/content/pkg/USCODE-2023-title25/html/USCODE-2023-title25-chap21-subchapI-sec1912.htm"
+    }
+   ],
+   "not_confirmed": [
+    "The child welfare office of the child's own tribe.."
+   ]
+  },
+  "tribal_sovereignty": {
+   "label": "Tribal Sovereignty",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "narf",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "mmiw_investigation": {
+   "label": "MMIW Investigation",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911. Report the person missing to local or tribal police today, and write down the report number.",
+   "contacts": [
+    "bia_missing",
+    "strong_hearts",
+    "missing_children",
+    "trafficking",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "treaty_rights": {
+   "label": "Treaty Rights",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "narf",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "tribal_land_dispute": {
+   "label": "Tribal Land Dispute",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "narf",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "The Bureau of Indian Affairs office for your land."
+   ]
+  },
+  "tribal_enrollment": {
+   "label": "Tribal Enrollment",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "narf",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your tribe's enrollment office. Each tribe decides its own members."
+   ]
+  },
+  "tribal_housing": {
+   "label": "Tribal Housing",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find the date on your notice and the last day it gives to answer. Keep the envelope. Call your tribe's housing office first.",
+   "contacts": [
+    "fair_housing",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your tribe's housing office.."
+   ]
+  },
+  "indian_health_service": {
+   "label": "Indian Health Service",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Ask for a copy of your medical records. Write down dates, names, medicines and what happened.",
+   "contacts": [
+    "ihs",
+    "hhs_oig",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "tribal_water_rights": {
+   "label": "Tribal Water Rights",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "narf",
+    "epa",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "sacred_site_protection": {
+   "label": "Sacred Site Protection",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "narf",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "missing_persons": {
+   "label": "Missing Persons",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911. Report the person missing to local or tribal police today, and write down the report number.",
+   "contacts": [
+    "namus",
+    "missing_children",
+    "trafficking",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "domestic_violence_shelter": {
+   "label": "DV Shelter & Safety Planning",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911.",
+   "contacts": [
+    "dv_hotline",
+    "strong_hearts",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "stalking_harassment": {
+   "label": "Stalking & Harassment",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911.",
+   "contacts": [
+    "victim_connect",
+    "dv_hotline",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's steps for a protective order."
+   ]
+  },
+  "emergency_protective_order": {
+   "label": "Emergency Protective Order",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911.",
+   "contacts": [
+    "dv_hotline",
+    "strong_hearts",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your county court's steps and hours. The hotline can help you find them."
+   ]
+  },
+  "victim_compensation": {
+   "label": "Victim Compensation",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "victim_connect",
+    "victim_state",
+    "local_help",
+    "legal_aid"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's deadline to apply. Ask your state's office."
+   ]
+  },
+  "witness_protection": {
+   "label": "Witness Protection",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911. Call the prosecutor on the case.",
+   "contacts": [
+    "victim_connect",
+    "local_help",
+    "dv_hotline"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your prosecutor's witness help office.."
+   ]
+  },
+  "hate_crime": {
+   "label": "Hate Crime",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911.",
+   "contacts": [
+    "victim_connect",
+    "doj_civil_rights",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "gun_violence_prevention": {
+   "label": "Gun Violence Prevention",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911.",
+   "contacts": [
+    "lifeline_988",
+    "dv_hotline",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": [
+    "Whether your state has a court order that can remove guns from someone in crisis."
+   ]
+  },
+  "campus_safety": {
+   "label": "Campus Safety",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911.",
+   "contacts": [
+    "victim_connect",
+    "education_civil_rights",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [
+    {
+     "text": "For discrimination by a program that gets federal money, file within 180 days of what happened. The office can allow more time.",
+     "label": "34 CFR 100.7 and 45 CFR 80.7",
+     "source": "https://www.ecfr.gov/current/title-34/section-100.7"
+    }
+   ],
+   "not_confirmed": [
+    "Your school's own reporting office."
+   ]
+  },
+  "workplace_violence": {
+   "label": "Workplace Violence",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911.",
+   "contacts": [
+    "victim_connect",
+    "osha",
+    "osha_whistleblower",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [
+    {
+     "text": "If you were punished for reporting unsafe work, file with OSHA within 30 days. Other laws can give a longer limit, so ask.",
+     "label": "29 CFR 1977.15",
+     "source": "https://www.ecfr.gov/current/title-29/section-1977.15"
+    }
+   ],
+   "not_confirmed": []
+  },
+  "cyberstalking": {
+   "label": "Cyberstalking",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911.",
+   "contacts": [
+    "ic3",
+    "victim_connect",
+    "dv_hotline",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "hospital_billing_fraud": {
+   "label": "Hospital Billing Fraud",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Ask for an itemized bill in writing. Keep the bill, any estimate and your insurance papers.",
+   "contacts": [
+    "no_surprises",
+    "senior_medicare_patrol",
+    "hhs_oig",
+    "local_help"
+   ],
+   "state_offices": [
+    "insurance_department"
+   ],
+   "deadlines": [
+    {
+     "text": "If you had no insurance or paid yourself, and the bill is far above the estimate you were given, start a dispute within 120 days of getting the first bill.",
+     "label": "45 CFR 149.620",
+     "source": "https://www.ecfr.gov/current/title-45/section-149.620"
+    }
+   ],
+   "not_confirmed": []
+  },
+  "pharmacy_error": {
+   "label": "Pharmacy Error",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Ask for a copy of your medical records. Write down dates, names, medicines and what happened. If you took the wrong medicine, call your doctor or pharmacist now. If you feel very sick, call 911.",
+   "contacts": [
+    "fda",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's pharmacy board.."
+   ]
+  },
+  "medical_device_failure": {
+   "label": "Medical Device Failure",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Ask for a copy of your medical records. Write down dates, names, medicines and what happened.",
+   "contacts": [
+    "fda",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's time limit to sue."
+   ]
+  },
+  "mental_health_parity": {
+   "label": "Mental Health Parity",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find the denial letter, your policy and your claim number. Ask the company for its reason in writing.",
+   "contacts": [
+    "ebsa",
+    "lifeline_988",
+    "samhsa",
+    "local_help"
+   ],
+   "state_offices": [
+    "insurance_department",
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "substance_abuse_treatment": {
+   "label": "Substance Abuse Treatment",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911.",
+   "contacts": [
+    "samhsa",
+    "lifeline_988",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "clinical_trial_harm": {
+   "label": "Clinical Trial Harm",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Ask for a copy of your medical records. Write down dates, names, medicines and what happened.",
+   "contacts": [
+    "fda",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": [
+    "The study's review board. Its phone number is on your consent form."
+   ]
+  },
+  "telemedicine_malpractice": {
+   "label": "Telemedicine Malpractice",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Ask for a copy of your medical records. Write down dates, names, medicines and what happened.",
+   "contacts": [
+    "legal_aid",
+    "hhs_civil_rights",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's medical board and time limit to sue."
+   ]
+  },
+  "dental_malpractice": {
+   "label": "Dental Malpractice",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Ask for a copy of your medical records. Write down dates, names, medicines and what happened.",
+   "contacts": [
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's dental board and time limit to sue."
+   ]
+  },
+  "nursing_malpractice": {
+   "label": "Nursing Malpractice",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Ask for a copy of your medical records. Write down dates, names, medicines and what happened.",
+   "contacts": [
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's nursing board and time limit to sue."
+   ]
+  },
+  "ambulance_billing": {
+   "label": "Ambulance Billing",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Ask for an itemized bill in writing. Keep the bill, any estimate and your insurance papers.",
+   "contacts": [
+    "no_surprises",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "insurance_department",
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Whether your state limits ground ambulance bills."
+   ]
+  },
+  "lgbtq_discrimination": {
+   "label": "LGBTQ+ Discrimination",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "doj_civil_rights",
+    "eeoc",
+    "fair_housing",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [
+    {
+     "text": "File with the EEOC within 180 days of what happened. That becomes 300 days if a state or local agency enforces a law against the same kind of discrimination.",
+     "label": "EEOC",
+     "source": "https://www.eeoc.gov/time-limits-filing-charge"
+    },
+    {
+     "text": "File a housing discrimination complaint with HUD within one year.",
+     "label": "42 U.S.C. 3610",
+     "source": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    }
+   ],
+   "not_confirmed": [
+    "What your state's own law covers."
+   ]
+  },
+  "conversion_therapy_harm": {
+   "label": "Conversion Therapy Harm",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "trevor",
+    "lifeline_988",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's law and licensing board."
+   ]
+  },
+  "gender_marker_change": {
+   "label": "Gender Marker Change",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Today's steps for state and federal documents. They have been changing, so ask before you file."
+   ]
+  },
+  "lgbtq_healthcare_denial": {
+   "label": "LGBTQ+ Healthcare Denial",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find the denial letter, your policy and your claim number. Ask the company for its reason in writing.",
+   "contacts": [
+    "ebsa",
+    "hhs_civil_rights",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "insurance_department",
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "What today's federal and state law covers."
+   ]
+  },
+  "lgbtq_family_recognition": {
+   "label": "LGBTQ+ Family Recognition",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your state's steps for parents and couples."
+   ]
+  },
+  "lgbtq_housing_discrimination": {
+   "label": "LGBTQ+ Housing Discrimination",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "fair_housing",
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [
+    {
+     "text": "File a housing discrimination complaint with HUD within one year.",
+     "label": "42 U.S.C. 3610",
+     "source": "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    }
+   ],
+   "not_confirmed": [
+    "What your state's own law covers."
+   ]
+  },
+  "lgbtq_youth_protection": {
+   "label": "LGBTQ+ Youth Protection",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "If anyone is in danger now, call 911.",
+   "contacts": [
+    "trevor",
+    "lifeline_988",
+    "childhelp",
+    "local_help"
+   ],
+   "state_offices": [],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "other": {
+   "label": "General Investigation",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Write down what happened, the dates, and who was there. Keep letters, messages and photos.",
+   "contacts": [
+    "local_help",
+    "legal_aid"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": []
+  },
+  "cross_border_dispute": {
+   "label": "Cross-Border Dispute",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Which court or country's law covers your case."
+   ]
+  },
+  "multi_party_litigation": {
+   "label": "Multi-Party Litigation",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "Your court's deadlines."
+   ]
+  },
+  "class_action_research": {
+   "label": "Class Action Research",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Look for a hearing or answer date on any court papers and write it down now. Keep every page, and the envelope.",
+   "contacts": [
+    "legal_aid",
+    "state_consumer",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "The claim deadline. It is on the class action notice."
+   ]
+  },
+  "regulatory_investigation": {
+   "label": "Regulatory Investigation",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find the date on your notice and the last day it gives to answer. Keep the envelope.",
+   "contacts": [
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "The last day to answer. It is on the letter."
+   ]
+  },
+  "compliance_audit": {
+   "label": "Compliance Audit",
+   "notice": "We haven't checked step-by-step help for this problem yet. These are real offices you can reach today.",
+   "do_first": "Find the date on your notice and the last day it gives to answer. Keep the envelope.",
+   "contacts": [
+    "legal_aid",
+    "local_help"
+   ],
+   "state_offices": [
+    "legal_aid"
+   ],
+   "deadlines": [],
+   "not_confirmed": [
+    "The last day to answer. It is on the letter."
+   ]
+  }
+ },
+ "contacts": {
+  "state_consumer": {
+   "name": "Your state's consumer protection office",
+   "web": "https://www.usa.gov/state-consumer",
+   "what_they_do": "Helps with complaints against businesses, scams and fraud. Pick your state on the page.",
+   "source": "https://www.usa.gov/state-consumer",
+   "read_on": "2026-12-23"
+  },
+  "legal_aid": {
+   "name": "Free legal aid in your state",
+   "web": "https://www.lawhelp.org/",
+   "what_they_do": "Refers you to nonprofit legal aid offices. Each office sets its own limits on who it can take.",
+   "source": "https://www.lawhelp.org/",
+   "read_on": "2026-12-22"
+  },
+  "local_help": {
+   "name": "211, local help of any kind",
+   "phone": "211",
+   "web": "https://www.211.org/",
+   "what_they_do": "Trained helpers look up services near you, 24 hours a day.",
+   "source": "https://www.211.org/about-us",
+   "read_on": "2026-12-23"
+  },
+  "ftc": {
+   "name": "Federal Trade Commission",
+   "web": "https://reportfraud.ftc.gov/",
+   "what_they_do": "Takes fraud reports online and shares them with law enforcement. It can't resolve your own report, so to try to get money back, also call your bank or your state's consumer office.",
+   "source": "https://reportfraud.ftc.gov/",
+   "read_on": "2026-12-23"
+  },
+  "state_ag": {
+   "name": "Your state attorney general",
+   "web": "https://www.usa.gov/state-attorney-general",
+   "what_they_do": "Takes consumer complaints and enforces state law. Pick your state on the page.",
+   "source": "https://www.usa.gov/state-attorney-general",
+   "read_on": "2026-12-23"
+  },
+  "cfpb": {
+   "name": "Consumer Financial Protection Bureau",
+   "phone": "855-411-2372",
+   "web": "https://www.consumerfinance.gov/complaint/",
+   "what_they_do": "Takes complaints about loans, debt collectors, banks and credit reports. 9 a.m. to 6 p.m. Eastern, Monday to Friday.",
+   "source": "https://www.consumerfinance.gov/complaint/",
+   "read_on": "2026-12-23"
+  },
+  "cpsc": {
+   "name": "Consumer Product Safety Commission",
+   "phone": "800-638-2772",
+   "web": "https://www.saferproducts.gov/",
+   "what_they_do": "Takes reports of products that hurt someone or could.",
+   "source": "https://www.saferproducts.gov/",
+   "read_on": "2026-12-23"
+  },
+  "nhtsa": {
+   "name": "National Highway Traffic Safety Administration",
+   "phone": "888-327-4236",
+   "web": "https://www.nhtsa.gov/report-a-safety-problem",
+   "what_they_do": "Takes reports of safety problems with cars, tires, car seats and equipment. TTY: 888-275-9171.",
+   "source": "https://www.nhtsa.gov/report-a-safety-problem",
+   "read_on": "2026-12-21"
+  },
+  "fda": {
+   "name": "Food and Drug Administration, MedWatch",
+   "phone": "888-463-6332",
+   "web": "https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program",
+   "what_they_do": "Takes reports from the public about problems with medicines and medical devices.",
+   "source": "https://www.fda.gov/safety/medwatch-fda-safety-information-and-adverse-event-reporting-program",
+   "read_on": "2026-12-22"
+  },
+  "identity_theft": {
+   "name": "IdentityTheft.gov",
+   "web": "https://www.identitytheft.gov/",
+   "what_they_do": "Takes your report of identity theft and gives you a recovery plan, step by step.",
+   "source": "https://www.identitytheft.gov/",
+   "read_on": "2026-12-23"
+  },
+  "dv_hotline": {
+   "name": "National Domestic Violence Hotline",
+   "phone": "800-799-7233",
+   "web": "https://www.thehotline.org/",
+   "what_they_do": "Free and confidential, 24 hours a day. You can also text START to 88788. Deaf video phone: 855-812-1001.",
+   "source": "https://www.thehotline.org/",
+   "read_on": "2026-12-23"
+  },
+  "strong_hearts": {
+   "name": "StrongHearts Native Helpline",
+   "phone": "844-762-8483",
+   "web": "https://strongheartshelpline.org/",
+   "what_they_do": "For Native Americans and Alaska Natives facing domestic or sexual violence. 24 hours a day, by call, text or chat.",
+   "source": "https://strongheartshelpline.org/",
+   "read_on": "2026-12-23"
+  },
+  "child_welfare_info": {
+   "name": "Child Welfare Information Gateway",
+   "phone": "800-394-3366",
+   "web": "https://www.childwelfare.gov/organizations/",
+   "what_they_do": "Lists state child welfare offices, foster care and adoption contacts, and reunion registries.",
+   "source": "https://www.childwelfare.gov/organizations/",
+   "read_on": "2026-12-23"
+  },
+  "childhelp": {
+   "name": "Childhelp National Child Abuse Hotline",
+   "phone": "800-422-4453",
+   "web": "https://www.childhelphotline.org/",
+   "what_they_do": "Counselors talk with anyone worried about child abuse, by call or text. They do not take the official report. Your state's child protection office does.",
+   "source": "https://www.childhelphotline.org/",
+   "read_on": "2026-12-22"
+  },
+  "bia_icwa": {
+   "name": "Bureau of Indian Affairs, Indian Child Welfare Act office",
+   "web": "https://www.bia.gov/bia/ois/dhs/icwa",
+   "what_they_do": "The federal office for the Indian Child Welfare Act. Email: bia.icwa@bia.gov.",
+   "source": "https://www.bia.gov/bia/ois/dhs/icwa",
+   "read_on": "2026-12-23"
+  },
+  "eldercare": {
+   "name": "Eldercare Locator",
+   "phone": "800-677-1116",
+   "web": "https://eldercare.acl.gov/",
+   "what_they_do": "Connects you to services for older adults and their families where they live.",
+   "source": "https://eldercare.acl.gov/",
+   "read_on": "2026-12-22"
+  },
+  "samhsa": {
+   "name": "SAMHSA National Helpline",
+   "phone": "800-662-4357",
+   "web": "https://www.samhsa.gov/find-help/helplines/national-helpline",
+   "what_they_do": "Free referrals to local treatment for mental health, alcohol and drug problems. 24 hours a day. TTY: 800-487-4889.",
+   "source": "https://www.samhsa.gov/find-help/helplines/national-helpline"
+  },
+  "social_security": {
+   "name": "Social Security",
+   "phone": "800-772-1213",
+   "web": "https://www.ssa.gov/apply/appeal-decision-we-made/request-reconsideration",
+   "what_they_do": "Say you want to ask for a reconsideration of a decision. TTY: 800-325-0778.",
+   "source": "https://www.ssa.gov/apply/appeal-decision-we-made/request-reconsideration",
+   "read_on": "2026-12-23"
+  },
+  "va_benefits": {
+   "name": "VA benefits hotline",
+   "phone": "800-827-1000",
+   "web": "https://www.va.gov/decision-reviews/",
+   "what_they_do": "Explains your choices if you disagree with a VA decision. An accredited representative can also help you.",
+   "source": "https://www.va.gov/decision-reviews/",
+   "read_on": "2026-12-22"
+  },
+  "housing_counselor": {
+   "name": "Housing counselor",
+   "phone": "855-411-2372",
+   "web": "https://www.consumerfinance.gov/find-a-housing-counselor/",
+   "what_they_do": "Finds you a housing counselor, often at little or no cost.",
+   "source": "https://www.consumerfinance.gov/find-a-housing-counselor/",
+   "read_on": "2026-12-22"
+  },
+  "fair_housing": {
+   "name": "HUD Fair Housing",
+   "phone": "800-669-9777",
+   "web": "https://www.hud.gov/contactus/file-complaint",
+   "what_they_do": "Takes complaints of housing discrimination, by phone or online.",
+   "source": "https://www.hud.gov/contactus/file-complaint",
+   "read_on": "2026-12-23"
+  },
+  "elder_fraud": {
+   "name": "National Elder Fraud Hotline",
+   "phone": "833-372-8311",
+   "web": "https://ovc.ojp.gov/program/stop-elder-fraud/providing-help-restoring-hope",
+   "what_they_do": "Free help reporting fraud against anyone 60 or older. Monday to Friday, 10 a.m. to 6 p.m. Eastern. They never ask you for money.",
+   "source": "https://ovc.ojp.gov/program/stop-elder-fraud/providing-help-restoring-hope",
+   "read_on": "2026-12-23"
+  },
+  "senior_medicare_patrol": {
+   "name": "Senior Medicare Patrol",
+   "phone": "877-808-2468",
+   "web": "https://smpresource.org/",
+   "what_they_do": "Helps people with Medicare, their families and caregivers spot and report fraud, errors and abuse.",
+   "source": "https://smpresource.org/",
+   "read_on": "2026-12-23"
+  },
+  "medicare": {
+   "name": "Medicare",
+   "phone": "800-633-4227",
+   "what_they_do": "Answers questions about Medicare coverage and care.",
+   "source": "https://www.cms.gov/about-cms/contact/directory",
+   "read_on": "2026-12-23"
+  },
+  "hhs_oig": {
+   "name": "Health and Human Services Inspector General",
+   "phone": "800-447-8477",
+   "web": "https://oig.hhs.gov/fraud/report-fraud/",
+   "what_they_do": "Takes reports of fraud in Medicare, Medicaid and other health programs.",
+   "source": "https://oig.hhs.gov/fraud/report-fraud/",
+   "read_on": "2026-12-23"
+  },
+  "lifeline_988": {
+   "name": "988 Suicide and Crisis Lifeline",
+   "phone": "988",
+   "web": "https://988lifeline.org/",
+   "what_they_do": "Free, confidential support by call, text or chat, 24 hours a day.",
+   "source": "https://988lifeline.org/",
+   "read_on": "2026-12-23"
+  },
+  "ice_locator": {
+   "name": "ICE detainee locator",
+   "web": "https://locator.ice.gov/",
+   "what_they_do": "Finds a person held by immigration officers. You need their full name and country of birth, and their A-number or date of birth.",
+   "source": "https://www.ice.gov/factsheets/odls"
+  },
+  "immigration_court": {
+   "name": "Immigration court case line",
+   "phone": "800-898-7180",
+   "web": "https://www.justice.gov/eoir/customer-service-initiatives",
+   "what_they_do": "Gives the next hearing date, place and any appeal due date. 24 hours a day, in English and Spanish. Have the 9-digit A-number ready.",
+   "source": "https://www.justice.gov/eoir/customer-service-initiatives",
+   "read_on": "2026-12-23"
+  },
+  "immigration_legal_list": {
+   "name": "Free immigration lawyers, listed by court",
+   "web": "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers",
+   "what_they_do": "The immigration courts' own list of nonprofits and lawyers who take cases for free. Find the court where the case is heard.",
+   "source": "https://www.justice.gov/eoir/list-pro-bono-legal-service-providers",
+   "read_on": "2026-12-23"
+  },
+  "education_civil_rights": {
+   "name": "Education Department, Office for Civil Rights",
+   "web": "https://www.ed.gov/laws-and-policy/civil-rights-laws/file-complaint",
+   "what_they_do": "Takes complaints about discrimination at school, on an online form or a printed one.",
+   "source": "https://www.ed.gov/laws-and-policy/civil-rights-laws/file-complaint"
+  },
+  "doj_civil_rights": {
+   "name": "Justice Department, Civil Rights Division",
+   "phone": "855-856-1247",
+   "web": "https://civilrights.justice.gov/",
+   "what_they_do": "Takes reports of discrimination, hate crimes, and mistreatment by police or jail staff.",
+   "source": "https://civilrights.justice.gov/",
+   "read_on": "2026-12-22"
+  },
+  "ada": {
+   "name": "ADA Information Line",
+   "phone": "800-514-0301",
+   "web": "https://www.ada.gov/file-a-complaint/",
+   "what_they_do": "Answers questions about disability rights and how to file a complaint. TTY: 833-610-1264.",
+   "source": "https://www.ada.gov/file-a-complaint/",
+   "read_on": "2026-12-22"
+  },
+  "hhs_civil_rights": {
+   "name": "Health and Human Services, Office for Civil Rights",
+   "phone": "877-696-6775",
+   "web": "https://www.hhs.gov/ocr/complaints/index.html",
+   "what_they_do": "Takes complaints about discrimination in health care and about health privacy.",
+   "source": "https://www.hhs.gov/ocr/complaints/index.html",
+   "read_on": "2026-12-16"
+  },
+  "orr": {
+   "name": "Office of Refugee Resettlement national call center",
+   "phone": "800-203-7001",
+   "web": "https://www.hhs.gov/programs/social-services/unaccompanied-children/index.html",
+   "what_they_do": "For parents looking for a child in federal custody. Email: information@ORRNCC.com.",
+   "source": "https://www.hhs.gov/programs/social-services/unaccompanied-children/index.html",
+   "read_on": "2026-12-22"
+  },
+  "trafficking": {
+   "name": "National Human Trafficking Hotline",
+   "phone": "888-373-7888",
+   "web": "https://humantraffickinghotline.org/en",
+   "what_they_do": "Connects people in sex or labor trafficking with help. Confidential, 24 hours a day. You can also text 233733.",
+   "source": "https://humantraffickinghotline.org/en",
+   "read_on": "2026-12-22"
+  },
+  "wage_hour": {
+   "name": "Labor Department, Wage and Hour Division",
+   "phone": "866-487-9243",
+   "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+   "what_they_do": "Takes complaints about unpaid wages and overtime, and keeps your name confidential.",
+   "source": "https://www.dol.gov/agencies/whd/contact/complaints",
+   "read_on": "2026-10-26"
+  },
+  "innocence": {
+   "name": "Innocence Project",
+   "web": "https://innocenceproject.org/submit-case/",
+   "what_they_do": "Takes cases by mail only, after trial and appeal, where DNA could prove innocence. Its page points to local groups for other cases and for AZ, CA, IL, MI, OH and WA.",
+   "source": "https://innocenceproject.org/submit-case/",
+   "read_on": "2026-12-23"
+  },
+  "us_trustee": {
+   "name": "U.S. Trustee Program",
+   "web": "https://www.justice.gov/ust/report-suspected-bankruptcy-fraud",
+   "what_they_do": "Takes reports of bankruptcy fraud. Email: USTP.Bankruptcy.Fraud@usdoj.gov.",
+   "source": "https://www.justice.gov/ust/report-suspected-bankruptcy-fraud",
+   "read_on": "2026-12-17"
+  },
+  "eeoc": {
+   "name": "Equal Employment Opportunity Commission (EEOC)",
+   "phone": "800-669-4000",
+   "web": "https://www.eeoc.gov/time-limits-filing-charge",
+   "what_they_do": "Takes charges of job discrimination and harassment. TTY: 800-669-6820.",
+   "source": "https://www.eeoc.gov/time-limits-filing-charge",
+   "read_on": "2026-12-23"
+  },
+  "nlrb": {
+   "name": "National Labor Relations Board",
+   "phone": "844-762-6572",
+   "web": "https://www.nlrb.gov/about-nlrb/what-we-do/investigate-charges",
+   "what_they_do": "Takes charges against an employer or a union. An information officer can help you file.",
+   "source": "https://www.nlrb.gov/about-nlrb/what-we-do/investigate-charges",
+   "read_on": "2026-12-23"
+  },
+  "osha_whistleblower": {
+   "name": "OSHA Whistleblower Program",
+   "phone": "800-321-6742",
+   "web": "https://www.whistleblowers.gov/",
+   "what_they_do": "Takes complaints from workers punished for reporting a problem. Time limits run from 30 to 180 days, depending on the law.",
+   "source": "https://www.osha.gov/workers/file-complaint",
+   "read_on": "2026-12-23"
+  },
+  "osha": {
+   "name": "Occupational Safety and Health Administration (OSHA)",
+   "phone": "800-321-6742",
+   "web": "https://www.osha.gov/workers/file-complaint",
+   "what_they_do": "Takes complaints about unsafe work, by phone, online, by mail or in person.",
+   "source": "https://www.osha.gov/workers/file-complaint",
+   "read_on": "2026-12-23"
+  },
+  "epa": {
+   "name": "Environmental Protection Agency",
+   "web": "https://www.epa.gov/enforcement/report-environmental-violations",
+   "what_they_do": "Takes reports of pollution and environmental violations online.",
+   "source": "https://www.epa.gov/enforcement/report-environmental-violations",
+   "read_on": "2026-12-23"
+  },
+  "spill_center": {
+   "name": "National Response Center",
+   "phone": "800-424-8802",
+   "web": "https://www.epa.gov/enforcement/report-environmental-violations",
+   "what_they_do": "For a spill or release that threatens health now. Call 911 first.",
+   "source": "https://www.epa.gov/enforcement/report-environmental-violations",
+   "read_on": "2026-12-23"
+  },
+  "taxpayer_advocate": {
+   "name": "Taxpayer Advocate Service",
+   "phone": "877-777-4778",
+   "web": "https://www.taxpayeradvocate.irs.gov/contact-us/",
+   "what_they_do": "Free help when you can't settle a tax problem with the IRS. Low Income Taxpayer Clinics may also help.",
+   "source": "https://www.taxpayeradvocate.irs.gov/contact-us/",
+   "read_on": "2026-12-21"
+  },
+  "no_surprises": {
+   "name": "No Surprises Help Desk",
+   "phone": "800-985-3059",
+   "web": "https://www.cms.gov/medical-bill-rights",
+   "what_they_do": "Answers questions about surprise medical bills. Help in Spanish and many other languages.",
+   "source": "https://www.cms.gov/nosurprises/consumers",
+   "read_on": "2026-12-23"
+  },
+  "ogis": {
+   "name": "Office of Government Information Services",
+   "phone": "877-684-6448",
+   "web": "https://www.archives.gov/ogis",
+   "what_they_do": "Free help with federal records requests (FOIA) and disputes. Email: ogis@nara.gov.",
+   "source": "https://www.archives.gov/ogis",
+   "read_on": "2026-12-22"
+  },
+  "fraudnet": {
+   "name": "GAO FraudNet",
+   "phone": "800-424-5454",
+   "web": "https://www.gao.gov/about/what-gao-does/fraud",
+   "what_they_do": "Takes reports of fraud in federal programs. You can stay anonymous, but then no one can contact you.",
+   "source": "https://www.gao.gov/about/what-gao-does/fraud",
+   "read_on": "2026-12-16"
+  },
+  "sec": {
+   "name": "Securities and Exchange Commission",
+   "web": "https://www.sec.gov/submit-tip-or-complaint",
+   "what_they_do": "Takes online reports of investment fraud, Ponzi schemes, insider trading and market manipulation.",
+   "source": "https://www.sec.gov/submit-tip-or-complaint",
+   "read_on": "2026-12-23"
+  },
+  "antitrust": {
+   "name": "Justice Department, Antitrust Division",
+   "web": "https://www.justice.gov/atr/report-violations",
+   "what_they_do": "Takes reports of antitrust violations and competition concerns through its Complaint Center.",
+   "source": "https://www.justice.gov/atr/report-violations",
+   "read_on": "2026-12-11"
+  },
+  "narf": {
+   "name": "Native American Rights Fund",
+   "phone": "303-447-8760",
+   "web": "https://narf.org/help/",
+   "what_they_do": "National legal group for Native rights. It has guides and a request form, can't take every case, and doesn't take criminal or family cases.",
+   "source": "https://narf.org/help/",
+   "read_on": "2026-12-23"
+  },
+  "bia_missing": {
+   "name": "Bureau of Indian Affairs, Missing and Murdered Unit",
+   "phone": "833-560-2065",
+   "web": "https://www.bia.gov/service/mmu",
+   "what_they_do": "Works on missing and murdered cases of American Indians and Alaska Natives. Email: OJS_MMU@bia.gov.",
+   "source": "https://www.bia.gov/service/mmu",
+   "read_on": "2026-12-23"
+  },
+  "missing_children": {
+   "name": "National Center for Missing and Exploited Children",
+   "phone": "800-843-5678",
+   "web": "https://www.missingkids.org/",
+   "what_they_do": "24-hour hotline for missing children.",
+   "source": "https://www.missingkids.org/",
+   "read_on": "2026-12-22"
+  },
+  "ihs": {
+   "name": "Indian Health Service, find a facility",
+   "web": "https://www.ihs.gov/locations/",
+   "what_they_do": "Helps you find the nearest Indian Health Service facility.",
+   "source": "https://www.ihs.gov/locations/",
+   "read_on": "2026-12-23"
+  },
+  "namus": {
+   "name": "NamUs, national missing persons system",
+   "web": "https://namus.nij.ojp.gov/",
+   "what_they_do": "Families can enter and search missing person cases.",
+   "source": "https://namus.nij.ojp.gov/",
+   "read_on": "2026-12-23"
+  },
+  "victim_connect": {
+   "name": "VictimConnect",
+   "phone": "855-484-2846",
+   "web": "https://victimconnect.org/",
+   "what_they_do": "Confidential support and referrals for crime victims, by call, text or chat.",
+   "source": "https://victimconnect.org/",
+   "read_on": "2026-12-22"
+  },
+  "victim_state": {
+   "name": "Your state's victim help office",
+   "web": "https://ovc.ojp.gov/help-for-victims/help-in-your-state",
+   "what_they_do": "Shows who to contact in your state about victim compensation. It can cover medical care, counseling and lost pay.",
+   "source": "https://ovc.ojp.gov/help-for-victims/help-in-your-state",
+   "read_on": "2026-12-23"
+  },
+  "ic3": {
+   "name": "FBI Internet Crime Complaint Center",
+   "web": "https://www.ic3.gov/",
+   "what_they_do": "Takes online reports of internet crime. For danger now, call 911.",
+   "source": "https://www.ic3.gov/",
+   "read_on": "2026-12-22"
+  },
+  "ebsa": {
+   "name": "Labor Department, Employee Benefits Security Administration",
+   "phone": "866-444-3272",
+   "web": "https://beta.dol.gov/about/agencies/ebsa/ask-ebsa",
+   "what_they_do": "Benefits advisors answer questions about health and retirement plans that come from a job.",
+   "source": "https://beta.dol.gov/about/agencies/ebsa/ask-ebsa",
+   "read_on": "2026-12-23"
+  },
+  "trevor": {
+   "name": "The Trevor Project",
+   "phone": "866-488-7386",
+   "web": "https://www.thetrevorproject.org/get-help/",
+   "what_they_do": "Crisis counselors for LGBTQ+ young people, 24 hours a day. You can also text START to 678-678.",
+   "source": "https://www.thetrevorproject.org/get-help/",
+   "read_on": "2026-12-23"
+  }
+ },
+ "state_offices": {
+  "legal_aid": {
+   "AK": [
+    {
+     "name": "Alaska Legal Services Corporation",
+     "phone": "888-478-2572",
+     "web": "https://alaskalawhelp.org/",
+     "source": "https://alaskalawhelp.org/"
+    }
+   ],
+   "AL": [
+    {
+     "name": "Legal Services Alabama",
+     "phone": "866-456-4995",
+     "web": "https://www.alabamalegalhelp.org/",
+     "hours": "Monday to Friday, 8:30 am to 4:30 pm",
+     "source": "https://legalservicesalabama.org/contact-us/"
+    },
+    {
+     "name": "Legal Services Alabama, in Spanish",
+     "phone": "888-835-3505",
+     "web": "https://www.alabamalegalhelp.org/",
+     "source": "https://legalservicesalabama.org/contact-us/"
+    }
+   ],
+   "AR": [
+    {
+     "name": "Arkansas Legal Services",
+     "phone": "888-540-2941",
+     "web": "https://www.arlawhelp.org/",
+     "source": "https://www.hud.gov/states/arkansas",
+     "read_on": "2026-12-22"
+    },
+    {
+     "name": "Legal Aid of Arkansas",
+     "phone": "800-952-9243",
+     "web": "https://www.arlawhelp.org/",
+     "source": "https://www.hud.gov/states/arkansas",
+     "read_on": "2026-12-22"
+    }
+   ],
+   "AZ": [
+    {
+     "name": "AZLawHelp",
+     "phone": "866-637-5341",
+     "web": "https://azlawhelp.org/",
+     "source": "https://www.hud.gov/states/arizona",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "CA": [
+    {
+     "name": "California legal help website",
+     "web": "https://www.lawhelpca.org/",
+     "source": "https://www.hud.gov/states/california",
+     "read_on": "2026-12-22"
+    }
+   ],
+   "CO": [
+    {
+     "name": "Colorado Legal Services",
+     "phone": "303-837-1313",
+     "web": "https://www.coloradolegalservices.org/",
+     "source": "https://www.coloradolegalservices.org/",
+     "read_on": "2026-12-22"
+    }
+   ],
+   "CT": [
+    {
+     "name": "Connecticut legal help website",
+     "web": "https://ctlawhelp.org/",
+     "source": "https://www.hud.gov/states/connecticut",
+     "read_on": "2026-12-13"
+    }
+   ],
+   "DE": [
+    {
+     "name": "Community Legal Aid Society",
+     "phone": "302-575-0660",
+     "web": "https://delegalhelplink.org/",
+     "serves": "New Castle County",
+     "source": "https://www.hud.gov/states/delaware",
+     "read_on": "2026-12-22"
+    },
+    {
+     "name": "Community Legal Aid Society",
+     "phone": "302-674-8500",
+     "web": "https://delegalhelplink.org/",
+     "serves": "Kent County",
+     "source": "https://www.hud.gov/states/delaware",
+     "read_on": "2026-12-22"
+    },
+    {
+     "name": "Community Legal Aid Society",
+     "phone": "302-856-0038",
+     "web": "https://delegalhelplink.org/",
+     "serves": "Sussex County",
+     "source": "https://www.hud.gov/states/delaware",
+     "read_on": "2026-12-22"
+    }
+   ],
+   "FL": [
+    {
+     "name": "Florida legal help website",
+     "web": "https://www.floridabar.org/public/probono/",
+     "source": "https://www.hud.gov/states/florida",
+     "read_on": "2026-12-19"
+    }
+   ],
+   "GA": [
+    {
+     "name": "Georgia legal help website",
+     "web": "https://www.georgialegalaid.org/",
+     "source": "https://www.hud.gov/states/georgia"
+    }
+   ],
+   "HI": [
+    {
+     "name": "Legal Aid Society of Hawaii",
+     "phone": "808-536-4302",
+     "web": "https://legalnavigatorhawaii.org/",
+     "serves": "Oahu",
+     "source": "https://www.hud.gov/states/hawaii",
+     "read_on": "2026-12-22"
+    },
+    {
+     "name": "Legal Aid Society of Hawaii",
+     "phone": "800-499-4302",
+     "web": "https://legalnavigatorhawaii.org/",
+     "serves": "the neighbor islands",
+     "source": "https://www.hud.gov/states/hawaii",
+     "read_on": "2026-12-22"
+    }
+   ],
+   "IA": [
+    {
+     "name": "Iowa Legal Aid",
+     "phone": "515-243-2151",
+     "web": "https://www.iowalegalaid.org/find-legal-help",
+     "source": "https://www.hud.gov/states/iowa",
+     "read_on": "2026-12-22"
+    }
+   ],
+   "ID": [
+    {
+     "name": "Idaho legal help website",
+     "web": "https://www.idaholegalaid.org/",
+     "source": "https://www.hud.gov/states/idaho",
+     "read_on": "2026-12-22"
+    }
+   ],
+   "IN": [
+    {
+     "name": "Indiana legal help website",
+     "web": "https://indianalegalhelp.org/",
+     "source": "https://www.hud.gov/states/indiana",
+     "read_on": "2026-12-09"
+    }
+   ],
+   "KS": [
+    {
+     "name": "Kansas Legal Services",
+     "phone": "316-267-3975",
+     "web": "https://www.kansaslegalservices.org/",
+     "hours": "Monday to Friday, 8 am to 4:30 pm",
+     "source": "https://www.kansaslegalservices.org/",
+     "read_on": "2026-12-22"
+    }
+   ],
+   "KY": [
+    {
+     "name": "Kentucky legal help website",
+     "web": "https://www.kyjustice.org/",
+     "source": "https://www.hud.gov/states/kentucky"
+    }
+   ],
+   "LA": [
+    {
+     "name": "Louisiana legal help website",
+     "web": "https://louisianalawhelp.org/",
+     "source": "https://www.consumerfinance.gov/ask-cfpb/how-do-i-find-an-attorney-in-my-state-en-1549/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "MA": [
+    {
+     "name": "Massachusetts legal help website",
+     "web": "https://www.masslegalhelp.org/",
+     "source": "https://www.hud.gov/states/massachusetts",
+     "read_on": "2026-12-08"
+    }
+   ],
+   "MD": [
+    {
+     "name": "Maryland Legal Aid",
+     "phone": "888-465-2468",
+     "web": "https://www.mdlab.org/get-help-services/",
+     "hours": "Monday to Friday, 9 am to 2:30 pm",
+     "source": "https://www.mdlab.org/get-help-services/"
+    }
+   ],
+   "ME": [
+    {
+     "name": "Maine legal help website",
+     "web": "https://www.ptla.org/",
+     "source": "https://www.hud.gov/states/maine",
+     "read_on": "2026-12-21"
+    }
+   ],
+   "MN": [
+    {
+     "name": "Mid-Minnesota Legal Aid and Southern Minnesota Regional Legal Services",
+     "phone": "877-696-6529",
+     "web": "https://www.lawhelpmn.org/",
+     "source": "https://www.hud.gov/states/minnesota"
+    }
+   ],
+   "MO": [
+    {
+     "name": "Missouri Legal Services",
+     "phone": "800-444-0514",
+     "web": "https://www.lsmo.org/",
+     "source": "https://www.hud.gov/states/missouri",
+     "read_on": "2026-10-30"
+    },
+    {
+     "name": "Missouri Legal Services",
+     "phone": "314-534-4200",
+     "web": "https://www.lsmo.org/",
+     "source": "https://www.hud.gov/states/missouri",
+     "read_on": "2026-10-30"
+    }
+   ],
+   "MS": [
+    {
+     "name": "Mississippi Legal Services",
+     "phone": "800-498-1804",
+     "web": "https://www.mslegalservices.org/",
+     "source": "https://www.hud.gov/states/mississippi"
+    },
+    {
+     "name": "Mississippi Center for Justice",
+     "phone": "228-702-9983",
+     "web": "https://www.mslegalservices.org/",
+     "source": "https://www.hud.gov/states/mississippi"
+    }
+   ],
+   "MT": [
+    {
+     "name": "Montana legal help website",
+     "web": "https://www.montanalawhelp.org/",
+     "source": "https://www.hud.gov/states/montana"
+    }
+   ],
+   "NC": [
+    {
+     "name": "North Carolina legal help website",
+     "web": "https://legalaidnc.org/",
+     "source": "https://www.hud.gov/states/north-carolina",
+     "read_on": "2026-12-15"
+    }
+   ],
+   "ND": [
+    {
+     "name": "Legal Services of North Dakota",
+     "phone": "800-634-5263",
+     "web": "https://lsnd.org/",
+     "serves": "under age 60",
+     "hours": "Monday to Thursday, 9 am to 3 pm Central",
+     "source": "https://lsnd.org/",
+     "read_on": "2026-12-22"
+    },
+    {
+     "name": "Legal Services of North Dakota",
+     "phone": "866-621-9886",
+     "web": "https://lsnd.org/",
+     "serves": "age 60 and older",
+     "hours": "Monday to Thursday, 9 am to 3 pm Central",
+     "source": "https://lsnd.org/",
+     "read_on": "2026-12-22"
+    }
+   ],
+   "NE": [
+    {
+     "name": "Legal Aid of Nebraska",
+     "phone": "877-250-2016",
+     "web": "https://www.legalaidofnebraska.org/",
+     "source": "https://www.hud.gov/states/nebraska"
+    }
+   ],
+   "NH": [
+    {
+     "name": "603 Legal Aid",
+     "phone": "603-224-3333",
+     "web": "https://www.603legalaid.org/",
+     "source": "https://www.hud.gov/states/new-hampshire",
+     "read_on": "2026-12-02"
+    }
+   ],
+   "NJ": [
+    {
+     "name": "Legal Services of New Jersey",
+     "phone": "888-576-5529",
+     "web": "https://www.lsnj.org/GetLegalHelp.aspx",
+     "source": "https://www.hud.gov/states/new-jersey",
+     "read_on": "2026-12-22"
+    }
+   ],
+   "NM": [
+    {
+     "name": "New Mexico Legal Aid",
+     "phone": "833-545-4357",
+     "web": "https://newmexicolegalaid.org/",
+     "source": "https://www.hud.gov/states/new-mexico",
+     "read_on": "2026-12-22"
+    }
+   ],
+   "NV": [
+    {
+     "name": "Legal Aid Center of Southern Nevada",
+     "phone": "702-386-1070",
+     "web": "https://www.civillawselfhelpcenter.org/",
+     "serves": "southern Nevada",
+     "source": "https://www.hud.gov/states/nevada",
+     "read_on": "2026-12-18"
+    },
+    {
+     "name": "Northern Nevada Legal Aid",
+     "phone": "775-329-2727",
+     "serves": "northern Nevada",
+     "source": "https://www.hud.gov/states/nevada",
+     "read_on": "2026-12-18"
+    },
+    {
+     "name": "Volunteer Attorneys for Rural Nevadans",
+     "phone": "775-883-8278",
+     "serves": "rural Nevada",
+     "source": "https://www.hud.gov/states/nevada",
+     "read_on": "2026-12-18"
+    }
+   ],
+   "NY": [
+    {
+     "name": "New York legal help website",
+     "web": "https://www.lawhelpny.org/",
+     "source": "https://www.hud.gov/states/new-york",
+     "read_on": "2026-11-19"
+    }
+   ],
+   "OH": [
+    {
+     "name": "Ohio legal help website",
+     "web": "https://www.ohiolegalhelp.org/",
+     "source": "https://www.hud.gov/states/ohio",
+     "read_on": "2026-12-08"
+    }
+   ],
+   "OK": [
+    {
+     "name": "Oklahoma legal help website",
+     "web": "https://www.legalaidok.org/",
+     "source": "https://www.hud.gov/states/oklahoma"
+    }
+   ],
+   "PA": [
+    {
+     "name": "Pennsylvania legal help website",
+     "web": "https://www.palawhelp.org/",
+     "source": "https://www.hud.gov/states/pennsylvania",
+     "read_on": "2026-12-19"
+    }
+   ],
+   "PR": [
+    {
+     "name": "Puerto Rico legal help website",
+     "web": "https://ayudalegalpr.org/find-legal-help",
+     "source": "https://www.hud.gov/states/puerto-rico",
+     "read_on": "2026-12-15"
+    }
+   ],
+   "RI": [
+    {
+     "name": "Rhode Island Legal Services",
+     "phone": "401-274-2652",
+     "web": "https://www.helprilaw.org/",
+     "source": "https://www.hud.gov/states/rhode-island",
+     "read_on": "2026-12-22"
+    },
+    {
+     "name": "Rhode Island Center for Justice",
+     "phone": "401-491-1101",
+     "web": "https://www.helprilaw.org/",
+     "source": "https://www.hud.gov/states/rhode-island",
+     "read_on": "2026-12-22"
+    }
+   ],
+   "SC": [
+    {
+     "name": "South Carolina legal help website",
+     "web": "https://sclegal.org/",
+     "source": "https://www.hud.gov/states/south-carolina",
+     "read_on": "2026-12-22"
+    }
+   ],
+   "SD": [
+    {
+     "name": "Access to Justice",
+     "phone": "855-287-3510",
+     "web": "https://ujs.sd.gov/self-help/get-legal-help",
+     "source": "https://ujs.sd.gov/self-help/get-legal-help",
+     "read_on": "2026-12-17"
+    },
+    {
+     "name": "East River Legal Services",
+     "phone": "800-952-3015",
+     "web": "https://ujs.sd.gov/self-help/get-legal-help",
+     "source": "https://ujs.sd.gov/self-help/get-legal-help",
+     "read_on": "2026-12-17"
+    },
+    {
+     "name": "Dakota Plains Legal Services",
+     "phone": "605-856-4444",
+     "web": "https://ujs.sd.gov/self-help/get-legal-help",
+     "source": "https://ujs.sd.gov/self-help/get-legal-help",
+     "read_on": "2026-12-17"
+    }
+   ],
+   "TN": [
+    {
+     "name": "Help4TN",
+     "phone": "844-435-7486",
+     "web": "https://www.help4tn.org/",
+     "source": "https://www.hud.gov/states/tennessee",
+     "read_on": "2026-12-09"
+    }
+   ],
+   "TX": [
+    {
+     "name": "Texas legal help website",
+     "web": "https://texaslawhelp.org/",
+     "source": "https://www.hud.gov/states/texas"
+    }
+   ],
+   "UT": [
+    {
+     "name": "Utah legal help website",
+     "web": "https://www.utahlegalservices.org/contact",
+     "source": "https://www.hud.gov/states/utah"
+    }
+   ],
+   "VA": [
+    {
+     "name": "Virginia legal aid",
+     "phone": "866-534-5243",
+     "web": "https://www.virginialawhelp.org/",
+     "source": "https://www.virginialawhelp.org/en/topics/housing"
+    }
+   ],
+   "VT": [
+    {
+     "name": "Vermont Legal Aid",
+     "phone": "800-889-2047",
+     "web": "https://vtlawhelp.org/",
+     "source": "https://www.hud.gov/states/vermont",
+     "read_on": "2026-10-23"
+    }
+   ],
+   "WA": [
+    {
+     "name": "CLEAR, Northwest Justice Project (outside King County)",
+     "phone": "888-201-1014",
+     "web": "https://nwjustice.org/get-legal-help",
+     "hours": "Monday to Friday, 9:15 am to 12:15 pm",
+     "source": "https://nwjustice.org/get-legal-help"
+    },
+    {
+     "name": "CLEAR Senior, Northwest Justice Project",
+     "phone": "888-387-7111",
+     "web": "https://nwjustice.org/get-legal-help",
+     "hours": "Monday to Friday, 9:15 am to 12:15 pm",
+     "source": "https://nwjustice.org/get-legal-help"
+    }
+   ],
+   "WI": [
+    {
+     "name": "Legal Action of Wisconsin",
+     "phone": "855-947-2529",
+     "web": "https://www.legalaction.org/contact-us",
+     "source": "https://www.legalaction.org/contact-us"
+    }
+   ],
+   "WV": [
+    {
+     "name": "Legal Aid of West Virginia",
+     "phone": "866-255-4370",
+     "web": "https://legalaidwv.org/",
+     "source": "https://www.hud.gov/states/west-virginia"
+    },
+    {
+     "name": "West Virginia Senior Legal Aid",
+     "phone": "800-229-5068",
+     "web": "https://legalaidwv.org/",
+     "serves": "older adults",
+     "source": "https://www.hud.gov/states/west-virginia"
+    }
+   ],
+   "WY": [
+    {
+     "name": "Legal Aid of Wyoming",
+     "phone": "877-432-9955",
+     "web": "https://www.lawyoming.org/",
+     "source": "https://www.hud.gov/states/wyoming",
+     "read_on": "2026-11-07"
+    },
+    {
+     "name": "Equal Justice Wyoming",
+     "phone": "307-777-8383",
+     "web": "https://www.lawyoming.org/",
+     "source": "https://www.hud.gov/states/wyoming",
+     "read_on": "2026-11-07"
+    }
+   ]
+  },
+  "insurance_department": {
+   "AK": [
+    {
+     "name": "Insurance Division of Alaska",
+     "phone": "800-467-8725",
+     "source": "https://www.cms.gov/about-cms/contact/directory/insurance-division-alaska/1562281"
+    }
+   ],
+   "AL": [
+    {
+     "name": "Insurance Department of Alabama - Consumer Service Division",
+     "phone": "800-433-3966",
+     "source": "https://www.cms.gov/about-cms/contact/directory/insurance-department-alabama-consumer-service-division/1562271"
+    }
+   ],
+   "AR": [
+    {
+     "name": "Department of Insurance of Arkansas",
+     "phone": "800-224-6330",
+     "source": "https://www.cms.gov/about-cms/contact/directory/department-insurance-arkansas/1560896"
+    }
+   ],
+   "AZ": [
+    {
+     "name": "Arizona Department of Insurance",
+     "phone": "800-325-2548",
+     "source": "https://www.cms.gov/about-cms/contact/directory/arizona-department-insurance/1562296"
+    }
+   ],
+   "CA": [
+    {
+     "name": "California Department of Insurance",
+     "phone": "800-927-4357",
+     "source": "https://www.cms.gov/about-cms/contact/directory/california-department-insurance/1562306"
+    }
+   ],
+   "CO": [
+    {
+     "name": "Department of Insurance of Colorado",
+     "phone": "800-930-3745",
+     "source": "https://www.cms.gov/about-cms/contact/directory/department-insurance-colorado/1562316"
+    }
+   ],
+   "CT": [
+    {
+     "name": "Department of Insurance of Connecticut",
+     "phone": "800-203-3447",
+     "source": "https://www.cms.gov/about-cms/contact/directory/department-insurance-connecticut/1562326"
+    }
+   ],
+   "DC": [
+    {
+     "name": "Department of Insurance, Securities and Banking",
+     "phone": "202-727-8000",
+     "source": "https://www.cms.gov/about-cms/contact/directory/department-insurance-securities-banking/1562556"
+    }
+   ],
+   "DE": [
+    {
+     "name": "Insurance Department of Delaware - Consumer Service Division",
+     "phone": "800-282-8611",
+     "source": "https://www.cms.gov/about-cms/contact/directory/insurance-department-delaware-consumer-service-division/1562331"
+    }
+   ],
+   "FL": [
+    {
+     "name": "Department of Financial Services",
+     "phone": "877-693-5236",
+     "source": "https://www.cms.gov/about-cms/contact/directory/department-financial-services/1562341"
+    }
+   ],
+   "GA": [
+    {
+     "name": "Department of Insurance of Georgia",
+     "phone": "800-656-2298",
+     "source": "https://www.cms.gov/about-cms/contact/directory/department-insurance-georgia/1562346"
+    }
+   ],
+   "HI": [
+    {
+     "name": "Insurance Division of Hawaii - Department of Commerce/Consumer Affairs",
+     "phone": "808-586-2790",
+     "source": "https://www.cms.gov/about-cms/contact/directory/insurance-division-hawaii-department-commerce-consumer-affairs/1560946"
+    }
+   ],
+   "IA": [
+    {
+     "name": "Insurance Division of Iowa",
+     "phone": "877-955-1212",
+     "source": "https://www.cms.gov/about-cms/contact/directory/insurance-division-iowa/1560991"
+    }
+   ],
+   "ID": [
+    {
+     "name": "Department of Insurance of Idaho",
+     "phone": "800-721-4422",
+     "source": "https://www.cms.gov/about-cms/contact/directory/department-insurance-idaho/1560951"
+    }
+   ],
+   "IL": [
+    {
+     "name": "Illinois Division of Insurance",
+     "phone": "888-473-4858",
+     "source": "https://www.cms.gov/about-cms/contact/directory/illinois-division-insurance/1560961"
+    }
+   ],
+   "IN": [
+    {
+     "name": "Indiana Department of Insurance - Consumer Service Division",
+     "phone": "800-622-4461",
+     "source": "https://www.cms.gov/about-cms/contact/directory/indiana-department-insurance-consumer-service-division/1560966"
+    }
+   ],
+   "KS": [
+    {
+     "name": "Insurance Department of Kansas",
+     "phone": "800-432-2484",
+     "source": "https://www.cms.gov/about-cms/contact/directory/insurance-department-kansas/1561001"
+    }
+   ],
+   "KY": [
+    {
+     "name": "Department of Insurance of Kentucky",
+     "phone": "800-595-6053",
+     "source": "https://www.cms.gov/about-cms/contact/directory/department-insurance-kentucky/1561011"
+    }
+   ],
+   "LA": [
+    {
+     "name": "Department of Insurance of Louisiana",
+     "phone": "800-259-5301",
+     "source": "https://www.cms.gov/about-cms/contact/directory/department-insurance-louisiana/1561026"
+    }
+   ],
+   "MA": [
+    {
+     "name": "Commonwealth of Massachusetts",
+     "phone": "877-563-4467",
+     "source": "https://www.cms.gov/about-cms/contact/directory/commonwealth-massachusetts/1562371"
+    }
+   ],
+   "MD": [
+    {
+     "name": "Insurance Administration of Maryland",
+     "phone": "800-735-2258",
+     "source": "https://www.cms.gov/about-cms/contact/directory/insurance-administration-maryland/1562361"
+    }
+   ],
+   "ME": [
+    {
+     "name": "Bureau of Insurance of Maine",
+     "phone": "800-300-5000",
+     "source": "https://www.cms.gov/about-cms/contact/directory/bureau-insurance-maine/1561031"
+    }
+   ],
+   "MI": [
+    {
+     "name": "Department of Insurance and Financial Services",
+     "phone": "877-999-6442",
+     "source": "https://www.cms.gov/about-cms/contact/directory/department-insurance-financial-services/1562381"
+    }
+   ],
+   "MN": [
+    {
+     "name": "Department of Commerce of Minnesota",
+     "phone": "800-657-3602",
+     "source": "https://www.cms.gov/about-cms/contact/directory/department-commerce-minnesota/1562386"
+    }
+   ],
+   "MO": [
+    {
+     "name": "Insurance Department of Missouri - Consumer Service Division",
+     "phone": "800-726-7390",
+     "source": "https://www.cms.gov/about-cms/contact/directory/insurance-department-missouri-consumer-service-division/1562396"
+    }
+   ],
+   "MT": [
+    {
+     "name": "Insurance Department of Montana - Consumer Service Division",
+     "phone": "800-332-6148",
+     "source": "https://www.cms.gov/about-cms/contact/directory/insurance-department-montana-consumer-service-division/1562406"
+    }
+   ],
+   "NC": [
+    {
+     "name": "Department of Insurance of North Carolina",
+     "phone": "855-408-1212",
+     "source": "https://www.cms.gov/about-cms/contact/directory/department-insurance-north-carolina/1562451"
+    }
+   ],
+   "ND": [
+    {
+     "name": "Senior Health Insurance Counseling (SHIC)",
+     "phone": "701-328-2440",
+     "source": "https://www.cms.gov/about-cms/contact/directory/senior-health-insurance-counseling-shic/1596396"
+    }
+   ],
+   "NE": [
+    {
+     "name": "Insurance Department of Nebraska - Consumer Service Division",
+     "phone": "800-234-7119",
+     "source": "https://www.cms.gov/about-cms/contact/directory/insurance-department-nebraska-consumer-service-division/1561036"
+    }
+   ],
+   "NH": [
+    {
+     "name": "Insurance Department of New Hampshire - Consumer Service Division",
+     "phone": "800-852-3416",
+     "source": "https://www.cms.gov/about-cms/contact/directory/insurance-department-new-hampshire-consumer-service-division/1562416"
+    }
+   ],
+   "NM": [
+    {
+     "name": "Department of Insurance of New Mexico",
+     "phone": "888-727-5772",
+     "source": "https://www.cms.gov/about-cms/contact/directory/department-insurance-new-mexico/1562436"
+    }
+   ],
+   "NV": [
+    {
+     "name": "Insurance Division of Nevada - Department of Business and Industry",
+     "phone": "800-992-0900",
+     "source": "https://www.cms.gov/about-cms/contact/directory/insurance-division-nevada-department-business-industry/1562411"
+    }
+   ],
+   "NY": [
+    {
+     "name": "Department of Financal Service",
+     "phone": "800-342-3736",
+     "source": "https://www.cms.gov/about-cms/contact/directory/department-financal-service/1562441"
+    }
+   ],
+   "OH": [
+    {
+     "name": "Consumer Services Division of Ohio",
+     "phone": "800-686-1526",
+     "source": "https://www.cms.gov/about-cms/contact/directory/consumer-services-division-ohio/1561046"
+    }
+   ],
+   "OK": [
+    {
+     "name": "Insurance Department of Oklahoma - Consumer Service Division",
+     "phone": "800-522-0071",
+     "source": "https://www.cms.gov/about-cms/contact/directory/insurance-department-oklahoma-consumer-service-division/1561066"
+    }
+   ],
+   "PA": [
+    {
+     "name": "Insurance Department of Pennsylvania",
+     "phone": "877-881-6388",
+     "source": "https://www.cms.gov/about-cms/contact/directory/insurance-department-pennsylvania/1561156"
+    }
+   ],
+   "RI": [
+    {
+     "name": "Department of Business Regulation of Rhode Island - Insurance Division",
+     "phone": "401-462-9500",
+     "source": "https://www.cms.gov/about-cms/contact/directory/department-business-regulation-rhode-island-insurance-division/1562476"
+    }
+   ],
+   "SC": [
+    {
+     "name": "Department of Insurance of South Carolina",
+     "phone": "803-737-6160",
+     "source": "https://www.cms.gov/about-cms/contact/directory/department-insurance-south-carolina/1562486"
+    }
+   ],
+   "SD": [
+    {
+     "name": "South Dakota Department of Labor and Regulation: Division of Insurance",
+     "phone": "605-773-3563",
+     "source": "https://www.cms.gov/about-cms/contact/directory/south-dakota-department-labor-regulation-division-insurance/1562491"
+    }
+   ],
+   "TN": [
+    {
+     "name": "Department of Insurance of Tennessee - Commerce and Insurance",
+     "phone": "800-342-4029",
+     "source": "https://www.cms.gov/about-cms/contact/directory/department-insurance-tennessee-commerce-insurance/1562501"
+    }
+   ],
+   "TX": [
+    {
+     "name": "Insurance Department of Texas",
+     "phone": "800-252-3439",
+     "source": "https://www.cms.gov/about-cms/contact/directory/insurance-department-texas/1562506"
+    }
+   ],
+   "VA": [
+    {
+     "name": "Insurance Department of Virginia",
+     "phone": "877-310-6560",
+     "source": "https://www.cms.gov/about-cms/contact/directory/insurance-department-virginia/1562536"
+    }
+   ],
+   "VT": [
+    {
+     "name": "Department of Financial Regulation",
+     "phone": "800-964-1784",
+     "source": "https://www.cms.gov/about-cms/contact/directory/department-financial-regulation/1561161"
+    }
+   ],
+   "WA": [
+    {
+     "name": "Statewide Health Insurance Benefits Advisors (SHIBA)",
+     "phone": "800-562-6900",
+     "source": "https://www.cms.gov/about-cms/contact/directory/statewide-health-insurance-benefits-advisors-shiba/1562546"
+    }
+   ],
+   "WI": [
+    {
+     "name": "Office of the Commissioner of Insurance of Wisconsin",
+     "phone": "800-236-8517",
+     "source": "https://www.cms.gov/about-cms/contact/directory/office-commissioner-insurance-wisconsin/1562571"
+    }
+   ],
+   "WV": [
+    {
+     "name": "West Virginia Insurance Commission",
+     "phone": "888-879-9842",
+     "source": "https://www.cms.gov/about-cms/contact/directory/west-virginia-insurance-commission/1562561"
+    }
+   ],
+   "WY": [
+    {
+     "name": "Insurance Department of Wyoming",
+     "phone": "800-438-5768",
+     "source": "https://www.cms.gov/about-cms/contact/directory/insurance-department-wyoming/1561166"
+    }
+   ]
+  },
+  "adult_protective_services": {
+   "AK": [
+    {
+     "name": "Alaska Adult Protective Services",
+     "phone": "907-269-3666",
+     "web": "https://health.alaska.gov/en/senior-and-disabilities-services/adult-protective-services-aps/",
+     "source": "https://health.alaska.gov/en/senior-and-disabilities-services/adult-protective-services-aps/"
+    }
+   ],
+   "AL": [
+    {
+     "name": "Alabama Adult Protective Services",
+     "phone": "800-458-7214",
+     "web": "https://dhr.alabama.gov/adult-protective-services/",
+     "source": "https://dhr.alabama.gov/adult-protective-services/"
+    }
+   ],
+   "AR": [
+    {
+     "name": "Arkansas Adult Protective Services",
+     "phone": "800-482-8049",
+     "web": "https://humanservices.arkansas.gov/divisions-shared-services/aging-adult-behavioral-health-services/adult-protective-services/",
+     "source": "https://humanservices.arkansas.gov/divisions-shared-services/aging-adult-behavioral-health-services/adult-protective-services/"
+    }
+   ],
+   "CA": [
+    {
+     "name": "California Adult Protective Services",
+     "phone": "833-401-0832",
+     "web": "https://www.cdss.ca.gov/inforesources/adult-protective-services",
+     "source": "https://www.cdss.ca.gov/inforesources/adult-protective-services"
+    }
+   ],
+   "CT": [
+    {
+     "name": "Connecticut Adult Protective Services",
+     "phone": "888-385-4225 (from outside Connecticut 800-203-1234)",
+     "web": "https://portal.ct.gov/dss/social-work-services/social-work-services/report-elder-abuse",
+     "source": "https://portal.ct.gov/dss/social-work-services/social-work-services/report-elder-abuse"
+    }
+   ],
+   "DC": [
+    {
+     "name": "District of Columbia Adult Protective Services",
+     "phone": "202-541-3950",
+     "web": "https://dacl.dc.gov/service/adult-protective-services-0",
+     "source": "https://dacl.dc.gov/service/adult-protective-services-0"
+    }
+   ],
+   "DE": [
+    {
+     "name": "Delaware Adult Protective Services",
+     "phone": "888-277-4302",
+     "web": "https://dhss.delaware.gov/dsaapd/division-of-services-for-aging-and-adults-with-physical-disabilities/adult-protective-services/",
+     "source": "https://dhss.delaware.gov/dsaapd/division-of-services-for-aging-and-adults-with-physical-disabilities/adult-protective-services/"
+    }
+   ],
+   "FL": [
+    {
+     "name": "Florida Adult Protective Services",
+     "phone": "800-962-2873",
+     "web": "https://www.myflfamilies.com/services/abuse/adult-protective-services",
+     "source": "https://www.myflfamilies.com/services/abuse/adult-protective-services"
+    }
+   ],
+   "GA": [
+    {
+     "name": "Georgia Adult Protective Services",
+     "phone": "866-552-4464, then press 3",
+     "web": "https://aging.georgia.gov/node/568",
+     "source": "https://aging.georgia.gov/node/568"
+    }
+   ],
+   "HI": [
+    {
+     "name": "Hawaii Adult Protective Services",
+     "phone": "808-832-5115",
+     "web": "http://humanservices.hawaii.gov/ssd/home/adult-services/",
+     "source": "http://humanservices.hawaii.gov/ssd/home/adult-services/"
+    }
+   ],
+   "IA": [
+    {
+     "name": "Iowa Adult Protective Services",
+     "phone": "800-362-2178",
+     "web": "https://hhs.iowa.gov/contacts/child-or-dependent-adult-abuse-reporting",
+     "source": "https://hhs.iowa.gov/contacts/child-or-dependent-adult-abuse-reporting"
+    }
+   ],
+   "ID": [
+    {
+     "name": "Idaho Adult Protective Services",
+     "phone": "208-334-3833 or 877-471-2777 (Idaho Commission on Aging, which can connect you to the local Area Agency on Aging that takes reports)",
+     "web": "https://aging.idaho.gov/apsreport",
+     "source": "https://aging.idaho.gov/apsreport"
+    }
+   ],
+   "IL": [
+    {
+     "name": "Illinois Adult Protective Services",
+     "phone": "866-800-1409",
+     "web": "https://ilaging.illinois.gov/protectionadvocacy/abuse-reporting.html",
+     "source": "https://ilaging.illinois.gov/protectionadvocacy/abuse-reporting.html"
+    }
+   ],
+   "IN": [
+    {
+     "name": "Indiana Adult Protective Services",
+     "phone": "800-992-6978",
+     "web": "https://www.in.gov/fssa/da/adult-protective-services/",
+     "source": "https://www.in.gov/fssa/da/adult-protective-services/"
+    }
+   ],
+   "KS": [
+    {
+     "name": "Kansas Adult Protective Services",
+     "phone": "800-922-5330",
+     "web": "http://www.dcf.ks.gov/services/PPS/Pages/APS/AdultProtectiveServices.aspx",
+     "source": "http://www.dcf.ks.gov/services/PPS/Pages/APS/AdultProtectiveServices.aspx"
+    }
+   ],
+   "KY": [
+    {
+     "name": "Kentucky Adult Protective Services",
+     "phone": "877-597-2331",
+     "web": "https://prd.webapps.chfs.ky.gov/reportabuse/home.aspx",
+     "source": "https://prd.webapps.chfs.ky.gov/reportabuse/home.aspx"
+    }
+   ],
+   "LA": [
+    {
+     "name": "Louisiana Adult Protective Services",
+     "phone": "844-945-2377 (24 hours, every day) if the person is 60 or older. 800-898-4910 (24 hours, every day) if the person is 18 to 59",
+     "web": "https://goea.la.gov/agency-departments/elderly-protective-services",
+     "source": "https://goea.la.gov/agency-departments/elderly-protective-services"
+    }
+   ],
+   "MA": [
+    {
+     "name": "Massachusetts Adult Protective Services",
+     "phone": "800-922-2275 if the person is 60 or older. 800-426-9009 if the person is under 60 and has a disability",
+     "web": "https://www.mass.gov/info-details/report-abuse-of-adults-aged-60",
+     "source": "https://www.mass.gov/info-details/report-abuse-of-adults-aged-60"
+    }
+   ],
+   "MD": [
+    {
+     "name": "Maryland Adult Protective Services",
+     "phone": "800-332-6347",
+     "web": "https://aging.maryland.gov/Pages/ElderAbuseNonHealthCareFacilities.aspx",
+     "source": "https://aging.maryland.gov/Pages/ElderAbuseNonHealthCareFacilities.aspx"
+    }
+   ],
+   "ME": [
+    {
+     "name": "Maine Adult Protective Services",
+     "phone": "800-624-8404",
+     "web": "https://www.maine.gov/dhhs/oads/get-support/aps",
+     "source": "https://www.maine.gov/dhhs/oads/get-support/aps"
+    }
+   ],
+   "MI": [
+    {
+     "name": "Michigan Adult Protective Services",
+     "phone": "855-444-3911",
+     "web": "https://michigan.gov/elderabuse",
+     "source": "https://michigan.gov/elderabuse"
+    }
+   ],
+   "MN": [
+    {
+     "name": "Minnesota Adult Protective Services",
+     "phone": "844-880-1574",
+     "web": "https://www.health.state.mn.us/facilities/regulation/filecomplaint.html",
+     "source": "https://www.health.state.mn.us/facilities/regulation/filecomplaint.html"
+    }
+   ],
+   "MO": [
+    {
+     "name": "Missouri Adult Protective Services",
+     "phone": "800-392-0210",
+     "web": "http://health.mo.gov/safety/abuse/",
+     "source": "http://health.mo.gov/safety/abuse/"
+    }
+   ],
+   "MS": [
+    {
+     "name": "Mississippi Adult Protective Services",
+     "phone": "844-437-6282",
+     "web": "https://www.mdhs.ms.gov/aging/adult-protective-services/",
+     "source": "https://www.mdhs.ms.gov/aging/adult-protective-services/"
+    }
+   ],
+   "MT": [
+    {
+     "name": "Montana Adult Protective Services",
+     "phone": "844-277-9300",
+     "web": "https://dphhs.mt.gov/AboutUs/hotlinenumbers",
+     "source": "https://dphhs.mt.gov/AboutUs/hotlinenumbers"
+    }
+   ],
+   "NC": [
+    {
+     "name": "North Carolina Adult Protective Services",
+     "phone": "the county Department of Social Services where the adult lives. If you do not know the county office, call 919-855-3400, the state office",
+     "web": "https://policies.ncdhhs.gov/wp-content/uploads/APS-brochure-6.25.24_WEB.pdf",
+     "source": "https://policies.ncdhhs.gov/wp-content/uploads/APS-brochure-6.25.24_WEB.pdf"
+    }
+   ],
+   "NE": [
+    {
+     "name": "Nebraska Adult Protective Services",
+     "phone": "800-652-1999",
+     "web": "http://dhhs.ne.gov/Pages/Adult-Protective-Services.aspx",
+     "source": "http://dhhs.ne.gov/Pages/Adult-Protective-Services.aspx"
+    }
+   ],
+   "NH": [
+    {
+     "name": "New Hampshire Adult Protective Services",
+     "phone": "800-949-0470 or 603-271-7014",
+     "web": "https://www.dhhs.nh.gov/report-concern/adult-abuse",
+     "source": "https://www.dhhs.nh.gov/report-concern/adult-abuse"
+    }
+   ],
+   "NJ": [
+    {
+     "name": "New Jersey Adult Protective Services",
+     "phone": "855-835-5277",
+     "web": "https://www.nj.gov/humanservices/doas/services/a-k/aps/offices.shtml",
+     "source": "https://www.nj.gov/humanservices/doas/services/a-k/aps/offices.shtml"
+    }
+   ],
+   "NM": [
+    {
+     "name": "New Mexico Adult Protective Services",
+     "phone": "866-654-3219",
+     "web": "https://www.aging.nm.gov/protecting-adults/",
+     "source": "https://www.aging.nm.gov/protecting-adults/"
+    }
+   ],
+   "NV": [
+    {
+     "name": "Nevada Adult Protective Services",
+     "phone": "888-729-0571. In Clark County, 702-486-6930",
+     "web": "http://adsd.nv.gov/Programs/Seniors/EPS/EPS_Prog/",
+     "source": "http://adsd.nv.gov/Programs/Seniors/EPS/EPS_Prog/"
+    }
+   ],
+   "NY": [
+    {
+     "name": "New York Adult Protective Services",
+     "phone": "844-697-3505. In New York City, 718-557-1399",
+     "web": "https://aging.ny.gov/programs/elder-abuse",
+     "source": "https://aging.ny.gov/programs/elder-abuse"
+    }
+   ],
+   "OH": [
+    {
+     "name": "Ohio Adult Protective Services",
+     "phone": "855-644-6277",
+     "web": "https://aps.jfs.ohio.gov/",
+     "source": "https://aps.jfs.ohio.gov/"
+    }
+   ],
+   "OK": [
+    {
+     "name": "Oklahoma Adult Protective Services",
+     "phone": "800-522-3511",
+     "web": "https://oklahoma.gov/okdhs/services/cap/aps.html",
+     "source": "https://oklahoma.gov/okdhs/services/cap/aps.html"
+    }
+   ],
+   "OR": [
+    {
+     "name": "Oregon Adult Protective Services",
+     "phone": "855-503-7233",
+     "web": "https://www.oregon.gov/odhs/report-abuse/Pages/default.aspx",
+     "source": "https://www.oregon.gov/odhs/report-abuse/Pages/default.aspx"
+    }
+   ],
+   "PA": [
+    {
+     "name": "Pennsylvania Adult Protective Services",
+     "phone": "800-490-8505",
+     "web": "https://www.pa.gov/services/aging/report-abuse-of-an-older-adult",
+     "source": "https://www.pa.gov/services/aging/report-abuse-of-an-older-adult"
+    }
+   ],
+   "RI": [
+    {
+     "name": "Rhode Island Adult Protective Services",
+     "phone": "401-462-0555",
+     "web": "https://www.oha.ri.gov/what-we-do/protect/elder-protective-services",
+     "source": "https://www.oha.ri.gov/what-we-do/protect/elder-protective-services"
+    }
+   ],
+   "SC": [
+    {
+     "name": "South Carolina Adult Protective Services",
+     "phone": "888-227-3487",
+     "web": "https://dss.sc.gov/adult-protection/adult-protective-services/",
+     "source": "https://dss.sc.gov/adult-protection/adult-protective-services/"
+    }
+   ],
+   "TN": [
+    {
+     "name": "Tennessee Adult Protective Services",
+     "phone": "888-277-8366",
+     "web": "https://www.tn.gov/humanservices/adults/adult-protective-services.html",
+     "source": "https://www.tn.gov/humanservices/adults/adult-protective-services.html"
+    }
+   ],
+   "TX": [
+    {
+     "name": "Texas Adult Protective Services",
+     "phone": "800-252-5400",
+     "web": "https://www.dfps.texas.gov/Contact_Us/report_abuse.asp",
+     "source": "https://www.dfps.texas.gov/Contact_Us/report_abuse.asp"
+    }
+   ],
+   "UT": [
+    {
+     "name": "Utah Adult Protective Services",
+     "phone": "800-371-7897",
+     "web": "http://daas.utah.gov/adult-protective-services/",
+     "source": "http://daas.utah.gov/adult-protective-services/"
+    }
+   ],
+   "VA": [
+    {
+     "name": "Virginia Adult Protective Services",
+     "phone": "888-832-3858",
+     "web": "https://dars.virginia.gov/aps/AdultProtServ.htm",
+     "source": "https://dars.virginia.gov/aps/AdultProtServ.htm"
+    }
+   ],
+   "VT": [
+    {
+     "name": "Vermont Adult Protective Services",
+     "phone": "800-564-1612",
+     "web": "https://ago.vermont.gov/elder-protection-initiative/vermont-attorney-generals-elder-protection-initiative-get-help",
+     "source": "https://ago.vermont.gov/elder-protection-initiative/vermont-attorney-generals-elder-protection-initiative-get-help"
+    }
+   ],
+   "WA": [
+    {
+     "name": "Washington Adult Protective Services",
+     "phone": "877-734-6277",
+     "web": "https://www.dshs.wa.gov/ReportAdultAbuse",
+     "source": "https://www.dshs.wa.gov/ReportAdultAbuse"
+    }
+   ],
+   "WI": [
+    {
+     "name": "Wisconsin Adult Protective Services",
+     "phone": "833-586-0107 if the person is 60 or older. If they are younger, the page lists each county agency",
+     "web": "https://www.dhs.wisconsin.gov/aps/report.htm",
+     "source": "https://www.dhs.wisconsin.gov/aps/report.htm"
+    }
+   ],
+   "WV": [
+    {
+     "name": "West Virginia Adult Protective Services",
+     "phone": "800-352-6513",
+     "web": "https://dhhr.wv.gov/bcf/Services/Pages/Adult-Protective-Services.aspx",
+     "source": "https://dhhr.wv.gov/bcf/Services/Pages/Adult-Protective-Services.aspx"
+    }
+   ]
+  },
+  "long_term_care_ombudsman": {
+   "AK": [
+    {
+     "name": "Alaska Long-Term Care Ombudsman",
+     "phone": "800-730-6393 or 907-334-4480",
+     "web": "https://www.akoltco.org",
+     "source": "https://www.akoltco.org"
+    }
+   ],
+   "AL": [
+    {
+     "name": "Alabama Long-Term Care Ombudsman",
+     "phone": "334-242-5753",
+     "web": "https://www.alabamaageline.gov",
+     "source": "https://www.alabamaageline.gov"
+    }
+   ],
+   "CA": [
+    {
+     "name": "California Long-Term Care Ombudsman",
+     "phone": "916-419-7510",
+     "web": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-california/1553786",
+     "source": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-california/1553786"
+    }
+   ],
+   "CT": [
+    {
+     "name": "Connecticut Long-Term Care Ombudsman",
+     "phone": "866-388-1888 or 860-424-5200",
+     "web": "https://portal.ct.gov/dss/social-work-services/social-work-services/report-elder-abuse",
+     "source": "https://portal.ct.gov/dss/social-work-services/social-work-services/report-elder-abuse"
+    }
+   ],
+   "DC": [
+    {
+     "name": "District of Columbia Long-Term Care Ombudsman",
+     "phone": "202-434-2190",
+     "web": "https://www.cms.gov/about-cms/contact/directory/dc-longterm-care-ombudsman-program/1554011",
+     "source": "https://www.cms.gov/about-cms/contact/directory/dc-longterm-care-ombudsman-program/1554011"
+    }
+   ],
+   "FL": [
+    {
+     "name": "Florida Long-Term Care Ombudsman",
+     "phone": "888-831-0404",
+     "web": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-florida/1553806",
+     "source": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-florida/1553806"
+    }
+   ],
+   "HI": [
+    {
+     "name": "Hawaii Long-Term Care Ombudsman",
+     "phone": "808-586-0100",
+     "web": "https://www.cms.gov/about-cms/contact/directory/department-aging-gu-hi-mp/1553771",
+     "source": "https://www.cms.gov/about-cms/contact/directory/department-aging-gu-hi-mp/1553771"
+    }
+   ],
+   "IA": [
+    {
+     "name": "Iowa Long-Term Care Ombudsman",
+     "phone": "866-236-1430",
+     "web": "https://hhs.iowa.gov/family-community/aging-services/ltc-ombudsman",
+     "source": "https://hhs.iowa.gov/family-community/aging-services/ltc-ombudsman"
+    }
+   ],
+   "ID": [
+    {
+     "name": "Idaho Long-Term Care Ombudsman",
+     "phone": "208-334-3833",
+     "web": "https://www.cms.gov/about-cms/contact/directory/commission-aging-idaho/1553821",
+     "source": "https://www.cms.gov/about-cms/contact/directory/commission-aging-idaho/1553821"
+    }
+   ],
+   "IN": [
+    {
+     "name": "Indiana Long-Term Care Ombudsman",
+     "phone": "800-622-4484",
+     "web": "https://www.cms.gov/about-cms/contact/directory/division-aging/1553831",
+     "source": "https://www.cms.gov/about-cms/contact/directory/division-aging/1553831"
+    }
+   ],
+   "KS": [
+    {
+     "name": "Kansas Long-Term Care Ombudsman",
+     "phone": "877-662-8362 or 785-296-3017",
+     "web": "https://ombudsman.ks.gov/contact-us/contact-our-office",
+     "source": "https://ombudsman.ks.gov/contact-us/contact-our-office"
+    }
+   ],
+   "KY": [
+    {
+     "name": "Kentucky Long-Term Care Ombudsman",
+     "phone": "800-372-2991",
+     "web": "https://www.cms.gov/about-cms/contact/directory/office-aging-services-kentucky/1553846",
+     "source": "https://www.cms.gov/about-cms/contact/directory/office-aging-services-kentucky/1553846"
+    }
+   ],
+   "LA": [
+    {
+     "name": "Louisiana Long-Term Care Ombudsman",
+     "phone": "866-632-0922 or 225-342-9723",
+     "web": "https://goea.la.gov/services/louisiana-ombudsman-program/",
+     "source": "https://goea.la.gov/services/louisiana-ombudsman-program/"
+    }
+   ],
+   "MD": [
+    {
+     "name": "Maryland Long-Term Care Ombudsman",
+     "phone": "800-243-3425 or 410-767-1100",
+     "web": "https://aging.maryland.gov/Pages/ElderAbuseNonHealthCareFacilities.aspx",
+     "source": "https://aging.maryland.gov/Pages/ElderAbuseNonHealthCareFacilities.aspx"
+    }
+   ],
+   "ME": [
+    {
+     "name": "Maine Long-Term Care Ombudsman",
+     "phone": "207-621-1079",
+     "web": "https://www.cms.gov/about-cms/contact/directory/maine-long-term-care-ombudsman-program/1553816",
+     "source": "https://www.cms.gov/about-cms/contact/directory/maine-long-term-care-ombudsman-program/1553816"
+    }
+   ],
+   "MN": [
+    {
+     "name": "Minnesota Long-Term Care Ombudsman",
+     "phone": "651-431-2555",
+     "web": "https://www.cms.gov/about-cms/contact/directory/office-ombudsman-long-term-care/1553876",
+     "source": "https://www.cms.gov/about-cms/contact/directory/office-ombudsman-long-term-care/1553876"
+    }
+   ],
+   "MO": [
+    {
+     "name": "Missouri Long-Term Care Ombudsman",
+     "phone": "800-309-3282",
+     "web": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-missouri/1553881",
+     "source": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-missouri/1553881"
+    }
+   ],
+   "MS": [
+    {
+     "name": "Mississippi Long-Term Care Ombudsman",
+     "phone": "888-844-0041",
+     "web": "https://www.mdhs.ms.gov/aging/ombudsman/",
+     "source": "https://www.mdhs.ms.gov/aging/ombudsman/"
+    }
+   ],
+   "MT": [
+    {
+     "name": "Montana Long-Term Care Ombudsman",
+     "phone": "800-332-2272",
+     "web": "https://dphhs.mt.gov/AboutUs/hotlinenumbers",
+     "source": "https://dphhs.mt.gov/AboutUs/hotlinenumbers"
+    }
+   ],
+   "NE": [
+    {
+     "name": "Nebraska Long-Term Care Ombudsman",
+     "phone": "800-942-7830",
+     "web": "https://www.cms.gov/about-cms/contact/directory/dept-health-human-services-nebraska-division-medicaid-long-term-care/1553891",
+     "source": "https://www.cms.gov/about-cms/contact/directory/dept-health-human-services-nebraska-division-medicaid-long-term-care/1553891"
+    }
+   ],
+   "NH": [
+    {
+     "name": "New Hampshire Long-Term Care Ombudsman",
+     "phone": "800-442-5640 or 603-271-4375",
+     "web": "https://www.dhhs.nh.gov/report-concern/adult-abuse",
+     "source": "https://www.dhhs.nh.gov/report-concern/adult-abuse"
+    }
+   ],
+   "NJ": [
+    {
+     "name": "New Jersey Long-Term Care Ombudsman",
+     "phone": "877-582-6995",
+     "web": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-new-jersey/1553906",
+     "source": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-new-jersey/1553906"
+    }
+   ],
+   "NM": [
+    {
+     "name": "New Mexico Long-Term Care Ombudsman",
+     "phone": "866-451-2901",
+     "web": "https://www.aging.nm.gov/protecting-adults/",
+     "source": "https://www.aging.nm.gov/protecting-adults/"
+    }
+   ],
+   "NY": [
+    {
+     "name": "New York Long-Term Care Ombudsman",
+     "phone": "518-408-1469",
+     "web": "https://www.cms.gov/about-cms/contact/directory/office-aging-new-york-state/1553916",
+     "source": "https://www.cms.gov/about-cms/contact/directory/office-aging-new-york-state/1553916"
+    }
+   ],
+   "OH": [
+    {
+     "name": "Ohio Long-Term Care Ombudsman",
+     "phone": "800-282-1206",
+     "web": "https://theconsumervoice.org/single-location/ohio/",
+     "source": "https://theconsumervoice.org/single-location/ohio/"
+    }
+   ],
+   "OK": [
+    {
+     "name": "Oklahoma Long-Term Care Ombudsman",
+     "phone": "800-211-2116 or 405-521-6734",
+     "web": "https://oklahoma.gov/oag/ltco.html",
+     "source": "https://oklahoma.gov/oag/ltco.html"
+    }
+   ],
+   "OR": [
+    {
+     "name": "Oregon Long-Term Care Ombudsman",
+     "phone": "800-522-2602",
+     "web": "https://theconsumervoice.org/single-location/oregon/",
+     "source": "https://theconsumervoice.org/single-location/oregon/"
+    }
+   ],
+   "RI": [
+    {
+     "name": "Rhode Island Long-Term Care Ombudsman",
+     "phone": "401-785-3340",
+     "web": "https://theconsumervoice.org/single-location/rhode-island/",
+     "source": "https://theconsumervoice.org/single-location/rhode-island/"
+    }
+   ],
+   "VA": [
+    {
+     "name": "Virginia Long-Term Care Ombudsman",
+     "phone": "804-565-1600",
+     "web": "https://theconsumervoice.org/single-location/virginia/",
+     "source": "https://theconsumervoice.org/single-location/virginia/"
+    }
+   ],
+   "VT": [
+    {
+     "name": "Vermont Long-Term Care Ombudsman",
+     "phone": "800-889-2047, option 3",
+     "web": "https://theconsumervoice.org/single-location/vermont/",
+     "source": "https://theconsumervoice.org/single-location/vermont/"
+    }
+   ],
+   "WA": [
+    {
+     "name": "Washington Long-Term Care Ombudsman",
+     "phone": "800-562-6028",
+     "web": "https://www.waombudsman.org/file-a-complaint/",
+     "source": "https://www.waombudsman.org/file-a-complaint/"
+    }
+   ]
+  },
+  "state_labor_office": {
+   "AK": [
+    {
+     "name": "Alaska Department of Labor and Workforce Development",
+     "phone": "907-465-2700",
+     "web": "https://labor.state.ak.us",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "AL": [
+    {
+     "name": "Alabama Department of Labor",
+     "phone": "334-309-9000",
+     "web": "https://labor.alabama.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "AR": [
+    {
+     "name": "Arkansas Department of Labor and Licensing",
+     "phone": "501-682-4500",
+     "web": "https://labor.arkansas.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "AZ": [
+    {
+     "name": "Industrial Commission of Arizona",
+     "phone": "602-542-4661",
+     "web": "https://azica.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "CA": [
+    {
+     "name": "California Labor and Workforce Development Agency",
+     "phone": "833-526-4636",
+     "web": "https://dir.ca.gov/contactus.html",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "CO": [
+    {
+     "name": "Colorado Department of Labor and Employment",
+     "phone": "303-318-8441",
+     "web": "https://cdle.colorado.gov/dlss",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "CT": [
+    {
+     "name": "Connecticut Department of Labor",
+     "phone": "860-263-6000",
+     "web": "https://ct.gov/dol",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "DC": [
+    {
+     "name": "DC Department of Employment Services",
+     "phone": "202-671-1900",
+     "web": "https://does.dc.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "DE": [
+    {
+     "name": "Delaware Department of Labor",
+     "phone": "302-761-8176",
+     "web": "https://labor.delaware.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "FL": [
+    {
+     "name": "Florida Department of Business and Professional Regulation",
+     "phone": "850-487-1395",
+     "web": "https://myfloridalicense.com/DBPR/",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "GA": [
+    {
+     "name": "Georgia Department of Labor",
+     "phone": "404-232-7300",
+     "web": "https://dol.georgia.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "GU": [
+    {
+     "name": "Guam Department of Labor",
+     "phone": "671-475-7044",
+     "web": "https://dol.guam.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "HI": [
+    {
+     "name": "Hawaii Department of Labor and Industrial Relations",
+     "phone": "808-586-8844",
+     "web": "https://labor.hawaii.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "IA": [
+    {
+     "name": "Iowa Department of Inspections, Appeals and Licensing",
+     "phone": "515-242-5870",
+     "web": "https://iowadivisionoflabor.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "ID": [
+    {
+     "name": "Idaho Department of Labor",
+     "phone": "208-332-3570",
+     "web": "https://labor.idaho.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "IL": [
+    {
+     "name": "Illinois Department of Labor",
+     "phone": "217-782-6206",
+     "web": "https://labor.illinois.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "IN": [
+    {
+     "name": "Indiana Department of Labor",
+     "phone": "317-232-2655",
+     "web": "https://in.gov/dol",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "KS": [
+    {
+     "name": "Kansas Department of Labor",
+     "phone": "785-296-5000",
+     "web": "https://dol.ks.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "KY": [
+    {
+     "name": "Kentucky Education and Labor Cabinet",
+     "phone": "502-564-3534",
+     "web": "https://elc.ky.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "LA": [
+    {
+     "name": "Louisiana Workforce Commission",
+     "phone": "225-342-3111",
+     "web": "https://laworks.net",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "MA": [
+    {
+     "name": "Massachusetts Executive Office of Labor and Workforce Development",
+     "phone": "617-626-7100",
+     "web": "https://mass.gov/orgs/executive-office-of-labor-and-workforce-development",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "MD": [
+    {
+     "name": "Maryland Department of Labor",
+     "phone": "410-230-6020",
+     "web": "https://labor.maryland.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "ME": [
+    {
+     "name": "Maine Department of Labor",
+     "phone": "207-623-7900",
+     "web": "https://maine.gov/labor",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "MI": [
+    {
+     "name": "Michigan Department of Labor and Economic Opportunity",
+     "phone": "517-284-7800",
+     "web": "https://michigan.gov/leo",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "MN": [
+    {
+     "name": "Minnesota Department of Labor and Industry",
+     "phone": "651-284-5005",
+     "web": "https://dli.mn.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "MO": [
+    {
+     "name": "Missouri Department of Labor and Industrial Relations",
+     "phone": "573-751-4091",
+     "web": "https://labor.mo.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "MP": [
+    {
+     "name": "CNMI Department of Labor",
+     "phone": "670-664-3196",
+     "web": "https://labor.cnmi.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "MS": [
+    {
+     "name": "Mississippi Department of Employment Security",
+     "phone": "601-321-6000",
+     "web": "https://mdes.ms.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "MT": [
+    {
+     "name": "Montana Department of Labor and Industry",
+     "phone": "406-444-2840",
+     "web": "https://dli.mt.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "NC": [
+    {
+     "name": "North Carolina Department of Labor",
+     "phone": "800-625-2267",
+     "web": "https://labor.nc.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "ND": [
+    {
+     "name": "North Dakota Department of Labor and Human Rights",
+     "phone": "701-328-2660",
+     "web": "https://nd.gov/labor",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "NE": [
+    {
+     "name": "Nebraska Department of Labor",
+     "phone": "402-471-9000",
+     "web": "https://dol.nebraska.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "NH": [
+    {
+     "name": "New Hampshire Department of Labor",
+     "phone": "603-271-3176",
+     "web": "https://dol.nh.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "NJ": [
+    {
+     "name": "New Jersey Department of Labor and Workforce Development",
+     "phone": "609-292-2305",
+     "web": "https://nj.gov/labor/",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "NM": [
+    {
+     "name": "New Mexico Department of Workforce Solutions",
+     "phone": "505-841-8405",
+     "web": "https://dws.state.nm.us",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "NV": [
+    {
+     "name": "Nevada Labor Commissioner (Department of Business and Industry)",
+     "phone": "775-684-1890",
+     "web": "https://labor.nv.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "NY": [
+    {
+     "name": "New York Department of Labor",
+     "phone": "518-457-9000",
+     "web": "https://dol.ny.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "OH": [
+    {
+     "name": "Ohio Department of Commerce",
+     "phone": "614-466-3636",
+     "web": "https://com.ohio.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "OK": [
+    {
+     "name": "Oklahoma Department of Labor",
+     "phone": "405-521-6100",
+     "web": "https://oklahoma.gov/labor",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "OR": [
+    {
+     "name": "Oregon Bureau of Labor and Industries",
+     "phone": "971-245-3844",
+     "web": "https://oregon.gov/boli",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "PA": [
+    {
+     "name": "Pennsylvania Department of Labor and Industry",
+     "phone": "717-787-5279",
+     "web": "https://pa.gov/agencies/dli",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "PR": [
+    {
+     "name": "Puerto Rico Department of Labor and Human Resources",
+     "phone": "787-754-5353",
+     "web": "https://trabajo.pr.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "RI": [
+    {
+     "name": "Rhode Island Department of Labor and Training",
+     "phone": "401-462-8550",
+     "web": "https://dlt.ri.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "SC": [
+    {
+     "name": "South Carolina Department of Labor, Licensing and Regulation",
+     "phone": "803-896-4300",
+     "web": "https://llr.sc.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "SD": [
+    {
+     "name": "South Dakota Department of Labor and Regulation",
+     "phone": "605-773-3101",
+     "web": "https://dlr.sd.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "TN": [
+    {
+     "name": "Tennessee Department of Labor and Workforce Development",
+     "phone": "844-224-5818",
+     "web": "https://tn.gov/workforce",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "TX": [
+    {
+     "name": "Texas Workforce Commission",
+     "phone": "800-628-5115",
+     "web": "https://twc.texas.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "UT": [
+    {
+     "name": "Utah Labor Commission",
+     "phone": "801-530-6800",
+     "web": "https://laborcommission.utah.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "VA": [
+    {
+     "name": "Virginia Department of Labor and Industry",
+     "phone": "804-371-2327",
+     "web": "https://doli.virginia.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "VI": [
+    {
+     "name": "Virgin Islands Department of Labor",
+     "phone": "340-773-1994 on St. Croix, 340-776-3700 on St. Thomas",
+     "web": "https://vidol.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "VT": [
+    {
+     "name": "Vermont Department of Labor",
+     "phone": "802-828-4000",
+     "web": "https://labor.vermont.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "WA": [
+    {
+     "name": "Washington Department of Labor and Industries",
+     "phone": "360-902-5800",
+     "web": "https://lni.wa.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "WI": [
+    {
+     "name": "Wisconsin Department of Workforce Development",
+     "phone": "608-266-3131",
+     "web": "https://dwd.wisconsin.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "WV": [
+    {
+     "name": "West Virginia Division of Labor",
+     "phone": "304-558-7890",
+     "web": "https://labor.wv.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ],
+   "WY": [
+    {
+     "name": "Wyoming Department of Workforce Services",
+     "phone": "307-777-8650",
+     "web": "https://dws.wyo.gov",
+     "source": "https://www.dol.gov/agencies/whd/state/contacts",
+     "read_on": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)"
+    }
+   ]
+  },
+  "workers_compensation": {
+   "AK": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "907-465-2790",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "AL": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "334-956-4044",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "AR": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "501-682-3930",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "AZ": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "602-542-4661",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "CA": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "415-703-5020",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "CO": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "303-318-8700",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "CT": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "860-493-1500",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "DC": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "202-724-7000",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "DE": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "302-761-8200",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "FL": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "800-342-1741",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "GA": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "404-656-3818",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "GU": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "671-922-2577",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "HI": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "808-586-9161",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "IA": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "515-725-4120",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "ID": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "208-334-6000",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "IL": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "312-814-6500",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "IN": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "317-232-3811",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "KS": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "785-296-4000",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "KY": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "502-564-5550",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "LA": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "225-342-3111",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "MA": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "617-727-4900",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "MD": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "410-864-5100",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "ME": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "207-287-3751",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "MI": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "888-396-5041",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "MN": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "651-284-5032",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "MO": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "573-751-4231",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "MS": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "601-987-4200",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "MT": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "406-444-6543",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "NC": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "919-807-2501",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "ND": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "800-777-5033",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "NE": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "402-471-6468",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "NH": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "603-271-3176",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "NJ": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "609-292-2515",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "NM": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "505-841-6000",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "NV": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "775-684-7270",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "NY": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "877-632-4996",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "OH": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "800-644-6292",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "OK": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "405-522-8600",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "OR": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "503-947-7585",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "PA": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "717-783-5421",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "PR": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "787-781-0545",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "RI": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "401-462-8100",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "SC": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "803-737-5700",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "SD": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "605-773-3681",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "TN": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "844-224-5818",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "TX": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "512-804-4000",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "UT": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "801-530-6800",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "VA": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "877-664-2566",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "VI": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "340-776-3700",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "VT": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "802-828-2286",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "WA": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "360-902-5800",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "WI": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "608-266-3131",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "WV": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "304-558-5838",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ],
+   "WY": [
+    {
+     "name": "State workers' compensation office",
+     "phone": "307-777-7441",
+     "source": "https://www.dol.gov/agencies/owcp/wc"
+    }
+   ]
+  },
+  "child_support": {
+   "AK": [
+    {
+     "name": "State child support office",
+     "phone": "907-269-6900",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "AL": [
+    {
+     "name": "State child support office",
+     "phone": "334-242-9300",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "AR": [
+    {
+     "name": "State child support office",
+     "phone": "501-682-8398",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "AZ": [
+    {
+     "name": "State child support office",
+     "phone": "800-882-4151",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "CA": [
+    {
+     "name": "State child support office",
+     "phone": "866-249-0773",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "CO": [
+    {
+     "name": "State child support office",
+     "phone": "303-866-4300",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "CT": [
+    {
+     "name": "State child support office",
+     "phone": "860-424-4989",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "DC": [
+    {
+     "name": "State child support office",
+     "phone": "202-724-2131",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "DE": [
+    {
+     "name": "State child support office",
+     "phone": "302-395-6500",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "FL": [
+    {
+     "name": "State child support office",
+     "phone": "850-717-7000",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "GA": [
+    {
+     "name": "State child support office",
+     "phone": "404-657-1130",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "GU": [
+    {
+     "name": "State child support office",
+     "phone": "671-475-3360",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "HI": [
+    {
+     "name": "State child support office",
+     "phone": "808-692-7000",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "IA": [
+    {
+     "name": "State child support office",
+     "phone": "888-229-9223",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "ID": [
+    {
+     "name": "State child support office",
+     "phone": "800-356-9868",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "IL": [
+    {
+     "name": "State child support office",
+     "phone": "800-447-4278",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "IN": [
+    {
+     "name": "State child support office",
+     "phone": "800-840-8757",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "KS": [
+    {
+     "name": "State child support office",
+     "phone": "888-757-2445",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "KY": [
+    {
+     "name": "State child support office",
+     "phone": "502-564-2285",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "LA": [
+    {
+     "name": "State child support office",
+     "phone": "225-342-4780",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "MA": [
+    {
+     "name": "State child support office",
+     "phone": "800-332-2733",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "MD": [
+    {
+     "name": "State child support office",
+     "phone": "410-767-7065",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "ME": [
+    {
+     "name": "State child support office",
+     "phone": "207-624-4100",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "MI": [
+    {
+     "name": "State child support office",
+     "phone": "877-543-2660",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "MN": [
+    {
+     "name": "State child support office",
+     "phone": "651-431-4400",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "MO": [
+    {
+     "name": "State child support office",
+     "phone": "866-313-9960",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "MS": [
+    {
+     "name": "State child support office",
+     "phone": "877-882-4916",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "MT": [
+    {
+     "name": "State child support office",
+     "phone": "406-444-9855",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "NC": [
+    {
+     "name": "State child support office",
+     "phone": "919-855-4755",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "ND": [
+    {
+     "name": "State child support office",
+     "phone": "701-328-5440",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "NE": [
+    {
+     "name": "State child support office",
+     "phone": "877-631-9973",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "NH": [
+    {
+     "name": "State child support office",
+     "phone": "603-271-4427",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "NJ": [
+    {
+     "name": "State child support office",
+     "phone": "877-655-4371",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "NM": [
+    {
+     "name": "State child support office",
+     "phone": "505-476-7207",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "NV": [
+    {
+     "name": "State child support office",
+     "phone": "775-684-0705",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "NY": [
+    {
+     "name": "State child support office",
+     "phone": "888-208-4485",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "OH": [
+    {
+     "name": "State child support office",
+     "phone": "800-686-1556",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "OK": [
+    {
+     "name": "State child support office",
+     "phone": "800-522-2922",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "OR": [
+    {
+     "name": "State child support office",
+     "phone": "503-947-4388",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "PA": [
+    {
+     "name": "State child support office",
+     "phone": "800-932-0211",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "PR": [
+    {
+     "name": "State child support office",
+     "phone": "787-767-1500",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "RI": [
+    {
+     "name": "State child support office",
+     "phone": "401-458-4400",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "SC": [
+    {
+     "name": "State child support office",
+     "phone": "803-898-9210",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "SD": [
+    {
+     "name": "State child support office",
+     "phone": "605-773-3641",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "TN": [
+    {
+     "name": "State child support office",
+     "phone": "615-313-4880",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "TX": [
+    {
+     "name": "State child support office",
+     "phone": "800-252-8014",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "UT": [
+    {
+     "name": "State child support office",
+     "phone": "801-536-8500",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "VA": [
+    {
+     "name": "State child support office",
+     "phone": "800-257-9986",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "VI": [
+    {
+     "name": "State child support office",
+     "phone": "340-775-3070",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "VT": [
+    {
+     "name": "State child support office",
+     "phone": "800-786-3214",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "WA": [
+    {
+     "name": "State child support office",
+     "phone": "800-442-5437",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "WI": [
+    {
+     "name": "State child support office",
+     "phone": "608-266-9909",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "WV": [
+    {
+     "name": "State child support office",
+     "phone": "800-249-3778",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ],
+   "WY": [
+    {
+     "name": "State child support office",
+     "phone": "307-777-6948",
+     "source": "https://acf.gov/css/map/state-and-tribal-child-support-agency-contacts"
+    }
+   ]
+  },
+  "disability_rights_office": {
+   "AK": [
+    {
+     "name": "Disability Law Center of Alaska",
+     "phone": "800-478-1234",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "AL": [
+    {
+     "name": "Alabama Disabilities Advocacy Program",
+     "phone": "800-826-1675",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "AR": [
+    {
+     "name": "Disability Rights Arkansas",
+     "phone": "800-482-1174",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "AZ": [
+    {
+     "name": "Disability Rights Arizona",
+     "phone": "800-927-2260",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "CA": [
+    {
+     "name": "Disability Rights California",
+     "phone": "800-776-5746",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "CO": [
+    {
+     "name": "Disability Justice",
+     "phone": "800-288-1376",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "CT": [
+    {
+     "name": "Disability Rights Connecticut",
+     "phone": "800-842-7303",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "DC": [
+    {
+     "name": "University Legal Services",
+     "phone": "202-547-0198",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "DE": [
+    {
+     "name": "Disability Rights Delaware/CLASI",
+     "phone": "800-292-7980",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "FL": [
+    {
+     "name": "Disability Rights Florida",
+     "phone": "800-342-0823",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "GA": [
+    {
+     "name": "Georgia Advocacy Office",
+     "phone": "800-537-2329",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "GU": [
+    {
+     "name": "Guam Legal Services",
+     "phone": "671-477-9811",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "IA": [
+    {
+     "name": "Disability Rights Iowa",
+     "phone": "800-779-2502",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "ID": [
+    {
+     "name": "DisAbility Rights Idaho",
+     "phone": "866-262-3462",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "IL": [
+    {
+     "name": "Equip for Equality",
+     "phone": "800-537-2632",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "IN": [
+    {
+     "name": "Indiana Disability Rights",
+     "phone": "800-622-4845",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "KS": [
+    {
+     "name": "Disability Rights Center of Kansas",
+     "phone": "877-776-1541",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "KY": [
+    {
+     "name": "Kentucky Protection and Advocacy",
+     "phone": "800-372-2988",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "LA": [
+    {
+     "name": "Disability Rights Louisiana",
+     "phone": "800-960-7705",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "MA": [
+    {
+     "name": "Disability Law Center",
+     "phone": "800-872-9992",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "MD": [
+    {
+     "name": "Disability Rights Maryland",
+     "phone": "800-233-7201",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "ME": [
+    {
+     "name": "Disability Rights Maine",
+     "phone": "800-452-1948",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "MI": [
+    {
+     "name": "Disability Rights Michigan",
+     "phone": "800-288-5923",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "MN": [
+    {
+     "name": "Minnesota Disability Law Center",
+     "phone": "800-292-4150",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "MO": [
+    {
+     "name": "Missouri Protection and Advocacy Services",
+     "phone": "800-392-8667",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "MP": [
+    {
+     "name": "Northern Marianas Protection and Advocacy System",
+     "phone": "670-235-7273",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "MS": [
+    {
+     "name": "Disability Rights Mississippi",
+     "phone": "800-772-4057",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "MT": [
+    {
+     "name": "Disability Rights Montana",
+     "phone": "800-245-4743",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "NC": [
+    {
+     "name": "Disability Rights North Carolina",
+     "phone": "877-235-4210",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "ND": [
+    {
+     "name": "North Dakota Protection & Advocacy Project",
+     "phone": "800-472-2670",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "NE": [
+    {
+     "name": "Disability Rights Nebraska",
+     "phone": "800-422-6691",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "NH": [
+    {
+     "name": "Disability Rights Center (NH)",
+     "phone": "800-834-1721",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "NJ": [
+    {
+     "name": "Disability Rights New Jersey",
+     "phone": "800-922-7233",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "NM": [
+    {
+     "name": "Disability Rights New Mexico",
+     "phone": "800-432-4682",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "NV": [
+    {
+     "name": "Nevada Disability Advocacy and Law Center",
+     "phone": "888-349-3843",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "NY": [
+    {
+     "name": "Disability Rights New York",
+     "phone": "800-993-8982",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "OH": [
+    {
+     "name": "Disability Rights Ohio",
+     "phone": "800-282-9181",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "OK": [
+    {
+     "name": "Oklahoma Disability Law Center",
+     "phone": "800-880-7755",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "OR": [
+    {
+     "name": "Disability Rights Oregon",
+     "phone": "800-452-1694",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "PA": [
+    {
+     "name": "Disability Rights Pennsylvania",
+     "phone": "800-692-7443",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "PR": [
+    {
+     "name": "Oficina de Protección y Defensa de las Personas con Impedimentos",
+     "phone": "787-710-9634",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "RI": [
+    {
+     "name": "Disability Rights Rhode Island",
+     "phone": "800-733-5332",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "SC": [
+    {
+     "name": "Disability Rights South Carolina",
+     "phone": "866-275-7273",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "SD": [
+    {
+     "name": "Disability Rights South Dakota",
+     "phone": "800-658-4782",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "TN": [
+    {
+     "name": "Disability Rights Tennessee",
+     "phone": "800-342-1660",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "TX": [
+    {
+     "name": "Disability Rights Texas",
+     "phone": "800-252-9108",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "UT": [
+    {
+     "name": "Disability Law Center",
+     "phone": "800-662-9080",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "VA": [
+    {
+     "name": "disAbility Law Center of Virginia",
+     "phone": "800-552-3962",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "VI": [
+    {
+     "name": "Disability Rights Center of the Virgin Islands",
+     "phone": "340-772-1200",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "VT": [
+    {
+     "name": "Vermont Disability Law Project",
+     "phone": "800-769-7459",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "WA": [
+    {
+     "name": "Disability Rights Washington",
+     "phone": "800-562-2702",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "WI": [
+    {
+     "name": "Disability Rights Wisconsin",
+     "phone": "800-928-8778",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "WV": [
+    {
+     "name": "Disability Rights of West Virginia",
+     "phone": "800-950-5250",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ],
+   "WY": [
+    {
+     "name": "Wyoming P&A System",
+     "phone": "800-624-7648",
+     "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
+     "read_on": "2026-12-23"
+    }
+   ]
+  }
+ }
+}

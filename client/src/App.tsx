@@ -77,6 +77,7 @@ import native_nations_hub_page from "./pages/NativeNationsHub";
 import Legislators from "./pages/Legislators";
 import FindAnOffice from "./pages/FindAnOffice";
 import FindHelp from "./pages/FindHelp";
+import HelpForLink from "./pages/HelpForLink";
 import VaFacilities from "./pages/VaFacilities";
 import recognition_atlas_page from "./pages/RecognitionAtlas";
 import recognition_atlas_tribe_page from "./pages/RecognitionAtlasTribe";
@@ -225,6 +226,7 @@ function App() {
                 <Route path="/legislators" component={Legislators} />
                 <Route path="/find-an-office" component={FindAnOffice} />
                 <Route path="/find-help" component={FindHelp} />
+                <Route path="/help/:situation" component={HelpForLink} />
                 <Route path="/veterans/facilities" component={VaFacilities} />
                 <Route path="/recognition-gideon" component={recognition_gideon_page} />
                 <Route path={`${RECOGNITION_ATLAS_GATE_PATH}/:nation_key`} component={recognition_atlas_gate_page} />
