@@ -23,6 +23,7 @@ import {
   read_case_intake_origin_context,
 } from "@/lib/caseIntakeContinuity";
 import { Switch } from "@/components/ui/switch";
+import { ActByDateField, use_act_by_date } from "@/components/ActByDateField";
 import { SpeakButton } from "@/components/SpeakButton";
 import { intake_opening } from "@/lib/intake-openings";
 
@@ -56,6 +57,7 @@ type ConversationIntakeDraft = {
   caseName: string;
   caseNameEdited: boolean;
   conversationalWording: boolean;
+  actByDate?: string | null;
 };
 
 function readConversationDraft(key: string): ConversationIntakeDraft | null {
@@ -118,6 +120,10 @@ export default function Intake() {
   const logEvent = trpc.analytics.logEvent.useMutation();
   const jurisdictionsQuery = trpc.luminari.jurisdictions.useQuery();
 
+  const act_by = use_act_by_date(
+    messages.filter(message => message.role === "user").map(message => message.content).join("\n"),
+    restoredDraft?.actByDate ?? null,
+  );
   const [selectedJurisdiction, setSelectedJurisdiction] = useState<number | null>(null);
   const [showJurisdictionStep, setShowJurisdictionStep] = useState(false);
 
@@ -129,8 +135,9 @@ export default function Intake() {
       caseName,
       caseNameEdited,
       conversationalWording,
+      actByDate: act_by.edited,
     } satisfies ConversationIntakeDraft));
-  }, [draftKey, messages, input, plan, caseName, caseNameEdited, conversationalWording]);
+  }, [draftKey, messages, input, plan, caseName, caseNameEdited, conversationalWording, act_by.edited]);
 
   // Auto-scroll to bottom
   useEffect(() => {
@@ -263,6 +270,7 @@ export default function Intake() {
           selection_basis: plan.selectionBasis,
           selected_pipeline: plan.pipelineType,
           statements,
+          ...act_by.declaration,
           language_assistance: {
             requested: conversationalWording,
             scope: "wording_only",
@@ -312,6 +320,7 @@ export default function Intake() {
             text,
           })),
           origin_context: originContext,
+          ...act_by.declaration,
           language_assistance: {
             requested: conversationalWording,
             scope: "wording_only",
@@ -555,6 +564,8 @@ export default function Intake() {
                   </div>
                 )}
 
+                <ActByDateField act_by={act_by} />
+
                 <Button
                   onClick={handleCreateCase}
                   disabled={isCreating || !caseName.trim()}
@@ -608,6 +619,7 @@ export default function Intake() {
                 <p className="text-xs text-muted-foreground">
                   It will be stored with the case as your statement and linked to the screen where you chose Add Context. It will not be treated as a verified fact.
                 </p>
+                <ActByDateField act_by={act_by} />
                 <Button
                   onClick={handleSaveContext}
                   disabled={isSavingContext}

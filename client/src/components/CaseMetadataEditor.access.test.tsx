@@ -46,6 +46,7 @@ vi.mock("@/components/EnforcementNextSteps", () => ({
 }));
 vi.mock("@/components/SupportRecommendations", () => ({ SupportRecommendations: () => null }));
 vi.mock("@/components/lighthouse/IntakeSpineControl", () => ({ IntakeSpineControl: () => null }));
+vi.mock("@/components/CaseFoothold", () => ({ CaseFoothold: () => null }));
 vi.mock("streamdown", () => ({ Streamdown: () => null }));
 
 import { CaseIntakeContinuityPanel } from "./CaseIntakeContinuityPanel";

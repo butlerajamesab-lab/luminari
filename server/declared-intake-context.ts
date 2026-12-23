@@ -8,6 +8,7 @@ import {
   type declared_intake_context,
   type declared_intake_submission,
 } from "@shared/declared-intake-context";
+import { person_deadlines, read_case_stabilization } from "./case-foothold";
 import * as db_helpers from "./db";
 import { getPool } from "./db-legacy";
 import { storageDelete, storagePut } from "./storage";
@@ -89,6 +90,25 @@ export function build_declared_intake_context(
   });
 }
 
+/**
+ * The registration function replaces the whole stabilization slot, so context
+ * added later must carry forward the date the person gave before.
+ */
+async function build_stabilization(case_id: number, submission: declared_intake_submission) {
+  const earlier = submission.origin_context ? await read_case_stabilization(case_id) : {};
+  const deadlines = [
+    ...person_deadlines(earlier.deadlines),
+    ...(submission.deadlines ?? []).map(deadline => ({ ...deadline, is_irreversible: false })),
+  ].filter((deadline, index, all) => index === all.findIndex(other =>
+    other.date === deadline.date && other.description === deadline.description));
+  return {
+    ...earlier,
+    ...(submission.urgent_situation ? { urgent_situation: submission.urgent_situation } : {}),
+    ...(deadlines.length > 0 ? { deadlines } : {}),
+    ...(submission.origin_context ? { origin_context: submission.origin_context } : {}),
+  };
+}
+
 export async function register_declared_intake_context(args: {
   case_id: number;
   user_id: number;
@@ -102,6 +122,7 @@ export async function register_declared_intake_context(args: {
     throw new Error("declared_intake_context_origin_case_mismatch");
   }
 
+  const stabilization = await build_stabilization(args.case_id, args.submission);
   const body = Buffer.from(JSON.stringify(declaration), "utf8");
   const sha256 = createHash("sha256").update(body).digest("hex");
   const filename = `declared-intake-${Date.now()}-${nanoid(6)}.json`;
@@ -144,14 +165,7 @@ export async function register_declared_intake_context(args: {
         sha256,
         declaration.entry_surface,
         JSON.stringify(declaration),
-        JSON.stringify({
-          ...(args.submission.urgent_situation
-            ? { urgent_situation: args.submission.urgent_situation }
-            : {}),
-          ...(args.submission.origin_context
-            ? { origin_context: args.submission.origin_context }
-            : {}),
-        }),
+        JSON.stringify(stabilization),
       ],
     );
 
