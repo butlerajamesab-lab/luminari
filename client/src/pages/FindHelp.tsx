@@ -1,3 +1,4 @@
+import { getLoginUrl } from "@/const";
 /**
  * FindHelp: pick the problem and the state, get who to call, by when, and why.
  *
@@ -104,13 +105,22 @@ function StateSteps({ problem, state_code, place_name }: { problem: FindHelpProb
     { retry: false },
   );
   if (step_list.data?.status === "checked") return <CheckedSteps list={step_list.data.list} place_name={place_name} />;
+  if (step_list.isError && needs_sign_in(step_list.error)) {
+    return (
+      <p role="status">
+        We're still checking the steps state by state.{" "}
+        <a href={getLoginUrl(`${window.location.pathname}${window.location.search}`)} className="font-medium underline underline-offset-4">Sign in</a>{" "}
+        to see if {place_name}'s are ready. The contacts below work now.
+      </p>
+    );
+  }
   return (
     <p role="status">
       {step_list.isLoading
         ? `Looking for the steps in ${place_name}. You can use the contacts below now.`
-        : step_list.isError && !needs_sign_in(step_list.error)
+        : step_list.isError
           ? `We couldn't load the steps for ${place_name}. The contacts below still work.`
-          : `We're still checking the steps state by state, and we won't guess. ${place_name}'s aren't ready to show here yet. These contacts can tell you what applies there.`}
+          : `We're still checking the steps state by state, and we won't guess. ${place_name}'s aren't ready yet. These contacts can tell you what applies there.`}
     </p>
   );
 }
