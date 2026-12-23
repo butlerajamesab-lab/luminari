@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { recordStateCode, xlsxCandidate } from "./services/fresh-corpus-reconciliation-v1";
+import { record_state_code, xlsxCandidate } from "./services/fresh-corpus-reconciliation-v1";
 
 // Values below are cells from the v3_13 registry workbook, trimmed.
 function stateOf(sheet: string, values: Record<string, string>, jurisdiction_hint: string | null = null) {
@@ -44,15 +44,15 @@ describe("a workbook row's own state", () => {
   });
 
   it("reads the workbook's spellings of DC and the U.S. Virgin Islands", () => {
-    expect(recordStateCode({ jurisdiction_name: "Washington Dc" })).toBe("DC");
-    expect(recordStateCode({ jurisdiction_name: "US Virgin Islands" })).toBe("VI");
+    expect(record_state_code({ jurisdiction_name: "Washington Dc" })).toBe("DC");
+    expect(record_state_code({ jurisdiction_name: "US Virgin Islands" })).toBe("VI");
   });
 
   it("falls back to the text when the column holds something else or the columns disagree", () => {
     for (const value of ["$875/week \u2014 HIGHEST IN REGISTRY", "MULTI (Federal + State)", "ALL", "federal", ""]) {
-      expect(recordStateCode({ state: value })).toBeNull();
+      expect(record_state_code({ state: value })).toBeNull();
     }
-    expect(recordStateCode({ state: "GA", jurisdiction_name: "New Jersey" })).toBeNull();
+    expect(record_state_code({ state: "GA", jurisdiction_name: "New Jersey" })).toBeNull();
     expect(stateOf("pass3_policy_alert", { state: "ALL", body: "File with the Ohio agency." }).state_code).toBe("OH");
   });
 
