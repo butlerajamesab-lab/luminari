@@ -173,9 +173,9 @@ export const stations: StationCard[] = [
       { label: "Eviction Defense", description: "Answer to unlawful detainer, habitability complaints", icon: Home, action: "lumensend:appeal" },
       { label: "Wage Theft Complaint", description: "Unpaid wages, overtime violations, final paycheck", icon: Briefcase, action: "lumensend:complaint" },
       { label: "Benefits Appeal", description: "SNAP denial, Medicaid termination, TANF reduction", icon: Shield, action: "lumensend:appeal" },
-      { label: "Insurance Claim Denial", description: "Health, auto, homeowner claim disputes", icon: FileText, action: "lumensend:complaint" },
-      { label: "FOIA Request", description: "Public records requests to government agencies", icon: Search, action: "lumensend:inquiry" },
-      { label: "Fair Hearing Request", description: "Administrative hearing for benefits decisions", icon: Scale, action: "lumensend:demand" },
+      { label: "Insurance Claim Denial", description: "Health, auto, homeowner claim disputes", icon: FileText, action: "lumensend:appeal" },
+      { label: "FOIA Request", description: "Public records requests to government agencies", icon: Search, action: "lumensend:foia" },
+      { label: "Fair Hearing Request", description: "Administrative hearing for benefits decisions", icon: Scale, action: "lumensend:appeal" },
     ],
   },
   {
@@ -532,7 +532,7 @@ function StationDetail({ station, onClose }: { station: StationCard; onClose: ()
                     window.open(item.href, "_blank");
                   } else if (item.action?.startsWith("lumensend:")) {
                     const docType = item.action.split(":")[1];
-                    navigate(`/lumensend?type=${docType}`);
+                    navigate(`/lumensend?${new URLSearchParams({ type: docType, topic: item.label })}`);
                   } else if (station.comingSoon) {
                     toast("Coming soon — this feature is being built.");
                   } else {

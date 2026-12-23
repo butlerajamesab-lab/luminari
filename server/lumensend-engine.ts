@@ -138,6 +138,20 @@ const STATIC_WARNINGS: Record<string, PreFlightWarning[]> = {
       description: "Complaints often have filing deadlines. Federal civil rights complaints typically must be filed within 180-300 days of the discriminatory act. State deadlines vary.",
     },
   ],
+  foia: [
+    {
+      type: "documentation",
+      severity: "info",
+      title: "Name the Records",
+      description: "Say which records you want, from which office, and for which dates. A narrow request is easier to answer.",
+    },
+    {
+      type: "deadline",
+      severity: "info",
+      title: "Response Time and Fees Vary",
+      description: "Federal agencies follow the Freedom of Information Act. State and local offices follow their own state's public records law, with its own response time and fees. Check the rule for the office you are writing to.",
+    },
+  ],
   inquiry: [
     {
       type: "documentation",
@@ -290,6 +304,7 @@ export interface GeneratedLetter {
 const docTypeLabels: Record<string, string> = {
   appeal: "Appeal Letter",
   complaint: "Formal Complaint",
+  foia: "Public Records Request",
   inquiry: "Inquiry Letter",
   application: "Application Cover Letter",
   follow_up: "Follow-Up Letter",
@@ -372,6 +387,7 @@ export async function generateLetter(opts: {
   const openings: Record<string, string> = {
     appeal: "I am writing to formally appeal the decision described below. I believe this decision was made in error and respectfully request that it be reconsidered based on the following information.",
     complaint: "I am writing to file a formal complaint regarding the matter described below. I request that this complaint be investigated and that appropriate corrective action be taken.",
+    foia: "I am requesting copies of the records described below under the public records law that applies to your agency: the federal Freedom of Information Act, 5 U.S.C. 552, or your state's public records law.",
     inquiry: "I am writing to request information regarding the matter described below. I would appreciate a written response at your earliest convenience.",
     application: "I am writing to submit my application for the program described below. I believe I meet the eligibility requirements and have enclosed the relevant supporting documentation.",
     follow_up: "I am writing to follow up on my previous communication regarding the matter described below. I have not yet received a response and would appreciate an update on the status of my request.",
@@ -382,6 +398,7 @@ export async function generateLetter(opts: {
   const closings: Record<string, string> = {
     appeal: "I respectfully request that this appeal be reviewed promptly and that I receive written notification of the decision. Please confirm receipt of this appeal in writing.",
     complaint: "I request written confirmation of receipt of this complaint and notification of any investigation or action taken. Please provide a timeline for resolution.",
+    foia: "Please tell me about any fees before you begin. If you withhold any record or part of one, please name the exemption you are relying on and tell me how to appeal.",
     inquiry: "I would appreciate a written response within 30 days. If additional information is needed to process this request, please contact me at the information provided above.",
     application: "Please confirm receipt of this application and notify me of any additional documentation required. I am available to provide further information as needed.",
     follow_up: "I request a written response within 10 business days. If my original request has been processed, please provide the current status. If additional information is needed, please contact me.",
