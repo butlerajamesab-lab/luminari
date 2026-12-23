@@ -24,7 +24,7 @@ import {
   Wheat, TrendingDown,
   Lamp, Eye,
 } from "lucide-react";
-import { find_help_path } from "@shared/find-help";
+import { welcome_link_path } from "@/lib/help-links";
 import { OnboardingTour } from "@/components/OnboardingTour";
 
 /* ─── Pipeline definitions ─── */
@@ -2446,7 +2446,7 @@ export default function Welcome() {
     if (user) {
       logEvent.mutate({ pipelineType: situationId, eventType: "intake_start" });
     }
-    setLocation(find_help_path(situationId) ?? `/intake?situation=${situationId}`);
+    setLocation(welcome_link_path(situationId));
   };
 
   const handleDirectPipeline = (pipeline: PipelineConfig) => {

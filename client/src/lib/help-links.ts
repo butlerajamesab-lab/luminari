@@ -1,0 +1,56 @@
+/**
+ * The Welcome help links that have no checked step list yet. Each opens one
+ * thing to do first and real offices to reach. The records come from the guide
+ * library, which read every contact and time limit at its source.
+ */
+import records from "@/data/help-links.json";
+import { find_help_path } from "@shared/find-help";
+
+export interface HelpOffice {
+  name: string;
+  /** One number, or a sentence that holds several. */
+  phone?: string;
+  web?: string;
+  what_they_do?: string;
+  /** The part of the state this office covers, when it isn't all of it. */
+  serves?: string;
+  hours?: string;
+  source: string;
+  read_on?: string;
+}
+
+export interface HelpLink {
+  label: string;
+  notice: string;
+  do_first: string;
+  contacts: string[];
+  state_offices: string[];
+  deadlines: Array<{ text: string; label: string; source: string }>;
+  not_confirmed: string[];
+}
+
+export const HELP_LINKS_CHECKED_ON: string = records.checked_on;
+export const HELP_LINKS: Readonly<Record<string, HelpLink>> = records.links;
+export const HELP_CONTACTS: Readonly<Record<string, HelpOffice>> = records.contacts;
+export const STATE_OFFICES: Readonly<Record<string, Partial<Record<string, HelpOffice[]>>>> = records.state_offices;
+
+export const STATE_OFFICE_NAMES: Readonly<Record<string, string>> = {
+  legal_aid: "legal aid office",
+  insurance_department: "insurance department",
+  adult_protective_services: "Adult Protective Services number",
+  long_term_care_ombudsman: "long-term care ombudsman",
+  state_labor_office: "labor office",
+  workers_compensation: "workers' compensation office",
+  child_support: "child support office",
+  disability_rights_office: "disability rights office",
+};
+
+export function find_help_link(situation: string): HelpLink | null {
+  return Object.hasOwn(HELP_LINKS, situation) ? HELP_LINKS[situation] : null;
+}
+
+/** Where a Welcome help link opens: checked steps, then real offices, then the intake. */
+export function welcome_link_path(situation: string): string {
+  return find_help_path(situation)
+    ?? (find_help_link(situation) ? `/help/${situation}` : `/intake?situation=${situation}`);
+}

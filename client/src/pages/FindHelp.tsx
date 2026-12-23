@@ -24,15 +24,15 @@ import {
 } from "@shared/find-help";
 import { DISTRICT_OF_COLUMBIA, US_STATES, US_TERRITORIES } from "@shared/jurisdiction-substrate";
 
-const PLACES = [...US_STATES, DISTRICT_OF_COLUMBIA, ...US_TERRITORIES];
+export const PLACES = [...US_STATES, DISTRICT_OF_COLUMBIA, ...US_TERRITORIES];
 const NOT_LISTED = "not_listed";
 
-const ACTION_CLASS =
+export const ACTION_CLASS =
   "flex min-h-11 w-fit items-center gap-2 rounded-md border border-border px-4 py-2 font-medium underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-const SELECT_CLASS =
+export const SELECT_CLASS =
   "mt-1 block min-h-11 w-full rounded-md border border-border bg-background px-3 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
-function format_date(iso_date: string): string {
+export function format_date(iso_date: string): string {
   return new Date(`${iso_date}T00:00:00Z`).toLocaleDateString("en-US", {
     timeZone: "UTC", year: "numeric", month: "long", day: "numeric",
   });
@@ -67,8 +67,8 @@ function ContactCard({ contact }: { contact: FindHelpContact }) {
 }
 
 /** Turns the web addresses and phone numbers in a step into links. */
-function LinkedText({ text }: { text: string }) {
-  return text.split(/(https?:\/\/[^\s,]+|\b\d{3}-\d{3}-\d{4}\b)/).map((part, index) => {
+export function LinkedText({ text }: { text: string }) {
+  return text.split(/(https?:\/\/[^\s,]+|\b\d{3}-\d{3}-\d{4}\b|(?<=\bcall )(?:911|988|211)\b|^(?:988|211)$)/i).map((part, index) => {
     if (index % 2 === 0) return part;
     const is_web = part.startsWith("http");
     return (
@@ -81,7 +81,7 @@ function LinkedText({ text }: { text: string }) {
 }
 
 /** Names a Washington law by its number; every other page by its site. */
-function site_label(url: string): string {
+export function site_label(url: string): string {
   const { hostname, searchParams } = new URL(url);
   const law = hostname === "app.leg.wa.gov" && searchParams.get("cite");
   return law ? `RCW ${law}` : hostname.replace(/^www\./, "");
