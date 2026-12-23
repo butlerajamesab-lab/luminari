@@ -1,0 +1,252 @@
+[
+ {
+  "id": "sdw_wa_housing_violation",
+  "problem": "housing_violation",
+  "state": "WA",
+  "date_checked": "2026-12-23",
+  "deadline": {
+   "plain": "Use the days on your notice, or the date printed on your Summons",
+   "source": [
+    "https://app.leg.wa.gov/rcw/default.aspx?cite=59.12.030",
+    "https://app.leg.wa.gov/rcw/default.aspx?cite=59.18.650",
+    "https://app.leg.wa.gov/rcw/default.aspx?cite=59.18.365",
+    "https://app.leg.wa.gov/rcw/default.aspx?cite=1.12.040"
+   ]
+  },
+  "steps": [
+   {
+    "step": "1",
+    "deadline": "Today: find out which paper you have",
+    "action_required": "Look at the paper you were given\nA notice from your landlord comes first. It is not a court order. Your landlord may not remove you or lock you out without a court order.\nA Summons is a court paper. If you have a Summons, go to step 3 now.\nCommon notices and the least time each one gives you:\nBehind on rent: 14 days to pay what is owed or move. Some homes get 30 days.\nBroken a lease rule: 10 days to fix it or move.\nSerious damage, nuisance or illegal activity: 3 days to move.\nLandlord or family moving in, or selling a single-family home: 90 days.\nIn most Washington rentals, not only in Seattle, the landlord needs one of the reasons listed in state law to end your tenancy.",
+    "agency___contact": "You",
+    "documents_needed": "The notice or Summons\nYour lease\nProof of rent you paid"
+   },
+   {
+    "step": "2",
+    "deadline": "Your last day is the number of days on the notice, counted from the day after you got it",
+    "action_required": "Work out your last day\n1. Write down the date you were given the notice.\n2. The next day is day 1. Count every day, weekends too.\n3. The last number is your last day. Example: a 14-day notice you got on December 23 ends on January 6.\nDo not wait for the last day. If the notice came only by mail, your landlord must allow 5 more days before going to court, but do not count on it. Ask the lawyer in step 4 to check your date.",
+    "agency___contact": "You",
+    "documents_needed": "The date and the way you got the notice"
+   },
+   {
+    "step": "3",
+    "deadline": "If you have a Summons: the date and time printed on it, usually after \"YOUR WRITTEN RESPONSE MUST BE RECEIVED BY\"",
+    "action_required": "Answer a Summons in writing before its deadline\nUse the date printed on the Summons, not the notice date. Answer even if there is no case number. If you miss it, the court may order you out without a hearing.\nIf you mail your answer, mail it more than 3 days before the deadline. Do not count the day you mail it, weekends or court holidays.\nGo to every hearing. The form and instructions are free:\nhttps://www.washingtonlawhelp.org/en/respond-eviction-lawsuit",
+    "agency___contact": "Your landlord's lawyer, and the court clerk if there is a case number",
+    "documents_needed": "The Summons and Complaint\nA copy of your written answer"
+   },
+   {
+    "step": "4",
+    "deadline": "Today",
+    "action_required": "Call for a free lawyer\nEviction Defense Screening Line: 855-657-8387, weekdays 8:30 am to 7 pm. Before 9:15 am and after 4 pm it is voicemail only.\nIf your income is low, the court must appoint you a free lawyer once there is an eviction case, as long as state money for it is available. Low income means you get certain public benefits, or your income after taxes is at or under twice the federal poverty level.\nIn King County you can also call 2-1-1. Outside King County: 888-201-1014, weekdays 9:15 am to 12:15 pm. Age 60 or older: 888-387-7111.",
+    "agency___contact": "Eviction Defense Screening Line: 855-657-8387",
+    "documents_needed": "The notice or Summons\nYour income, or the benefits you get"
+   },
+   {
+    "step": "5",
+    "deadline": "Before your last day in step 2",
+    "action_required": "If you are behind on rent, ask for help paying\nCall 2-1-1 and ask for rent help where you live.\nIf you can pay everything the 14-day notice asks for before your last day, pay it and keep proof.\nIf a judge has already ruled against you for unpaid rent, you may still be able to stay by paying what the court says is owed within 5 court days after the judgment. Call the lawyer in step 4 first.",
+    "agency___contact": "Washington 2-1-1",
+    "documents_needed": "Your lease\nThe notice\nWhat you owe, month by month"
+   },
+   {
+    "step": "6",
+    "deadline": "Repairs: 24 hours, 72 hours or 10 days for the landlord to start, after you give written notice. Discrimination: 12 months to file with the state",
+    "action_required": "If the problem is repairs or discrimination\nRepairs: give your landlord written notice of what is broken, and keep a copy. After that the landlord must start fixing within 24 hours if you have no heat, hot or cold water or electricity, or it is a danger to life. For a refrigerator, stove or major plumbing the landlord supplies, 72 hours. For anything else, 10 days.\nDiscrimination: Washington State Human Rights Commission, 800-233-3247, within 12 months. You can also call HUD, 800-669-9777. HUD has a time limit too, so call soon.",
+    "agency___contact": "Washington State Human Rights Commission: 800-233-3247\nHUD fair housing: 800-669-9777",
+    "documents_needed": "Your written repair notice, with photos\nDates, names and messages"
+   }
+  ],
+  "contacts": [
+   {
+    "role": "eviction_lawyer_screening",
+    "office": "Eviction Defense Screening Line, Northwest Justice Project",
+    "phone": "855-657-8387",
+    "web": "https://nwjustice.org/apply-online",
+    "web_source": "https://app.leg.wa.gov/rcw/default.aspx?cite=59.18.365",
+    "source": "https://app.leg.wa.gov/rcw/default.aspx?cite=59.18.365",
+    "source_copy_date": "2026-10-05",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "CLEAR, Northwest Justice Project (outside King County)",
+    "phone": "888-201-1014",
+    "web": "https://nwjustice.org/get-legal-help",
+    "web_source": "https://nwjustice.org/get-legal-help",
+    "source": "https://nwjustice.org/get-legal-help",
+    "source_copy_date": "not shown",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid_60_plus",
+    "office": "CLEAR Senior, Northwest Justice Project",
+    "phone": "888-387-7111",
+    "web": "https://nwjustice.org/get-legal-help",
+    "web_source": "https://nwjustice.org/get-legal-help",
+    "source": "https://nwjustice.org/get-legal-help",
+    "source_copy_date": "not shown",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "local_help",
+    "office": "Washington 2-1-1",
+    "phone": "211",
+    "web": "https://wa211.org",
+    "web_source": "https://nwjustice.org/get-legal-help",
+    "source": "https://nwjustice.org/get-legal-help",
+    "source_copy_date": "not shown",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "discrimination_state",
+    "office": "Washington State Human Rights Commission",
+    "phone": "800-233-3247",
+    "web": "https://www.hum.wa.gov/fair-housing",
+    "web_source": "https://www.hum.wa.gov/fair-housing",
+    "source": "https://www.hum.wa.gov/fair-housing",
+    "source_copy_date": "2026-11-18",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "discrimination_federal",
+    "office": "HUD fair housing",
+    "phone": "800-669-9777",
+    "web": "https://www.hud.gov/fairhousing/fileacomplaint",
+    "web_source": "https://www.hud.gov/fairhousing/fileacomplaint",
+    "source": "https://www.hud.gov/fairhousing/fileacomplaint",
+    "source_copy_date": "2026-12-23",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   }
+  ],
+  "official_sources": [
+   "https://app.leg.wa.gov/rcw/default.aspx?cite=1.12.040",
+   "https://app.leg.wa.gov/rcw/default.aspx?cite=59.12.030",
+   "https://app.leg.wa.gov/rcw/default.aspx?cite=59.12.040",
+   "https://app.leg.wa.gov/rcw/default.aspx?cite=59.18.057",
+   "https://app.leg.wa.gov/rcw/default.aspx?cite=59.18.070",
+   "https://app.leg.wa.gov/rcw/default.aspx?cite=59.18.290",
+   "https://app.leg.wa.gov/rcw/default.aspx?cite=59.18.365",
+   "https://app.leg.wa.gov/rcw/default.aspx?cite=59.18.370",
+   "https://app.leg.wa.gov/rcw/default.aspx?cite=59.18.410",
+   "https://app.leg.wa.gov/rcw/default.aspx?cite=59.18.640",
+   "https://app.leg.wa.gov/rcw/default.aspx?cite=59.18.650",
+   "https://nwjustice.org/get-legal-help",
+   "https://search.wa211.org/search/e15bd607-ff0f-5f80-9c8c-fc7430906177",
+   "https://tacoma.gov/government/departments/community-and-economic-development/housing-division/renting-in-tacoma",
+   "https://www.atg.wa.gov/residential-landlord-tenant-resources",
+   "https://www.hud.gov/fairhousing/fileacomplaint",
+   "https://www.hum.wa.gov/fair-housing",
+   "https://www.piercecountywa.gov/7142/Eviction-Prevention",
+   "https://www.piercecountywa.gov/8579/Legal-Support",
+   "https://www.washingtonlawhelp.org/en/eviction-notices",
+   "https://www.washingtonlawhelp.org/en/respond-eviction-lawsuit"
+  ],
+  "local": [
+   {
+    "place": "Pierce County",
+    "applies_to": "Everyone in Pierce County, including Tacoma",
+    "steps": [
+     "Free lawyer: Tacomaprobono Housing Justice Project, 253-572-5134. Phones Monday to Thursday, 10 am to noon. In person Monday to Thursday, 1 to 3 pm, 621 Tacoma Avenue South, Suite 303, Tacoma. Contact them right away if you get a Summons.",
+     "Rent help: Pierce County picks applicants by lottery each month. The next one closes January 10, 2027 at 11:59 pm. You need a 14-day, 30-day or eviction notice, 3 months or less of unpaid rent, your name on the lease, and income under 80% of the area median. Homes with a housing subsidy do not qualify.",
+     "Help applying for rent help: 253-593-6641 ext. 113, or 253-383-3056."
+    ],
+    "contacts": [
+     {
+      "role": "eviction_lawyer",
+      "office": "Tacomaprobono Community Lawyers, Housing Justice Project",
+      "phone": "253-572-5134",
+      "web": "https://tacomaprobono.org/hjp",
+      "web_source": "https://www.atg.wa.gov/residential-landlord-tenant-resources",
+      "source": "https://www.atg.wa.gov/residential-landlord-tenant-resources",
+      "source_copy_date": "2026-12-19",
+      "status": "VERIFIED",
+      "date_checked": "2026-12-23"
+     },
+     {
+      "role": "rent_help",
+      "office": "Pierce County Eviction Prevention",
+      "phone": null,
+      "web": "https://www.piercecountywa.gov/7142/Eviction-Prevention",
+      "web_source": "https://www.piercecountywa.gov/7142/Eviction-Prevention",
+      "source": "https://www.piercecountywa.gov/7142/Eviction-Prevention",
+      "source_copy_date": "not shown",
+      "status": "VERIFIED",
+      "date_checked": "2026-12-23",
+      "expires": "2027-01-10"
+     },
+     {
+      "role": "rent_help_application",
+      "office": "Multicultural Child and Family Hope Center",
+      "phone": "253-593-6641 ext. 113",
+      "web": null,
+      "web_source": null,
+      "source": "https://www.piercecountywa.gov/7142/Eviction-Prevention",
+      "source_copy_date": "not shown",
+      "status": "VERIFIED",
+      "date_checked": "2026-12-23"
+     },
+     {
+      "role": "rent_help_application",
+      "office": "Associated Ministries of Tacoma",
+      "phone": "253-383-3056",
+      "web": null,
+      "web_source": null,
+      "source": "https://www.piercecountywa.gov/7142/Eviction-Prevention",
+      "source_copy_date": "not shown",
+      "status": "VERIFIED",
+      "date_checked": "2026-12-23"
+     }
+    ]
+   },
+   {
+    "place": "Tacoma",
+    "applies_to": "Rentals inside Tacoma city limits, on top of the Pierce County help",
+    "steps": [
+     "Tacoma limits evictions from November 15 to March 15. It does not cover every eviction or every landlord. Owners of four or fewer rentals in Tacoma are exempt, and there may be an income limit. Ask the lawyer if it covers you.",
+     "Tacoma also has a defense for evictions during the school year, for homes with a child, a student or a school worker. Ask the lawyer if it covers you.",
+     "Questions about Tacoma rental rules, or to report a landlord: call 3-1-1 from a 253 phone, or 253-591-5000."
+    ],
+    "contacts": [
+     {
+      "role": "city_rental_rules",
+      "office": "City of Tacoma, Tacoma FIRST 311",
+      "phone": "253-591-5000",
+      "web": "https://tacoma.gov/government/departments/community-and-economic-development/housing-division/renting-in-tacoma",
+      "web_source": "https://tacoma.gov/government/departments/community-and-economic-development/housing-division/renting-in-tacoma",
+      "source": "https://tacoma.gov/government/departments/community-and-economic-development/housing-division/renting-in-tacoma",
+      "source_copy_date": "not shown",
+      "status": "VERIFIED",
+      "date_checked": "2026-12-23"
+     }
+    ]
+   },
+   {
+    "place": "King County",
+    "applies_to": "King County, including Seattle",
+    "steps": [
+     "Start by calling 2-1-1, Monday to Friday, 9 am to 5 pm."
+    ],
+    "contacts": [
+     {
+      "role": "local_help",
+      "office": "Washington 2-1-1",
+      "phone": "211",
+      "web": "https://wa211.org",
+      "web_source": "https://nwjustice.org/get-legal-help",
+      "source": "https://nwjustice.org/get-legal-help",
+      "source_copy_date": "not shown",
+      "status": "VERIFIED",
+      "date_checked": "2026-12-23"
+     }
+    ]
+   }
+  ]
+ }
+]

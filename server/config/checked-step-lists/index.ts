@@ -1,6 +1,18 @@
 import type { FindHelpProblemKey } from "../../../shared/find-help";
 import elder_abuse from "./elder-abuse.json";
+import housing_violation from "./housing-violation.json";
 import wage_theft from "./wage-theft.json";
+
+interface StepListContact {
+  role: string;
+  office: string;
+  phone: string | null;
+  web: string | null;
+  status: string;
+  source: string | null;
+  /** Last day a date printed in the steps still holds, as YYYY-MM-DD. */
+  expires?: string;
+}
 
 /**
  * State step lists written by the guide library review from pages read at
@@ -22,11 +34,14 @@ export interface StepListRecord {
     agency___contact: string;
     documents_needed: string;
   }>;
-  contacts: Array<{ role: string; office: string; phone: string | null; web: string | null; status: string; source: string | null }>;
+  contacts: StepListContact[];
+  /** Extra help in one county or city, shown with the state's own list. */
+  local?: Array<{ place: string; applies_to: string; steps: string[]; contacts: StepListContact[] }>;
   official_sources: string[];
 }
 
 export const CHECKED_STEP_LISTS: Partial<Record<FindHelpProblemKey, readonly StepListRecord[]>> = {
   elder_abuse,
+  housing_violation,
   wage_theft,
 };
