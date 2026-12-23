@@ -23,7 +23,7 @@ export const lumensendRouter = router({
   preflight: protectedProcedure
     .input(z.object({
       stateCode: z.string().min(2).max(2),
-      documentType: z.enum(["appeal", "complaint", "inquiry", "application", "follow_up", "demand", "notice"]),
+      documentType: z.enum(["appeal", "complaint", "foia", "inquiry", "application", "follow_up", "demand", "notice"]),
       contextType: z.enum(["registry_program", "oversight_body", "cda_denial", "case_repair", "docket_entry", "manual"]),
       programId: z.string().optional(),
       oversightBody: z.string().optional(),
@@ -38,7 +38,7 @@ export const lumensendRouter = router({
   generate: protectedProcedure
     .input(z.object({
       stateCode: z.string().min(2).max(2),
-      documentType: z.enum(["appeal", "complaint", "inquiry", "application", "follow_up", "demand", "notice"]),
+      documentType: z.enum(["appeal", "complaint", "foia", "inquiry", "application", "follow_up", "demand", "notice"]),
       contextType: z.enum(["registry_program", "oversight_body", "cda_denial", "case_repair", "docket_entry", "manual"]),
       programId: z.string().optional(),
       oversightBody: z.string().optional(),
