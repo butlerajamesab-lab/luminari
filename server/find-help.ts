@@ -28,7 +28,11 @@ export function find_checked_step_list(
   return {
     status: "checked",
     list: {
-      office: { name: main_contact.office, phone: main_contact.phone, url: main_contact.web },
+      office: {
+        name: main_contact.serves ? `${main_contact.office} (${main_contact.serves})` : main_contact.office,
+        phone: main_contact.phone,
+        url: main_contact.web,
+      },
       deadline: {
         text: plain,
         note: typeof source === "string"

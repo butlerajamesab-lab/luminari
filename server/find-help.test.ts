@@ -9,7 +9,7 @@ describe("checked step lists", () => {
   it("has one list for each state, filed under its own problem", () => {
     expect(CHECKED_STEP_LISTS.elder_abuse).toHaveLength(46);
     expect(CHECKED_STEP_LISTS.wage_theft).toHaveLength(56);
-    expect(CHECKED_STEP_LISTS.housing_violation?.map(record => record.state)).toEqual(["WA"]);
+    expect(CHECKED_STEP_LISTS.housing_violation).toHaveLength(52);
     expect(new Set(records.map(({ problem, record }) => `${problem} ${record.state}`)).size).toBe(records.length);
     for (const { problem, record } of records) {
       expect(record.problem).toBe(problem);
@@ -52,6 +52,19 @@ describe("checked step lists", () => {
     expect(text).toContain("Your landlord's lawyer, and the court clerk if there is a case number");
   });
 
+  it("tells people outside Washington to ask for their last day, not to count it", () => {
+    for (const record of CHECKED_STEP_LISTS.housing_violation ?? []) {
+      if (record.state === "WA") continue;
+      expect(record.steps[1].action_required, record.state).toContain("do not guess how to count them");
+      expect(record.deadline.state_limit, record.state).toBe("NOT VERIFIED");
+    }
+  });
+
+  it("says who the main office helps when it isn't the whole state", () => {
+    expect(find_checked_step_list("housing_violation", "ME")).toMatchObject({ list: { office: { name: "Legal Services for Maine Elders (older adults)" } } });
+    expect(find_checked_step_list("housing_violation", "NV")).toMatchObject({ list: { office: { name: "Legal Aid Center of Southern Nevada (southern Nevada)" } } });
+  });
+
   it("drops the rent lottery date once it has passed and keeps the rest", () => {
     const pierce_county = (today: string) => JSON.stringify(find_checked_step_list("housing_violation", "WA", today));
     expect(pierce_county("2027-01-10")).toContain("closes January 10, 2027");
@@ -61,7 +74,7 @@ describe("checked step lists", () => {
 
   it("doesn't guess for a state or problem with no checked list", () => {
     expect(find_checked_step_list("elder_abuse", "AZ")).toEqual({ status: "not_checked" });
-    expect(find_checked_step_list("housing_violation", "OR")).toEqual({ status: "not_checked" });
+    expect(find_checked_step_list("housing_violation", "GU")).toEqual({ status: "not_checked" });
   });
 });
 

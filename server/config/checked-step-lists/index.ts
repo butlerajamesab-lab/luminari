@@ -10,6 +10,8 @@ interface StepListContact {
   web: string | null;
   status: string;
   source: string | null;
+  /** The people or area this office helps, when it is not the whole state. */
+  serves?: string;
   /** Last day a date printed in the steps still holds, as YYYY-MM-DD. */
   expires?: string;
 }
