@@ -79,9 +79,16 @@ function LinkedText({ text }: { text: string }) {
   });
 }
 
+/** Names a Washington law by its number; every other page by its site. */
+function site_label(url: string): string {
+  const { hostname, searchParams } = new URL(url);
+  const law = hostname === "app.leg.wa.gov" && searchParams.get("cite");
+  return law ? `RCW ${law}` : hostname.replace(/^www\./, "");
+}
+
 function SiteLinks({ urls }: { urls: string[] }) {
   return urls.map((url, index) => (
-    <span key={url}>{index > 0 && ", "}<a href={url} target="_blank" rel="noopener noreferrer" className="underline">{new URL(url).hostname.replace(/^www\./, "")}</a></span>
+    <span key={url}>{index > 0 && ", "}<a href={url} target="_blank" rel="noopener noreferrer" className="underline">{site_label(url)}</a></span>
   ));
 }
 
@@ -96,6 +103,23 @@ export function CheckedSteps({ list, place_name }: { list: CheckedStepList; plac
         {list.deadline.source_urls.length > 0 && <> (<SiteLinks urls={list.deadline.source_urls} />)</>}
       </p>
       {list.deadline.note && <p>{list.deadline.note}</p>}
+      {list.local.length > 0 && (
+        <section aria-labelledby="local-help" className="space-y-3">
+          <h3 id="local-help" className="text-lg font-semibold">More help in parts of {place_name}</h3>
+          {list.local.map(place => (
+            <div key={place.place} className="space-y-2 rounded-lg border border-border p-4">
+              <h4 className="font-semibold">{place.place}</h4>
+              <p className="text-sm text-muted-foreground">{place.applies_to}</p>
+              <ul className="list-disc space-y-2 pl-5">
+                {place.steps.map(step => <li key={step}><LinkedText text={step} /></li>)}
+              </ul>
+              {place.pages.map(page => (
+                <p key={page.url}><a href={page.url} target="_blank" rel="noopener noreferrer" className="underline">Open the page for {page.office}</a></p>
+              ))}
+            </div>
+          ))}
+        </section>
+      )}
       <ol className="space-y-3">
         {list.steps.map(step => {
           const [heading, ...details] = step.action.split("\n");
@@ -104,6 +128,7 @@ export function CheckedSteps({ list, place_name }: { list: CheckedStepList; plac
               <p className="font-semibold">{step.step_number}. {heading}</p>
               {details.length > 0 && <p className="whitespace-pre-line"><LinkedText text={details.join("\n")} /></p>}
               <p className="text-sm"><strong>When:</strong> {step.deadline}</p>
+              {step.contact && <p className="whitespace-pre-line text-sm"><strong>Who:</strong> <LinkedText text={step.contact} /></p>}
               <p className="whitespace-pre-line text-sm"><strong>Have ready:</strong> {step.documents}</p>
             </li>
           );
