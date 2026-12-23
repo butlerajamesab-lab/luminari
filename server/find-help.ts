@@ -50,6 +50,7 @@ export function find_checked_step_list(
         step_number: Number(step.step),
         action: step.action_required,
         deadline: step.deadline,
+        contact: step.agency___contact === "You" ? null : step.agency___contact,
         documents: step.documents_needed,
       })),
     },

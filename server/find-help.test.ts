@@ -49,6 +49,7 @@ describe("checked step lists", () => {
     expect(result.status === "checked" && result.list.local.map(place => place.place)).toEqual(["Pierce County", "Tacoma", "King County"]);
     expect(text).toContain("253-572-5134");
     expect(text).not.toContain("206-");
+    expect(text).toContain("Your landlord's lawyer, and the court clerk if there is a case number");
   });
 
   it("drops the rent lottery date once it has passed and keeps the rest", () => {

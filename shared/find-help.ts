@@ -227,7 +227,7 @@ export function category_find_help_path(category: string): string {
 }
 
 export interface CheckedStepList {
-  steps: Array<{ step_number: number; action: string; deadline: string; documents: string }>;
+  steps: Array<{ step_number: number; action: string; deadline: string; contact: string | null; documents: string }>;
   office: { name: string; phone: string | null; url: string | null };
   deadline: { text: string; note: string | null; source_urls: string[] };
   local: Array<{ place: string; applies_to: string; steps: string[]; pages: Array<{ office: string; url: string }> }>;

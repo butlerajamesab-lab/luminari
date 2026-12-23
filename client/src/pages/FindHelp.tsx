@@ -127,6 +127,7 @@ export function CheckedSteps({ list, place_name }: { list: CheckedStepList; plac
               <p className="font-semibold">{step.step_number}. {heading}</p>
               {details.length > 0 && <p className="whitespace-pre-line"><LinkedText text={details.join("\n")} /></p>}
               <p className="text-sm"><strong>When:</strong> {step.deadline}</p>
+              {step.contact && <p className="whitespace-pre-line text-sm"><strong>Who:</strong> <LinkedText text={step.contact} /></p>}
               <p className="whitespace-pre-line text-sm"><strong>Have ready:</strong> {step.documents}</p>
             </li>
           );
