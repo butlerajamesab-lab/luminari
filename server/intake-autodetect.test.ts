@@ -44,4 +44,9 @@ describe("intake problem finder", () => {
   it("gives the map intake its four starting topics", () => {
     expect(suggestPipelines([], [], null).map(suggestion => suggestion.pipeline_id).sort()).toEqual(["benefits", "housing", "insurance", "workplace"]);
   });
+
+  it.each(["housing", "tenant_rights"])("adds a nearby %s signal to the map's housing topic", pipeline => {
+    const housing = suggestPipelines([], [{ pipeline, count: 4 } as never], null).filter(suggestion => suggestion.pipeline_id === "housing");
+    expect(housing).toMatchObject([{ confidence: 0.5, source: "signal" }]);
+  });
 });
