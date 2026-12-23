@@ -106,10 +106,16 @@ function StateSteps({ problem, state_code, place_name }: { problem: FindHelpProb
   );
   if (step_list.data?.status === "checked") return <CheckedSteps list={step_list.data.list} place_name={place_name} />;
   if (step_list.isError && needs_sign_in(step_list.error)) {
+    // The choices on the page, not the ones in the address: people change them here.
+    const return_params = new URLSearchParams(window.location.search);
+    if (return_params.get("problem") !== problem.key) return_params.delete("situation");
+    return_params.set("problem", problem.key);
+    return_params.set("state", state_code);
+    const return_path = `/find-help?${return_params}`;
     return (
       <p role="status">
         We're still checking the steps state by state.{" "}
-        <a href={getLoginUrl(`${window.location.pathname}${window.location.search}`)} className="font-medium underline underline-offset-4">Sign in</a>{" "}
+        <a href={getLoginUrl(return_path)} className="font-medium underline underline-offset-4">Sign in</a>{" "}
         to see if {place_name}'s are ready. The contacts below work now.
       </p>
     );
