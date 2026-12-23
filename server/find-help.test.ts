@@ -1,61 +1,46 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { FIND_HELP_BY_SITUATION, FIND_HELP_PROBLEMS, category_find_help_path, find_help_path } from "../shared/find-help";
-import type { StepListCheck } from "./config/checked-step-lists";
-import { connectSourceWorkflows } from "./engines/intake-spine/source-workflow-registry";
-import { computeHash } from "./engines/intake-spine/utils";
+import { CHECKED_STEP_LISTS } from "./config/checked-step-lists";
 import { find_checked_step_list } from "./find-help";
 
-// Shape and text of the stored Washington elder abuse list, steps 1 and 2.
-const steps = [
-  { step: "1", action_required: "Ensure Immediate Safety\n911 if emergency. Document observations with dates.", deadline: "Immediately", agency___contact: "911 if emergency", documents_needed: "Observations" },
-  { step: "2", action_required: "Report to WA APS — 24/7\nWA Adult Protective Services: 866-363-4276 (24/7)", deadline: "Immediately", agency___contact: "WA APS", documents_needed: "Observations" },
-];
-const row = {
-  uuid: "sdw_wa_elder_abuse", workflow_type: "elder_abuse", jurisdiction: "WA", verification_status: "source_attached",
-  registry_steps: steps, candidate_group_id: "group", run_id: "run", jurisdiction_code: "WA",
-  promoted_workflow_type: "elder_abuse", preferred_steps: steps, preferred_source_steps: steps,
-  source_stage_row_ids: [1], source_logical_record_ids: ["logical"], source_files: ["source.docx"],
-  record_fingerprint: "fingerprint", disposition: "inserted", bound_source_count: 1,
-};
-const stored_steps_hash = computeHash(connectSourceWorkflows([row]).workflows[0].steps);
-const check: StepListCheck = {
-  registry_id: "sdw_wa_elder_abuse",
-  stored_steps_hash,
-  office: { name: "WA Adult Protective Services", phone: "877-734-6277" },
-  deadline: { text: "Report right away.", source_url: "https://www.dshs.wa.gov/" },
-  checked_on: "2026-12-17",
-  sources: [{ label: "DSHS", url: "https://www.dshs.wa.gov/" }],
-  corrected_steps: { 2: { action: "Report to WA Adult Protective Services: 877-734-6277" } },
-};
-const pool = () => ({ query: vi.fn(async () => ({ rows: [row] })) });
+const records = Object.entries(CHECKED_STEP_LISTS).flatMap(([problem, lists]) => lists.map(record => ({ problem, record })));
 
 describe("checked step lists", () => {
-  it("never reads or returns a stored list that has no check", async () => {
-    const database = pool();
-    expect(await find_checked_step_list(database, "elder_abuse", "WA", [])).toEqual({ status: "not_checked" });
-    expect(database.query).not.toHaveBeenCalled();
+  it("has one list for each state, filed under its own problem", () => {
+    expect(CHECKED_STEP_LISTS.elder_abuse).toHaveLength(46);
+    expect(CHECKED_STEP_LISTS.wage_theft).toHaveLength(56);
+    expect(new Set(records.map(({ problem, record }) => `${problem} ${record.state}`)).size).toBe(records.length);
+    for (const { problem, record } of records) {
+      expect(record.problem).toBe(problem);
+      if (record.id) expect(record.id).toBe(`sdw_${record.state.toLowerCase()}_${problem}`);
+      expect(record.contacts[0].status).toBe("VERIFIED");
+    }
   });
 
-  it("shows a checked list with its corrected step", async () => {
-    const result = await find_checked_step_list(pool(), "elder_abuse", "WA", [check]);
-    expect(result.status).toBe("checked");
-    expect(JSON.stringify(result)).toContain("877-734-6277");
-    expect(JSON.stringify(result)).not.toContain("866-363-4276");
+  it("only gives phone numbers that were read at an official source", () => {
+    for (const { record } of records) {
+      const checked_phones = record.contacts.filter(contact => contact.status === "VERIFIED").map(contact => contact.phone ?? "");
+      for (const contact of record.contacts) if (contact.status !== "VERIFIED") expect(contact.phone).toBeNull();
+      for (const phone of JSON.stringify(record.steps).match(/\d{3}-\d{3}-\d{4}/g) ?? []) {
+        expect(checked_phones.some(checked => checked.includes(phone)), `${record.id} ${phone}`).toBe(true);
+      }
+    }
   });
 
-  it("shows the replacement when the stored list answers the wrong problem", async () => {
-    const replacement_steps = [{ step_number: 1, action: "Call 877-734-6277", office: null, deadline: null, documents: null }];
-    const result = await find_checked_step_list(pool(), "elder_abuse", "WA", [{ ...check, corrected_steps: undefined, replacement_steps }]);
-    expect(result).toMatchObject({ status: "checked", list: { steps: replacement_steps } });
+  it("gives Washington the right adult abuse line", () => {
+    const result = JSON.stringify(find_checked_step_list("elder_abuse", "WA"));
+    expect(result).toContain("877-734-6277");
+    expect(result).not.toContain("866-363-4276");
   });
 
-  it("withholds the list when its stored steps changed, or for another state or problem", async () => {
-    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    expect(await find_checked_step_list(pool(), "elder_abuse", "WA", [{ ...check, stored_steps_hash: "old" }])).toEqual({ status: "not_checked" });
-    expect(warn).toHaveBeenCalledOnce();
-    warn.mockRestore();
-    expect(await find_checked_step_list(pool(), "elder_abuse", "OR", [check])).toEqual({ status: "not_checked" });
-    expect(await find_checked_step_list(pool(), "wage_theft", "WA", [check])).toEqual({ status: "not_checked" });
+  it("says when a state's own time limit is not confirmed", () => {
+    expect(find_checked_step_list("wage_theft", "WA")).toMatchObject({ list: { deadline: { note: expect.stringContaining("haven't confirmed") } } });
+    expect(find_checked_step_list("wage_theft", "TX")).toMatchObject({ list: { deadline: { text: expect.stringContaining("180 days"), note: null } } });
+  });
+
+  it("doesn't guess for a state or problem with no checked list", () => {
+    expect(find_checked_step_list("elder_abuse", "AZ")).toEqual({ status: "not_checked" });
+    expect(find_checked_step_list("housing_violation", "WA")).toEqual({ status: "not_checked" });
   });
 });
 
