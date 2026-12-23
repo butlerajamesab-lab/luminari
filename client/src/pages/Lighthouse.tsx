@@ -45,6 +45,7 @@ import {
   Compass,
   DoorOpen,
 } from "lucide-react";
+import { DomesticViolenceHelp } from "@/components/lighthouse/DomesticViolenceHelp";
 import { toast } from "sonner";
 import { useWorldIndex } from "@/hooks/useWorldIndex";
 import { StationNav } from "@/components/station-nav";
@@ -160,7 +161,7 @@ const fallbackSpotlight = [
 
 // ── Station data ──────────────────────────────────────────────────────
 
-const stations: StationCard[] = [
+export const stations: StationCard[] = [
   {
     id: "find-help",
     icon: ClipboardList,
@@ -172,9 +173,9 @@ const stations: StationCard[] = [
       { label: "Eviction Defense", description: "Answer to unlawful detainer, habitability complaints", icon: Home, action: "lumensend:appeal" },
       { label: "Wage Theft Complaint", description: "Unpaid wages, overtime violations, final paycheck", icon: Briefcase, action: "lumensend:complaint" },
       { label: "Benefits Appeal", description: "SNAP denial, Medicaid termination, TANF reduction", icon: Shield, action: "lumensend:appeal" },
-      { label: "Insurance Claim Denial", description: "Health, auto, homeowner claim disputes", icon: FileText, action: "lumensend:complaint" },
-      { label: "FOIA Request", description: "Public records requests to government agencies", icon: Search, action: "lumensend:inquiry" },
-      { label: "Fair Hearing Request", description: "Administrative hearing for benefits decisions", icon: Scale, action: "lumensend:demand" },
+      { label: "Insurance Claim Denial", description: "Health, auto, homeowner claim disputes", icon: FileText, action: "lumensend:appeal" },
+      { label: "FOIA Request", description: "Public records requests to government agencies", icon: Search, action: "lumensend:foia" },
+      { label: "Fair Hearing Request", description: "Administrative hearing for benefits decisions", icon: Scale, action: "lumensend:appeal" },
     ],
   },
   {
@@ -234,7 +235,7 @@ const stations: StationCard[] = [
     items: [
       { label: "Food Assistance", description: "Pantries, meal programs, SNAP offices", icon: Heart },
       { label: "Housing & Shelter", description: "Emergency shelter, transitional housing", icon: Home },
-      { label: "Domestic Violence", description: "Hotlines, safe houses, legal advocacy", icon: Phone },
+      { label: "Domestic Violence", description: "Call, text or chat with a hotline, any time", icon: Phone, action: "help:domestic-violence" },
       { label: "Health Clinics", description: "Free and sliding-scale health services", icon: Shield },
       { label: "Tribal Resources", description: "Services for tribal communities in all 6 states", icon: Users },
       { label: "211 Helpline", href: "https://www.211.org/", description: "Connect to local services 24/7", icon: Phone },
@@ -420,6 +421,7 @@ function StationCardView({ station, onExpand }: { station: StationCard; onExpand
 
 function StationDetail({ station, onClose }: { station: StationCard; onClose: () => void }) {
   const [, navigate] = useLocation();
+  const [hotline_open, set_hotline_open] = useState(false);
   return (
     <div
       style={{
@@ -482,6 +484,45 @@ function StationDetail({ station, onClose }: { station: StationCard; onClose: ()
         <div style={{ padding: "16px 28px 28px" }}>
           {station.items.map((item, i) => {
             const ItemIcon = item.icon || FileText;
+            if (item.action === "help:domestic-violence") {
+              return (
+                <div key={i} style={{ borderBottom: `1px solid ${lh.cardBorder}` }}>
+                  <button
+                    type="button"
+                    aria-expanded={hotline_open}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      set_hotline_open((open) => !open);
+                    }}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 14,
+                      width: "100%",
+                      padding: "14px 12px",
+                      textAlign: "left",
+                      cursor: "pointer",
+                    }}
+                  >
+                    <ItemIcon size={20} color={station.color} style={{ flexShrink: 0 }} />
+                    <span style={{ flex: 1 }}>
+                      <span style={{ display: "block", fontFamily: fontSans, fontSize: 14, fontWeight: 500, color: lh.paper }}>
+                        {item.label}
+                      </span>
+                      <span style={{ display: "block", fontFamily: fontSans, fontSize: 12, color: lh.muted, marginTop: 2 }}>
+                        {item.description}
+                      </span>
+                    </span>
+                    <ChevronRight
+                      size={14}
+                      color={lh.muted}
+                      style={{ flexShrink: 0, transform: hotline_open ? "rotate(90deg)" : "none" }}
+                    />
+                  </button>
+                  {hotline_open && <DomesticViolenceHelp />}
+                </div>
+              );
+            }
             return (
               <div
                 key={i}
@@ -491,7 +532,7 @@ function StationDetail({ station, onClose }: { station: StationCard; onClose: ()
                     window.open(item.href, "_blank");
                   } else if (item.action?.startsWith("lumensend:")) {
                     const docType = item.action.split(":")[1];
-                    navigate(`/lumensend?type=${docType}`);
+                    navigate(`/lumensend?${new URLSearchParams({ type: docType, topic: item.label })}`);
                   } else if (station.comingSoon) {
                     toast("Coming soon — this feature is being built.");
                   } else {

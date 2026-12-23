@@ -64,6 +64,14 @@ describe('existing registry to case procedural candidates', () => {
     expect(result.data[0].next_steps[0].owner).toBe('Personal records');
   });
 
+  it('holds a list whose steps answer another problem', () => {
+    const misfiled = row({ uuid: 'sdw_fl_wage_theft', jurisdiction: 'FL', jurisdiction_code: 'FL' });
+    expect(connectSourceWorkflows([misfiled, row()])).toMatchObject({
+      workflows: [{ registry_id: 'sdw_wa_wage_theft' }],
+      holds: [{ source_id: 'sdw_fl_wage_theft', reason: 'steps_answer_another_problem' }],
+    });
+  });
+
   it.each(['CA', 'Federal', '', 'unknown', 'WA-NAVAJO', 'Washington County'])('does not apply a WA workflow to %s', jurisdiction => {
     expect(paths(registry([row()]), jurisdiction).data).toEqual([]);
   });

@@ -23,116 +23,7 @@ import {
   read_case_intake_origin_context,
 } from "@/lib/caseIntakeContinuity";
 import { Switch } from "@/components/ui/switch";
-
-const SITUATION_LABELS: Record<string, string> = {
-  // Personal Crisis
-  insurance: "Insurance Claim Denial",
-  custody: "Custody or Family Court",
-  medical: "Medical Records Review",
-  workplace: "Workplace Retaliation",
-  housing: "Housing or Landlord Dispute",
-  consumer: "Consumer Protection",
-  // Government Benefits
-  disability: "Disability Benefits (SSI/SSDI)",
-  medicaid: "Medicaid / Medicare",
-  snap: "Food Assistance (SNAP/WIC)",
-  veterans: "Veterans Benefits (VA)",
-  unemployment: "Unemployment Benefits",
-  // Elder Care
-  nursing: "Nursing Home / Assisted Living",
-  guardianship: "Guardianship / Conservatorship",
-  elderabuse: "Elder Abuse Investigation",
-  // Vulnerable Populations
-  immigration: "Immigration & Asylum",
-  childwelfare: "Child Welfare / CPS",
-  education: "Education & IEP/504",
-  section8: "Tenant Rights / Section 8",
-  juvenile: "Juvenile Justice",
-  // Justice & Financial Defense
-  workerscomp: "Workers' Compensation",
-  wrongfulconviction: "Wrongful Conviction",
-  debtcollection: "Debt Collection Defense",
-  policemisconduct: "Police Misconduct",
-  bankruptcy: "Bankruptcy",
-  // Community & Institutional
-  environmental: "Environmental Justice",
-  hoa: "HOA Disputes",
-  taxdispute: "Tax Disputes",
-  fostercare: "Foster Care Records",
-  medmalpractice: "Medical Malpractice",
-  // Systemic Accountability
-  predatorylending: "Predatory Lending",
-  whistleblower: "Whistleblower Retaliation",
-  nonprofitcompliance: "Nonprofit Compliance",
-  // Market Concentration & Agriculture
-  marketconcentration: "Market Concentration & Antitrust",
-  agricultureexploitation: "Agricultural Exploitation",
-  // Tribal Law / Indigenous Rights
-  icwa: "ICWA / Tribal Child Welfare",
-  mmiw: "Missing & Murdered Indigenous Persons",
-  treatyrights: "Treaty Rights",
-  triballand: "Land & Trust",
-  tribalenrollment: "Tribal Enrollment",
-  tribalhousing: "Tribal Housing & Benefits",
-  tribalsovereignty: "Sovereignty & Jurisdiction",
-  // General
-  other: "General Advocacy",
-};
-
-const SITUATION_OPENERS: Record<string, string> = {
-  // Personal Crisis
-  insurance: "I understand you're dealing with an insurance denial. That's frustrating, and you're right to look into it. Can you tell me a little about what happened? For example — what kind of insurance is it (health, auto, home, disability), and what did they say when they denied it?",
-  custody: "I know family court situations are deeply personal and stressful. I'm here to help you organize what you have. Can you start by telling me what's happening? For instance — is this an ongoing custody case, a modification, or something new?",
-  medical: "Medical records can be overwhelming, and when something doesn't add up, it's hard to know where to start. I'll help you make sense of it. Can you tell me what's concerning you? What happened, and what do you think the records should show?",
-  workplace: "Workplace retaliation is serious, and documenting it properly matters. Let's get organized. Can you tell me what happened? When did things start to change, and what do you think triggered it?",
-  housing: "Housing disputes can feel urgent and overwhelming. Let's get clear on what's happening. Can you tell me about the situation? Is this about a lease violation, an eviction, repairs, or something else?",
-  consumer: "Dealing with unfair business practices or debt collectors can feel overwhelming and isolating. You're right to look into this. Can you tell me what's happening? Is this about a contract, a loan, debt collection, or something a company did that doesn't seem right?",
-  // Government Benefits
-  disability: "Navigating disability benefits is complicated, and the system doesn't always make it easy. I'm here to help you get organized. Can you tell me what's happening? Are you applying for the first time, dealing with a denial, or going through an appeal?",
-  medicaid: "Healthcare coverage issues can be really stressful, especially when you need care now. Let's figure this out together. Can you tell me what happened? Was a treatment denied, was your coverage reduced, or is something else going on?",
-  snap: "When your food assistance is affected, it's urgent and personal. Let's look at what happened. Were your benefits denied, reduced, or cut off? Do you know what reason they gave?",
-  veterans: "Thank you for your service. You've earned these benefits, and you deserve to receive them. Can you tell me what's going on? Is this about a disability rating, healthcare access, or another VA benefit?",
-  unemployment: "Losing income is stressful enough without having to fight for benefits you're owed. Let's get organized. Can you tell me what happened? Were you denied, is your employer contesting, or is there an overpayment issue?",
-  // Elder Care
-  nursing: "When someone you love isn't getting the care they deserve, it's deeply concerning. I'm here to help you document what's happening. Can you tell me about the situation? What's worrying you about their care?",
-  guardianship: "Guardianship situations involve someone's fundamental rights, and that's serious. I want to help you understand what's happening. Can you tell me about the situation? Is this about someone being placed under guardianship, or concerns about how a guardian is acting?",
-  elderabuse: "I'm so sorry you're dealing with this. Suspecting that someone you care about is being hurt or neglected is one of the hardest things. Let's take this one step at a time. Can you tell me what you've noticed that concerns you?",
-  // Vulnerable Populations
-  immigration: "I understand how stressful immigration matters can be. Your answers remain a draft until you choose to create a case. Can you tell me about your situation? What's happening with your case, and are there any upcoming deadlines I should know about?",
-  childwelfare: "I know this is an incredibly difficult time. Whether CPS is involved with your family or you're concerned about a child, we'll work through this together. Can you tell me what's happening right now?",
-  education: "Your child deserves the education they were promised. When schools don't follow through on IEPs or 504 plans, it matters. Can you tell me what's happening? What is the school doing — or not doing — that concerns you?",
-  section8: "Housing assistance is a lifeline, and when it's threatened, everything feels uncertain. Let's look at what's happening. Can you tell me about the situation? Is this about your voucher, your housing authority, or something else?",
-  juvenile: "When a young person is caught up in the system, their whole future is at stake. I want to help make sure the process is fair. Can you tell me what's happening? What's the young person facing right now?",
-  // Justice & Financial Defense
-  workerscomp: "I'm sorry you're dealing with a workplace injury on top of everything else. Workers' comp systems can feel like they're working against you — and honestly, they often are. Let's figure out where things stand. Can you tell me what happened? Were you injured on the job, and has your claim been filed or denied?",
-  wrongfulconviction: "I want you to know that what you're bringing to this matters deeply. Whether this is about you or someone you love, the stakes couldn't be higher. Let's start organizing the record. Can you tell me about the case? What was the conviction for, when did it happen, and what makes you believe it was wrong?",
-  debtcollection: "Being hounded by debt collectors is exhausting and scary — but you have more rights than they want you to know. Let's look at what's happening. Can you tell me who's contacting you, what they say you owe, and whether you've received anything in writing?",
-  policemisconduct: "What happened to you should not have happened. I understand you may not trust systems right now, and that's completely reasonable. Everything here stays in your account. Can you tell me what happened, when and where it occurred, and whether you were injured or charged?",
-  bankruptcy: "Financial pressure can feel overwhelming, but you're taking a step to understand your options — that takes strength. Let's look at the situation clearly. Can you tell me what's driving this? What types of debt are you dealing with, and has any creditor taken action like a lawsuit or garnishment?",
-  // Community & Institutional
-  environmental: "Fighting for your community's health and safety is important work, and it often takes years of persistence. Let's organize what you have. Can you tell me what the environmental concern is — water, air, soil, or a facility — and how long it's been affecting your community?",
-  hoa: "HOA disputes can feel like fighting an organization that makes the rules and enforces them too. Let's look at what's happening. Can you tell me what the dispute is about, and whether the HOA has been following its own bylaws?",
-  taxdispute: "Tax issues create enormous anxiety, but they're almost always workable when you can see the full picture. Let's be calm and systematic about this. Can you tell me what the agency is claiming, which tax year is involved, and whether you've received any notices with deadlines?",
-  fostercare: "For people who grew up in the system, these records are often the only documentation of their childhood. I want to help you find what you're looking for. Can you tell me which state you were in care, approximately when, and what information you're trying to access?",
-  medmalpractice: "When you're harmed by the people you trusted with your health, it's deeply disorienting. You deserve answers. Can you tell me what happened, which provider was involved, and when the incident occurred?",
-  // Systemic Accountability
-  predatorylending: "Predatory lending is designed to be confusing — that's not your fault. Let's look at what happened clearly. Can you tell me what type of loan or financial product this involves, what the terms were, and how much you've paid compared to what you originally borrowed?",
-  whistleblower: "Reporting wrongdoing takes real courage, especially when the system punishes you for it. You're not alone in this. Can you tell me what you reported, to whom, and what happened afterward?",
-  // Market Concentration & Agriculture
-  marketconcentration: "You're looking into something that affects millions of people but is designed to be invisible at the individual level \u2014 market concentration. When a handful of companies control an entire supply chain, everyone downstream pays the price. Let's organize what you're seeing. Can you tell me which industry or supply chain you're investigating, what consolidation pattern you've noticed, and what documents or data you have access to? Are we looking at pricing changes, merger activity, lobbying records, or something else?",
-  agricultureexploitation: "I hear you. Farming families are caught in a system where five companies control the inputs, the margins keep shrinking, and the bailouts flow back to the same entities that created the problem. That's not an accident \u2014 it's a pattern, and it can be documented. Can you tell me about your operation? What do you farm or ranch, how long have you been at it, and what are your biggest cost pressures right now? We'll start organizing the financial picture so the pattern becomes visible.",
-  nonprofitcompliance: "Concerns about how a nonprofit is being run deserve to be taken seriously — these organizations exist to serve a mission, not themselves. Can you tell me what your concern is, your relationship to the organization, and what evidence you have?",
-  // Tribal Law / Indigenous Rights
-  icwa: "I understand you're dealing with an ICWA case, and I want you to know — these are your sovereign rights, not just paperwork. Whether you're a parent, a tribal ICWA worker, or a family member seeking placement, we'll work through this together. Can you tell me what's happening? Has a child been removed or is there a risk of removal? Which tribal nation is involved, and has the tribe been properly notified?",
-  mmiw: "I'm so deeply sorry for what you and your family are going through. I know that many families in this situation have been dismissed or ignored by the systems that should have helped. You deserve better than that. Your answers remain a draft until you choose to create a case. Can you tell me about your loved one? Where were they last seen, and which law enforcement agencies have you been in contact with?",
-  treatyrights: "Treaty rights are not requests — they are promises that were made and must be honored. I'm here to help you organize the documentary record so the truth is clear. Can you tell me what's happening? Which tribal nation and which treaty are involved, and what right is being restricted or threatened?",
-  triballand: "Land and trust issues can feel like fighting a maze that was built to confuse you — and honestly, that's not far from the truth. The BIA's records are scattered across decades and offices. Let's start making sense of what you have. Can you tell me what's going on? Is this about land ownership, trust fund accounting, a lease, or something else?",
-  tribalenrollment: "Enrollment is about who you are and where you belong — it's deeply personal. I understand these records can be incomplete or even deliberately obscured from the assimilation era. Let's work through what you have. Can you tell me which tribe this involves, and whether this is a new enrollment application or a challenge to a disenrollment decision?",
-  tribalhousing: "Housing on tribal lands comes with challenges that most people never have to think about — environmental reviews, infrastructure gaps, compliance documentation that can delay things for years. Let's figure out where things stand. Can you tell me what's happening? Is this about a new housing application, a dispute with your current situation, or a benefits access issue?",
-  tribalsovereignty: "Jurisdictional questions in Indian Country are some of the most complex in American law — and that complexity is often used against the people it should protect. I'm here to help you organize the documentary record so the jurisdictional picture is clear. Can you tell me what type of matter this involves — criminal, civil, or regulatory — and where the events occurred?",
-  // General
-  other: "I'm here to help. Can you tell me, in your own words, what you're going through? Don't worry about getting it perfect — just tell me what's happening, and we'll figure out the best way to help together.",
-};
+import { intake_opening } from "@/lib/intake-openings";
 
 type IntakeMessage = {
   role: "assistant" | "user";
@@ -195,7 +86,7 @@ export default function Intake() {
       role: "assistant",
       content: isAddingContext
         ? "Add the context you want preserved with this case. I will keep your words as a declared intake source and link them back to where you started."
-        : SITUATION_OPENERS[situationId] || SITUATION_OPENERS.other,
+        : intake_opening(situationId).opener,
     }],
   );
   const [input, setInput] = useState(restoredDraft?.input ?? "");
@@ -474,7 +365,7 @@ export default function Intake() {
           <Badge variant="outline" className="text-xs font-normal">
             {isAddingContext
               ? "Adding case context"
-              : SITUATION_LABELS[situationId] || "General"}
+              : intake_opening(situationId).label}
           </Badge>
         </div>
         <div className="flex items-center gap-3">
