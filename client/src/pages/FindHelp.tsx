@@ -1,0 +1,195 @@
+/**
+ * FindHelp: pick the problem and the state, get who to call, by when, and why.
+ *
+ * The national contacts ship with the page, so a person reaches a real office
+ * even when they are signed out or the server is unreachable. A state's step
+ * list appears only after every line was checked (server/find-help.ts).
+ */
+import { useState } from "react";
+import { Link, useSearch } from "wouter";
+import { ExternalLink, Phone } from "lucide-react";
+import { StationNav } from "@/components/station-nav";
+import { trpc } from "@/lib/trpc";
+import {
+  FIND_HELP_PROBLEMS,
+  LEGAL_AID_CONTACT,
+  LOCAL_HELP_CONTACT,
+  is_find_help_problem,
+  type CheckedStepList,
+  type FindHelpContact,
+  type FindHelpProblem,
+  type FindHelpSource,
+} from "@shared/find-help";
+import { DISTRICT_OF_COLUMBIA, US_STATES, US_TERRITORIES } from "@shared/jurisdiction-substrate";
+
+const PLACES = [...US_STATES, DISTRICT_OF_COLUMBIA, ...US_TERRITORIES];
+const NOT_LISTED = "not_listed";
+
+const ACTION_CLASS =
+  "flex min-h-11 w-fit items-center gap-2 rounded-md border border-border px-4 py-2 font-medium underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const SELECT_CLASS =
+  "mt-1 block min-h-11 w-full rounded-md border border-border bg-background px-3 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+
+function format_date(iso_date: string): string {
+  return new Date(`${iso_date}T00:00:00Z`).toLocaleDateString("en-US", {
+    timeZone: "UTC", year: "numeric", month: "long", day: "numeric",
+  });
+}
+
+function SourceLine({ source }: { source: FindHelpSource }) {
+  return (
+    <p className="text-sm text-muted-foreground">
+      Source: <a href={source.url} target="_blank" rel="noopener noreferrer" className="underline">{source.label}</a>, read {format_date(source.read_on)}.
+    </p>
+  );
+}
+
+function ContactCard({ contact }: { contact: FindHelpContact }) {
+  return (
+    <li className="space-y-3 rounded-lg border border-border p-4">
+      <h3 className="text-lg font-semibold">{contact.name}</h3>
+      <p>{contact.what_they_do}</p>
+      {contact.phone && (
+        <a href={contact.phone.href} className={ACTION_CLASS}>
+          <Phone size={18} aria-hidden="true" /> Call {contact.phone.label}
+        </a>
+      )}
+      {contact.link && (
+        <a href={contact.link.url} target="_blank" rel="noopener noreferrer" className={ACTION_CLASS}>
+          <ExternalLink size={18} aria-hidden="true" /> {contact.link.label}
+        </a>
+      )}
+      <SourceLine source={contact.source} />
+    </li>
+  );
+}
+
+export function CheckedSteps({ list, place_name }: { list: CheckedStepList; place_name: string }) {
+  return (
+    <section aria-labelledby="state-steps" className="space-y-4">
+      <h2 id="state-steps" className="text-xl font-semibold">What to do in {place_name}</h2>
+      <p><strong>Office:</strong> {list.office.name}{list.office.phone ? `, ${list.office.phone}` : ""}
+        {list.office.url && <>. <a href={list.office.url} target="_blank" rel="noopener noreferrer" className="underline">Open their page</a></>}
+      </p>
+      <p><strong>Deadline:</strong> {list.deadline.text} <a href={list.deadline.source_url} target="_blank" rel="noopener noreferrer" className="underline">See the rule</a></p>
+      <ol className="space-y-3">
+        {list.steps.map(step => (
+          <li key={step.step_number} className="space-y-1 rounded-lg border border-border p-4">
+            <p className="whitespace-pre-line"><strong>{step.step_number}.</strong> {step.action}</p>
+            {step.office && <p className="whitespace-pre-line text-sm"><strong>Contact:</strong> {step.office}</p>}
+            {step.deadline && <p className="whitespace-pre-line text-sm"><strong>When:</strong> {step.deadline}</p>}
+            {step.documents && <p className="whitespace-pre-line text-sm"><strong>Bring:</strong> {step.documents}</p>}
+          </li>
+        ))}
+      </ol>
+      <p className="text-sm text-muted-foreground">
+        Checked {format_date(list.checked_on)} at{" "}
+        {list.sources.map((source, index) => (
+          <span key={source.url}>{index > 0 && ", "}<a href={source.url} target="_blank" rel="noopener noreferrer" className="underline">{source.label}</a></span>
+        ))}.
+      </p>
+    </section>
+  );
+}
+
+function StateSteps({ problem, state_code, place_name }: { problem: FindHelpProblem; state_code: string; place_name: string }) {
+  const step_list = trpc.lighthouseFindHelp.step_list.useQuery(
+    { problem: problem.key, state_code },
+    { retry: false },
+  );
+  if (step_list.data?.status === "checked") return <CheckedSteps list={step_list.data.list} place_name={place_name} />;
+  return (
+    <p role="status">
+      {step_list.isLoading
+        ? `Looking for the steps in ${place_name}. You can use the contacts below now.`
+        : step_list.isError
+          ? `We couldn't load the steps for ${place_name}. The contacts below still work.`
+          : `We don't have checked steps for ${place_name} yet, so we won't guess. These contacts can tell you what applies there.`}
+    </p>
+  );
+}
+
+export default function FindHelp() {
+  const params = new URLSearchParams(useSearch());
+  const requested_problem = params.get("problem");
+  const requested_state = params.get("state")?.toUpperCase();
+  const [problem_key, set_problem_key] = useState(is_find_help_problem(requested_problem) ? requested_problem : "");
+  const [state_code, set_state_code] = useState(PLACES.find(place => place.code === requested_state)?.code ?? "");
+
+  const problem = FIND_HELP_PROBLEMS.find(item => item.key === problem_key);
+  const place_name = PLACES.find(place => place.code === state_code)?.name;
+  // Keep the exact link the person came from while they stay on its problem.
+  const situation = problem && (requested_problem === problem.key && params.get("situation") || problem.intake_situation);
+  const not_listed = problem_key === NOT_LISTED;
+  const contacts = problem ? problem.contacts : [LEGAL_AID_CONTACT];
+
+  return (
+    <main className="min-h-screen bg-background px-4 py-8 text-foreground">
+      <div className="mx-auto max-w-3xl space-y-6 text-base leading-relaxed">
+        <StationNav />
+        <header>
+          <h1 className="text-3xl font-bold">Find help</h1>
+          <p className="mt-2">Pick what is happening and where. In danger right now? <a href="tel:911" className="underline">Call 911</a>.</p>
+        </header>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="font-medium">What is happening?
+            <select className={SELECT_CLASS} value={problem_key} onChange={event => set_problem_key(event.target.value)}>
+              <option value="">Choose one</option>
+              {FIND_HELP_PROBLEMS.map(item => <option key={item.key} value={item.key}>{item.label}</option>)}
+              <option value={NOT_LISTED}>Something else</option>
+            </select>
+          </label>
+          <label className="font-medium">Which state or territory?
+            <select className={SELECT_CLASS} value={state_code} onChange={event => set_state_code(event.target.value)}>
+              <option value="">Choose one</option>
+              {PLACES.map(place => <option key={place.code} value={place.code}>{place.name}</option>)}
+            </select>
+          </label>
+        </div>
+
+        {(problem || not_listed) && (
+          <>
+            {problem && (
+              <section aria-label="First step" className="space-y-2">
+                <p><strong>Do this first:</strong> {problem.do_first}</p>
+                <p><strong>Why we suggest this:</strong> {problem.why}</p>
+              </section>
+            )}
+
+            {problem && place_name && (
+              <StateSteps key={`${problem.key}:${state_code}`} problem={problem} state_code={state_code} place_name={place_name} />
+            )}
+
+            <section aria-labelledby="who-to-call" className="space-y-4">
+              <h2 id="who-to-call" className="text-xl font-semibold">Who can help in any state</h2>
+              <ul className="space-y-4">
+                {[...contacts, LOCAL_HELP_CONTACT].map(contact => <ContactCard key={contact.name} contact={contact} />)}
+              </ul>
+            </section>
+
+            {problem && problem.deadlines.length > 0 && (
+              <section aria-labelledby="deadlines" className="space-y-3">
+                <h2 id="deadlines" className="text-xl font-semibold">Time limits</h2>
+                {problem.deadlines.map(deadline => (
+                  <div key={deadline.text}>
+                    <p>{deadline.text}</p>
+                    <SourceLine source={deadline.source} />
+                  </div>
+                ))}
+              </section>
+            )}
+
+            <section aria-labelledby="own-record" className="space-y-3 border-t border-border pt-6">
+              <h2 id="own-record" className="text-xl font-semibold">Keep a record of it here</h2>
+              <p>You can also tell us what happened and build a case file with your documents. It doesn't contact any office for you.</p>
+              <Link href={`/intake?situation=${encodeURIComponent(situation || "other")}`} className={ACTION_CLASS}>
+                Tell us what happened
+              </Link>
+            </section>
+          </>
+        )}
+      </div>
+    </main>
+  );
+}
