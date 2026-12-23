@@ -42,8 +42,17 @@ describe("a typed story leads to Find Help", () => {
     expect(match_story_to_find_help(["It started in May."], "other").problem).toBeNull();
   });
 
-  it("notices a partner hurting them", () => {
-    expect(match_story_to_find_help(["My boyfriend keeps hitting me"]).partner_danger).toBe(true);
+  it.each([
+    "My boyfriend keeps hitting me",
+    "My boyfriend threatened to kill me. I live in Ohio.",
+    "My ex, who drinks, tried to choke me",
+    "I'm scared of my husband",
+  ])("notices a partner hurting or threatening them: %s", story => {
+    expect(match_story_to_find_help([story]).partner_danger).toBe(true);
+  });
+
+  it("doesn't mistake other trouble for a partner hurting them", () => {
+    expect(match_story_to_find_help(["My ex won't let me see my kids"]).partner_danger).toBe(false);
     expect(match_story_to_find_help(["My husband was hurt at work"]).partner_danger).toBe(false);
   });
 
@@ -65,6 +74,9 @@ describe("the state in a story", () => {
     [["I moved from Texas to Ohio"], null],
     [["Pay me, or I leave. Help me, ok"], null],
     [["tacoma, wa landlord won't fix the heat"], "WA"],
+    [["OH"], "OH"],
+    [["Hi", "My landlord in Washington will not fix the heat", "OK", "Oh.", "me"], "WA"],
+    [["My landlord will not fix the heat", "ok"], null],
     [["Tacoma"], null],
   ])("%j is %s", (statements, code) => expect(find_state_in_text(statements)).toBe(code));
 });

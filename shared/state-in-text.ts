@@ -35,9 +35,12 @@ export function find_state_in_text(statements: readonly string[]): string | null
   const found = new Set<string>();
   for (const statement of statements) {
     const text = statement.trim();
-    const whole_answer = text.replace(/\.$/, "").toUpperCase();
-    if (CODES.has(whole_answer)) {
-      found.add(whole_answer);
+    const whole_answer = text.replace(/[.!]$/, "");
+    const whole_code = whole_answer.toUpperCase();
+    // "Oh" and "me" on their own are talk, not states, and so is "OK" or "HI" however it's typed.
+    const is_talk = WORD_CODES.has(whole_answer.charAt(0).toLowerCase() + whole_answer.slice(1)) || ["OK", "HI"].includes(whole_code);
+    if (CODES.has(whole_code) && !is_talk) {
+      found.add(whole_code);
       continue;
     }
     for (const match of text.matchAll(NAME_PATTERN)) found.add(CODE_BY_NAME.get(match[1].toLowerCase())!);
