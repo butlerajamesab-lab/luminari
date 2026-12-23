@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { api_refusal_for, note_api_refusal } from "./api-refusal";
+import { api_refusal_for, forget_sign_in_refusal, note_api_refusal } from "./api-refusal";
 
 const refusal = (error: string, status: number) => new Response(JSON.stringify({ ok: false, error }), { status });
 
@@ -18,4 +18,13 @@ it("ignores other failures", async () => {
   await note_api_refusal(new Response("not json", { status: 401 }), "/jobs");
   await note_api_refusal(refusal("some_other_error", 403), "/jobs");
   expect(api_refusal_for("/jobs")).toBeNull();
+});
+
+it("forgets a sign-in refusal once the person signs in, but not a closed account", async () => {
+  await note_api_refusal(refusal("invite_only_sign_in_required", 401), "/docket");
+  forget_sign_in_refusal();
+  expect(api_refusal_for("/docket")).toBeNull();
+  await note_api_refusal(refusal("invite_only_not_invited", 403), "/docket");
+  forget_sign_in_refusal();
+  expect(api_refusal_for("/docket")).toBe("not_admitted");
 });

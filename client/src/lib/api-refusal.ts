@@ -21,6 +21,13 @@ export async function note_api_refusal(response: Response, pathname: string): Pr
   listeners.forEach(listener => listener());
 }
 
+/** After signing in, here or in another tab, "sign in" is no longer the answer. */
+export function forget_sign_in_refusal(): void {
+  if (refused?.reason !== "sign_in_required") return;
+  refused = null;
+  listeners.forEach(listener => listener());
+}
+
 export function api_refusal_for(pathname: string): ApiRefusal | null {
   return refused?.pathname === pathname ? refused.reason : null;
 }
