@@ -33,8 +33,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Alaska SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Alaska Medicaid office: 800-780-9972.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Alaska Medicaid office: 800-780-9972\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Alaska SNAP information: 907-465-3347.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Alaska Medicaid office: 800-780-9972.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Alaska SNAP information: 907-465-3347\nAlaska Medicaid office: 800-780-9972\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -61,14 +61,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/alaska",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Alaska SNAP information",
+    "phone": "907-465-3347",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/alaska",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Alaska Department of Health and Social Services",
@@ -141,15 +150,15 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Alabama SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Alabama Medicaid office: 800-362-1504.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Alabama Medicaid office: 800-362-1504\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Alabama SNAP information: 334-242-1700.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Alabama Medicaid office: 800-362-1504.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Alabama SNAP information: 334-242-1700\nAlabama Medicaid office: 800-362-1504\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
     "step": "4",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nLegal Services Alabama: 866-456-4995\nLegal Services Alabama, in Spanish: 888-835-3505\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Legal Services Alabama: 866-456-4995\nLegal Services Alabama, in Spanish: 888-835-3505",
     "documents_needed": "The letter, and your notes"
    },
    {
@@ -161,6 +170,7 @@
    }
   ],
   "official_sources": [
+   "https://legalservicesalabama.org/contact-us/",
    "https://www.cms.gov/about-cms/contact/directory",
    "https://www.cms.gov/about-cms/contact/directory/medicaid-agency-alabama/1563001",
    "https://www.ecfr.gov/current/title-20/section-404.909",
@@ -168,14 +178,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/alabama",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Alabama SNAP information",
+    "phone": "334-242-1700",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/alabama",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Medicaid Agency of Alabama",
@@ -200,6 +219,24 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Services Alabama",
+    "phone": "866-456-4995",
+    "web": null,
+    "source": "https://legalservicesalabama.org/contact-us/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Services Alabama, in Spanish",
+    "phone": "888-835-3505",
+    "web": null,
+    "source": "https://legalservicesalabama.org/contact-us/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -365,8 +402,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Arizona SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Arizona Medicaid office: 800-523-0231.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Arizona Medicaid office: 800-523-0231\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Arizona SNAP information: 855-777-8590.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Arizona Medicaid office: 800-523-0231.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Arizona SNAP information: 855-777-8590\nArizona Medicaid office: 800-523-0231\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -392,15 +429,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/arizona",
    "https://www.hud.gov/states/arizona",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Arizona SNAP information",
+    "phone": "855-777-8590",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/arizona",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "AHCCCS (a.k.a. Access) (formerly - Health Care Cost Containment of Arizona)",
@@ -473,8 +519,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the California SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call California Medicaid office: 916-636-1980.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "California Medicaid office: 916-636-1980\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call California SNAP information: 877-847-3663.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call California Medicaid office: 916-636-1980.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "California SNAP information: 877-847-3663\nCalifornia Medicaid office: 916-636-1980\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -500,14 +546,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/california",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "California SNAP information",
+    "phone": "877-847-3663",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/california",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "California Department of Health Services",
@@ -571,15 +626,15 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Colorado SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Colorado Medicaid office: 800-221-3943.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Colorado Medicaid office: 800-221-3943\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Colorado SNAP information: 800-536-5298.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Colorado Medicaid office: 800-221-3943.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Colorado SNAP information: 800-536-5298\nColorado Medicaid office: 800-221-3943\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
     "step": "4",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nColorado Legal Services: 303-837-1313\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Colorado Legal Services: 303-837-1313",
     "documents_needed": "The letter, and your notes"
    },
    {
@@ -593,19 +648,29 @@
   "official_sources": [
    "https://www.cms.gov/about-cms/contact/directory",
    "https://www.cms.gov/about-cms/contact/directory/department-health-care-policy-financing-colorado/1563061",
+   "https://www.coloradolegalservices.org/",
    "https://www.ecfr.gov/current/title-20/section-404.909",
    "https://www.ecfr.gov/current/title-20/section-416.1336",
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/colorado",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Colorado SNAP information",
+    "phone": "800-536-5298",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/colorado",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Department of Health Care Policy and Financing of Colorado",
@@ -630,6 +695,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Colorado Legal Services",
+    "phone": "303-837-1313",
+    "web": null,
+    "source": "https://www.coloradolegalservices.org/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -669,8 +743,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Connecticut SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Connecticut Medicaid office: 800-842-1508.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Connecticut Medicaid office: 800-842-1508\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Connecticut SNAP information: 855-626-6632.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Connecticut Medicaid office: 800-842-1508.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Connecticut SNAP information: 855-626-6632\nConnecticut Medicaid office: 800-842-1508\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -696,14 +770,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/connecticut",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Connecticut SNAP information",
+    "phone": "855-626-6632",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/connecticut",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Department of Social Services of Connecticut",
@@ -767,8 +850,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the District of Columbia SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call District of Columbia Medicaid office: 202-639-4030.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "District of Columbia Medicaid office: 202-639-4030\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call District of Columbia SNAP information: 202-724-5506.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call District of Columbia Medicaid office: 202-639-4030.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "District of Columbia SNAP information: 202-724-5506\nDistrict of Columbia Medicaid office: 202-639-4030\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -794,14 +877,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/district-columbia",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "District of Columbia SNAP information",
+    "phone": "202-724-5506",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/district-columbia",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Department of Health - District of Columbia",
@@ -865,8 +957,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Delaware SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Delaware Medicaid office: 800-372-2022.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Delaware Medicaid office: 800-372-2022\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Delaware SNAP information: 800-372-2022.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Delaware Medicaid office: 800-372-2022.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Delaware SNAP information: 800-372-2022\nDelaware Medicaid office: 800-372-2022\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -892,15 +984,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/delaware",
    "https://www.hud.gov/states/delaware",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Delaware SNAP information",
+    "phone": "800-372-2022",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/delaware",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Delaware Health and Social Services",
@@ -991,8 +1092,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Florida SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Florida Medicaid office: 866-762-2237.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Florida Medicaid office: 866-762-2237\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Florida SNAP information: 866-762-2237.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Florida Medicaid office: 866-762-2237.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Florida SNAP information: 866-762-2237\nFlorida Medicaid office: 866-762-2237\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -1018,14 +1119,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/florida",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Florida SNAP information",
+    "phone": "866-762-2237",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/florida",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Florida Department of Children and Families",
@@ -1089,8 +1199,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Georgia SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Georgia Medicaid office: 877-423-4746.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Georgia Medicaid office: 877-423-4746\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Georgia SNAP information: 877-423-4746.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Georgia Medicaid office: 877-423-4746.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Georgia SNAP information: 877-423-4746\nGeorgia Medicaid office: 877-423-4746\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -1116,14 +1226,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/georgia",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Georgia SNAP information",
+    "phone": "877-423-4746",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/georgia",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Georgia Department of Human Services",
@@ -1187,8 +1306,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Hawaii SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Hawaii Medicaid office: 800-316-8005.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Hawaii Medicaid office: 800-316-8005\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Hawaii SNAP information: 855-643-1643.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Hawaii Medicaid office: 800-316-8005.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Hawaii SNAP information: 855-643-1643\nHawaii Medicaid office: 800-316-8005\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -1214,15 +1333,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/hawaii",
    "https://www.hud.gov/states/hawaii",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Hawaii SNAP information",
+    "phone": "855-643-1643",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/hawaii",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Department of Human Services of Hawaii",
@@ -1304,8 +1432,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Iowa SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Iowa Medicaid office: 800-338-8366.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Iowa Medicaid office: 800-338-8366\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Iowa SNAP information: 877-347-5678.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Iowa Medicaid office: 800-338-8366.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Iowa SNAP information: 877-347-5678\nIowa Medicaid office: 800-338-8366\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -1331,15 +1459,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/iowa",
    "https://www.hud.gov/states/iowa",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Iowa SNAP information",
+    "phone": "877-347-5678",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/iowa",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Department of Human Services of Iowa",
@@ -1412,8 +1549,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Idaho SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Idaho Medicaid office: 877-456-1233.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Idaho Medicaid office: 877-456-1233\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Idaho SNAP information: 877-456-1233.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Idaho Medicaid office: 877-456-1233.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Idaho SNAP information: 877-456-1233\nIdaho Medicaid office: 877-456-1233\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -1439,14 +1576,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/idaho",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Idaho SNAP information",
+    "phone": "877-456-1233",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/idaho",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Idaho Department of Health and Welfare",
@@ -1510,8 +1656,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Illinois SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Illinois Medicaid office: 800-226-0768.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Illinois Medicaid office: 800-226-0768\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Illinois SNAP information: 800-843-6154.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Illinois Medicaid office: 800-226-0768.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Illinois SNAP information: 800-843-6154\nIllinois Medicaid office: 800-226-0768\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -1537,14 +1683,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/illinois",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Illinois SNAP information",
+    "phone": "800-843-6154",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/illinois",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Illinois Department of Healthcare and Family Services",
@@ -1608,8 +1763,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Indiana SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Indiana Medicaid office: 800-403-0864.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Indiana Medicaid office: 800-403-0864\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Indiana SNAP information: 800-403-0864.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Indiana Medicaid office: 800-403-0864.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Indiana SNAP information: 800-403-0864\nIndiana Medicaid office: 800-403-0864\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -1635,14 +1790,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/indiana",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Indiana SNAP information",
+    "phone": "800-403-0864",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/indiana",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Family and Social Services Administration of Indiana",
@@ -1706,15 +1870,15 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Kansas SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Kansas Medicaid office: 800-766-9012.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Kansas Medicaid office: 800-766-9012\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Kansas SNAP information: 888-369-4777.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Kansas Medicaid office: 800-766-9012.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Kansas SNAP information: 888-369-4777\nKansas Medicaid office: 800-766-9012\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
     "step": "4",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nKansas Legal Services: 316-267-3975\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Kansas Legal Services: 316-267-3975",
     "documents_needed": "The letter, and your notes"
    },
    {
@@ -1733,14 +1897,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/kansas",
+   "https://www.kansaslegalservices.org/",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Kansas SNAP information",
+    "phone": "888-369-4777",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/kansas",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "DCR (Fomerly Department of Social and Rehabilitation Services of Kansas)",
@@ -1765,6 +1939,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Kansas Legal Services",
+    "phone": "316-267-3975",
+    "web": null,
+    "source": "https://www.kansaslegalservices.org/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -1804,8 +1987,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Kentucky SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Kentucky Medicaid office: 800-635-2570.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Kentucky Medicaid office: 800-635-2570\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Kentucky SNAP information: 855-306-8959.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Kentucky Medicaid office: 800-635-2570.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Kentucky SNAP information: 855-306-8959\nKentucky Medicaid office: 800-635-2570\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -1831,14 +2014,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/kentucky",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Kentucky SNAP information",
+    "phone": "855-306-8959",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/kentucky",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Cabinet for Health Services of Kentucky",
@@ -1902,8 +2094,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Louisiana SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Louisiana Medicaid office: 888-342-6207.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Louisiana Medicaid office: 888-342-6207\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Louisiana SNAP information: 888-524-3578.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Louisiana Medicaid office: 888-342-6207.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Louisiana SNAP information: 888-524-3578\nLouisiana Medicaid office: 888-342-6207\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -1929,14 +2121,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/louisiana",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Louisiana SNAP information",
+    "phone": "888-524-3578",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/louisiana",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Louisiana Department of Health and Hospital",
@@ -2000,8 +2201,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Massachusetts SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Massachusetts Medicaid office: 800-841-2900.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Massachusetts Medicaid office: 800-841-2900\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Massachusetts SNAP information: 877-382-2363.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Massachusetts Medicaid office: 800-841-2900.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Massachusetts SNAP information: 877-382-2363\nMassachusetts Medicaid office: 800-841-2900\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -2027,14 +2228,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/massachusetts",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Massachusetts SNAP information",
+    "phone": "877-382-2363",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/massachusetts",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Office of Health and Human Services of Massachusetts",
@@ -2098,15 +2308,15 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Maryland SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Maryland Medicaid office: 800-456-8900.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Maryland Medicaid office: 800-456-8900\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Maryland SNAP information: 800-332-6347.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Maryland Medicaid office: 800-456-8900.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Maryland SNAP information: 800-332-6347\nMaryland Medicaid office: 800-456-8900\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
     "step": "4",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nMaryland Legal Aid: 888-465-2468\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Maryland Legal Aid: 888-465-2468",
     "documents_needed": "The letter, and your notes"
    },
    {
@@ -2125,14 +2335,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
-   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
+   "https://www.fna.usda.gov/snap-directory-entry/maryland",
+   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+   "https://www.mdlab.org/get-help-services/"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Maryland SNAP information",
+    "phone": "800-332-6347",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/maryland",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Department of Health and Mental Hygiene",
@@ -2157,6 +2377,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Maryland Legal Aid",
+    "phone": "888-465-2468",
+    "web": null,
+    "source": "https://www.mdlab.org/get-help-services/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -2196,8 +2425,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Maine SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Maine Medicaid office: 800-977-6740.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Maine Medicaid office: 800-977-6740\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Maine SNAP information: 800-442-6003.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Maine Medicaid office: 800-977-6740.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Maine SNAP information: 800-442-6003\nMaine Medicaid office: 800-977-6740\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -2223,14 +2452,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/maine",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Maine SNAP information",
+    "phone": "800-442-6003",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/maine",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Maine Department of Health and Human Services",
@@ -2294,8 +2532,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Michigan SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Michigan Medicaid office: 800-642-3195.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Michigan Medicaid office: 800-642-3195\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Michigan SNAP information: 844-464-3447.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Michigan Medicaid office: 800-642-3195.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Michigan SNAP information: 844-464-3447\nMichigan Medicaid office: 800-642-3195\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -2321,14 +2559,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/michigan",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Michigan SNAP information",
+    "phone": "844-464-3447",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/michigan",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Michigan Department Community Health",
@@ -2392,8 +2639,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Minnesota SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Minnesota Medicaid office: 800-657-3672.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Minnesota Medicaid office: 800-657-3672\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Minnesota SNAP information: 800-657-3698.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Minnesota Medicaid office: 800-657-3672.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Minnesota SNAP information: 800-657-3698\nMinnesota Medicaid office: 800-657-3672\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -2419,15 +2666,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/minnesota",
    "https://www.hud.gov/states/minnesota",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Minnesota SNAP information",
+    "phone": "800-657-3698",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/minnesota",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Department of Human Services of Minnesota - MinnesotaCare",
@@ -2500,8 +2756,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Missouri SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Missouri Medicaid office: 855-373-4636.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Missouri Medicaid office: 855-373-4636\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Missouri SNAP information: 855-373-4636.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Missouri Medicaid office: 855-373-4636.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Missouri SNAP information: 855-373-4636\nMissouri Medicaid office: 855-373-4636\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -2527,15 +2783,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/missouri",
    "https://www.hud.gov/states/missouri",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Missouri SNAP information",
+    "phone": "855-373-4636",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/missouri",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Missouri Department of Social Services",
@@ -2617,8 +2882,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Mississippi SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Mississippi Medicaid office: 800-421-2408.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Mississippi Medicaid office: 800-421-2408\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Mississippi SNAP information: 800-948-3050.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Mississippi Medicaid office: 800-421-2408.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Mississippi SNAP information: 800-948-3050\nMississippi Medicaid office: 800-421-2408\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -2644,15 +2909,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/mississippi",
    "https://www.hud.gov/states/mississippi",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Mississippi SNAP information",
+    "phone": "800-948-3050",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/mississippi",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Office of the Governor of Mississippi",
@@ -2734,8 +3008,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Montana SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Montana Medicaid office: 800-362-8312.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Montana Medicaid office: 800-362-8312\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Montana SNAP information: 888-706-1535.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Montana Medicaid office: 800-362-8312.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Montana SNAP information: 888-706-1535\nMontana Medicaid office: 800-362-8312\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -2761,14 +3035,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/montana",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Montana SNAP information",
+    "phone": "888-706-1535",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/montana",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Montana Department of Public Health & Human Services-Division of Child and Adult Health Resources",
@@ -2832,8 +3115,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the North Carolina SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call North Carolina Medicaid office: 888-245-0179.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "North Carolina Medicaid office: 888-245-0179\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call North Carolina SNAP information: 866-719-0141.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call North Carolina Medicaid office: 888-245-0179.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "North Carolina SNAP information: 866-719-0141\nNorth Carolina Medicaid office: 888-245-0179\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -2859,14 +3142,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/north-carolina",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "North Carolina SNAP information",
+    "phone": "866-719-0141",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/north-carolina",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "North Carolina Department of Health and Human Services",
@@ -2930,8 +3222,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the North Dakota SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call North Dakota Medicaid office: 800-755-2604.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "North Dakota Medicaid office: 800-755-2604\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call North Dakota SNAP information: 800-755-2716.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call North Dakota Medicaid office: 800-755-2604.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "North Dakota SNAP information: 800-755-2716\nNorth Dakota Medicaid office: 800-755-2604\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -2958,14 +3250,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/north-dakota",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "North Dakota SNAP information",
+    "phone": "800-755-2716",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/north-dakota",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "North Dakota Department of Human Resources",
@@ -3047,8 +3348,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Nebraska SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Nebraska Medicaid office: 855-632-7633.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Nebraska Medicaid office: 855-632-7633\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Nebraska SNAP information: 800-383-4278.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Nebraska Medicaid office: 855-632-7633.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Nebraska SNAP information: 800-383-4278\nNebraska Medicaid office: 855-632-7633\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -3074,15 +3375,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/nebraska",
    "https://www.hud.gov/states/nebraska",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Nebraska SNAP information",
+    "phone": "800-383-4278",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/nebraska",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Nebraska Department of Health and Human Services System",
@@ -3155,8 +3465,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the New Hampshire SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call New Hampshire Medicaid office: 800-852-3345.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "New Hampshire Medicaid office: 800-852-3345\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call New Hampshire SNAP information: 603-271-9700.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call New Hampshire Medicaid office: 800-852-3345.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "New Hampshire SNAP information: 603-271-9700\nNew Hampshire Medicaid office: 800-852-3345\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -3182,15 +3492,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/new-hampshire",
    "https://www.hud.gov/states/new-hampshire",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "New Hampshire SNAP information",
+    "phone": "603-271-9700",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/new-hampshire",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "New Hampshire Department of Health and Human Services",
@@ -3263,8 +3582,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the New Jersey SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call New Jersey Medicaid office: 800-356-1561.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "New Jersey Medicaid office: 800-356-1561\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call New Jersey SNAP information: 800-792-9773.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call New Jersey Medicaid office: 800-356-1561.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "New Jersey SNAP information: 800-792-9773\nNew Jersey Medicaid office: 800-356-1561\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -3290,15 +3609,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/new-jersey",
    "https://www.hud.gov/states/new-jersey",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "New Jersey SNAP information",
+    "phone": "800-792-9773",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/new-jersey",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Department of Human Services of New Jersey",
@@ -3371,8 +3699,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the New Mexico SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call New Mexico Medicaid office: 888-997-2583.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "New Mexico Medicaid office: 888-997-2583\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call New Mexico SNAP information: 855-309-3766.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call New Mexico Medicaid office: 888-997-2583.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "New Mexico SNAP information: 855-309-3766\nNew Mexico Medicaid office: 888-997-2583\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -3398,15 +3726,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/new-mexico",
    "https://www.hud.gov/states/new-mexico",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "New Mexico SNAP information",
+    "phone": "855-309-3766",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/new-mexico",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Department of Human Services of New Mexico",
@@ -3479,8 +3816,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Nevada SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Nevada Medicaid office: 800-992-0900.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Nevada Medicaid office: 800-992-0900\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Nevada SNAP information: 800-992-0900.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Nevada Medicaid office: 800-992-0900.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Nevada SNAP information: 800-992-0900\nNevada Medicaid office: 800-992-0900\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -3506,15 +3843,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/nevada",
    "https://www.hud.gov/states/nevada",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Nevada SNAP information",
+    "phone": "800-992-0900",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/nevada",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Nevada Department of Health and Human Services Division of Welfare and Supportive Services",
@@ -3605,8 +3951,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the New York SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call New York Medicaid office: 800-541-2831.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "New York Medicaid office: 800-541-2831\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call New York SNAP information: 800-342-3009 outside New York City, or 718-557-1399 in the city.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call New York Medicaid office: 800-541-2831.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "New York SNAP information: 800-342-3009\nNew York Medicaid office: 800-541-2831\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -3632,14 +3978,33 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/new-york",
+   "https://www.fna.usda.gov/snap-directory-entry/new-york-city",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "New York SNAP information",
+    "phone": "800-342-3009",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/new-york",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "snap_office",
+    "office": "New York City SNAP information",
+    "phone": "718-557-1399",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/new-york-city",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Office of Medicaid Inspector General (formerly New York State Department of Health)",
@@ -3810,8 +4175,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Oklahoma SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Oklahoma Medicaid office: 800-987-7767.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Oklahoma Medicaid office: 800-987-7767\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Oklahoma SNAP information: 405-487-5483.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Oklahoma Medicaid office: 800-987-7767.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Oklahoma SNAP information: 405-487-5483\nOklahoma Medicaid office: 800-987-7767\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -3837,14 +4202,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/oklahoma",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Oklahoma SNAP information",
+    "phone": "405-487-5483",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/oklahoma",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Health Care Authority of Oklahoma",
@@ -3908,8 +4282,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Oregon SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Oregon Medicaid office: 800-527-5772.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Oregon Medicaid office: 800-527-5772\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Oregon SNAP information: 800-723-3638.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Oregon Medicaid office: 800-527-5772.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Oregon SNAP information: 800-723-3638\nOregon Medicaid office: 800-527-5772\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -3935,14 +4309,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/oregon",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Oregon SNAP information",
+    "phone": "800-723-3638",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/oregon",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Oregon Department of Human Services",
@@ -4006,8 +4389,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Pennsylvania SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Pennsylvania Medicaid office: 800-692-7462.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Pennsylvania Medicaid office: 800-692-7462\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Pennsylvania SNAP information: 800-692-7462.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Pennsylvania Medicaid office: 800-692-7462.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Pennsylvania SNAP information: 800-692-7462\nPennsylvania Medicaid office: 800-692-7462\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -4033,14 +4416,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/pennsylvania",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Pennsylvania SNAP information",
+    "phone": "800-692-7462",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/pennsylvania",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Department of Human Services",
@@ -4076,13 +4468,11 @@
   "state": "PR",
   "date_checked": "2026-12-23",
   "deadline": {
-   "plain": "SNAP: 90 days. Social Security and SSI: 60 days. Other benefits: the date on your letter. To keep benefits going, ask before the change starts",
+   "plain": "Social Security: 60 days. Other benefits: the date on your letter",
    "source": [
-    "https://www.ecfr.gov/current/title-7/section-273.15",
     "https://www.ecfr.gov/current/title-42/section-431.221",
     "https://www.ecfr.gov/current/title-42/section-431.230",
-    "https://www.ecfr.gov/current/title-20/section-404.909",
-    "https://www.ecfr.gov/current/title-20/section-416.1336"
+    "https://www.ecfr.gov/current/title-20/section-404.909"
    ],
    "state_limit": "NOT VERIFIED"
   },
@@ -4090,22 +4480,22 @@
    {
     "step": "1",
     "deadline": "Today",
-    "action_required": "Read the letter and find three things\n1. Which benefit it is about: food (SNAP), Medicaid, Social Security or SSI, unemployment, or cash aid.\n2. The date on the letter, and the date your benefits stop or change.\n3. The last day to ask for a hearing or appeal.\nKeep the letter and the envelope. If you never got a letter, call the office and ask for one.",
+    "action_required": "Read the letter and find three things\n1. Which benefit it is about: food (PAN), Medicaid, Social Security, unemployment, or cash aid.\n2. The date on the letter, and the date your benefits stop or change.\n3. The last day to ask for a hearing or appeal.\nKeep the letter and the envelope. If you never got a letter, call the office and ask for one.",
     "agency___contact": "You",
     "documents_needed": "The letter and envelope"
    },
    {
     "step": "2",
     "deadline": "Before the date your benefits stop or change",
-    "action_required": "If you are losing a benefit you already get, ask fast\nFor SNAP and Medicaid, if you ask for a hearing before the date the change starts, your benefits usually stay the same until the decision.\nFor SSI, ask within 10 days of getting the letter to keep your payment.\nSay these words: \"I want a hearing, and I want my benefits to continue.\"\nIf you lose the hearing, you may have to pay back what you got while you waited.",
+    "action_required": "If you are losing a benefit you already get, ask fast\nFor Medicaid, if you ask for a hearing before the date the change starts, your coverage usually stays the same until the decision.\nFor food help (PAN), ask the office if your benefits can continue while you wait.\nSay these words: \"I want a hearing, and I want my benefits to continue.\"\nIf you lose the hearing, you may have to pay back what you got while you waited.",
     "agency___contact": "The office on your letter",
     "documents_needed": "The letter\nThe date you got it"
    },
    {
     "step": "3",
-    "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Puerto Rico SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call the number on your letter.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Social Security: 800-772-1213",
+    "deadline": "Social Security: 60 days after you get the letter. All others: the date on the letter",
+    "action_required": "Ask for the hearing or appeal\nFood help (PAN): use the date on your letter. Call 787-289-7600.\nMedicaid: use the date on your letter. Call the number on your letter.\nSocial Security: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Puerto Rico Nutrition Assistance Program (PAN): 787-289-7600\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -4126,19 +4516,28 @@
   "official_sources": [
    "https://www.cms.gov/about-cms/contact/directory",
    "https://www.ecfr.gov/current/title-20/section-404.909",
-   "https://www.ecfr.gov/current/title-20/section-416.1336",
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
-   "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/puerto-rico",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
    "The unemployment office phone number",
-   "The SNAP office phone number",
-   "The Medicaid office phone number"
+   "The Medicaid office phone number",
+   "Puerto Rico food program (PAN) hearing time limit",
+   "Whether benefits continue during a PAN appeal"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Puerto Rico Nutrition Assistance Program (PAN)",
+    "phone": "787-289-7600",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/puerto-rico",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "social_security",
     "office": "Social Security Administration",
@@ -4193,8 +4592,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Rhode Island SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Rhode Island Medicaid office: 401-462-5300.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Rhode Island Medicaid office: 401-462-5300\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Rhode Island SNAP information: 855-697-4347.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Rhode Island Medicaid office: 401-462-5300.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Rhode Island SNAP information: 855-697-4347\nRhode Island Medicaid office: 401-462-5300\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -4220,15 +4619,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/rhode-island",
    "https://www.hud.gov/states/rhode-island",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Rhode Island SNAP information",
+    "phone": "855-697-4347",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/rhode-island",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Department Human Services",
@@ -4310,8 +4718,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the South Carolina SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call South Carolina Medicaid office: 888-549-0820.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "South Carolina Medicaid office: 888-549-0820\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call South Carolina SNAP information: 800-616-1309.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call South Carolina Medicaid office: 888-549-0820.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "South Carolina SNAP information: 800-616-1309\nSouth Carolina Medicaid office: 888-549-0820\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -4337,14 +4745,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/south-carolina",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "South Carolina SNAP information",
+    "phone": "800-616-1309",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/south-carolina",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "South Carolina Department of Health and Human Services",
@@ -4408,15 +4825,15 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the South Dakota SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call South Dakota Medicaid office: 800-597-1603.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "South Dakota Medicaid office: 800-597-1603\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call South Dakota SNAP information: 877-999-5612.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call South Dakota Medicaid office: 800-597-1603.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "South Dakota SNAP information: 877-999-5612\nSouth Dakota Medicaid office: 800-597-1603\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
     "step": "4",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nAccess to Justice: 855-287-3510\nEast River Legal Services: 800-952-3015\nDakota Plains Legal Services: 605-856-4444\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Access to Justice: 855-287-3510\nEast River Legal Services: 800-952-3015\nDakota Plains Legal Services: 605-856-4444",
     "documents_needed": "The letter, and your notes"
    },
    {
@@ -4428,6 +4845,7 @@
    }
   ],
   "official_sources": [
+   "https://ujs.sd.gov/self-help/get-legal-help",
    "https://www.cms.gov/about-cms/contact/directory",
    "https://www.cms.gov/about-cms/contact/directory/department-social-services-south-dakota/1563351",
    "https://www.ecfr.gov/current/title-20/section-404.909",
@@ -4435,14 +4853,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/south-dakota",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "South Dakota SNAP information",
+    "phone": "877-999-5612",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/south-dakota",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Department of Social Services of South Dakota",
@@ -4467,6 +4894,33 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Access to Justice",
+    "phone": "855-287-3510",
+    "web": null,
+    "source": "https://ujs.sd.gov/self-help/get-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "East River Legal Services",
+    "phone": "800-952-3015",
+    "web": null,
+    "source": "https://ujs.sd.gov/self-help/get-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Dakota Plains Legal Services",
+    "phone": "605-856-4444",
+    "web": null,
+    "source": "https://ujs.sd.gov/self-help/get-legal-help",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -4506,8 +4960,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Tennessee SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Tennessee Medicaid office: 800-342-3145.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Tennessee Medicaid office: 800-342-3145\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Tennessee SNAP information: 866-311-4287.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Tennessee Medicaid office: 800-342-3145.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Tennessee SNAP information: 866-311-4287\nTennessee Medicaid office: 800-342-3145\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -4533,15 +4987,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/tennessee",
    "https://www.hud.gov/states/tennessee",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Tennessee SNAP information",
+    "phone": "866-311-4287",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/tennessee",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "TennCare Medicaid",
@@ -4614,8 +5077,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Texas SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call the number on your letter.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Social Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Texas SNAP information: 877-541-7905.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call the number on your letter.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Texas SNAP information: 877-541-7905\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -4640,15 +5103,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/texas",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
    "The unemployment office phone number",
-   "The SNAP office phone number",
    "The Medicaid office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Texas SNAP information",
+    "phone": "877-541-7905",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/texas",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "social_security",
     "office": "Social Security Administration",
@@ -4703,8 +5175,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Utah SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Utah Medicaid office: 800-662-9651.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Utah Medicaid office: 800-662-9651\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Utah SNAP information: 866-526-3663.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Utah Medicaid office: 800-662-9651.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Utah SNAP information: 866-526-3663\nUtah Medicaid office: 800-662-9651\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -4730,14 +5202,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/utah",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Utah SNAP information",
+    "phone": "866-526-3663",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/utah",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Utah Department of Health",
@@ -4801,15 +5282,15 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Virginia SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Virginia Medicaid office: 804-786-7933.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Virginia Medicaid office: 804-786-7933\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Virginia SNAP information: 800-552-3431.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Virginia Medicaid office: 804-786-7933.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Virginia SNAP information: 800-552-3431\nVirginia Medicaid office: 804-786-7933\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
     "step": "4",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nVirginia legal aid: 866-534-5243\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Virginia legal aid: 866-534-5243",
     "documents_needed": "The letter, and your notes"
    },
    {
@@ -4828,14 +5309,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
-   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
+   "https://www.fna.usda.gov/snap-directory-entry/virginia",
+   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+   "https://www.virginialawhelp.org/en/topics/housing"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Virginia SNAP information",
+    "phone": "800-552-3431",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/virginia",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Department of Medical Assistance Services",
@@ -4860,6 +5351,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Virginia legal aid",
+    "phone": "866-534-5243",
+    "web": null,
+    "source": "https://www.virginialawhelp.org/en/topics/housing",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -4899,8 +5399,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Vermont SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Vermont Medicaid office: 800-250-8427.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Vermont Medicaid office: 800-250-8427\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Vermont SNAP information: 800-479-6151.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Vermont Medicaid office: 800-250-8427.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Vermont SNAP information: 800-479-6151\nVermont Medicaid office: 800-250-8427\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -4926,15 +5426,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/vermont",
    "https://www.hud.gov/states/vermont",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Vermont SNAP information",
+    "phone": "800-479-6151",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/vermont",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Agency of Human Services of Vermont",
@@ -5007,8 +5516,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Washington SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Washington Medicaid office: 800-562-3022.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Washington Medicaid office: 800-562-3022\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Washington SNAP information: 877-501-2233.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Washington Medicaid office: 800-562-3022.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Washington SNAP information: 877-501-2233\nWashington Medicaid office: 800-562-3022\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -5035,14 +5544,23 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/washington",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Washington SNAP information",
+    "phone": "877-501-2233",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/washington",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Health Care Authority",
@@ -5115,15 +5633,15 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Wisconsin SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Wisconsin Medicaid office: 800-362-3002.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Wisconsin Medicaid office: 800-362-3002\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Wisconsin SNAP information: 800-362-3002.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Wisconsin Medicaid office: 800-362-3002.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Wisconsin SNAP information: 800-362-3002\nWisconsin Medicaid office: 800-362-3002\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
     "step": "4",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nLegal Action of Wisconsin: 855-947-2529\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Legal Action of Wisconsin: 855-947-2529",
     "documents_needed": "The letter, and your notes"
    },
    {
@@ -5142,14 +5660,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/wisconsin",
+   "https://www.legalaction.org/contact-us",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Wisconsin SNAP information",
+    "phone": "800-362-3002",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/wisconsin",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Wisconsin Department of Health Services",
@@ -5174,6 +5702,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Action of Wisconsin",
+    "phone": "855-947-2529",
+    "web": null,
+    "source": "https://www.legalaction.org/contact-us",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -5213,8 +5750,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the West Virginia SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call West Virginia Medicaid office: 877-716-1212.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "West Virginia Medicaid office: 877-716-1212\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call West Virginia SNAP information: 877-716-1212.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call West Virginia Medicaid office: 877-716-1212.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "West Virginia SNAP information: 877-716-1212\nWest Virginia Medicaid office: 877-716-1212\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -5240,15 +5777,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/west-virginia",
    "https://www.hud.gov/states/west-virginia",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "West Virginia SNAP information",
+    "phone": "877-716-1212",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/west-virginia",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "West Virginia Department of Health & Human Resources",
@@ -5330,8 +5876,8 @@
    {
     "step": "3",
     "deadline": "SNAP: 90 days. Social Security and SSI: 60 days after you get the letter. All others: the date on the letter",
-    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call the number on your letter. You can also find the Wyoming SNAP office here: https://www.fna.usda.gov/snap/state-directory\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Wyoming Medicaid office: 307-777-7656.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
-    "agency___contact": "Wyoming Medicaid office: 307-777-7656\nSocial Security: 800-772-1213",
+    "action_required": "Ask for the hearing or appeal\nFood (SNAP): you have 90 days, and you can ask by phone, in person or in writing. Call Wyoming SNAP information: 307-777-7564.\nMedicaid: use the date on your letter. States may give less than 90 days, and never more. Call Wyoming Medicaid office: 307-777-7656.\nSocial Security or SSI: ask in writing within 60 days after you get the letter. Call 800-772-1213.\nUnemployment and cash aid: use the date on your letter. It can be very short, so ask today.\nWrite down the day you asked and who you spoke with. Keep a copy of anything you send.",
+    "agency___contact": "Wyoming SNAP information: 307-777-7564\nWyoming Medicaid office: 307-777-7656\nSocial Security: 800-772-1213",
     "documents_needed": "The letter\nYour case number"
    },
    {
@@ -5357,15 +5903,24 @@
    "https://www.ecfr.gov/current/title-42/section-431.221",
    "https://www.ecfr.gov/current/title-42/section-431.230",
    "https://www.ecfr.gov/current/title-7/section-273.15",
+   "https://www.fna.usda.gov/snap-directory-entry/wyoming",
    "https://www.hud.gov/states/wyoming",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
    "State time limits for unemployment, cash aid and Medicaid hearings",
-   "The unemployment office phone number",
-   "The SNAP office phone number"
+   "The unemployment office phone number"
   ],
   "contacts": [
+   {
+    "role": "snap_office",
+    "office": "Wyoming SNAP information",
+    "phone": "307-777-7564",
+    "web": null,
+    "source": "https://www.fna.usda.gov/snap-directory-entry/wyoming",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
    {
     "role": "medicaid_office",
     "office": "Wyoming Department of Health",

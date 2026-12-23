@@ -80,9 +80,11 @@ function LinkedText({ text }: { text: string }) {
   });
 }
 
-/** Names a Washington law by its number; every other page by its site. */
-function site_label(url: string): string {
-  const { hostname, searchParams } = new URL(url);
+/** Names a federal rule or Washington law by its number; every other page by its site. */
+export function site_label(url: string): string {
+  const { hostname, pathname, searchParams } = new URL(url);
+  const federal_rule = hostname === "www.ecfr.gov" && /\/title-(\d+)\/(?:.*\/)?section-([\w.-]+)$/.exec(pathname);
+  if (federal_rule) return `${federal_rule[1]} CFR ${federal_rule[2]}`;
   const law = hostname === "app.leg.wa.gov" && searchParams.get("cite");
   return law ? `RCW ${law}` : hostname.replace(/^www\./, "");
 }

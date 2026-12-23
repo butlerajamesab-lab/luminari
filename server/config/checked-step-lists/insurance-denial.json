@@ -177,12 +177,13 @@
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nLegal Services Alabama: 866-456-4995\nLegal Services Alabama, in Spanish: 888-835-3505\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Legal Services Alabama: 866-456-4995\nLegal Services Alabama, in Spanish: 888-835-3505",
     "documents_needed": "The letter, and your notes"
    }
   ],
   "official_sources": [
+   "https://legalservicesalabama.org/contact-us/",
    "https://www.cms.gov/about-cms/contact/directory",
    "https://www.cms.gov/about-cms/contact/directory/insurance-department-alabama-consumer-service-division/1562271",
    "https://www.cms.gov/about-cms/contact/directory/medicaid-agency-alabama/1563001",
@@ -230,6 +231,24 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Services Alabama",
+    "phone": "866-456-4995",
+    "web": null,
+    "source": "https://legalservicesalabama.org/contact-us/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Services Alabama, in Spanish",
+    "phone": "888-835-3505",
+    "web": null,
+    "source": "https://legalservicesalabama.org/contact-us/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -658,8 +677,8 @@
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nColorado Legal Services: 303-837-1313\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Colorado Legal Services: 303-837-1313",
     "documents_needed": "The letter, and your notes"
    }
   ],
@@ -667,6 +686,7 @@
    "https://www.cms.gov/about-cms/contact/directory",
    "https://www.cms.gov/about-cms/contact/directory/department-health-care-policy-financing-colorado/1563061",
    "https://www.cms.gov/about-cms/contact/directory/department-insurance-colorado/1562316",
+   "https://www.coloradolegalservices.org/",
    "https://www.ecfr.gov/current/title-29/section-2560.503-1",
    "https://www.ecfr.gov/current/title-42/section-438.402",
    "https://www.ecfr.gov/current/title-42/section-438.408",
@@ -711,6 +731,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Colorado Legal Services",
+    "phone": "303-837-1313",
+    "web": null,
+    "source": "https://www.coloradolegalservices.org/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -1958,8 +1987,8 @@
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nKansas Legal Services: 316-267-3975\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Kansas Legal Services: 316-267-3975",
     "documents_needed": "The letter, and your notes"
    }
   ],
@@ -1972,6 +2001,7 @@
    "https://www.ecfr.gov/current/title-42/section-438.408",
    "https://www.ecfr.gov/current/title-42/section-438.420",
    "https://www.ecfr.gov/current/title-45/section-147.136",
+   "https://www.kansaslegalservices.org/",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
@@ -2011,6 +2041,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Kansas Legal Services",
+    "phone": "316-267-3975",
+    "web": null,
+    "source": "https://www.kansaslegalservices.org/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -2410,8 +2449,8 @@
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nMaryland Legal Aid: 888-465-2468\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Maryland Legal Aid: 888-465-2468",
     "documents_needed": "The letter, and your notes"
    }
   ],
@@ -2424,7 +2463,8 @@
    "https://www.ecfr.gov/current/title-42/section-438.408",
    "https://www.ecfr.gov/current/title-42/section-438.420",
    "https://www.ecfr.gov/current/title-45/section-147.136",
-   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
+   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+   "https://www.mdlab.org/get-help-services/"
   ],
   "not_verified": [
    "State review times and any longer state time limits"
@@ -2463,6 +2503,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Maryland Legal Aid",
+    "phone": "888-465-2468",
+    "web": null,
+    "source": "https://www.mdlab.org/get-help-services/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -4937,12 +4986,13 @@
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nAccess to Justice: 855-287-3510\nEast River Legal Services: 800-952-3015\nDakota Plains Legal Services: 605-856-4444\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Access to Justice: 855-287-3510\nEast River Legal Services: 800-952-3015\nDakota Plains Legal Services: 605-856-4444",
     "documents_needed": "The letter, and your notes"
    }
   ],
   "official_sources": [
+   "https://ujs.sd.gov/self-help/get-legal-help",
    "https://www.cms.gov/about-cms/contact/directory",
    "https://www.cms.gov/about-cms/contact/directory/department-social-services-south-dakota/1563351",
    "https://www.cms.gov/about-cms/contact/directory/south-dakota-department-labor-regulation-division-insurance/1562491",
@@ -4990,6 +5040,33 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Access to Justice",
+    "phone": "855-287-3510",
+    "web": null,
+    "source": "https://ujs.sd.gov/self-help/get-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "East River Legal Services",
+    "phone": "800-952-3015",
+    "web": null,
+    "source": "https://ujs.sd.gov/self-help/get-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Dakota Plains Legal Services",
+    "phone": "605-856-4444",
+    "web": null,
+    "source": "https://ujs.sd.gov/self-help/get-legal-help",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -5390,8 +5467,8 @@
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nVirginia legal aid: 866-534-5243\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Virginia legal aid: 866-534-5243",
     "documents_needed": "The letter, and your notes"
    }
   ],
@@ -5404,7 +5481,8 @@
    "https://www.ecfr.gov/current/title-42/section-438.408",
    "https://www.ecfr.gov/current/title-42/section-438.420",
    "https://www.ecfr.gov/current/title-45/section-147.136",
-   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
+   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+   "https://www.virginialawhelp.org/en/topics/housing"
   ],
   "not_verified": [
    "State review times and any longer state time limits"
@@ -5443,6 +5521,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Virginia legal aid",
+    "phone": "866-534-5243",
+    "web": null,
+    "source": "https://www.virginialawhelp.org/en/topics/housing",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -5749,8 +5836,8 @@
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nLegal Action of Wisconsin: 855-947-2529\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Legal Action of Wisconsin: 855-947-2529",
     "documents_needed": "The letter, and your notes"
    }
   ],
@@ -5763,6 +5850,7 @@
    "https://www.ecfr.gov/current/title-42/section-438.408",
    "https://www.ecfr.gov/current/title-42/section-438.420",
    "https://www.ecfr.gov/current/title-45/section-147.136",
+   "https://www.legalaction.org/contact-us",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
@@ -5802,6 +5890,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Action of Wisconsin",
+    "phone": "855-947-2529",
+    "web": null,
+    "source": "https://www.legalaction.org/contact-us",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
