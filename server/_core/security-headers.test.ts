@@ -55,7 +55,7 @@ describe("Lighthouse security headers", () => {
       "strict-origin-when-cross-origin",
     );
     expect(response.headers.get("permissions-policy")).toBe(
-      "camera=(), geolocation=(), microphone=(), payment=(), usb=()",
+      "camera=(), geolocation=(), microphone=(self), payment=(), usb=()",
     );
     expect(response.headers.get("x-permitted-cross-domain-policies")).toBe(
       "none",

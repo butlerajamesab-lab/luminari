@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useLocation } from "wouter";
 import { supabase } from "@/lib/supabase";
 import { trpc } from "@/lib/trpc";
+import { email_link_failed, email_link_url, is_email_link_return } from "@/lib/sign-up-return";
 import { safe_return_to } from "@/lib/shared-session-storage";
 import {
   ACCESS_LEVEL_CHOICES,
@@ -75,7 +76,7 @@ export default function Login() {
   // read), go straight back instead of asking for the password again.
   useEffect(() => {
     const return_to_url = get_shared_return_to();
-    if (!return_to_url) return;
+    if (!return_to_url || is_email_link_return(window.location.search)) return;
     let cancelled = false;
     supabase.auth.getSession().then(({ data }) => {
       if (!cancelled && data.session) window.location.assign(return_to_url);
@@ -83,6 +84,58 @@ export default function Login() {
     return () => {
       cancelled = true;
     };
+  }, []);
+
+  const finish_sign_in = async () => {
+    // Self-registration is not complete until the owned Lighthouse
+    // profile exists. The server derives identity from the verified
+    // session and assigns 'user' / 'free' to new profiles.
+    const profile = await bootstrap.mutateAsync();
+    const pending_level = show_access_levels ? read_pending_access_level() : null;
+    if (pending_level) {
+      try {
+        await save_access_level.mutateAsync({ access_level: pending_level });
+        clear_pending_access_level();
+      } catch {
+        // The account works without it; the choice stays saved for the next sign-in.
+      }
+    }
+    await utils.auth.me.invalidate();
+    const return_to_url = get_shared_return_to();
+    if (return_to_url) {
+      window.location.assign(return_to_url);
+      return;
+    }
+    const fallback = profile.role === "admin" ? DEFAULT_ADMIN_PATH : DEFAULT_MEMBER_PATH;
+    navigate(getSafeRedirectPath(fallback), { replace: true });
+  };
+
+  // The link in the confirmation email comes back here with a session, so
+  // finish setting up the account and go on to the page they came for.
+  useEffect(() => {
+    if (!is_email_link_return(window.location.search)) return;
+    if (email_link_failed(window.location)) {
+      setError("That email link has expired or was already used. Try signing in. If that doesn't work, create your account again and we'll send a new link.");
+      return;
+    }
+    let cancelled = false;
+    setBusy(true);
+    supabase.auth.getSession()
+      .then(async ({ data }) => {
+        if (cancelled) return;
+        if (data.session) await finish_sign_in();
+        else setNotice("Sign in with the email and password you just set up.");
+      })
+      .catch(() => {
+        if (!cancelled) setError("Your email link worked, but we couldn't finish signing you in. Please sign in below.");
+      })
+      .finally(() => {
+        if (!cancelled) setBusy(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+    // Runs once, for the address this page was opened with.
   }, []);
 
   const changeMode = (nextMode: "signin" | "signup") => {
@@ -112,6 +165,7 @@ export default function Login() {
         const { data, error: signupError } = await supabase.auth.signUp({
           email: email.trim(),
           password,
+          options: { emailRedirectTo: email_link_url(window.location) },
         });
         if (signupError) throw signupError;
         if (!data.session) {
@@ -126,27 +180,7 @@ export default function Login() {
         if (signinError) throw signinError;
       }
 
-      // Self-registration is not complete until the owned Lighthouse
-      // profile exists. The server derives identity from the verified
-      // session and assigns 'user' / 'free' to new profiles.
-      const profile = await bootstrap.mutateAsync();
-      const pending_level = show_access_levels ? read_pending_access_level() : null;
-      if (pending_level) {
-        try {
-          await save_access_level.mutateAsync({ access_level: pending_level });
-          clear_pending_access_level();
-        } catch {
-          // The account works without it; the choice stays saved for the next sign-in.
-        }
-      }
-      await utils.auth.me.invalidate();
-      const return_to_url = get_shared_return_to();
-      if (return_to_url) {
-        window.location.assign(return_to_url);
-        return;
-      }
-      const fallback = profile.role === "admin" ? DEFAULT_ADMIN_PATH : DEFAULT_MEMBER_PATH;
-      navigate(getSafeRedirectPath(fallback), { replace: true });
+      await finish_sign_in();
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : "Account access failed. Please try again.");
     } finally {

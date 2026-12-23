@@ -11,6 +11,7 @@ import { z } from "zod";
 import { router, publicProcedure, protectedProcedure, adminProcedure } from "../_core/trpc";
 import * as db from "../db";
 import { TRPCError } from "@trpc/server";
+import { COMMUNITY_BOARD_CLOSED_MESSAGE, COMMUNITY_BOARD_OPEN } from "../../shared/community-board";
 import { compileRegistry, validateCompiledRegistry, type CompilerInput } from "../registry-compiler";
 import { validateRegistry as validate_manifest_registry, getRegisteredStates, getManifestStats, compareRegistries } from "../registry-manifest";
 import { existsSync, readFileSync } from "fs";
@@ -307,6 +308,9 @@ const postsRouter = router({
       location: z.string().max(256).optional(),
     }))
     .mutation(async ({ ctx, input }) => {
+      if (!COMMUNITY_BOARD_OPEN) {
+        throw new TRPCError({ code: "PRECONDITION_FAILED", message: COMMUNITY_BOARD_CLOSED_MESSAGE });
+      }
       const id = await db.createPost({ ...input, userId: ctx.user.id });
       return { id };
     }),

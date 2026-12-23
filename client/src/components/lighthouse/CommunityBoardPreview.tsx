@@ -1,10 +1,15 @@
 import { useAuth } from "@/core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
+import { COMMUNITY_BOARD_CLOSED_MESSAGE, COMMUNITY_BOARD_OPEN } from "@shared/community-board";
 
 const PREVIEW_LIMIT = 4;
 
 /** Shows real posts from the Community Board, or says plainly that there are none to show. */
 export function CommunityBoardPreview() {
+  return COMMUNITY_BOARD_OPEN ? <OpenBoardPreview /> : <PreviewNote>{COMMUNITY_BOARD_CLOSED_MESSAGE}</PreviewNote>;
+}
+
+export function OpenBoardPreview() {
   const { isAuthenticated: is_signed_in } = useAuth();
   const posts_query = trpc.lighthouse.posts.list.useQuery(
     { status: "active", limit: PREVIEW_LIMIT },
