@@ -92,6 +92,12 @@ export function CheckedSteps({ list, place_name }: { list: CheckedStepList; plac
   );
 }
 
+// The sign-in gate answers a visitor with 401 before the steps are looked up.
+function needs_sign_in(error: { meta?: unknown }): boolean {
+  const response = (error.meta as { response?: { status?: number } } | undefined)?.response;
+  return response?.status === 401;
+}
+
 function StateSteps({ problem, state_code, place_name }: { problem: FindHelpProblem; state_code: string; place_name: string }) {
   const step_list = trpc.lighthouseFindHelp.step_list.useQuery(
     { problem: problem.key, state_code },
@@ -102,9 +108,9 @@ function StateSteps({ problem, state_code, place_name }: { problem: FindHelpProb
     <p role="status">
       {step_list.isLoading
         ? `Looking for the steps in ${place_name}. You can use the contacts below now.`
-        : step_list.isError
+        : step_list.isError && !needs_sign_in(step_list.error)
           ? `We couldn't load the steps for ${place_name}. The contacts below still work.`
-          : `We don't have checked steps for ${place_name} yet, so we won't guess. These contacts can tell you what applies there.`}
+          : `We're still checking the steps state by state, and we won't guess. ${place_name}'s aren't ready to show here yet. These contacts can tell you what applies there.`}
     </p>
   );
 }
