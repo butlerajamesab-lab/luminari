@@ -4,6 +4,7 @@ import JSZip from "jszip";
 import { workbookSheets, create_worksheet_validator, resolve_shared_string } from "./xlsx-workbook-structure";
 import { getPool } from "../db";
 import { download_resolved_corpus_artifact } from "./corpus-source-resolution";
+import { apply_source_corrections } from "./corpus-source-corrections";
 
 export const FRESH_CORPUS_ENGINE_VERSION = "fresh_corpus_reconciliation_v1.2.7";
 export const FRESH_CORPUS_PARSER_VERSION = "fresh_registry_typed_parser_v1.2.6";
@@ -450,7 +451,8 @@ function jurisdictionState(artifact: SourceArtifact, excerpt: string): { stateCo
   return { stateCode: null, jurisdiction: null, state: "unresolved" };
 }
 
-function candidate(ctx: ParseContext, input: Omit<Candidate, "candidate_key" | "run_id" | "artifact_key" | "parser_version" | "candidate_hash" | "source_content_sha256" | "jurisdiction_resolution_state" | "candidate_state" | "jurisdiction" | "state_code"> & { excerptForJurisdiction?: string; candidateState?: string }): Candidate {
+function candidate(ctx: ParseContext, source_input: Omit<Candidate, "candidate_key" | "run_id" | "artifact_key" | "parser_version" | "candidate_hash" | "source_content_sha256" | "jurisdiction_resolution_state" | "candidate_state" | "jurisdiction" | "state_code"> & { excerptForJurisdiction?: string; candidateState?: string }): Candidate {
+  const input = apply_source_corrections(ctx.artifact.artifact_key, source_input);
   const excerpt = compact(input.excerptForJurisdiction ?? input.raw_excerpt ?? input.name ?? "").slice(0, 2000);
   const jurisdiction = jurisdictionState(ctx.artifact, excerpt);
   const material = {
