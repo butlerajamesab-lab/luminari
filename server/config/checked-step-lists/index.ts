@@ -1,0 +1,31 @@
+import type { FindHelpProblemKey } from "../../../shared/find-help";
+import elder_abuse from "./elder-abuse.json";
+import wage_theft from "./wage-theft.json";
+
+/**
+ * State step lists written by the guide library review from pages read at
+ * their official source, one record per state. They replace the stored
+ * workflow_registry lists, whose contacts and time limits were often wrong;
+ * those rows stay as they are and Find Help never reads them.
+ */
+export interface StepListRecord {
+  id: string;
+  problem: string;
+  state: string;
+  date_checked: string;
+  deadline: { plain: string; source: string | string[]; state_limit?: string };
+  steps: Array<{
+    step: string;
+    deadline: string;
+    action_required: string;
+    agency___contact: string;
+    documents_needed: string;
+  }>;
+  contacts: Array<{ role: string; office: string; phone: string | null; web: string | null; status: string; source: string | null }>;
+  official_sources: string[];
+}
+
+export const CHECKED_STEP_LISTS: Partial<Record<FindHelpProblemKey, readonly StepListRecord[]>> = {
+  elder_abuse,
+  wage_theft,
+};

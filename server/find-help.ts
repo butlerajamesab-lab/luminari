@@ -1,51 +1,32 @@
 import type { FindHelpProblemKey, FindHelpStepListResult } from "../shared/find-help";
-import { CHECKED_STEP_LISTS, type StepListCheck } from "./config/checked-step-lists";
-import {
-  SOURCE_WORKFLOW_QUERY,
-  connectSourceWorkflows,
-  type SourceWorkflowRow,
-} from "./engines/intake-spine/source-workflow-registry";
-import { computeHash } from "./engines/intake-spine/utils";
+import { CHECKED_STEP_LISTS } from "./config/checked-step-lists";
 
-type query_pool = { query: (text: string, values: unknown[]) => Promise<{ rows: any[] }> };
-
-const ONE_SOURCE_WORKFLOW_QUERY = `select * from (${SOURCE_WORKFLOW_QUERY}) source_workflow where source_workflow.uuid = any($1::text[])`;
-
-/**
- * The checked step list for one problem in one state. A list with no check, or
- * whose stored steps changed since the check, is reported as not checked and
- * its text is never returned.
- */
-export async function find_checked_step_list(
-  pool: query_pool,
-  problem: FindHelpProblemKey,
-  state_code: string,
-  checks: readonly StepListCheck[] = CHECKED_STEP_LISTS,
-): Promise<FindHelpStepListResult> {
-  if (checks.length === 0) return { status: "not_checked" };
-  const { rows } = await pool.query(ONE_SOURCE_WORKFLOW_QUERY, [checks.map(check => check.registry_id)]);
-  const { workflows } = connectSourceWorkflows(rows as SourceWorkflowRow[]);
-  const workflow = workflows.find(item => item.jurisdiction === state_code && item.issue_types.includes(problem));
-  if (!workflow) return { status: "not_checked" };
-  const check = checks.find(item => item.registry_id === workflow.registry_id)!;
-  if (computeHash(workflow.steps) !== check.stored_steps_hash) {
-    console.warn("[FIND_HELP] step_list_changed_since_check", { registry_id: check.registry_id });
-    return { status: "not_checked" };
-  }
+/** The checked step list for one problem in one place, or a plain "not checked". */
+export function find_checked_step_list(problem: FindHelpProblemKey, state_code: string): FindHelpStepListResult {
+  const record = CHECKED_STEP_LISTS[problem]?.find(item => item.state === state_code);
+  if (!record) return { status: "not_checked" };
+  const [main_contact] = record.contacts;
+  const { plain, source, state_limit } = record.deadline;
   return {
     status: "checked",
     list: {
-      office: check.office,
-      deadline: check.deadline,
-      checked_on: check.checked_on,
-      sources: check.sources,
-      steps: check.replacement_steps ?? workflow.steps.map(step => ({
-        step_number: step.step_number,
-        action: step.action,
-        office: step.owner,
-        deadline: step.due_rule,
-        documents: step.required_document,
-        ...check.corrected_steps?.[step.step_number],
+      office: { name: main_contact.office, phone: main_contact.phone, url: main_contact.web },
+      deadline: {
+        text: plain,
+        note: typeof source === "string"
+          ? `${source}.`
+          : state_limit === "NOT VERIFIED"
+            ? "We haven't confirmed the time limit set by your state or territory. It may be shorter, so ask for the last day to file on your first call."
+            : null,
+        source_urls: typeof source === "string" ? [] : source,
+      },
+      checked_on: record.date_checked,
+      source_urls: record.official_sources,
+      steps: record.steps.map(step => ({
+        step_number: Number(step.step),
+        action: step.action_required,
+        deadline: step.deadline,
+        documents: step.documents_needed,
       })),
     },
   };

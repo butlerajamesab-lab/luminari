@@ -227,11 +227,11 @@ export function category_find_help_path(category: string): string {
 }
 
 export interface CheckedStepList {
-  steps: Array<{ step_number: number; action: string; office: string | null; deadline: string | null; documents: string | null }>;
-  office: { name: string; phone?: string; url?: string };
-  deadline: { text: string; source_url: string };
+  steps: Array<{ step_number: number; action: string; deadline: string; documents: string }>;
+  office: { name: string; phone: string | null; url: string | null };
+  deadline: { text: string; note: string | null; source_urls: string[] };
   checked_on: string;
-  sources: Array<{ label: string; url: string }>;
+  source_urls: string[];
 }
 
 export type FindHelpStepListResult =

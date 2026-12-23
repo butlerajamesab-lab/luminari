@@ -3,7 +3,7 @@
  *
  * The national contacts ship with the page, so a person reaches a real office
  * even when they are signed out or the server is unreachable. A state's step
- * list appears only after every line was checked (server/find-help.ts).
+ * list appears only after every line was checked (server/config/checked-step-lists).
  */
 import { useState } from "react";
 import { Link, useSearch } from "wouter";
@@ -64,30 +64,51 @@ function ContactCard({ contact }: { contact: FindHelpContact }) {
   );
 }
 
+/** Turns the web addresses and phone numbers in a step into links. */
+function LinkedText({ text }: { text: string }) {
+  return text.split(/(https?:\/\/[^\s,]+|\b\d{3}-\d{3}-\d{4}\b)/).map((part, index) => {
+    if (index % 2 === 0) return part;
+    const is_web = part.startsWith("http");
+    return (
+      <a key={index} className="break-words underline" href={is_web ? part : `tel:${part}`}
+        {...(is_web ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+        {part}
+      </a>
+    );
+  });
+}
+
+function SiteLinks({ urls }: { urls: string[] }) {
+  return urls.map((url, index) => (
+    <span key={url}>{index > 0 && ", "}<a href={url} target="_blank" rel="noopener noreferrer" className="underline">{new URL(url).hostname.replace(/^www\./, "")}</a></span>
+  ));
+}
+
 export function CheckedSteps({ list, place_name }: { list: CheckedStepList; place_name: string }) {
   return (
     <section aria-labelledby="state-steps" className="space-y-4">
       <h2 id="state-steps" className="text-xl font-semibold">What to do in {place_name}</h2>
-      <p><strong>Office:</strong> {list.office.name}{list.office.phone ? `, ${list.office.phone}` : ""}
+      <p><strong>Office:</strong> {list.office.name}{list.office.phone && <>, <LinkedText text={list.office.phone} /></>}
         {list.office.url && <>. <a href={list.office.url} target="_blank" rel="noopener noreferrer" className="underline">Open their page</a></>}
       </p>
-      <p><strong>Deadline:</strong> {list.deadline.text} <a href={list.deadline.source_url} target="_blank" rel="noopener noreferrer" className="underline">See the rule</a></p>
-      <ol className="space-y-3">
-        {list.steps.map(step => (
-          <li key={step.step_number} className="space-y-1 rounded-lg border border-border p-4">
-            <p className="whitespace-pre-line"><strong>{step.step_number}.</strong> {step.action}</p>
-            {step.office && <p className="whitespace-pre-line text-sm"><strong>Contact:</strong> {step.office}</p>}
-            {step.deadline && <p className="whitespace-pre-line text-sm"><strong>When:</strong> {step.deadline}</p>}
-            {step.documents && <p className="whitespace-pre-line text-sm"><strong>Bring:</strong> {step.documents}</p>}
-          </li>
-        ))}
-      </ol>
-      <p className="text-sm text-muted-foreground">
-        Checked {format_date(list.checked_on)} at{" "}
-        {list.sources.map((source, index) => (
-          <span key={source.url}>{index > 0 && ", "}<a href={source.url} target="_blank" rel="noopener noreferrer" className="underline">{source.label}</a></span>
-        ))}.
+      <p><strong>Time limit:</strong> {list.deadline.text}
+        {list.deadline.source_urls.length > 0 && <> (<SiteLinks urls={list.deadline.source_urls} />)</>}
       </p>
+      {list.deadline.note && <p>{list.deadline.note}</p>}
+      <ol className="space-y-3">
+        {list.steps.map(step => {
+          const [heading, ...details] = step.action.split("\n");
+          return (
+            <li key={step.step_number} className="space-y-1 rounded-lg border border-border p-4">
+              <p className="font-semibold">{step.step_number}. {heading}</p>
+              {details.length > 0 && <p className="whitespace-pre-line"><LinkedText text={details.join("\n")} /></p>}
+              <p className="text-sm"><strong>When:</strong> {step.deadline}</p>
+              <p className="whitespace-pre-line text-sm"><strong>Have ready:</strong> {step.documents}</p>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="text-sm text-muted-foreground">Checked {format_date(list.checked_on)} at <SiteLinks urls={list.source_urls} />.</p>
     </section>
   );
 }
