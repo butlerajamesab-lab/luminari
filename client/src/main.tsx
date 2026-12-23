@@ -1,3 +1,5 @@
+import { AccountNeededNotice } from "@/components/AccountNeededNotice";
+import { note_api_refusal } from "@/lib/api-refusal";
 import { should_forward_session } from "@/lib/session-forwarding";
 import { trpc } from "@/lib/trpc";
 import { supabase } from "@/lib/supabase";
@@ -183,11 +185,13 @@ globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit): Promise
     if (sessionToken) headers.set("x-lighthouse-supabase-session", sessionToken);
   }
 
-  return nativeFetch(input, {
+  const response = await nativeFetch(input, {
     ...(init ?? {}),
     headers,
     credentials: "include",
   });
+  void note_api_refusal(response, window.location.pathname);
+  return response;
 };
 
 /**
@@ -278,6 +282,7 @@ function AppWithProviders({ RuntimeApp }: { RuntimeApp: ComponentType }) {
     <QueryClientProvider client={queryClient}>
       <trpc.Provider client={trpcClient} queryClient={queryClient}>
         <ClickToReadProvider>
+          <AccountNeededNotice />
           <RuntimeApp />
           <CivicGenomeExportDock />
         </ClickToReadProvider>

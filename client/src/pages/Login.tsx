@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useLocation } from "wouter";
 import { supabase } from "@/lib/supabase";
 import { trpc } from "@/lib/trpc";
+import { getLoginUrl } from "@/const";
 import { safe_return_to } from "@/lib/shared-session-storage";
 import {
   ACCESS_LEVEL_CHOICES,
@@ -112,6 +113,8 @@ export default function Login() {
         const { data, error: signupError } = await supabase.auth.signUp({
           email: email.trim(),
           password,
+          // The confirmation link comes back to sign-in and keeps the page they came for.
+          options: { emailRedirectTo: `${window.location.origin}${getLoginUrl(getSafeRedirectPath(DEFAULT_MEMBER_PATH))}` },
         });
         if (signupError) throw signupError;
         if (!data.session) {
