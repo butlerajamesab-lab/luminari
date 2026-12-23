@@ -200,12 +200,15 @@ export const FIND_HELP_BY_SITUATION: Readonly<Record<string, FindHelpProblemKey>
   elder_neglect: "elder_abuse",
 };
 
-/** Categories on the category pages that are about exactly one of the six problems. */
+/**
+ * Categories on the category pages that are about exactly one of the six
+ * problems. "Insurance & Healthcare" is not here: it also covers hospital
+ * bills and malpractice, where appeal steps would be the wrong help.
+ */
 export const FIND_HELP_BY_CATEGORY: Readonly<Record<string, FindHelpProblemKey>> = {
   housing: "housing_violation",
   benefits: "benefits_denial",
   elder: "elder_abuse",
-  insurance: "insurance_denial",
 };
 
 export function is_find_help_problem(value: string | null | undefined): value is FindHelpProblemKey {

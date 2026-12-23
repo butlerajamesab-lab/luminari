@@ -65,6 +65,7 @@ describe("find help links", () => {
     expect(find_help_path("snap_denial")).toBe("/find-help?problem=benefits_denial&situation=snap_denial");
     expect(find_help_path("zoning_dispute")).toBeNull();
     expect(category_find_help_path("housing")).toBe("/find-help?problem=housing_violation");
+    expect(category_find_help_path("insurance")).toBe("/find-help");
     expect(category_find_help_path("tribal")).toBe("/find-help");
   });
 
