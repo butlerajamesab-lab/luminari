@@ -90,11 +90,13 @@ describe("checked step lists", () => {
     };
     expect(facts("employment_discrimination", "WA").confirmed).toMatchObject({ time_limit: true, offices: expect.arrayContaining([expect.objectContaining({ phone: "800-233-3247" })]) });
     expect(facts("employment_discrimination", "AL")).toMatchObject({
-      confirmed: { offices: [], time_limit: false },
+      confirmed: { offices: expect.arrayContaining([expect.objectContaining({ phone: "866-456-4995" })]), time_limit: false },
       not_confirmed: expect.arrayContaining(["The state civil rights agency phone number", "The state time limit"]),
     });
-    expect(facts("benefits_denial", "WA")).toMatchObject({ office: null, not_confirmed: expect.arrayContaining(["The SNAP office phone number"]) });
-    expect(facts("benefits_denial", "OH").not_confirmed).not.toContain("The SNAP office phone number");
+    expect(JSON.stringify(facts("benefits_denial", "WA"))).toContain("877-501-2233");
+    expect(facts("benefits_denial", "WA").not_confirmed).not.toContain("The SNAP office phone number");
+    expect(JSON.stringify(facts("benefits_denial", "PR").steps)).not.toContain("90 days");
+    expect(facts("benefits_denial", "PR").not_confirmed).toContain("Puerto Rico food program (PAN) hearing time limit");
     expect(facts("insurance_denial", "NJ")).toMatchObject({ office: null, not_confirmed: expect.arrayContaining(["The state insurance department phone number"]) });
     expect(facts("wage_theft", "OR").not_confirmed).toContain("The state time limit to file");
     for (const { problem, record } of records) {

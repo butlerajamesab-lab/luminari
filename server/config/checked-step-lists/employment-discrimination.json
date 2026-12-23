@@ -46,7 +46,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nAlaska Legal Services Corporation: 888-478-2572\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Alaska Legal Services Corporation: 888-478-2572",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -135,12 +135,13 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "action_required": "Get free legal help\nLegal Services Alabama: 866-456-4995\nLegal Services Alabama, in Spanish: 888-835-3505\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Legal Services Alabama: 866-456-4995\nLegal Services Alabama, in Spanish: 888-835-3505",
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
+   "https://legalservicesalabama.org/contact-us/",
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
@@ -166,6 +167,24 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Services Alabama",
+    "phone": "866-456-4995",
+    "web": null,
+    "source": "https://legalservicesalabama.org/contact-us/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Services Alabama, in Spanish",
+    "phone": "888-835-3505",
+    "web": null,
+    "source": "https://legalservicesalabama.org/contact-us/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -218,7 +237,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nArkansas Legal Services: 888-540-2941\nLegal Aid of Arkansas: 800-952-9243\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Arkansas Legal Services: 888-540-2941\nLegal Aid of Arkansas: 800-952-9243",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -318,7 +337,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nAZLawHelp: 866-637-5341\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "AZLawHelp: 866-637-5341",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -409,7 +428,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -488,12 +507,13 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "action_required": "Get free legal help\nColorado Legal Services: 303-837-1313\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Colorado Legal Services: 303-837-1313",
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
+   "https://www.coloradolegalservices.org/",
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
@@ -519,6 +539,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Colorado Legal Services",
+    "phone": "303-837-1313",
+    "web": null,
+    "source": "https://www.coloradolegalservices.org/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -571,7 +600,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -652,7 +681,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -733,7 +762,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nCommunity Legal Aid Society (New Castle County): 302-575-0660\nCommunity Legal Aid Society (Kent County): 302-674-8500\nCommunity Legal Aid Society (Sussex County): 302-856-0038\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Community Legal Aid Society (New Castle County): 302-575-0660\nCommunity Legal Aid Society (Kent County): 302-674-8500\nCommunity Legal Aid Society (Sussex County): 302-856-0038",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -842,7 +871,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -932,7 +961,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -1013,7 +1042,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nLegal Aid Society of Hawaii (Oahu): 808-536-4302\nLegal Aid Society of Hawaii (the neighbor islands): 800-499-4302\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal Aid Society of Hawaii (Oahu): 808-536-4302\nLegal Aid Society of Hawaii (the neighbor islands): 800-499-4302",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -1113,7 +1142,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nIowa Legal Aid: 515-243-2151\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Iowa Legal Aid: 515-243-2151",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -1204,7 +1233,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -1285,7 +1314,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -1366,7 +1395,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -1445,14 +1474,15 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "action_required": "Get free legal help\nKansas Legal Services: 316-267-3975\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Kansas Legal Services: 316-267-3975",
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
+   "https://www.kansaslegalservices.org/",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
@@ -1476,6 +1506,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Kansas Legal Services",
+    "phone": "316-267-3975",
+    "web": null,
+    "source": "https://www.kansaslegalservices.org/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -1528,7 +1567,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -1609,7 +1648,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -1690,7 +1729,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -1769,15 +1808,16 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "action_required": "Get free legal help\nMaryland Legal Aid: 888-465-2468\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Maryland Legal Aid: 888-465-2468",
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
-   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
+   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+   "https://www.mdlab.org/get-help-services/"
   ],
   "not_verified": [
    "Whether 180 or 300 days applies to each kind of discrimination in this state",
@@ -1800,6 +1840,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Maryland Legal Aid",
+    "phone": "888-465-2468",
+    "web": null,
+    "source": "https://www.mdlab.org/get-help-services/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -1852,7 +1901,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -1933,7 +1982,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -2014,7 +2063,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nMid-Minnesota Legal Aid and Southern Minnesota Regional Legal Services: 877-696-6529\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Mid-Minnesota Legal Aid and Southern Minnesota Regional Legal Services: 877-696-6529",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -2105,7 +2154,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nMissouri Legal Services: 800-444-0514\nMissouri Legal Services: 314-534-4200\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Missouri Legal Services: 800-444-0514\nMissouri Legal Services: 314-534-4200",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -2205,7 +2254,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nMississippi Legal Services: 800-498-1804\nMississippi Center for Justice: 228-702-9983\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Mississippi Legal Services: 800-498-1804\nMississippi Center for Justice: 228-702-9983",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -2305,7 +2354,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -2386,7 +2435,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -2467,7 +2516,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nLegal Services of North Dakota (under age 60): 800-634-5263\nLegal Services of North Dakota (age 60 and older): 866-621-9886\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal Services of North Dakota (under age 60): 800-634-5263\nLegal Services of North Dakota (age 60 and older): 866-621-9886",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -2567,7 +2616,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nLegal Aid of Nebraska: 877-250-2016\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal Aid of Nebraska: 877-250-2016",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -2658,7 +2707,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\n603 Legal Aid: 603-224-3333\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "603 Legal Aid: 603-224-3333",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -2749,7 +2798,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nLegal Services of New Jersey: 888-576-5529\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal Services of New Jersey: 888-576-5529",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -2840,7 +2889,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nNew Mexico Legal Aid: 833-545-4357\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "New Mexico Legal Aid: 833-545-4357",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -2931,7 +2980,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nLegal Aid Center of Southern Nevada (southern Nevada): 702-386-1070\nNorthern Nevada Legal Aid (northern Nevada): 775-329-2727\nVolunteer Attorneys for Rural Nevadans (rural Nevada): 775-883-8278\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal Aid Center of Southern Nevada (southern Nevada): 702-386-1070\nNorthern Nevada Legal Aid (northern Nevada): 775-329-2727\nVolunteer Attorneys for Rural Nevadans (rural Nevada): 775-883-8278",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -3040,7 +3089,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -3121,7 +3170,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -3202,7 +3251,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -3283,7 +3332,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -3364,7 +3413,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -3445,7 +3494,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -3526,7 +3575,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nRhode Island Legal Services: 401-274-2652\nRhode Island Center for Justice: 401-491-1101\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Rhode Island Legal Services: 401-274-2652\nRhode Island Center for Justice: 401-491-1101",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -3626,7 +3675,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -3705,12 +3754,13 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "action_required": "Get free legal help\nAccess to Justice: 855-287-3510\nEast River Legal Services: 800-952-3015\nDakota Plains Legal Services: 605-856-4444\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Access to Justice: 855-287-3510\nEast River Legal Services: 800-952-3015\nDakota Plains Legal Services: 605-856-4444",
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
+   "https://ujs.sd.gov/self-help/get-legal-help",
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
@@ -3736,6 +3786,33 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Access to Justice",
+    "phone": "855-287-3510",
+    "web": null,
+    "source": "https://ujs.sd.gov/self-help/get-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "East River Legal Services",
+    "phone": "800-952-3015",
+    "web": null,
+    "source": "https://ujs.sd.gov/self-help/get-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Dakota Plains Legal Services",
+    "phone": "605-856-4444",
+    "web": null,
+    "source": "https://ujs.sd.gov/self-help/get-legal-help",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -3788,7 +3865,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nHelp4TN: 844-435-7486\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Help4TN: 844-435-7486",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -3879,7 +3956,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -3960,7 +4037,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -4039,15 +4116,16 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "action_required": "Get free legal help\nVirginia legal aid: 866-534-5243\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Virginia legal aid: 866-534-5243",
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
-   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
+   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+   "https://www.virginialawhelp.org/en/topics/housing"
   ],
   "not_verified": [
    "Whether 180 or 300 days applies to each kind of discrimination in this state",
@@ -4070,6 +4148,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Virginia legal aid",
+    "phone": "866-534-5243",
+    "web": null,
+    "source": "https://www.virginialawhelp.org/en/topics/housing",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -4122,7 +4209,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nVermont Legal Aid: 800-889-2047\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Vermont Legal Aid: 800-889-2047",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -4214,7 +4301,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nCLEAR legal aid line (outside King County): 888-201-1014\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "CLEAR legal aid line (outside King County): 888-201-1014",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -4311,14 +4398,15 @@
    {
     "step": "5",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
-    "documents_needed": "The letter, and your notes"
+    "action_required": "Get free legal help\nLegal Action of Wisconsin: 855-947-2529\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Legal Action of Wisconsin: 855-947-2529",
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
+   "https://www.legalaction.org/contact-us",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
@@ -4342,6 +4430,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Action of Wisconsin",
+    "phone": "855-947-2529",
+    "web": null,
+    "source": "https://www.legalaction.org/contact-us",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -4394,7 +4491,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nLegal Aid of West Virginia: 866-255-4370\nWest Virginia Senior Legal Aid (older adults): 800-229-5068\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal Aid of West Virginia: 866-255-4370\nWest Virginia Senior Legal Aid (older adults): 800-229-5068",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [
@@ -4494,7 +4591,7 @@
     "deadline": "Today, so there is time before your deadline",
     "action_required": "Get free legal help\nLegal Aid of Wyoming: 877-432-9955\nEqual Justice Wyoming: 307-777-8383\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "agency___contact": "Legal Aid of Wyoming: 877-432-9955\nEqual Justice Wyoming: 307-777-8383",
-    "documents_needed": "The letter, and your notes"
+    "documents_needed": "Your notes from step 1, and anything the EEOC or the state sent you"
    }
   ],
   "official_sources": [

@@ -24,15 +24,15 @@ import {
 } from "@shared/find-help";
 import { DISTRICT_OF_COLUMBIA, US_STATES, US_TERRITORIES } from "@shared/jurisdiction-substrate";
 
-export const PLACES = [...US_STATES, DISTRICT_OF_COLUMBIA, ...US_TERRITORIES];
+const PLACES = [...US_STATES, DISTRICT_OF_COLUMBIA, ...US_TERRITORIES];
 const NOT_LISTED = "not_listed";
 
-export const ACTION_CLASS =
+const ACTION_CLASS =
   "flex min-h-11 w-fit items-center gap-2 rounded-md border border-border px-4 py-2 font-medium underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
-export const SELECT_CLASS =
+const SELECT_CLASS =
   "mt-1 block min-h-11 w-full rounded-md border border-border bg-background px-3 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
-export function format_date(iso_date: string): string {
+function format_date(iso_date: string): string {
   return new Date(`${iso_date}T00:00:00Z`).toLocaleDateString("en-US", {
     timeZone: "UTC", year: "numeric", month: "long", day: "numeric",
   });
@@ -67,8 +67,8 @@ function ContactCard({ contact }: { contact: FindHelpContact }) {
 }
 
 /** Turns the web addresses and phone numbers in a step into links. */
-export function LinkedText({ text }: { text: string }) {
-  return text.split(/(https?:\/\/[^\s,]+|\b\d{3}-\d{3}-\d{4}\b|(?<=\bcall )(?:911|988|211)\b|^(?:988|211)$)/i).map((part, index) => {
+function LinkedText({ text }: { text: string }) {
+  return text.split(/(https?:\/\/[^\s,]+|\b\d{3}-\d{3}-\d{4}\b)/).map((part, index) => {
     if (index % 2 === 0) return part;
     const is_web = part.startsWith("http");
     return (
@@ -80,9 +80,11 @@ export function LinkedText({ text }: { text: string }) {
   });
 }
 
-/** Names a Washington law by its number; every other page by its site. */
+/** Names a federal rule or Washington law by its number; every other page by its site. */
 export function site_label(url: string): string {
-  const { hostname, searchParams } = new URL(url);
+  const { hostname, pathname, searchParams } = new URL(url);
+  const federal_rule = hostname === "www.ecfr.gov" && /\/title-(\d+)\/(?:.*\/)?section-([\w.-]+)$/.exec(pathname);
+  if (federal_rule) return `${federal_rule[1]} CFR ${federal_rule[2]}`;
   const law = hostname === "app.leg.wa.gov" && searchParams.get("cite");
   return law ? `RCW ${law}` : hostname.replace(/^www\./, "");
 }
@@ -216,9 +218,7 @@ export default function FindHelp() {
   const params = new URLSearchParams(useSearch());
   const requested_problem = params.get("problem");
   const requested_state = params.get("state")?.toUpperCase();
-  const [problem_key, set_problem_key] = useState(
-    is_find_help_problem(requested_problem) || requested_problem === NOT_LISTED ? requested_problem : "",
-  );
+  const [problem_key, set_problem_key] = useState(is_find_help_problem(requested_problem) ? requested_problem : "");
   const [state_code, set_state_code] = useState(PLACES.find(place => place.code === requested_state)?.code ?? "");
 
   const problem = FIND_HELP_PROBLEMS.find(item => item.key === problem_key);
