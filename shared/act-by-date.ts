@@ -72,10 +72,7 @@ export function find_act_by_date(text: string, today: string): string | null {
     text
       .split(/(?<=[.!?])\s+|\n+/)
       .filter(sentence => DEADLINE_WORDS.test(sentence))
-      .flatMap(sentence => {
-        const found = new Set(dates_in(sentence, today));
-        return found.size === 1 ? Array.from(found) : [];
-      })
+      .flatMap(sentence => dates_in(sentence, today))
       .filter(date => days_until(date, today) >= 0),
   );
   return dates.size === 1 ? Array.from(dates)[0] : null;

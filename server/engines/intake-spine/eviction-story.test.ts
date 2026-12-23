@@ -119,6 +119,8 @@ describe('stories that are not an eviction', () => {
     'My name is Dana Whitfield. My landlord is Example Harbor Property Management. I have not received an eviction notice.',
     'My name is Dana Whitfield. My landlord is Example Harbor Property Management. I am scared I will be evicted.',
     'My name is Dana Whitfield. My landlord is Example Harbor Property Management. He gave me 14 days to pay the late fee.',
+    'My name is Dana Whitfield. My landlord is Example Harbor Property Management. They threatened to give me an eviction notice.',
+    'My name is Dana Whitfield. My landlord is Example Harbor Property Management. If the landlord gives me an eviction notice I have nowhere to go.',
     'My name is Dana Whitfield. My landlord is Example Harbor Property Management. My sister was evicted last year.',
     'My name is Dana Whitfield. My landlord is Example Harbor Property Management. My sister said "I was evicted" last year.',
   ])('%s', async statement => {
@@ -131,6 +133,8 @@ describe('ways people write the same thing', () => {
     'I got a 3-day notice to pay rent or quit.',
     'They gave me thirty days to move out.',
     'I received an eviction notice yesterday.',
+    'I will contest the eviction notice I received yesterday.',
+    'If I ignore the eviction notice I got, what happens?',
     'My sister and I were evicted.',
     'The paper says "you have 14 days to pay or move out" and it is addressed to me.',
   ])('%s', async sentence => {
