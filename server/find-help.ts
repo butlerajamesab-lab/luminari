@@ -1,18 +1,42 @@
-import type { FindHelpProblemKey, FindHelpStepListResult } from "../shared/find-help";
+import type { FindHelpProblemKey, FindHelpStepListResult, StepListOffice } from "../shared/find-help";
 import { CHECKED_STEP_LISTS, type StepListRecord } from "./config/checked-step-lists";
 
-type LocalHelp = NonNullable<StepListRecord["local"]>[number];
+type StepListContact = StepListRecord["contacts"][number];
 
-/** One place's steps, without any sentence that names a date already past. */
-function current_local_steps({ steps, contacts }: LocalHelp, today: string): string[] {
+/** Contacts that are the same in every state, so they say nothing about this one. */
+const NATIONAL_ROLES = new Set([
+  "backup", "discrimination_federal", "federal_agency", "federal_wage_office", "health_care_fraud_hotline",
+  "housing_counselor", "legal_aid_finder", "local_help", "medicare", "social_security",
+]);
+/** Records of a fact or a closure, not an office to contact. */
+const FACT_ROLES = new Set(["legal_aid_closed", "state_time_limit"]);
+
+function to_office({ office, serves, phone, web }: StepListContact): StepListOffice {
+  return { name: serves ? `${office} (${serves})` : office, phone, url: web };
+}
+
+/** The text without any sentence that names a date already past. */
+function drop_past_dates(text: string, contacts: StepListContact[], today: string): string {
   const past_dates = contacts
     .flatMap(contact => contact.expires && contact.expires < today ? [contact.expires] : [])
     .map(date => new Date(`${date}T00:00:00Z`).toLocaleDateString("en-US", {
       timeZone: "UTC", year: "numeric", month: "long", day: "numeric",
     }));
-  return steps
-    .map(step => step.split(/(?<=\.) /).filter(sentence => !past_dates.some(date => sentence.includes(date))).join(" "))
-    .filter(Boolean);
+  if (past_dates.length === 0) return text;
+  return text
+    .split("\n")
+    .map(line => line.split(/(?<=\.) /).filter(sentence => !past_dates.some(date => sentence.includes(date))).join(" "))
+    .filter(Boolean)
+    .join("\n");
+}
+
+/** What this place's list still lacks, so the page never passes it off as complete. */
+function not_confirmed_facts(record: StepListRecord): string[] {
+  if (record.not_verified) return record.not_verified;
+  return [
+    ...(record.deadline.state_limit === "NOT VERIFIED" ? ["The state time limit to file"] : []),
+    ...record.contacts.filter(contact => contact.status !== "VERIFIED").map(contact => `A phone number for the ${contact.office}`),
+  ];
 }
 
 /** The checked step list for one problem in one place, or a plain "not checked". */
@@ -28,7 +52,15 @@ export function find_checked_step_list(
   return {
     status: "checked",
     list: {
-      office: { name: main_contact.office, phone: main_contact.phone, url: main_contact.web },
+      // Which benefits office to call depends on the benefit, so step 3 says it instead.
+      office: problem === "benefits_denial" || main_contact.status !== "VERIFIED" ? null : to_office(main_contact),
+      confirmed: {
+        offices: record.contacts
+          .filter(({ role, status }) => status === "VERIFIED" && !NATIONAL_ROLES.has(role) && !FACT_ROLES.has(role))
+          .map(to_office),
+        time_limit: state_limit === "VERIFIED",
+      },
+      not_confirmed: not_confirmed_facts(record),
       deadline: {
         text: plain,
         note: typeof source === "string"
@@ -43,12 +75,12 @@ export function find_checked_step_list(
       local: (record.local ?? []).map(place => ({
         place: place.place,
         applies_to: place.applies_to,
-        steps: current_local_steps(place, today),
+        steps: place.steps.map(step => drop_past_dates(step, place.contacts, today)).filter(Boolean),
         pages: place.contacts.flatMap(({ office, web }) => web ? [{ office, url: web }] : []),
       })),
       steps: record.steps.map(step => ({
         step_number: Number(step.step),
-        action: step.action_required,
+        action: drop_past_dates(step.action_required, record.contacts, today),
         deadline: step.deadline,
         contact: step.agency___contact === "You" ? null : step.agency___contact,
         documents: step.documents_needed,

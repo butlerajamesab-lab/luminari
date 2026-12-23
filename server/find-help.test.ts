@@ -9,12 +9,14 @@ describe("checked step lists", () => {
   it("has one list for each state, filed under its own problem", () => {
     expect(CHECKED_STEP_LISTS.elder_abuse).toHaveLength(46);
     expect(CHECKED_STEP_LISTS.wage_theft).toHaveLength(56);
-    expect(CHECKED_STEP_LISTS.housing_violation?.map(record => record.state)).toEqual(["WA"]);
+    expect(CHECKED_STEP_LISTS.housing_violation).toHaveLength(52);
+    expect(CHECKED_STEP_LISTS.benefits_denial).toHaveLength(52);
+    expect(CHECKED_STEP_LISTS.employment_discrimination).toHaveLength(52);
+    expect(CHECKED_STEP_LISTS.insurance_denial).toHaveLength(51);
     expect(new Set(records.map(({ problem, record }) => `${problem} ${record.state}`)).size).toBe(records.length);
     for (const { problem, record } of records) {
       expect(record.problem).toBe(problem);
       if (record.id) expect(record.id).toBe(`sdw_${record.state.toLowerCase()}_${problem}`);
-      expect(record.contacts[0].status).toBe("VERIFIED");
     }
   });
 
@@ -53,6 +55,19 @@ describe("checked step lists", () => {
     expect(text).toContain("Your landlord's lawyer, and the court clerk if there is a case number");
   });
 
+  it("tells people outside Washington to ask for their last day, not to count it", () => {
+    for (const record of CHECKED_STEP_LISTS.housing_violation ?? []) {
+      if (record.state === "WA") continue;
+      expect(record.steps[1].action_required, record.state).toContain("do not guess how to count them");
+      expect(record.deadline.state_limit, record.state).toBe("NOT VERIFIED");
+    }
+  });
+
+  it("says who the main office helps when it isn't the whole state", () => {
+    expect(find_checked_step_list("housing_violation", "ME")).toMatchObject({ list: { office: { name: "Maine legal help website" } } });
+    expect(find_checked_step_list("housing_violation", "NV")).toMatchObject({ list: { office: { name: "Legal Aid Center of Southern Nevada (southern Nevada)" } } });
+  });
+
   it("drops the rent lottery date once it has passed and keeps the rest", () => {
     const pierce_county = (today: string) => JSON.stringify(find_checked_step_list("housing_violation", "WA", today));
     expect(pierce_county("2027-01-10")).toContain("closes January 10, 2027");
@@ -60,9 +75,37 @@ describe("checked step lists", () => {
     expect(pierce_county("2027-01-11")).toContain("applicants by lottery each month. You need");
   });
 
+  it("drops Maine's legal aid closure once it has passed", () => {
+    const maine = (today: string) => JSON.stringify(find_checked_step_list("housing_violation", "ME", today));
+    expect(maine("2027-01-04")).toContain("closed to new cases until noon on January 4, 2027");
+    expect(maine("2027-01-05")).not.toContain("January 4, 2027");
+    expect(maine("2027-01-05")).toContain("https://www.ptla.org/eviction");
+  });
+
+  it("names what is missing for a state and never leaves an unconfirmed phone unsaid", () => {
+    const facts = (problem: "benefits_denial" | "employment_discrimination" | "insurance_denial" | "wage_theft", state: string) => {
+      const result = find_checked_step_list(problem, state);
+      if (result.status !== "checked") throw new Error(`${problem} ${state}`);
+      return result.list;
+    };
+    expect(facts("employment_discrimination", "WA").confirmed).toMatchObject({ time_limit: true, offices: expect.arrayContaining([expect.objectContaining({ phone: "800-233-3247" })]) });
+    expect(facts("employment_discrimination", "AL")).toMatchObject({
+      confirmed: { offices: [], time_limit: false },
+      not_confirmed: expect.arrayContaining(["The state civil rights agency phone number", "The state time limit"]),
+    });
+    expect(facts("benefits_denial", "WA")).toMatchObject({ office: null, not_confirmed: expect.arrayContaining(["The SNAP office phone number"]) });
+    expect(facts("benefits_denial", "OH").not_confirmed).not.toContain("The SNAP office phone number");
+    expect(facts("insurance_denial", "NJ")).toMatchObject({ office: null, not_confirmed: expect.arrayContaining(["The state insurance department phone number"]) });
+    expect(facts("wage_theft", "OR").not_confirmed).toContain("The state time limit to file");
+    for (const { problem, record } of records) {
+      if (record.deadline.state_limit !== "NOT VERIFIED" && record.contacts.every(contact => contact.status === "VERIFIED")) continue;
+      expect(facts(problem as "wage_theft", record.state).not_confirmed.length, `${problem} ${record.state}`).toBeGreaterThan(0);
+    }
+  });
+
   it("doesn't guess for a state or problem with no checked list", () => {
     expect(find_checked_step_list("elder_abuse", "AZ")).toEqual({ status: "not_checked" });
-    expect(find_checked_step_list("housing_violation", "OR")).toEqual({ status: "not_checked" });
+    expect(find_checked_step_list("housing_violation", "GU")).toEqual({ status: "not_checked" });
   });
 });
 

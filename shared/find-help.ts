@@ -226,9 +226,19 @@ export function category_find_help_path(category: string): string {
   return problem ? `/find-help?${new URLSearchParams({ problem })}` : "/find-help";
 }
 
+export interface StepListOffice {
+  name: string;
+  phone: string | null;
+  url: string | null;
+}
+
 export interface CheckedStepList {
   steps: Array<{ step_number: number; action: string; deadline: string; contact: string | null; documents: string }>;
-  office: { name: string; phone: string | null; url: string | null };
+  /** The one office to start with; null when it depends on the person's own case or its phone is not confirmed. */
+  office: StepListOffice | null;
+  /** What we read at an official source for this place, beyond national rules and phone lines. */
+  confirmed: { offices: StepListOffice[]; time_limit: boolean };
+  not_confirmed: string[];
   deadline: { text: string; note: string | null; source_urls: string[] };
   local: Array<{ place: string; applies_to: string; steps: string[]; pages: Array<{ office: string; url: string }> }>;
   checked_on: string;

@@ -20,6 +20,7 @@ import {
   type FindHelpContact,
   type FindHelpProblem,
   type FindHelpSource,
+  type StepListOffice,
 } from "@shared/find-help";
 import { DISTRICT_OF_COLUMBIA, US_STATES, US_TERRITORIES } from "@shared/jurisdiction-substrate";
 
@@ -92,13 +93,46 @@ function SiteLinks({ urls }: { urls: string[] }) {
   ));
 }
 
+function OfficeLine({ office }: { office: StepListOffice }) {
+  return (
+    <>
+      {office.name}{office.phone && <>, <LinkedText text={office.phone} /></>}
+      {office.url && <>. <a href={office.url} target="_blank" rel="noopener noreferrer" className="underline">Open their page</a></>}
+    </>
+  );
+}
+
+/** What is confirmed for this place, what isn't, and where to turn for the rest. */
+function StateFacts({ list, place_name }: { list: CheckedStepList; place_name: string }) {
+  const { offices, time_limit } = list.confirmed;
+  return (
+    <section id="state-facts" aria-labelledby="state-facts-title" className="scroll-mt-4 space-y-3 rounded-lg border border-border p-4">
+      <h3 id="state-facts-title" className="text-lg font-semibold">What we've confirmed for {place_name}</h3>
+      {offices.length > 0 || time_limit ? (
+        <ul className="list-disc space-y-1 pl-5">
+          {time_limit && <li>The state time limit</li>}
+          {offices.map(office => <li key={`${office.name} ${office.phone}`}><OfficeLine office={office} /></li>)}
+        </ul>
+      ) : <p>Nothing that is only for {place_name} yet. These steps use federal rules and national phone lines.</p>}
+      {list.not_confirmed.length > 0 && (
+        <>
+          <h4 className="font-semibold">Not confirmed yet</h4>
+          <ul className="list-disc space-y-1 pl-5">{list.not_confirmed.map(fact => <li key={fact}>{fact}</li>)}</ul>
+          <p>Ask about these when you call an office in the steps. If they can't tell you, call <a href="tel:211" className="underline">211</a>.</p>
+        </>
+      )}
+    </section>
+  );
+}
+
 export function CheckedSteps({ list, place_name }: { list: CheckedStepList; place_name: string }) {
   return (
     <section aria-labelledby="state-steps" className="space-y-4">
       <h2 id="state-steps" className="text-xl font-semibold">What to do in {place_name}</h2>
-      <p><strong>Office:</strong> {list.office.name}{list.office.phone && <>, <LinkedText text={list.office.phone} /></>}
-        {list.office.url && <>. <a href={list.office.url} target="_blank" rel="noopener noreferrer" className="underline">Open their page</a></>}
-      </p>
+      {list.not_confirmed.length > 0 && (
+        <p>Some facts for {place_name} aren't confirmed yet. <a href="#state-facts" className="underline">See which ones</a>.</p>
+      )}
+      {list.office && <p><strong>Office:</strong> <OfficeLine office={list.office} /></p>}
       <p><strong>Time limit:</strong> {list.deadline.text}
         {list.deadline.source_urls.length > 0 && <> (<SiteLinks urls={list.deadline.source_urls} />)</>}
       </p>
@@ -134,7 +168,8 @@ export function CheckedSteps({ list, place_name }: { list: CheckedStepList; plac
           );
         })}
       </ol>
-      <p className="text-sm text-muted-foreground">Checked {format_date(list.checked_on)} at <SiteLinks urls={list.source_urls} />. Numbers can change. If one doesn't work, call 211.</p>
+      <StateFacts list={list} place_name={place_name} />
+      <p className="text-sm text-muted-foreground">Sources, read {format_date(list.checked_on)}: <SiteLinks urls={list.source_urls} />. Numbers can change. If one doesn't work, call 211.</p>
     </section>
   );
 }
