@@ -12,7 +12,7 @@
 
 import { STATE_CENTROIDS } from "./geocoding";
 import { buildMapLayers, type MapResource, type MapPatternSignal } from "./civic-map";
-import { autoDetect, buildSignalProfiles, type PipelineSuggestion } from "./intake-autodetect";
+import { autoDetect, intake_topic_for, type PipelineSuggestion } from "./intake-autodetect";
 
 // ─── Geographic Context Detection ───────────────────────────────────
 
@@ -203,7 +203,6 @@ export function suggestPipelines(
   nearbySignals: NearbySignalSummary[],
   detectedState: string | null,
 ): MapIntakeSuggestion[] {
-  const profiles = buildSignalProfiles();
   const scores = new Map<string, { score: number; reasons: string[]; source: "geographic" | "signal" | "default" }>();
 
   // Phase 1: Baseline — add the 4 default pipelines
@@ -280,25 +279,27 @@ export function suggestPipelines(
   }
 
   // Phase 4: Build suggestions with profile labels
-  const suggestions: MapIntakeSuggestion[] = [];
+  const by_topic = new Map<string, MapIntakeSuggestion>();
   for (const [pid, data] of scores) {
-    const profile = profiles.get(pid);
-    if (!profile) continue;
+    const topic = intake_topic_for(pid);
+    if (!topic) continue;
 
-    const confidence = Math.min(data.score, 1.0);
+    const confidence = Math.round(Math.min(data.score, 1.0) * 100) / 100;
+    if (confidence <= (by_topic.get(topic.pipeline_id)?.confidence ?? 0)) continue;
     const confidenceLabel: "high" | "medium" | "low" =
       confidence >= 0.6 ? "high" :
       confidence >= 0.35 ? "medium" : "low";
 
-    suggestions.push({
-      pipeline_id: pid,
-      label: profile.label,
-      confidence: Math.round(confidence * 100) / 100,
+    by_topic.set(topic.pipeline_id, {
+      pipeline_id: topic.pipeline_id,
+      label: topic.label,
+      confidence,
       confidence_label: confidenceLabel,
       match_reasons: data.reasons,
       source: data.source,
     });
   }
+  const suggestions = [...by_topic.values()];
 
   // Sort by confidence descending, limit to 8
   suggestions.sort((a, b) => b.confidence - a.confidence);

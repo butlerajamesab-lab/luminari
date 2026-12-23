@@ -362,7 +362,7 @@ const SIGNAL_MAP: Record<string, SignalProfileConfig> = {
   // ═══ ELDER & DISABILITY ═══
   elder_abuse: {
     primary: [["elder abuse", 10], ["abusing elderly", 10], ["hurting my parent", 9], ["nursing home abuse", 9]],
-    secondary: [["old", 3], ["elderly", 5], ["senior", 5], ["aging", 3]],
+    secondary: [["abuse", 6], ["caregiver", 5], ["old", 3], ["elderly", 5], ["senior", 5], ["aging", 3]],
     entities: ["elderly_person", "caregiver", "family_member"],
     documents: ["medical_record", "incident_report", "financial_record"],
     pre_lens: ["elder_is_being_exploited"],
@@ -1171,6 +1171,64 @@ const SIGNAL_MAP: Record<string, SignalProfileConfig> = {
   },
 };
 
+/**
+ * Which word lists speak for each intake topic in pipeline_types.json. The
+ * lists use the older, finer names, so without this only the few that share a
+ * name with a topic are ever used. A topic scores as its best single list.
+ */
+export const WORD_LISTS_BY_PIPELINE: Readonly<Record<string, readonly string[]>> = {
+  housing: ["tenant_rights", "eviction_defense", "landlord_harassment", "housing_discrimination", "foreclosure_dispute", "property_rights", "mobile_home_park_dispute", "short_term_rental_dispute", "utility_shutoff_abuse", "code_enforcement_retaliation", "emergency_shelter_access", "lgbtq_housing_discrimination"],
+  section8: ["section8_disputes", "voucher_termination"],
+  hoa: ["hoa_disputes"],
+  workplace: ["wage_theft", "workplace_discrimination", "wrongful_termination", "workplace_harassment", "labor_violation", "gig_worker_misclassification", "non_compete_dispute", "wage_garnishment_error", "workplace_surveillance", "lgbtq_workplace_harassment"],
+  workerscomp: ["workers_compensation"],
+  unemployment: ["unemployment_benefits"],
+  insurance: ["insurance_claim_denial", "health_insurance_denial", "medicare_denial", "prior_authorization_abuse", "pharmacy_benefit_manager_dispute", "lgbtq_healthcare_denial"],
+  medical: ["hospital_billing_abuse", "surprise_billing", "medical_record_access"],
+  medmalpractice: ["medical_malpractice", "medical_device_injury"],
+  medicaid: ["medicaid_denial", "medicaid_ltc_eligibility"],
+  elderabuse: ["elder_abuse", "elder_financial_exploitation", "vulnerable_adult_protection"],
+  eldercare: ["eldercare", "home_health_agency_misconduct", "medicare_elder_fraud"],
+  nursing: ["nursing_home_abuse", "long_term_care_neglect"],
+  guardianship: ["guardianship", "guardianship_abuse"],
+  disability: ["disability_rights", "ada_accommodation_dispute", "disability_claim_denial", "social_security_disability"],
+  custody: ["custody", "custody_dispute", "family_law", "child_support_modification", "supervised_visitation_dispute"],
+  childwelfare: ["child_welfare", "child_abuse", "child_endangerment", "parental_rights_termination", "family_services_failure"],
+  fostercare: ["foster_care", "kinship_placement_dispute", "adoption_disruption"],
+  icwa: ["icwa_compliance"],
+  juvenile: ["juvenile_case"],
+  policemisconduct: ["police_misconduct", "use_of_force_review", "wrongful_arrest", "civil_asset_forfeiture"],
+  wrongfulconviction: ["wrongful_conviction", "criminal_case_review", "prosecutorial_misconduct"],
+  whistleblower: ["whistleblower_retaliation"],
+  accountability: ["government_accountability", "public_corruption", "public_contract_abuse", "regulatory_capture", "investigative_journalism"],
+  justice: ["civil_rights_violation", "judicial_misconduct", "prison_conditions", "parole_probation_violation"],
+  tribal: ["tribal_law", "tribal_governance"],
+  tribalenrollment: ["tribal_enrollment"],
+  tribalhousing: ["tribal_housing"],
+  triballand: ["tribal_land_rights"],
+  tribalsovereignty: ["indigenous_sovereignty", "tribal_state_jurisdiction_conflict"],
+  treatyrights: ["treaty_rights"],
+  mmiw: ["mmiw_cases"],
+  benefits: ["benefits_denial", "public_assistance_dispute", "benefits_overpayment_recoupment", "disaster_relief_denial"],
+  snap: ["snap_denial"],
+  veterans: ["veterans_benefits"],
+  predatorylending: ["predatory_lending"],
+  debtcollection: ["debt_collection_abuse"],
+  bankruptcy: ["bankruptcy_dispute"],
+  taxdispute: ["tax_dispute"],
+  consumer: ["consumer_fraud", "identity_theft", "financial_exploitation", "securities_fraud", "crypto_fraud", "online_marketplace_fraud", "subscription_trap_billing", "bank_account_closure"],
+  marketconcentration: ["market_concentration", "antitrust_violation", "corporate_capture", "supply_chain_exploitation", "public_utility_monopoly_abuse", "corporate_tax_avoidance", "algorithmic_discrimination"],
+  agricultureexploitation: ["agriculture_exploitation"],
+  nonprofitcompliance: ["nonprofit_compliance"],
+  immigration: ["immigration_case", "asylum_claim", "detention_abuse", "immigration_benefits", "family_separation_case", "work_authorization_dispute", "consular_processing_failure"],
+  environmental: ["environmental_violation", "water_contamination", "air_quality_violation", "toxic_exposure", "industrial_noise_nuisance", "wildfire_liability", "environmental_hazard", "public_health_risk", "public_health_emergency"],
+  community: ["community_harm", "community_case", "land_use_dispute", "multi_party_community_action", "cross_border_jurisdiction_dispute"],
+  vulnerable: ["domestic_violence", "domestic_violence_emergency", "immediate_threat", "emergency_safety", "human_trafficking", "missing_person", "missing_vulnerable_adult", "lgbtq_discrimination", "lgbtq_youth_protection", "conversion_therapy_harm", "gender_marker_change", "lgbtq_family_recognition"],
+  personal: ["personal_case"],
+  general: ["general_investigation"],
+  other: ["other"],
+};
+
 // ═══════════════════════════════════════════════════════════════════════════════
 // CACHE
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -1182,7 +1240,7 @@ let profileCache: Map<string, PipelineSignalProfile> | null = null;
 // ═══════════════════════════════════════════════════════════════════════════════
 
 /**
- * Build signal profiles for all pipelines.
+ * Build signal profiles for all pipelines, keyed by pipeline and word list.
  * Merges the SIGNAL_MAP with pipeline metadata from pipeline_types.json.
  */
 export function buildSignalProfiles(configDir?: string): Map<string, PipelineSignalProfile> {
@@ -1196,38 +1254,35 @@ export function buildSignalProfiles(configDir?: string): Map<string, PipelineSig
 
   for (const [catId, catData] of Object.entries(typesConfig.categories) as [string, any][]) {
     for (const pipeline of catData.pipelines) {
-      const signals = SIGNAL_MAP[pipeline.id];
-      if (!signals) {
-        // Pipeline exists in registry but has no signal profile — create a minimal one
-        // from the pipeline's label and description
-        const words = (pipeline.label + " " + pipeline.description)
-          .toLowerCase()
-          .split(/\s+/)
-          .filter((w: string) => w.length > 3);
-        const uniqueWords = [...new Set(words)].slice(0, 10);
-
+      const list_names = WORD_LISTS_BY_PIPELINE[pipeline.id];
+      if (!list_names) {
+        // No word list: fall back to the words of the topic's own label.
+        const words: string[] = pipeline.label.toLowerCase().match(/[a-z]{4,}/g) ?? [];
         profiles.set(pipeline.id, {
           pipeline_id: pipeline.id,
           category: catId,
           label: pipeline.label,
-          primary_signals: uniqueWords.slice(0, 5).map(w => ({ term: w, weight: 3 })),
-          secondary_signals: uniqueWords.slice(5).map(w => ({ term: w, weight: 1 })),
+          primary_signals: [...new Set(words)].map(term => ({ term, weight: 3 })),
+          secondary_signals: [],
           entity_signals: [],
           document_signals: [],
         });
         continue;
       }
 
-      profiles.set(pipeline.id, {
-        pipeline_id: pipeline.id,
-        category: catId,
-        label: pipeline.label,
-        primary_signals: signals.primary.map(([term, weight]) => ({ term, weight })),
-        secondary_signals: signals.secondary.map(([term, weight]) => ({ term, weight })),
-        entity_signals: signals.entities,
-        document_signals: signals.documents,
-        pre_lens_situations: signals.pre_lens,
-      });
+      for (const list_name of list_names) {
+        const signals = SIGNAL_MAP[list_name];
+        profiles.set(`${pipeline.id}:${list_name}`, {
+          pipeline_id: pipeline.id,
+          category: catId,
+          label: pipeline.label,
+          primary_signals: signals.primary.map(([term, weight]) => ({ term, weight })),
+          secondary_signals: signals.secondary.map(([term, weight]) => ({ term, weight })),
+          entity_signals: signals.entities,
+          document_signals: signals.documents,
+          pre_lens_situations: signals.pre_lens,
+        });
+      }
     }
   }
 
@@ -1259,16 +1314,13 @@ function normalizeText(text: string): string {
 }
 
 /**
- * Check if a term appears in the text (word-boundary aware for short terms).
+ * Check if a term appears as whole words, so "land" does not match "landlord".
+ * Longer terms also match their simple endings ("neglect" in "neglecting").
  */
 function termMatches(normalizedText: string, term: string): boolean {
-  const normalizedTerm = normalizeText(term);
-  if (normalizedTerm.length <= 3) {
-    // For very short terms, require word boundary
-    const regex = new RegExp(`\\b${normalizedTerm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
-    return regex.test(normalizedText);
-  }
-  return normalizedText.includes(normalizedTerm);
+  const normalizedTerm = normalizeText(term).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const ending = normalizedTerm.length > 3 ? "(?:'s|s|es|d|ed|ing)?" : "";
+  return new RegExp(`(?<![a-z0-9])${normalizedTerm}${ending}(?![a-z0-9])`).test(normalizedText);
 }
 
 /**
@@ -1356,14 +1408,15 @@ export function autoDetect(
   const normalizedText = normalizeText(combinedText);
 
   // Score all pipelines
-  const scored: { profile: PipelineSignalProfile; score: number; matchedSignals: string[] }[] = [];
+  const best_by_pipeline = new Map<string, { profile: PipelineSignalProfile; score: number; matchedSignals: string[] }>();
 
-  for (const [, profile] of profiles) {
+  for (const profile of profiles.values()) {
     const { score, matchedSignals } = scorePipeline(profile, normalizedText);
-    if (score > 0) {
-      scored.push({ profile, score, matchedSignals });
+    if (score > (best_by_pipeline.get(profile.pipeline_id)?.score ?? 0)) {
+      best_by_pipeline.set(profile.pipeline_id, { profile, score, matchedSignals });
     }
   }
+  const scored = [...best_by_pipeline.values()];
 
   // Sort by score descending
   scored.sort((a, b) => b.score - a.score);
@@ -1375,8 +1428,9 @@ export function autoDetect(
   const ABSOLUTE_MEDIUM = 10;
   const maxScore = scored.length > 0 ? scored[0].score : 1;
 
-  // Build suggestions
-  const suggestions: PipelineSuggestion[] = scored.slice(0, maxSuggestions).map(({ profile, score, matchedSignals }) => {
+  // Build suggestions, leaving out topics that only share a passing word with
+  // the statement when another topic fits it far better.
+  const suggestions: PipelineSuggestion[] = scored.filter(({ score }) => score * 4 >= maxScore).slice(0, maxSuggestions).map(({ profile, score, matchedSignals }) => {
     // Blend absolute and relative confidence
     const absoluteConfidence = Math.min(score / ABSOLUTE_HIGH, 1.0);
     const relativeConfidence = Math.min(score / Math.max(maxScore, 1), 1.0);
@@ -1491,10 +1545,12 @@ export function getSignalProfileCount(configDir?: string): number {
   return profiles.size;
 }
 
-/**
- * Get a specific signal profile (for testing/debugging).
- */
-export function getSignalProfile(pipelineId: string, configDir?: string): PipelineSignalProfile | undefined {
-  const profiles = buildSignalProfiles(configDir);
-  return profiles.get(pipelineId);
+/** The intake topic a name belongs to, given a topic's own id or the name of one of its word lists. */
+export function intake_topic_for(name: string, configDir?: string): { pipeline_id: string; label: string } | null {
+  for (const profile of buildSignalProfiles(configDir).values()) {
+    if (profile.pipeline_id === name || WORD_LISTS_BY_PIPELINE[profile.pipeline_id]?.includes(name)) {
+      return { pipeline_id: profile.pipeline_id, label: profile.label };
+    }
+  }
+  return null;
 }
