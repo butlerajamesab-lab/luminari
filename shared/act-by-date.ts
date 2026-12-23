@@ -11,7 +11,7 @@ const MONTHS = [
 ];
 
 const DEADLINE_WORDS =
-  /\b(?:(?:run|runs|running) out|expires?|due|deadline|last day|court date|hearing|until|must (?:respond|answer|pay|leave|move)|no later than)\b/i;
+  /\b(?:(?:run|runs|running) out|expires?|due|deadline|last day|court date|hearing|until|must (?:respond|answer|pay|leave|move)|no later than|(?:have|has|need|needs|must|supposed|got)(?: to)?(?: \w+){1,4} (?:by|before))\b/i;
 
 const WRITTEN_DATE = new RegExp(
   `\\b(${MONTHS.map(month => `${month.slice(0, 3)}(?:${month.slice(3)})?`).join("|")}|sept)\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b(?:,?\\s+(\\d{4})\\b)?`,

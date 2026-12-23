@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
+import type { CaseFootholdData } from "@shared/find-help";
 import { days_until, is_calendar_date, local_today } from "@shared/act-by-date";
 
 function days_text(date: string): string {
@@ -15,14 +16,14 @@ function date_text(date: string): string {
   });
 }
 
-export interface CaseFootholdData {
-  dates: Array<{ description: string; date: string }>;
-  find_help_path: string | null;
-}
+const FOUND_TEXT = {
+  eviction: "What you wrote or uploaded mentions an eviction or a notice to move out.",
+  story: "We picked the closest problem from what you wrote. You can change it on the next page.",
+  none: "Pick your problem and your state, and we'll show who can help.",
+} as const;
 
-export function CaseFootholdView({ dates, find_help_path }: CaseFootholdData) {
+export function CaseFootholdView({ dates, find_help_path, found_in }: CaseFootholdData) {
   const readable_dates = dates.filter(item => is_calendar_date(item.date));
-  if (readable_dates.length === 0 && !find_help_path) return null;
   return (
     <section aria-labelledby="case-foothold-title" className="space-y-4 rounded-lg border border-primary/40 bg-primary/5 p-5">
       <h2 id="case-foothold-title" className="text-lg font-semibold">Start here</h2>
@@ -38,17 +39,15 @@ export function CaseFootholdView({ dates, find_help_path }: CaseFootholdData) {
           We haven't checked this date against the law. Check it against your papers.
         </p>
       )}
-      {find_help_path && (
-        <div className="space-y-2">
-          <p className="text-sm">What you wrote or uploaded mentions an eviction or a notice to move out.</p>
-          <Link
-            href={find_help_path}
-            className="inline-flex min-h-11 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground"
-          >
-            See who to call and what to do next
-          </Link>
-        </div>
-      )}
+      <div className="space-y-2">
+        <p className="text-sm">{FOUND_TEXT[found_in ?? "none"]}</p>
+        <Link
+          href={find_help_path}
+          className="inline-flex min-h-11 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground"
+        >
+          See who to call and what to do next
+        </Link>
+      </div>
     </section>
   );
 }

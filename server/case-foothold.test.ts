@@ -5,7 +5,7 @@ vi.mock("./db", () => ({ createDocument: vi.fn(async () => 91), logAudit: vi.fn(
 vi.mock("./db-legacy", () => ({ getPool: () => ({ query: pool_query }) }));
 vi.mock("./storage", () => ({ storagePut: vi.fn(async () => ({ key: "key", url: "url" })), storageDelete: vi.fn() }));
 
-import { eviction_find_help_path } from "./case-foothold";
+import { find_help_for_case } from "./case-foothold";
 import { register_declared_intake_context } from "./declared-intake-context";
 
 const base = {
@@ -48,12 +48,24 @@ describe("the date the person gave", () => {
   });
 });
 
-describe("the way from an eviction to Find Help", () => {
-  it.each([["WA"], ["Washington"], [" washington "]])("reads %s", jurisdiction => {
-    expect(eviction_find_help_path([{ claim_type_id: "eviction_unlawful", jurisdiction }])).toBe("/find-help?problem=housing_violation&state=WA");
+describe("the way from a case to Find Help", () => {
+  const eviction = (jurisdiction: string) => [{ claim_type_id: "eviction_unlawful", jurisdiction }];
+  const short_story = "My landlord gave me a 14-day notice to pay rent or move out. I live in Tacoma, Washington.";
+
+  it.each(["WA", "Washington", " washington "])("reads an eviction in %s", jurisdiction => {
+    expect(find_help_for_case(eviction(jurisdiction), "")).toEqual({
+      find_help_path: "/find-help?problem=housing_violation&state=WA", found_in: "eviction",
+    });
   });
-  it("lets the person pick when the place isn't a state, and stays quiet for other cases", () => {
-    expect(eviction_find_help_path([{ claim_type_id: "eviction_unlawful", jurisdiction: "FEDERAL" }])).toBe("/find-help?problem=housing_violation");
-    expect(eviction_find_help_path([{ claim_type_id: "benefits_denial", jurisdiction: "WA" }])).toBeNull();
+
+  it("uses the person's own story when the review found nothing or hasn't run", () => {
+    expect(find_help_for_case([], short_story)).toEqual({
+      find_help_path: "/find-help?problem=housing_violation&state=WA", found_in: "story",
+    });
+    expect(find_help_for_case(eviction("FEDERAL"), short_story).find_help_path).toBe("/find-help?problem=housing_violation&state=WA");
+  });
+
+  it("asks when neither says", () => {
+    expect(find_help_for_case([], "")).toEqual({ find_help_path: "/find-help", found_in: null });
   });
 });

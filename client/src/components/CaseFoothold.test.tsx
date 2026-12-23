@@ -4,7 +4,8 @@ import { Router } from "wouter";
 
 vi.mock("@/lib/trpc", () => ({ trpc: {} }));
 
-import { CaseFootholdView, type CaseFootholdData } from "./CaseFoothold";
+import type { CaseFootholdData } from "@shared/find-help";
+import { CaseFootholdView } from "./CaseFoothold";
 
 const render = (data: CaseFootholdData) =>
   renderToStaticMarkup(<Router ssrPath="/guide/1"><CaseFootholdView {...data} /></Router>);
@@ -17,6 +18,7 @@ describe("start here", () => {
     const markup = render({
       dates: [{ description: "The date you said you have to act by", date: "2026-12-29" }],
       find_help_path: "/find-help?problem=housing_violation&state=WA",
+      found_in: "eviction",
     });
     expect(markup).toContain("Tuesday, December 29, 2026");
     expect(markup).toContain("6 days left");
@@ -24,10 +26,12 @@ describe("start here", () => {
   });
 
   it("says so when the date has passed", () => {
-    expect(render({ dates: [{ description: "Date", date: "2026-12-20" }], find_help_path: null })).toContain("This date has passed");
+    expect(render({ dates: [{ description: "Date", date: "2026-12-20" }], find_help_path: "/find-help", found_in: null })).toContain("This date has passed");
   });
 
-  it("shows nothing when there is nothing to show", () => {
-    expect(render({ dates: [], find_help_path: null })).toBe("");
+  it("still shows a way to help when nothing was read", () => {
+    const markup = render({ dates: [], find_help_path: "/find-help", found_in: null });
+    expect(markup).toContain('href="/find-help"');
+    expect(markup).toContain("Pick your problem and your state");
   });
 });

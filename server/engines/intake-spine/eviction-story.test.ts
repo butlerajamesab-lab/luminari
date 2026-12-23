@@ -135,6 +135,7 @@ describe('ways people write the same thing', () => {
     'I received an eviction notice yesterday.',
     'I will contest the eviction notice I received yesterday.',
     'If I ignore the eviction notice I got, what happens?',
+    'I am worried because I got a 14-day notice to pay rent or move out.',
     'My sister and I were evicted.',
     'The paper says "you have 14 days to pay or move out" and it is addressed to me.',
   ])('%s', async sentence => {

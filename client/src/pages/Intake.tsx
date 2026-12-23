@@ -26,6 +26,8 @@ import { Switch } from "@/components/ui/switch";
 import { ActByDateField, use_act_by_date } from "@/components/ActByDateField";
 import { SpeakButton } from "@/components/SpeakButton";
 import { intake_opening } from "@/lib/intake-openings";
+import { StoryHelpCard } from "@/components/StoryHelpCard";
+import type { StoryFindHelp } from "@shared/find-help";
 
 type IntakeMessage = {
   role: "assistant" | "user";
@@ -58,6 +60,7 @@ type ConversationIntakeDraft = {
   caseNameEdited: boolean;
   conversationalWording: boolean;
   actByDate?: string | null;
+  story_help?: StoryFindHelp | null;
 };
 
 function readConversationDraft(key: string): ConversationIntakeDraft | null {
@@ -95,6 +98,7 @@ export default function Intake() {
   const [input, setInput] = useState(restoredDraft?.input ?? "");
   const [isThinking, setIsThinking] = useState(false);
   const [plan, setPlan] = useState<IntakePlan | null>(restoredDraft?.plan ?? null);
+  const [story_help, set_story_help] = useState(restoredDraft?.story_help ?? null);
   const [caseName, setCaseName] = useState(
     restoredDraft?.caseName ?? restoredDraft?.plan?.caseName ?? "",
   );
@@ -113,6 +117,7 @@ export default function Intake() {
   const lastAutoReadIndexRef = useRef<number>(-1);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const story_help_ref = useRef<HTMLDivElement>(null);
 
   const intakeConverse = trpc.intake.converse.useMutation();
   const createCase = trpc.intake.createCase.useMutation();
@@ -136,13 +141,19 @@ export default function Intake() {
       caseNameEdited,
       conversationalWording,
       actByDate: act_by.edited,
+      story_help,
     } satisfies ConversationIntakeDraft));
-  }, [draftKey, messages, input, plan, caseName, caseNameEdited, conversationalWording, act_by.edited]);
+  }, [draftKey, messages, input, plan, caseName, caseNameEdited, conversationalWording, act_by.edited, story_help]);
 
   // Auto-scroll to bottom
   useEffect(() => {
+    // The hotline is at the top of the help card, so don't scroll past it.
+    if (story_help?.partner_danger && !isThinking) {
+      story_help_ref.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, isThinking]);
+  }, [messages, isThinking, story_help]);
 
   // Auto-read new advocate messages when accessibility mode is enabled
   useEffect(() => {
@@ -197,6 +208,7 @@ export default function Intake() {
 
       setMessages((prev) => [...prev, { role: "assistant", content: result.reply }]);
       setAssistance(result.assistance);
+      set_story_help(result.find_help);
 
       if (result.plan) {
         setPlan(result.plan);
@@ -608,6 +620,12 @@ export default function Intake() {
                 </p>
               </CardContent>
             </Card>
+          </div>
+        )}
+
+        {!isAddingContext && story_help && (
+          <div ref={story_help_ref} className="max-w-2xl scroll-mt-32">
+            <StoryHelpCard match={story_help} situation={situationId} />
           </div>
         )}
 

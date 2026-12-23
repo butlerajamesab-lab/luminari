@@ -1,8 +1,9 @@
 import { US_STATES, DISTRICT_OF_COLUMBIA, US_TERRITORIES } from "@shared/jurisdiction-substrate";
-import type { FindHelpProblemKey } from "@shared/find-help";
+import type { CaseFootholdData, FindHelpProblemKey } from "@shared/find-help";
 import { getPool } from "./db-legacy";
 import type { ClaimCandidate } from "./engines/intake-spine/layer-12-rights_and_duties_matrix";
 import { read_canonical_case_layer_outputs } from "./intake-case-layer-reader";
+import { match_story_to_find_help } from "./story-find-help";
 
 const PLACES: ReadonlyArray<{ name: string; code: string }> = [...US_STATES, DISTRICT_OF_COLUMBIA, ...US_TERRITORIES];
 const EVICTION_PROBLEM: FindHelpProblemKey = "housing_violation";
@@ -43,27 +44,48 @@ export function person_deadlines(value: unknown): person_deadline[] {
     && typeof item.is_irreversible === "boolean");
 }
 
-/** The Find Help page for a case the engine read as an eviction, or null. */
-export function eviction_find_help_path(
-  candidates: ReadonlyArray<Pick<ClaimCandidate, "claim_type_id" | "jurisdiction">>,
-): string | null {
-  const eviction = candidates.find(candidate => candidate.claim_type_id === "eviction_unlawful");
-  if (!eviction) return null;
-  const written_place = eviction.jurisdiction.trim().toLowerCase();
-  const place = PLACES.find(({ code, name }) =>
-    code.toLowerCase() === written_place || name.toLowerCase() === written_place);
-  return `/find-help?problem=${EVICTION_PROBLEM}${place ? `&state=${place.code}` : ""}`;
+async function read_case_story(case_id: number): Promise<string> {
+  const result = await getPool().query<{ description: string | null }>(
+    "select description from public.cases where id = $1::integer",
+    [case_id],
+  );
+  return result.rows[0]?.description ?? "";
 }
 
-export async function read_case_foothold(case_id: number) {
-  const [stabilization, rights] = await Promise.all([
+function place_code(written_place: string): string | null {
+  const place = written_place.trim().toLowerCase();
+  return PLACES.find(({ code, name }) => code.toLowerCase() === place || name.toLowerCase() === place)?.code ?? null;
+}
+
+/**
+ * The way to Find Help. An eviction the engine read comes first, then what the
+ * person's own story says. With neither, the page asks them to pick.
+ */
+export function find_help_for_case(
+  candidates: ReadonlyArray<Pick<ClaimCandidate, "claim_type_id" | "jurisdiction">>,
+  story: string,
+): Pick<CaseFootholdData, "find_help_path" | "found_in"> {
+  const eviction = candidates.find(candidate => candidate.claim_type_id === "eviction_unlawful");
+  const matched = match_story_to_find_help([story]);
+  const problem = eviction ? EVICTION_PROBLEM : matched.problem;
+  const state = (eviction && place_code(eviction.jurisdiction)) ?? matched.state_code;
+  const search = new URLSearchParams({ ...(problem ? { problem } : {}), ...(state ? { state } : {}) }).toString();
+  return {
+    find_help_path: `/find-help${search ? `?${search}` : ""}`,
+    found_in: eviction ? "eviction" : matched.problem ? "story" : null,
+  };
+}
+
+export async function read_case_foothold(case_id: number): Promise<CaseFootholdData> {
+  const [stabilization, rights, story] = await Promise.all([
     read_case_stabilization(case_id),
     read_canonical_case_layer_outputs<ClaimCandidate[]>(case_id, "rights_and_duties_matrix"),
+    read_case_story(case_id),
   ]);
   return {
     dates: person_deadlines(stabilization.deadlines)
       .map(({ description, date }) => ({ description, date }))
       .sort((a, b) => a.date.localeCompare(b.date)),
-    find_help_path: eviction_find_help_path(rights.outputs.flatMap(output => output.data)),
+    ...find_help_for_case(rights.outputs.flatMap(output => output.data), story),
   };
 }
