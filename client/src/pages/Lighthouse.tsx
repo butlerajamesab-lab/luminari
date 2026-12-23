@@ -1933,6 +1933,9 @@ export default function Lighthouse() {
         {/* ── Canonical Core Stats — connected to world index ── */}
         <CanonicalCoreStats />
         <StateHelpLookup />
+        <button type="button" onClick={() => navigate(`/signals`)} className="mb-10 min-h-11 text-base text-[#f5f0e6] underline">
+          See published signals
+        </button>
 
         {/* ── What is Luminari? (for newcomers) ── */}
         {!isAuthenticated && !authLoading && (
