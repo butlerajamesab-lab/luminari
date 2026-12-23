@@ -55,12 +55,25 @@ describe("checked step lists", () => {
     expect(text).toContain("Your landlord's lawyer, and the court clerk if there is a case number");
   });
 
-  it("tells people outside Washington to ask for their last day, not to count it", () => {
-    for (const record of CHECKED_STEP_LISTS.housing_violation ?? []) {
-      if (record.state === "WA") continue;
-      expect(record.steps[1].action_required, record.state).toContain("do not guess how to count them");
-      expect(record.deadline.state_limit, record.state).toBe("NOT VERIFIED");
+  it("gives the state's notice time for unpaid rent only with its law, and otherwise says to ask", () => {
+    const asks = [];
+    for (const { state, steps, deadline } of CHECKED_STEP_LISTS.housing_violation ?? []) {
+      if (state === "WA") continue;
+      expect(steps[1].action_required, state).toContain("What is my last day?");
+      if (deadline.state_limit === "NOT VERIFIED") {
+        expect(steps[1].action_required, state).toContain("do not guess how to count them");
+        asks.push(state);
+        continue;
+      }
+      const result = find_checked_step_list("housing_violation", state);
+      if (result.status !== "checked") throw new Error(state);
+      const [, rule, law] = /^(.+\.) \((.+)\)$/.exec(result.list.deadline.note ?? "") ?? [];
+      expect(steps[1].action_required, state).toContain(rule);
+      expect(law, state).toMatch(/\d/);
+      expect(result.list.confirmed.time_limit, state).toBe(true);
     }
+    // D.C.'s law gives two numbers, so its list keeps the wording that says to ask.
+    expect(asks).toEqual(["AL", "AR", "DC", "KY", "MO", "NC", "NJ", "NM", "PR", "TN"]);
   });
 
   it("says who the main office helps when it isn't the whole state", () => {

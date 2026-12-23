@@ -112,7 +112,7 @@ function StateFacts({ list, place_name }: { list: CheckedStepList; place_name: s
       <h3 id="state-facts-title" className="text-lg font-semibold">What we've confirmed for {place_name}</h3>
       {offices.length > 0 || time_limit ? (
         <ul className="list-disc space-y-1 pl-5">
-          {time_limit && <li>The state time limit</li>}
+          {time_limit && <li>The state time limit shown above</li>}
           {offices.map(office => <li key={`${office.name} ${office.phone}`}><OfficeLine office={office} /></li>)}
         </ul>
       ) : <p>Nothing that is only for {place_name} yet. These steps use federal rules and national phone lines.</p>}

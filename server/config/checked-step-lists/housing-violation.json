@@ -8,9 +8,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://codes.findlaw.com/ak/title-34-property/ak-st-sect-34-03-220/"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you at least 7 days to pay. (AS 34.03.220(b), read 2026-12-23, copy 2026-12-11)"
   },
   "steps": [
    {
@@ -23,7 +24,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Alaska does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nAlaska renter information: https://law.alaska.gov/pdf/consumer/LandlordTenant_web.pdf",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nAlaska law on unpaid rent: A notice for unpaid rent must give you at least 7 days to pay.\nWe have not confirmed every rule for counting days in Alaska. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nAlaska renter information: https://law.alaska.gov/pdf/consumer/LandlordTenant_web.pdf",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -58,13 +59,16 @@
   ],
   "official_sources": [
    "https://alaskalawhelp.org/",
+   "https://codes.findlaw.com/ak/title-34-property/ak-st-sect-34-03-220/",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
    "https://www.hud.gov/states/alaska"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
+   "The state's own page for the notice law; it was read on another publisher's copy",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -377,9 +381,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://www.azleg.gov/ars/33/01368.htm"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you at least 5 days to pay. (A.R.S. 33-1368, read 2026-12-23, copy 2026-12-20)"
   },
   "steps": [
    {
@@ -392,7 +397,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Arizona does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nArizona renter information: https://housing.az.gov/general-public/rental-assistance-eviction-prevention-programs",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nArizona law on unpaid rent: A notice for unpaid rent must give you at least 5 days to pay.\nHow to count: Count every day, weekends too.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nArizona renter information: https://housing.az.gov/general-public/rental-assistance-eviction-prevention-programs",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -426,13 +431,15 @@
    }
   ],
   "official_sources": [
+   "https://www.azleg.gov/ars/33/01368.htm",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
    "https://www.hud.gov/states/arizona"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -493,9 +500,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://selfhelp.courts.ca.gov/types-eviction-notices-landlords"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice to pay rent or move must give you 3 days. (CCP 1161(2), read 2026-12-23, copy 2026-12-19)"
   },
   "steps": [
    {
@@ -508,7 +516,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how California does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nCalifornia renter information: https://www.courts.ca.gov/selfhelp-eviction.htm",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nCalifornia law on unpaid rent: A notice to pay rent or move must give you 3 days.\nHow to count: For that notice, Saturdays, Sundays and court holidays do not count.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nCalifornia renter information: https://www.courts.ca.gov/selfhelp-eviction.htm",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -542,13 +550,15 @@
    }
   ],
   "official_sources": [
+   "https://selfhelp.courts.ca.gov/types-eviction-notices-landlords",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
    "https://www.hud.gov/states/california"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits",
    "A legal aid phone number"
@@ -610,9 +620,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://colorado.public.law/statutes/crs_13-40-104"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you 10 days in most rentals. It can be 5 days in some rentals the law exempts, and 3 days if your home comes with your job. (C.R.S. 13-40-104(1)(d), read 2026-12-23, copy 2026-12-21)"
   },
   "steps": [
    {
@@ -625,7 +636,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Colorado does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nColorado law on unpaid rent: A notice for unpaid rent must give you 10 days in most rentals. It can be 5 days in some rentals the law exempts, and 3 days if your home comes with your job.\nWe have not confirmed every rule for counting days in Colorado. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -659,6 +670,7 @@
    }
   ],
   "official_sources": [
+   "https://colorado.public.law/statutes/crs_13-40-104",
    "https://www.coloradolegalservices.org/",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
@@ -666,7 +678,9 @@
    "https://www.hud.gov/states/colorado"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
+   "The state's own page for the notice law; it was read on another publisher's copy",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -718,9 +732,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://www.cga.ct.gov/current/pub/chap_832.htm"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice to quit must be given at least 3 days before the date it tells you to leave. (C.G.S. 47a-23, read 2026-12-23, copy 2026-12-23)"
   },
   "steps": [
    {
@@ -733,7 +748,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Connecticut does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nConnecticut renter information: https://jud.ct.gov/faq/landlord.html",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nConnecticut law on unpaid rent: A notice to quit must be given at least 3 days before the date it tells you to leave.\nWe have not confirmed every rule for counting days in Connecticut. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nConnecticut renter information: https://jud.ct.gov/faq/landlord.html",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -768,13 +783,15 @@
   ],
   "official_sources": [
    "https://info.ctlawhelp.org/?p=1084",
+   "https://www.cga.ct.gov/current/pub/chap_832.htm",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
    "https://www.hud.gov/states/connecticut"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -961,9 +978,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://delcode.delaware.gov/title25/c055/index.html"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you at least 7 days to pay, counted from the date it was given or sent. (25 Del. C. 5502, read 2026-12-23, copy 2026-11-09)"
   },
   "steps": [
    {
@@ -976,7 +994,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Delaware does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nDelaware renter information: https://www.declasi.org/poverty-law-program/tenants-rights/",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nDelaware law on unpaid rent: A notice for unpaid rent must give you at least 7 days to pay, counted from the date it was given or sent.\nWe have not confirmed every rule for counting days in Delaware. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nDelaware renter information: https://www.declasi.org/poverty-law-program/tenants-rights/",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -1010,13 +1028,15 @@
    }
   ],
   "official_sources": [
+   "https://delcode.delaware.gov/title25/c055/index.html",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
    "https://www.hud.gov/states/delaware"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -1098,9 +1118,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://www.flsenate.gov/Laws/Statutes/2026/83.56"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you 3 days to pay or move. (Fla. Stat. 83.56(3), read 2026-12-23, copy 2026-12-23)"
   },
   "steps": [
    {
@@ -1113,7 +1134,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Florida does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nFlorida law on unpaid rent: A notice for unpaid rent must give you 3 days to pay or move.\nHow to count: Saturdays, Sundays and court holidays do not count.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -1148,12 +1169,14 @@
   ],
   "official_sources": [
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
+   "https://www.flsenate.gov/Laws/Statutes/2026/83.56",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
    "https://www.hud.gov/states/florida"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits",
    "A legal aid phone number"
@@ -1206,9 +1229,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://law.counselstack.com/statute/ga/44-7-50"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you 3 business days to pay, if your lease was signed or renewed on or after July 1, 2024. (O.C.G.A. 44-7-50(c), read 2026-12-23, copy 2026-12-23)"
   },
   "steps": [
    {
@@ -1221,7 +1245,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Georgia does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nGeorgia law on unpaid rent: A notice for unpaid rent must give you 3 business days to pay, if your lease was signed or renewed on or after July 1, 2024.\nHow to count: Only business days count. Ask which days those are.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -1256,6 +1280,7 @@
   ],
   "official_sources": [
    "https://atlantalegalaid.org/",
+   "https://law.counselstack.com/statute/ga/44-7-50",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.glsp.org/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
@@ -1263,7 +1288,9 @@
    "https://www.hud.gov/states/georgia"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give",
+   "Whether a longer federal notice applies to homes with federal help or loans",
+   "The state's own page for the notice law; it was read on another publisher's copy",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -1325,9 +1352,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://data.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0521/HRS_0521-0068.htm"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you at least 10 days from the day you got it. If mediation is scheduled and you take part, your landlord must wait until 20 days after you got the notice. (HRS 521-68, read 2026-12-23, copy not shown)"
   },
   "steps": [
    {
@@ -1340,7 +1368,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Hawaii does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nHawaii renter information: https://cca.hawaii.gov/landlord-tenant-information-center/",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nHawaii law on unpaid rent: A notice for unpaid rent must give you at least 10 days from the day you got it. If mediation is scheduled and you take part, your landlord must wait until 20 days after you got the notice.\nHow to count: Count every day, weekends too.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nHawaii renter information: https://cca.hawaii.gov/landlord-tenant-information-center/",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -1374,13 +1402,15 @@
    }
   ],
   "official_sources": [
+   "https://data.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0521/HRS_0521-0068.htm",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
    "https://www.hud.gov/states/hawaii"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -1461,9 +1491,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://www.legis.iowa.gov/docs/code/562A.27.pdf"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you 3 days to pay. (Iowa Code 562A.27, read 2026-12-23, copy 2026-12-21)"
   },
   "steps": [
    {
@@ -1476,7 +1507,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Iowa does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nIowa law on unpaid rent: A notice for unpaid rent must give you 3 days to pay.\nWe have not confirmed every rule for counting days in Iowa. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -1514,10 +1545,12 @@
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
-   "https://www.hud.gov/states/iowa"
+   "https://www.hud.gov/states/iowa",
+   "https://www.legis.iowa.gov/docs/code/562A.27.pdf"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -1569,9 +1602,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://legislature.idaho.gov/statutesrules/idstat/Title6/T6CH3/SECT6-303/"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you 3 days. (Idaho Code 6-303, read 2026-12-23, copy not shown)"
   },
   "steps": [
    {
@@ -1584,7 +1618,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Idaho does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nIdaho law on unpaid rent: A notice for unpaid rent must give you 3 days.\nWe have not confirmed every rule for counting days in Idaho. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -1618,6 +1652,7 @@
    }
   ],
   "official_sources": [
+   "https://legislature.idaho.gov/statutesrules/idstat/Title6/T6CH3/SECT6-303/",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
@@ -1625,7 +1660,8 @@
    "https://www.idaholegalaid.org/ContactUs"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -1686,9 +1722,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://www.ilga.gov/legislation/ilcs/documents/073500050K9-209.htm"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you at least 5 days to pay after it is served. (735 ILCS 5/9-209, read 2026-12-23, copy not shown)"
   },
   "steps": [
    {
@@ -1701,7 +1738,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Illinois does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nIllinois law on unpaid rent: A notice for unpaid rent must give you at least 5 days to pay after it is served.\nWe have not confirmed every rule for counting days in Illinois. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -1738,10 +1775,12 @@
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
-   "https://www.hud.gov/states/illinois"
+   "https://www.hud.gov/states/illinois",
+   "https://www.ilga.gov/legislation/ilcs/documents/073500050K9-209.htm"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -1803,9 +1842,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://law.counselstack.com/statute/in/32-31-1-6"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you at least 10 days, unless your lease says something different. (Ind. Code 32-31-1-6, read 2026-12-23, copy 2026-12-22)"
   },
   "steps": [
    {
@@ -1818,7 +1858,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Indiana does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nIndiana renter information: https://www.in.gov/courts/housing/",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nIndiana law on unpaid rent: A notice for unpaid rent must give you at least 10 days, unless your lease says something different.\nWe have not confirmed every rule for counting days in Indiana. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nIndiana renter information: https://www.in.gov/courts/housing/",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -1853,13 +1893,16 @@
   ],
   "official_sources": [
    "https://indianalegalservices.org/apply",
+   "https://law.counselstack.com/statute/in/32-31-1-6",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
    "https://www.hud.gov/states/indiana"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
+   "The state's own page for the notice law; it was read on another publisher's copy",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -1920,9 +1963,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://ksrevisor.gov/statutes/chapters/ch58/058_025_0064.html"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you 3 days to pay. (K.S.A. 58-2564(b), read 2026-12-23, copy 2026-12-23)"
   },
   "steps": [
    {
@@ -1935,7 +1979,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Kansas does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nKansas law on unpaid rent: A notice for unpaid rent must give you 3 days to pay.\nHow to count: The 3 days are three 24-hour periods in a row, starting when the notice is handed over or posted. If it was mailed, you get 2 more days from the date it was mailed.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -1969,6 +2013,7 @@
    }
   ],
   "official_sources": [
+   "https://ksrevisor.gov/statutes/chapters/ch58/058_025_0064.html",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
@@ -1976,7 +2021,8 @@
    "https://www.kansaslegalservices.org/"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -2176,9 +2222,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://legis.la.gov/legis/Law.aspx?d=112073"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice to vacate must give you at least 5 days from the day it was delivered. Your lease may say you gave up this notice, so read it. (La. C.C.P. art. 4701, read 2026-12-23, copy 2026-12-21)"
   },
   "steps": [
    {
@@ -2191,7 +2238,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Louisiana does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nLouisiana law on unpaid rent: A notice to vacate must give you at least 5 days from the day it was delivered. Your lease may say you gave up this notice, so read it.\nWe have not confirmed every rule for counting days in Louisiana. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -2225,6 +2272,7 @@
    }
   ],
   "official_sources": [
+   "https://legis.la.gov/legis/Law.aspx?d=112073",
    "https://www.consumerfinance.gov/ask-cfpb/how-do-i-find-an-attorney-in-my-state-en-1549/",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
@@ -2232,7 +2280,8 @@
    "https://www.hud.gov/states/louisiana"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits",
    "A legal aid phone number"
@@ -2285,9 +2334,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section11"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice to quit for unpaid rent must give you 14 days. (G.L. c. 186, ss. 11 and 12, read 2026-12-23, copy 2026-10-26)"
   },
   "steps": [
    {
@@ -2300,7 +2350,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Massachusetts does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nMassachusetts renter information: https://www.mass.gov/info-details/massachusetts-housing-assistance-emergency-and-long-term-help",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nMassachusetts law on unpaid rent: A notice to quit for unpaid rent must give you 14 days.\nWe have not confirmed every rule for counting days in Massachusetts. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nMassachusetts renter information: https://www.mass.gov/info-details/massachusetts-housing-assistance-emergency-and-long-term-help",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -2334,13 +2384,15 @@
    }
   ],
   "official_sources": [
+   "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section11",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
    "https://www.hud.gov/states/massachusetts"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits",
    "A legal aid phone number"
@@ -2402,9 +2454,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=grp&section=8-401&enactments=false"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "Before filing in court for unpaid rent, your landlord must give you a written notice and 10 days to pay. (Real Property 8-401(c), read 2026-12-23, copy 2026-10-26)"
   },
   "steps": [
    {
@@ -2417,7 +2470,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Maryland does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nMaryland renter information: https://www.marylandattorneygeneral.gov/Pages/evictions.aspx",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nMaryland law on unpaid rent: Before filing in court for unpaid rent, your landlord must give you a written notice and 10 days to pay.\nWe have not confirmed every rule for counting days in Maryland. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nMaryland renter information: https://www.marylandattorneygeneral.gov/Pages/evictions.aspx",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -2451,6 +2504,7 @@
    }
   ],
   "official_sources": [
+   "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=grp&section=8-401&enactments=false",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
@@ -2458,7 +2512,8 @@
    "https://www.mdlab.org/get-help-services/"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -2519,9 +2574,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://legislature.maine.gov/statutes/14/title14sec6002.html"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you 7 days, and it can only be given once you are 7 days or more behind. If you pay all the rent you owe before it ends, the notice is void. (14 M.R.S. 6002, read 2026-12-23, copy 2026-12-22)"
   },
   "steps": [
    {
@@ -2534,7 +2590,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Maine does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nMaine law on unpaid rent: A notice for unpaid rent must give you 7 days, and it can only be given once you are 7 days or more behind. If you pay all the rent you owe before it ends, the notice is void.\nWe have not confirmed every rule for counting days in Maine. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -2568,6 +2624,7 @@
    }
   ],
   "official_sources": [
+   "https://legislature.maine.gov/statutes/14/title14sec6002.html",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
@@ -2576,7 +2633,8 @@
    "https://www.ptla.org/contact-us"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -2647,9 +2705,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-5714"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you 7 days after it is served. (MCL 600.5714, read 2026-12-23, copy 2026-10-26)"
   },
   "steps": [
    {
@@ -2662,7 +2721,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Michigan does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nMichigan renter information: https://www.michigan.gov/consumerprotection/protect-yourself/renters-rights",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nMichigan law on unpaid rent: A notice for unpaid rent must give you 7 days after it is served.\nWe have not confirmed every rule for counting days in Michigan. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nMichigan renter information: https://www.michigan.gov/consumerprotection/protect-yourself/renters-rights",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -2699,10 +2758,12 @@
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
-   "https://www.hud.gov/states/michigan"
+   "https://www.hud.gov/states/michigan",
+   "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-600-5714"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -2773,9 +2834,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://www.revisor.mn.gov/statutes/cite/504B.321"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "Before filing in court for unpaid rent, your landlord must give you a written notice and 14 days from when it was delivered or mailed. Some cities give more. (Minn. Stat. 504B.321, read 2026-12-23, copy 2026-12-22)"
   },
   "steps": [
    {
@@ -2788,7 +2850,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Minnesota does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nMinnesota renter information: https://www.ag.state.mn.us/Consumer/Handbooks/LT/default.asp",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nMinnesota law on unpaid rent: Before filing in court for unpaid rent, your landlord must give you a written notice and 14 days from when it was delivered or mailed. Some cities give more.\nWe have not confirmed every rule for counting days in Minnesota. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nMinnesota renter information: https://www.ag.state.mn.us/Consumer/Handbooks/LT/default.asp",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -2825,10 +2887,12 @@
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
-   "https://www.hud.gov/states/minnesota"
+   "https://www.hud.gov/states/minnesota",
+   "https://www.revisor.mn.gov/statutes/cite/504B.321"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -3005,9 +3069,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://codes.findlaw.com/ms/title-89-real-and-personal-property/ms-code-sect-89-8-13/"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you 3 days to pay. (Miss. Code 89-8-13(5), read 2026-12-23, copy 2026-12-21)"
   },
   "steps": [
    {
@@ -3020,7 +3085,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Mississippi does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nMississippi law on unpaid rent: A notice for unpaid rent must give you 3 days to pay.\nWe have not confirmed every rule for counting days in Mississippi. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -3054,6 +3119,7 @@
    }
   ],
   "official_sources": [
+   "https://codes.findlaw.com/ms/title-89-real-and-personal-property/ms-code-sect-89-8-13/",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
@@ -3061,7 +3127,9 @@
    "https://www.mslegalservices.org/"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
+   "The state's own page for the notice law; it was read on another publisher's copy",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -3133,9 +3201,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://mca.legmt.gov/bills/mca/title_0700/chapter_0240/part_0040/section_0220/0700-0240-0040-0220.html"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you 3 days to pay. (MCA 70-24-422(2), read 2026-12-23, copy 2026-12-22)"
   },
   "steps": [
    {
@@ -3148,7 +3217,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Montana does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nMontana renter information: https://dojmt.gov/office-of-consumer-protection/tenants-and-landlords/",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nMontana law on unpaid rent: A notice for unpaid rent must give you 3 days to pay.\nWe have not confirmed every rule for counting days in Montana. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nMontana renter information: https://dojmt.gov/office-of-consumer-protection/tenants-and-landlords/",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -3182,6 +3251,7 @@
    }
   ],
   "official_sources": [
+   "https://mca.legmt.gov/bills/mca/title_0700/chapter_0240/part_0040/section_0220/0700-0240-0040-0220.html",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
@@ -3189,7 +3259,8 @@
    "https://www.montanalawhelp.org/apply-legal-services"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -3386,9 +3457,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://ndlegis.gov/cencode/t47c32.pdf"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "For unpaid rent, a written notice must give you 3 days before a court case is started. (N.D.C.C. 47-32-02, read 2026-12-23, copy 2026-12-22)"
   },
   "steps": [
    {
@@ -3401,7 +3473,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how North Dakota does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nNorth Dakota renter information: https://attorneygeneral.nd.gov/consumer-resources/tenant-rights",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nNorth Dakota law on unpaid rent: For unpaid rent, a written notice must give you 3 days before a court case is started.\nWe have not confirmed every rule for counting days in North Dakota. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nNorth Dakota renter information: https://attorneygeneral.nd.gov/consumer-resources/tenant-rights",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -3436,13 +3508,15 @@
   ],
   "official_sources": [
    "https://lsnd.org/",
+   "https://ndlegis.gov/cencode/t47c32.pdf",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
    "https://www.hud.gov/states/north-dakota"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -3514,9 +3588,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://nebraskalegislature.gov/laws/statutes.php?statute=76-1431"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you 7 days to pay. (Neb. Rev. Stat. 76-1431, read 2026-12-23, copy not shown)"
   },
   "steps": [
    {
@@ -3529,7 +3604,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Nebraska does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nNebraska law on unpaid rent: A notice for unpaid rent must give you 7 days to pay.\nHow to count: Count every day, weekends too.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -3563,13 +3638,15 @@
    }
   ],
   "official_sources": [
+   "https://nebraskalegislature.gov/laws/statutes.php?statute=76-1431",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
    "https://www.hud.gov/states/nebraska"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -3621,9 +3698,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://gc.nh.gov/rsa/html/LV/540/540-3.htm"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you at least 7 days. (RSA 540:3, II and 540:2, II(a), read 2026-12-23, copy 2026-12-17)"
   },
   "steps": [
    {
@@ -3636,7 +3714,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how New Hampshire does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nNew Hampshire renter information: https://www.doj.nh.gov/citizens/consumer-protection-antitrust-bureau",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nNew Hampshire law on unpaid rent: A notice for unpaid rent must give you at least 7 days.\nWe have not confirmed every rule for counting days in New Hampshire. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nNew Hampshire renter information: https://www.doj.nh.gov/citizens/consumer-protection-antitrust-bureau",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -3670,13 +3748,15 @@
    }
   ],
   "official_sources": [
+   "https://gc.nh.gov/rsa/html/LV/540/540-3.htm",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
    "https://www.hud.gov/states/new-hampshire"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -3960,9 +4040,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://www.leg.state.nv.us/nrs/nrs-040.html"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent gives you until the close of business on the 7th court day after the day it was served. If you rent by the week and have lived there 45 days or less, it can be shorter. (NRS 40.253, read 2026-12-23, copy 2026-12-22)"
   },
   "steps": [
    {
@@ -3975,7 +4056,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Nevada does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nNevada law on unpaid rent: A notice for unpaid rent gives you until the close of business on the 7th court day after the day it was served. If you rent by the week and have lived there 45 days or less, it can be shorter.\nHow to count: Do not count the day it was served. Only days the court counts as judicial days count.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -4012,10 +4093,12 @@
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
-   "https://www.hud.gov/states/nevada"
+   "https://www.hud.gov/states/nevada",
+   "https://www.leg.state.nv.us/nrs/nrs-040.html"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -4106,9 +4189,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://www.nysenate.gov/legislation/laws/RPA/711"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you at least 14 days to pay. (RPAPL 711(2), read 2026-12-23, copy 2026-12-22)"
   },
   "steps": [
    {
@@ -4121,7 +4205,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how New York does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nNew York renter information: https://ag.ny.gov/resources/individuals/tenants-homeowners/tenants",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nNew York law on unpaid rent: A notice for unpaid rent must give you at least 14 days to pay.\nWe have not confirmed every rule for counting days in New York. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nNew York renter information: https://ag.ny.gov/resources/individuals/tenants-homeowners/tenants",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -4159,12 +4243,15 @@
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
    "https://www.hud.gov/states/new-york",
-   "https://www.lawhelpny.org/hotlines"
+   "https://www.lawhelpny.org/hotlines",
+   "https://www.nysenate.gov/legislation/laws/RPA/711"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
-   "State repair time limits"
+   "State repair time limits",
+   "A legal aid phone number for New York outside New York City"
   ],
   "contacts": [
    {
@@ -4224,9 +4311,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://codes.ohio.gov/ohio-revised-code/section-1923.04"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "Your landlord must give you a written notice at least 3 days before filing in court. (R.C. 1923.04, read 2026-12-23, copy 2026-12-23)"
   },
   "steps": [
    {
@@ -4239,7 +4327,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Ohio does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nOhio law on unpaid rent: Your landlord must give you a written notice at least 3 days before filing in court.\nWe have not confirmed every rule for counting days in Ohio. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -4273,13 +4361,15 @@
    }
   ],
   "official_sources": [
+   "https://codes.ohio.gov/ohio-revised-code/section-1923.04",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
    "https://www.hud.gov/states/ohio"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits",
    "A legal aid phone number"
@@ -4332,9 +4422,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://law.justia.com/codes/oklahoma/title-41/section-41-131/"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you 5 days to pay. (41 O.S. 131(B), read 2026-12-23, copy not shown (2025 code))"
   },
   "steps": [
    {
@@ -4347,7 +4438,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Oklahoma does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nOklahoma law on unpaid rent: A notice for unpaid rent must give you 5 days to pay.\nWe have not confirmed every rule for counting days in Oklahoma. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -4381,6 +4472,7 @@
    }
   ],
   "official_sources": [
+   "https://law.justia.com/codes/oklahoma/title-41/section-41-131/",
    "https://legalaidok.org/apply/",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
@@ -4388,7 +4480,9 @@
    "https://www.hud.gov/states/oklahoma"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
+   "The state's own page for the notice law; it was read on another publisher's copy",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -4440,9 +4534,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://oregon.public.law/statutes/ors_90.394"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you at least 10 days. If you rent by the week, it can be 72 hours. (ORS 90.394 and 90.160, read 2026-12-23, copy 2026-12-22)"
   },
   "steps": [
    {
@@ -4455,7 +4550,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Oregon does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nOregon law on unpaid rent: A notice for unpaid rent must give you at least 10 days. If you rent by the week, it can be 72 hours.\nHow to count: Count every day, weekends too. Do not count the day you were served. The last day ends at 11:59 pm.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -4489,13 +4584,16 @@
    }
   ],
   "official_sources": [
+   "https://oregon.public.law/statutes/ors_90.394",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
    "https://www.hud.gov/states/oregon"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give",
+   "Whether a longer federal notice applies to homes with federal help or loans",
+   "The state's own page for the notice law; it was read on another publisher's copy",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -4556,9 +4654,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1951/0/0020..HTM"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you 10 days after it is served. Your lease may set a shorter time or say you gave up this notice, so read it. (68 P.S. 250.501, read 2026-12-23, copy 2026-12-23)"
   },
   "steps": [
    {
@@ -4571,7 +4670,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Pennsylvania does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nPennsylvania law on unpaid rent: A notice for unpaid rent must give you 10 days after it is served. Your lease may set a shorter time or say you gave up this notice, so read it.\nWe have not confirmed every rule for counting days in Pennsylvania. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -4608,10 +4707,12 @@
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
-   "https://www.hud.gov/states/pennsylvania"
+   "https://www.hud.gov/states/pennsylvania",
+   "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1951/0/0020..HTM"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits",
    "A legal aid phone number"
@@ -4790,9 +4891,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://webserver.rilegislature.gov/Statutes/TITLE34/34-18/34-18-35.htm"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent gives you 5 days from the day it was mailed. It can only be sent once you are 15 days behind. (R.I.G.L. 34-18-35, read 2026-12-23, copy 2026-12-22)"
   },
   "steps": [
    {
@@ -4805,7 +4907,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Rhode Island does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nRhode Island renter information: https://homesri.org/tenantfaq/",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nRhode Island law on unpaid rent: A notice for unpaid rent gives you 5 days from the day it was mailed. It can only be sent once you are 15 days behind.\nWe have not confirmed every rule for counting days in Rhode Island. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nRhode Island renter information: https://homesri.org/tenantfaq/",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -4839,6 +4941,7 @@
    }
   ],
   "official_sources": [
+   "https://webserver.rilegislature.gov/Statutes/TITLE34/34-18/34-18-35.htm",
    "https://www.consumerfinance.gov/ask-cfpb/how-do-i-find-an-attorney-in-my-state-en-1549/",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
@@ -4846,7 +4949,8 @@
    "https://www.hud.gov/states/rhode-island"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -4916,9 +5020,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://www.scstatehouse.gov/code/t27c040.php"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "If your rent is not paid within 5 days of the day it is due, your landlord can move to end the lease. The warning can already be in your lease, so you may not get a new notice. (S.C. Code 27-40-710, read 2026-12-23, copy 2026-12-22)"
   },
   "steps": [
    {
@@ -4931,7 +5036,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how South Carolina does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nSouth Carolina renter information: https://www.scjustice.org/brochure/landlord-tenant-law-south-carolina/",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nSouth Carolina law on unpaid rent: If your rent is not paid within 5 days of the day it is due, your landlord can move to end the lease. The warning can already be in your lease, so you may not get a new notice.\nWe have not confirmed every rule for counting days in South Carolina. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nSouth Carolina renter information: https://www.scjustice.org/brochure/landlord-tenant-law-south-carolina/",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -4969,10 +5074,12 @@
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
-   "https://www.hud.gov/states/south-carolina"
+   "https://www.hud.gov/states/south-carolina",
+   "https://www.scstatehouse.gov/code/t27c040.php"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -5042,9 +5149,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://mylrc.sdlegislature.gov/api/Documents/SessionLaw/266745.html?Year=2024"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "Your landlord does not have to give you a notice before starting a court case. If you are served with court papers, you have 5 days from that day to answer. (SDCL 21-16-7; 21-16-2 repealed by SL 2024 ch. 75, read 2026-12-23, copy 2026-12-22)"
   },
   "steps": [
    {
@@ -5057,7 +5165,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how South Dakota does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nSouth Dakota renter information: https://consumer.sd.gov/fastfacts/landlordtenant.aspx",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nSouth Dakota law on unpaid rent: Your landlord does not have to give you a notice before starting a court case. If you are served with court papers, you have 5 days from that day to answer.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nSouth Dakota renter information: https://consumer.sd.gov/fastfacts/landlordtenant.aspx",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -5091,6 +5199,7 @@
    }
   ],
   "official_sources": [
+   "https://mylrc.sdlegislature.gov/api/Documents/SessionLaw/266745.html?Year=2024",
    "https://ujs.sd.gov/self-help/get-legal-help",
    "https://www.consumerfinance.gov/ask-cfpb/how-do-i-find-an-attorney-in-my-state-en-1549/",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
@@ -5099,7 +5208,8 @@
    "https://www.hud.gov/states/south-dakota"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -5285,9 +5395,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://tcss.legis.texas.gov/resources/pr/htm/pr.24.htm"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice to vacate must give you at least 3 days, unless your lease sets a shorter or longer time. Read your lease. (Tex. Prop. Code 24.005, read 2026-12-23, copy 2026-12-20)"
   },
   "steps": [
    {
@@ -5300,7 +5411,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Texas does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nTexas renter information: https://www.texasattorneygeneral.gov/consumer-protection/home-real-estate-and-travel/renters-rights",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nTexas law on unpaid rent: A notice to vacate must give you at least 3 days, unless your lease sets a shorter or longer time. Read your lease.\nWe have not confirmed every rule for counting days in Texas. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nTexas renter information: https://www.texasattorneygeneral.gov/consumer-protection/home-real-estate-and-travel/renters-rights",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -5334,6 +5445,7 @@
    }
   ],
   "official_sources": [
+   "https://tcss.legis.texas.gov/resources/pr/htm/pr.24.htm",
    "https://texaslawhelp.org/directory/lanwt",
    "https://texaslawhelp.org/directory/texas-riogrande-legal-aid",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
@@ -5342,9 +5454,11 @@
    "https://www.hud.gov/states/texas"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
-   "State repair time limits"
+   "State repair time limits",
+   "A legal aid phone number for Houston and East Texas"
   ],
   "contacts": [
    {
@@ -5423,9 +5537,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://le.utah.gov/xcode/Title78B/Chapter6/C78B-6-S802_2026050620260506.html"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent gives you 3 business days after it is served to pay or move. (Utah Code 78B-6-802(1)(c), read 2026-12-23, copy 2026-12-22)"
   },
   "steps": [
    {
@@ -5438,7 +5553,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Utah does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nUtah renter information: https://www.utcourts.gov/en/self-help/case-categories/housing/landlord/eviction-tenant.html",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nUtah law on unpaid rent: A notice for unpaid rent gives you 3 business days after it is served to pay or move.\nHow to count: Only business days count. Ask which days those are.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nUtah renter information: https://www.utcourts.gov/en/self-help/case-categories/housing/landlord/eviction-tenant.html",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -5472,6 +5587,7 @@
    }
   ],
   "official_sources": [
+   "https://le.utah.gov/xcode/Title78B/Chapter6/C78B-6-S802_2026050620260506.html",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
@@ -5479,7 +5595,8 @@
    "https://www.utahlegalservices.org/contact"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -5540,9 +5657,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1245/"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you 14 days after it is served. (Va. Code 55.1-1245, read 2026-12-23, copy 2026-11-04)"
   },
   "steps": [
    {
@@ -5555,7 +5673,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Virginia does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nVirginia law on unpaid rent: A notice for unpaid rent must give you 14 days after it is served.\nWe have not confirmed every rule for counting days in Virginia. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -5589,6 +5707,7 @@
    }
   ],
   "official_sources": [
+   "https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1245/",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
@@ -5596,7 +5715,8 @@
    "https://www.virginialawhelp.org/en/topics/housing"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -5648,9 +5768,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://legislature.vermont.gov/statutes/section/09/137/04467"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you at least 14 days after you got it. (9 V.S.A. 4467, read 2026-12-23, copy 2026-12-21)"
   },
   "steps": [
    {
@@ -5663,7 +5784,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Vermont does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nVermont law on unpaid rent: A notice for unpaid rent must give you at least 14 days after you got it.\nWe have not confirmed every rule for counting days in Vermont. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -5697,13 +5818,15 @@
    }
   ],
   "official_sources": [
+   "https://legislature.vermont.gov/statutes/section/09/137/04467",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
    "https://www.hud.gov/states/vermont"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -6004,9 +6127,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://docs.legis.wisconsin.gov/statutes/statutes/704/17"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "A notice for unpaid rent must give you at least 5 days. Some notices give 14 days and no chance to pay. (Wis. Stat. 704.17, read 2026-12-23, copy not shown)"
   },
   "steps": [
    {
@@ -6019,7 +6143,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Wisconsin does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nWisconsin law on unpaid rent: A notice for unpaid rent must give you at least 5 days. Some notices give 14 days and no chance to pay.\nWe have not confirmed every rule for counting days in Wisconsin. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -6053,6 +6177,7 @@
    }
   ],
   "official_sources": [
+   "https://docs.legis.wisconsin.gov/statutes/statutes/704/17",
    "https://www.consumerfinance.gov/ask-cfpb/how-do-i-find-an-attorney-in-my-state-en-1549/",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
@@ -6060,7 +6185,8 @@
    "https://www.legalaction.org/contact-us"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -6103,9 +6229,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://code.wvlegislature.gov/55-3A-1/"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "Your landlord does not have to give you a notice before asking the court to evict you. Once you get the court notice, you have 5 days to give the court your written answer. (W. Va. Code 55-3A-1, read 2026-12-23, copy not shown)"
   },
   "steps": [
    {
@@ -6118,7 +6245,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how West Virginia does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nWest Virginia law on unpaid rent: Your landlord does not have to give you a notice before asking the court to evict you. Once you get the court notice, you have 5 days to give the court your written answer.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -6152,13 +6279,15 @@
    }
   ],
   "official_sources": [
+   "https://code.wvlegislature.gov/55-3A-1/",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
    "https://www.hud.gov/states/west-virginia"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
@@ -6220,9 +6349,10 @@
    "plain": "The date on your notice or court paper. Ask legal help to confirm your last day. HUD discrimination complaint: 1 year",
    "source": [
     "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
-    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm"
+    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
+    "https://law.counselstack.com/statute/wy/21/1-21-1003"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "Your landlord must give you a written notice at least 3 days before starting a court case. (Wyo. Stat. 1-21-1003, read 2026-12-23, copy 2026-11-16)"
   },
   "steps": [
    {
@@ -6235,7 +6365,7 @@
    {
     "step": "2",
     "deadline": "The date printed on the paper. If it gives a number of days, ask in step 3 which day is your last",
-    "action_required": "Find your last day\nUse the date on the paper. If it only gives a number of days, do not guess how to count them. States count days differently, and we have not confirmed how Wyoming does it. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nWyoming renter information: https://www.wyocourts.gov/legal-help-by-topic/evictions/",
+    "action_required": "Find your last day\nIf the paper gives a date, use that date.\nWyoming law on unpaid rent: Your landlord must give you a written notice at least 3 days before starting a court case.\nWe have not confirmed every rule for counting days in Wyoming. Do not count on extra time for weekends or holidays.\nNotices for other reasons can give a different number of days.\nDo not wait for the last day. Ask the person you call in step 3, \"What is my last day?\"\nIf you have a court paper, you have the right to file a written answer that explains why you should not be evicted. Do that by the court's date, and go to every hearing.\nWyoming renter information: https://www.wyocourts.gov/legal-help-by-topic/evictions/",
     "agency___contact": "The court named on the paper, if there is one",
     "documents_needed": "The date you got the paper"
    },
@@ -6269,13 +6399,16 @@
    }
   ],
   "official_sources": [
+   "https://law.counselstack.com/statute/wy/21/1-21-1003",
    "https://www.consumerfinance.gov/housing/housing-insecurity/help-for-renters/what-to-do-if-youre-facing-eviction/",
    "https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap45-subchapI-sec3610.htm",
    "https://www.hud.gov/fairhousing/fileacomplaint",
    "https://www.hud.gov/states/wyoming"
   ],
   "not_verified": [
-   "How many days each notice gives in this state, and how to count them",
+   "How many days notices for reasons other than unpaid rent give, and how to count the days",
+   "Whether a longer federal notice applies to homes with federal help or loans",
+   "The state's own page for the notice law; it was read on another publisher's copy",
    "State court answer deadline and hearing times",
    "State repair time limits"
   ],
