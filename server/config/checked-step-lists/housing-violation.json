@@ -24,7 +24,7 @@
    {
     "step": "2",
     "deadline": "Your last day is the number of days on the notice, counted from the day after you got it",
-    "action_required": "Work out your last day\n1. Write down the date you were given the notice.\n2. The next day is day 1. Count every day, weekends too.\n3. The last number is your last day. Example: a 14-day notice you got on December 23 ends on January 6.\nDo not wait for the last day. If the notice came only by mail, your landlord must allow 5 more days before going to court, but do not count on it. Ask the lawyer in step 4 to check your date.",
+    "action_required": "Work out your last day\n1. Write down the date you were given the notice.\n2. The next day is day 1. Count every day, weekends too.\n3. The last number is your last day. Example: a 14-day notice you got on December 23 ends on January 6.\n4. If that day is a Saturday, Sunday or holiday, state law leaves it out, so your last day moves to the next day that is not one. Ask the lawyer to confirm it.\nDo not wait for the last day. If the notice came only by mail, your landlord must allow 5 more days before going to court, but do not count on it. Ask the lawyer in step 4 to check your date.",
     "agency___contact": "You",
     "documents_needed": "The date and the way you got the notice"
    },
