@@ -2,7 +2,6 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useLocation } from "wouter";
 import { supabase } from "@/lib/supabase";
 import { trpc } from "@/lib/trpc";
-import { PASSWORD_RESET_PATH } from "@/lib/password-reset";
 import { safe_return_to } from "@/lib/shared-session-storage";
 import {
   ACCESS_LEVEL_CHOICES,
@@ -12,6 +11,7 @@ import {
   save_pending_access_level,
   type access_level_choice,
 } from "@/lib/access-level-choice";
+import { PASSWORD_RESET_PATH } from "@/lib/password-reset";
 
 const DEFAULT_MEMBER_PATH = "/welcome";
 const DEFAULT_ADMIN_PATH = "/sovereign-control";
