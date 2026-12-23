@@ -1,3 +1,4 @@
+import { getLoginUrl } from "@/const";
 /**
  * FindHelp: pick the problem and the state, get who to call, by when, and why.
  *
@@ -113,19 +114,40 @@ export function CheckedSteps({ list, place_name }: { list: CheckedStepList; plac
   );
 }
 
+// The sign-in gate answers a visitor with 401 before the steps are looked up.
+function needs_sign_in(error: { meta?: unknown }): boolean {
+  const response = (error.meta as { response?: { status?: number } } | undefined)?.response;
+  return response?.status === 401;
+}
+
 function StateSteps({ problem, state_code, place_name }: { problem: FindHelpProblem; state_code: string; place_name: string }) {
   const step_list = trpc.lighthouseFindHelp.step_list.useQuery(
     { problem: problem.key, state_code },
     { retry: false },
   );
   if (step_list.data?.status === "checked") return <CheckedSteps list={step_list.data.list} place_name={place_name} />;
+  if (step_list.isError && needs_sign_in(step_list.error)) {
+    // The choices on the page, not the ones in the address: people change them here.
+    const return_params = new URLSearchParams(window.location.search);
+    if (return_params.get("problem") !== problem.key) return_params.delete("situation");
+    return_params.set("problem", problem.key);
+    return_params.set("state", state_code);
+    const return_path = `/find-help?${return_params}`;
+    return (
+      <p role="status">
+        We're still checking the steps state by state.{" "}
+        <a href={getLoginUrl(return_path)} className="font-medium underline underline-offset-4">Sign in</a>{" "}
+        to see if {place_name}'s are ready. The contacts below work now.
+      </p>
+    );
+  }
   return (
     <p role="status">
       {step_list.isLoading
         ? `Looking for the steps in ${place_name}. You can use the contacts below now.`
         : step_list.isError
           ? `We couldn't load the steps for ${place_name}. The contacts below still work.`
-          : `We don't have checked steps for ${place_name} yet, so we won't guess. These contacts can tell you what applies there.`}
+          : `We're still checking the steps state by state, and we won't guess. ${place_name}'s aren't ready yet. These contacts can tell you what applies there.`}
     </p>
   );
 }
