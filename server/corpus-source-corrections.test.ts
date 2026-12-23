@@ -31,6 +31,12 @@ describe("known errors in the registry source files", () => {
     expect(correct_row({ deadline, _source_file: `${source_document_id}.docx` }).payload.row).toMatchObject({ deadline: corrected });
   });
 
+  it("corrects rows that carry the state code but not the document name", () => {
+    const row = { title: alert_title, category: "22965", jurisdiction_code: "NJ" };
+    expect(correct_row(row, alert_title).name).toContain("21-DAY APPEAL FOR WORKERS");
+    expect(correct_row({ ...row, jurisdiction_code: "GA" }, alert_title).name).toBe(alert_title);
+  });
+
   it("keeps the original cells and records which law the correction rests on", () => {
     const { payload } = correct_row({ title: alert_title, source_document_id });
     expect(payload.cells).toEqual([{ value: alert_title }]);
