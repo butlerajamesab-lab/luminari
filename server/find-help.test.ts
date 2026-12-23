@@ -8,10 +8,11 @@ const records = Object.entries(CHECKED_STEP_LISTS).flatMap(([problem, lists]) =>
 describe("checked step lists", () => {
   it("has one list for each state, filed under its own problem", () => {
     expect(CHECKED_STEP_LISTS.elder_abuse).toHaveLength(46);
-    expect(CHECKED_STEP_LISTS.wage_theft).toHaveLength(55);
-    expect(new Set(records.map(({ record }) => record.id)).size).toBe(records.length);
+    expect(CHECKED_STEP_LISTS.wage_theft).toHaveLength(56);
+    expect(new Set(records.map(({ problem, record }) => `${problem} ${record.state}`)).size).toBe(records.length);
     for (const { problem, record } of records) {
-      expect(record.id).toBe(`sdw_${record.state.toLowerCase()}_${problem}`);
+      expect(record.problem).toBe(problem);
+      if (record.id) expect(record.id).toBe(`sdw_${record.state.toLowerCase()}_${problem}`);
       expect(record.contacts[0].status).toBe("VERIFIED");
     }
   });
@@ -39,7 +40,6 @@ describe("checked step lists", () => {
 
   it("doesn't guess for a state or problem with no checked list", () => {
     expect(find_checked_step_list("elder_abuse", "AZ")).toEqual({ status: "not_checked" });
-    expect(find_checked_step_list("wage_theft", "CO")).toEqual({ status: "not_checked" });
     expect(find_checked_step_list("housing_violation", "WA")).toEqual({ status: "not_checked" });
   });
 });

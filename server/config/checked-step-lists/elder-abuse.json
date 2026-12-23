@@ -51,6 +51,7 @@
     "office": "Alaska Adult Protective Services",
     "phone": "907-269-3666",
     "web": "https://health.alaska.gov/en/senior-and-disabilities-services/adult-protective-services-aps/",
+    "web_source": "https://health.alaska.gov/en/senior-and-disabilities-services/adult-protective-services-aps/",
     "status": "VERIFIED",
     "source": "https://health.alaska.gov/en/senior-and-disabilities-services/adult-protective-services-aps/",
     "date_checked": "2026-12-23"
@@ -60,6 +61,7 @@
     "office": "Alaska state survey agency",
     "phone": "888-387-9387",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -69,6 +71,7 @@
     "office": "Alaska Long-Term Care Ombudsman",
     "phone": "800-730-6393 or 907-334-4480",
     "web": "https://www.akoltco.org",
+    "web_source": "https://www.akoltco.org",
     "status": "VERIFIED",
     "source": "https://www.akoltco.org",
     "date_checked": "2026-12-23"
@@ -78,6 +81,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -87,6 +91,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -152,6 +157,7 @@
     "office": "Alabama Adult Protective Services",
     "phone": "800-458-7214",
     "web": "https://dhr.alabama.gov/adult-protective-services/",
+    "web_source": "https://dhr.alabama.gov/adult-protective-services/",
     "status": "VERIFIED",
     "source": "https://dhr.alabama.gov/adult-protective-services/",
     "date_checked": "2026-12-23"
@@ -161,6 +167,7 @@
     "office": "Alabama state survey agency",
     "phone": "800-356-9596",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -170,6 +177,7 @@
     "office": "Alabama Long-Term Care Ombudsman",
     "phone": "334-242-5753",
     "web": "https://www.alabamaageline.gov",
+    "web_source": "https://www.alabamaageline.gov",
     "status": "VERIFIED",
     "source": "https://www.alabamaageline.gov",
     "date_checked": "2026-12-23"
@@ -179,6 +187,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -188,6 +197,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -253,6 +263,7 @@
     "office": "Arkansas Adult Protective Services",
     "phone": "800-482-8049",
     "web": "https://humanservices.arkansas.gov/divisions-shared-services/aging-adult-behavioral-health-services/adult-protective-services/",
+    "web_source": "https://humanservices.arkansas.gov/divisions-shared-services/aging-adult-behavioral-health-services/adult-protective-services/",
     "status": "VERIFIED",
     "source": "https://humanservices.arkansas.gov/divisions-shared-services/aging-adult-behavioral-health-services/adult-protective-services/",
     "date_checked": "2026-12-23"
@@ -262,6 +273,7 @@
     "office": "Arkansas state survey agency",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -271,6 +283,7 @@
     "office": "Arkansas Long-Term Care Ombudsman",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -280,6 +293,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -289,6 +303,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -352,6 +367,7 @@
     "office": "California Adult Protective Services",
     "phone": "833-401-0832",
     "web": "https://www.cdss.ca.gov/inforesources/adult-protective-services",
+    "web_source": "https://www.cdss.ca.gov/inforesources/adult-protective-services",
     "status": "VERIFIED",
     "source": "https://www.cdss.ca.gov/inforesources/adult-protective-services",
     "date_checked": "2026-12-23"
@@ -361,6 +377,7 @@
     "office": "California Department of Public Health district offices",
     "phone": null,
     "web": "https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/DistrictOffices.aspx",
+    "web_source": "https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/DistrictOffices.aspx",
     "status": "VERIFIED",
     "source": "https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/DistrictOffices.aspx",
     "date_checked": "2026-12-23"
@@ -370,6 +387,7 @@
     "office": "California Long-Term Care Ombudsman",
     "phone": "916-419-7510",
     "web": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-california/1553786",
+    "web_source": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-california/1553786",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-california/1553786",
     "date_checked": "2026-12-23"
@@ -379,6 +397,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -388,6 +407,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -453,6 +473,7 @@
     "office": "Connecticut Adult Protective Services",
     "phone": "888-385-4225 (from outside Connecticut 800-203-1234)",
     "web": "https://portal.ct.gov/dss/social-work-services/social-work-services/report-elder-abuse",
+    "web_source": "https://portal.ct.gov/dss/social-work-services/social-work-services/report-elder-abuse",
     "status": "VERIFIED",
     "source": "https://portal.ct.gov/dss/social-work-services/social-work-services/report-elder-abuse",
     "date_checked": "2026-12-23"
@@ -462,6 +483,7 @@
     "office": "Connecticut state survey agency",
     "phone": "860-509-7400",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -471,6 +493,7 @@
     "office": "Connecticut Long-Term Care Ombudsman",
     "phone": "866-388-1888 or 860-424-5200",
     "web": "https://portal.ct.gov/dss/social-work-services/social-work-services/report-elder-abuse",
+    "web_source": "https://portal.ct.gov/dss/social-work-services/social-work-services/report-elder-abuse",
     "status": "VERIFIED",
     "source": "https://portal.ct.gov/dss/social-work-services/social-work-services/report-elder-abuse",
     "date_checked": "2026-12-23"
@@ -480,6 +503,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -489,6 +513,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -553,6 +578,7 @@
     "office": "District of Columbia Adult Protective Services",
     "phone": "202-541-3950",
     "web": "https://dacl.dc.gov/service/adult-protective-services-0",
+    "web_source": "https://dacl.dc.gov/service/adult-protective-services-0",
     "status": "VERIFIED",
     "source": "https://dacl.dc.gov/service/adult-protective-services-0",
     "date_checked": "2026-12-23"
@@ -562,6 +588,7 @@
     "office": "District of Columbia state survey agency",
     "phone": "202-442-5833",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -571,6 +598,7 @@
     "office": "District of Columbia Long-Term Care Ombudsman",
     "phone": "202-434-2190",
     "web": "https://www.cms.gov/about-cms/contact/directory/dc-longterm-care-ombudsman-program/1554011",
+    "web_source": "https://www.cms.gov/about-cms/contact/directory/dc-longterm-care-ombudsman-program/1554011",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/about-cms/contact/directory/dc-longterm-care-ombudsman-program/1554011",
     "date_checked": "2026-12-23"
@@ -580,6 +608,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -589,6 +618,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -654,6 +684,7 @@
     "office": "Delaware Adult Protective Services",
     "phone": "888-277-4302",
     "web": "https://dhss.delaware.gov/dsaapd/division-of-services-for-aging-and-adults-with-physical-disabilities/adult-protective-services/",
+    "web_source": "https://dhss.delaware.gov/dsaapd/division-of-services-for-aging-and-adults-with-physical-disabilities/adult-protective-services/",
     "status": "VERIFIED",
     "source": "https://dhss.delaware.gov/dsaapd/division-of-services-for-aging-and-adults-with-physical-disabilities/adult-protective-services/",
     "date_checked": "2026-12-23"
@@ -663,6 +694,7 @@
     "office": "Delaware state survey agency",
     "phone": "877-453-0012",
     "web": "https://dhss.delaware.gov/dsaapd/division-of-services-for-aging-and-adults-with-physical-disabilities/adult-protective-services/",
+    "web_source": "https://dhss.delaware.gov/dsaapd/division-of-services-for-aging-and-adults-with-physical-disabilities/adult-protective-services/",
     "status": "VERIFIED",
     "source": "https://dhss.delaware.gov/dsaapd/division-of-services-for-aging-and-adults-with-physical-disabilities/adult-protective-services/",
     "date_checked": "2026-12-23"
@@ -672,6 +704,7 @@
     "office": "Delaware Long-Term Care Ombudsman",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -681,6 +714,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -690,6 +724,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -753,6 +788,7 @@
     "office": "Florida Adult Protective Services",
     "phone": "800-962-2873",
     "web": "https://www.myflfamilies.com/services/abuse/adult-protective-services",
+    "web_source": "https://www.myflfamilies.com/services/abuse/adult-protective-services",
     "status": "VERIFIED",
     "source": "https://www.myflfamilies.com/services/abuse/adult-protective-services",
     "date_checked": "2026-12-23"
@@ -762,6 +798,7 @@
     "office": "Florida state survey agency",
     "phone": "888-419-3456",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -771,6 +808,7 @@
     "office": "Florida Long-Term Care Ombudsman",
     "phone": "888-831-0404",
     "web": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-florida/1553806",
+    "web_source": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-florida/1553806",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-florida/1553806",
     "date_checked": "2026-12-23"
@@ -780,6 +818,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -789,6 +828,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -854,6 +894,7 @@
     "office": "Georgia Adult Protective Services",
     "phone": "866-552-4464, then press 3",
     "web": "https://aging.georgia.gov/node/568",
+    "web_source": "https://aging.georgia.gov/node/568",
     "status": "VERIFIED",
     "source": "https://aging.georgia.gov/node/568",
     "date_checked": "2026-12-23"
@@ -863,6 +904,7 @@
     "office": "Georgia state survey agency",
     "phone": "800-878-6442",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -872,6 +914,7 @@
     "office": "Georgia Long-Term Care Ombudsman",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -881,6 +924,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -890,6 +934,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -954,6 +999,7 @@
     "office": "Hawaii Adult Protective Services",
     "phone": "808-832-5115",
     "web": "http://humanservices.hawaii.gov/ssd/home/adult-services/",
+    "web_source": "http://humanservices.hawaii.gov/ssd/home/adult-services/",
     "status": "VERIFIED",
     "source": "http://humanservices.hawaii.gov/ssd/home/adult-services/",
     "date_checked": "2026-12-23"
@@ -963,6 +1009,7 @@
     "office": "Hawaii state survey agency",
     "phone": "808-692-7420",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -972,6 +1019,7 @@
     "office": "Hawaii Long-Term Care Ombudsman",
     "phone": "808-586-0100",
     "web": "https://www.cms.gov/about-cms/contact/directory/department-aging-gu-hi-mp/1553771",
+    "web_source": "https://www.cms.gov/about-cms/contact/directory/department-aging-gu-hi-mp/1553771",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/about-cms/contact/directory/department-aging-gu-hi-mp/1553771",
     "date_checked": "2026-12-23"
@@ -981,6 +1029,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -990,6 +1039,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -1055,6 +1105,7 @@
     "office": "Iowa Adult Protective Services",
     "phone": "800-362-2178",
     "web": "https://hhs.iowa.gov/contacts/child-or-dependent-adult-abuse-reporting",
+    "web_source": "https://hhs.iowa.gov/contacts/child-or-dependent-adult-abuse-reporting",
     "status": "VERIFIED",
     "source": "https://hhs.iowa.gov/contacts/child-or-dependent-adult-abuse-reporting",
     "date_checked": "2026-12-23"
@@ -1064,6 +1115,7 @@
     "office": "Iowa state survey agency",
     "phone": "877-686-0027",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -1073,6 +1125,7 @@
     "office": "Iowa Long-Term Care Ombudsman",
     "phone": "866-236-1430",
     "web": "https://hhs.iowa.gov/family-community/aging-services/ltc-ombudsman",
+    "web_source": "https://hhs.iowa.gov/family-community/aging-services/ltc-ombudsman",
     "status": "VERIFIED",
     "source": "https://hhs.iowa.gov/family-community/aging-services/ltc-ombudsman",
     "date_checked": "2026-12-23"
@@ -1082,6 +1135,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -1091,6 +1145,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -1156,6 +1211,7 @@
     "office": "Idaho Adult Protective Services",
     "phone": "208-334-3833 or 877-471-2777 (Idaho Commission on Aging, which can connect you to the local Area Agency on Aging that takes reports)",
     "web": "https://aging.idaho.gov/apsreport",
+    "web_source": "https://aging.idaho.gov/apsreport",
     "status": "VERIFIED",
     "source": "https://aging.idaho.gov/apsreport",
     "date_checked": "2026-12-23"
@@ -1165,6 +1221,7 @@
     "office": "Idaho state survey agency",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -1174,6 +1231,7 @@
     "office": "Idaho Long-Term Care Ombudsman",
     "phone": "208-334-3833",
     "web": "https://www.cms.gov/about-cms/contact/directory/commission-aging-idaho/1553821",
+    "web_source": "https://www.cms.gov/about-cms/contact/directory/commission-aging-idaho/1553821",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/about-cms/contact/directory/commission-aging-idaho/1553821",
     "date_checked": "2026-12-23"
@@ -1183,6 +1241,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -1192,6 +1251,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -1256,6 +1316,7 @@
     "office": "Illinois Adult Protective Services",
     "phone": "866-800-1409",
     "web": "https://ilaging.illinois.gov/protectionadvocacy/abuse-reporting.html",
+    "web_source": "https://ilaging.illinois.gov/protectionadvocacy/abuse-reporting.html",
     "status": "VERIFIED",
     "source": "https://ilaging.illinois.gov/protectionadvocacy/abuse-reporting.html",
     "date_checked": "2026-12-23"
@@ -1265,6 +1326,7 @@
     "office": "Illinois state survey agency",
     "phone": "800-252-4343",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -1274,6 +1336,7 @@
     "office": "Illinois Long-Term Care Ombudsman",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -1283,6 +1346,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -1292,6 +1356,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -1356,6 +1421,7 @@
     "office": "Indiana Adult Protective Services",
     "phone": "800-992-6978",
     "web": "https://www.in.gov/fssa/da/adult-protective-services/",
+    "web_source": "https://www.in.gov/fssa/da/adult-protective-services/",
     "status": "VERIFIED",
     "source": "https://www.in.gov/fssa/da/adult-protective-services/",
     "date_checked": "2026-12-23"
@@ -1365,6 +1431,7 @@
     "office": "Indiana state survey agency",
     "phone": "800-246-8909",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -1374,6 +1441,7 @@
     "office": "Indiana Long-Term Care Ombudsman",
     "phone": "800-622-4484",
     "web": "https://www.cms.gov/about-cms/contact/directory/division-aging/1553831",
+    "web_source": "https://www.cms.gov/about-cms/contact/directory/division-aging/1553831",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/about-cms/contact/directory/division-aging/1553831",
     "date_checked": "2026-12-23"
@@ -1383,6 +1451,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -1392,6 +1461,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -1457,6 +1527,7 @@
     "office": "Kansas Adult Protective Services",
     "phone": "800-922-5330",
     "web": "http://www.dcf.ks.gov/services/PPS/Pages/APS/AdultProtectiveServices.aspx",
+    "web_source": "http://www.dcf.ks.gov/services/PPS/Pages/APS/AdultProtectiveServices.aspx",
     "status": "VERIFIED",
     "source": "http://www.dcf.ks.gov/services/PPS/Pages/APS/AdultProtectiveServices.aspx",
     "date_checked": "2026-12-23"
@@ -1466,6 +1537,7 @@
     "office": "Kansas state survey agency",
     "phone": "800-842-0078",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -1475,6 +1547,7 @@
     "office": "Kansas Long-Term Care Ombudsman",
     "phone": "877-662-8362 or 785-296-3017",
     "web": "https://ombudsman.ks.gov/contact-us/contact-our-office",
+    "web_source": "https://ombudsman.ks.gov/contact-us/contact-our-office",
     "status": "VERIFIED",
     "source": "https://ombudsman.ks.gov/contact-us/contact-our-office",
     "date_checked": "2026-12-23"
@@ -1484,6 +1557,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -1493,6 +1567,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -1558,6 +1633,7 @@
     "office": "Kentucky Adult Protective Services",
     "phone": "877-597-2331",
     "web": "https://prd.webapps.chfs.ky.gov/reportabuse/home.aspx",
+    "web_source": "https://prd.webapps.chfs.ky.gov/reportabuse/home.aspx",
     "status": "VERIFIED",
     "source": "https://prd.webapps.chfs.ky.gov/reportabuse/home.aspx",
     "date_checked": "2026-12-23"
@@ -1567,6 +1643,7 @@
     "office": "Kentucky state survey agency",
     "phone": "877-597-2331",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -1576,6 +1653,7 @@
     "office": "Kentucky Long-Term Care Ombudsman",
     "phone": "800-372-2991",
     "web": "https://www.cms.gov/about-cms/contact/directory/office-aging-services-kentucky/1553846",
+    "web_source": "https://www.cms.gov/about-cms/contact/directory/office-aging-services-kentucky/1553846",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/about-cms/contact/directory/office-aging-services-kentucky/1553846",
     "date_checked": "2026-12-23"
@@ -1585,6 +1663,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -1594,6 +1673,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -1659,6 +1739,7 @@
     "office": "Louisiana Adult Protective Services",
     "phone": "844-945-2377 (24 hours, every day) if the person is 60 or older. 800-898-4910 (24 hours, every day) if the person is 18 to 59",
     "web": "https://goea.la.gov/agency-departments/elderly-protective-services",
+    "web_source": "https://goea.la.gov/agency-departments/elderly-protective-services",
     "status": "VERIFIED",
     "source": "https://goea.la.gov/agency-departments/elderly-protective-services",
     "date_checked": "2026-12-23"
@@ -1668,6 +1749,7 @@
     "office": "Louisiana state survey agency",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -1677,6 +1759,7 @@
     "office": "Louisiana Long-Term Care Ombudsman",
     "phone": "866-632-0922 or 225-342-9723",
     "web": "https://goea.la.gov/services/louisiana-ombudsman-program/",
+    "web_source": "https://goea.la.gov/services/louisiana-ombudsman-program/",
     "status": "VERIFIED",
     "source": "https://goea.la.gov/services/louisiana-ombudsman-program/",
     "date_checked": "2026-12-23"
@@ -1686,6 +1769,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -1695,6 +1779,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -1759,6 +1844,7 @@
     "office": "Massachusetts Adult Protective Services",
     "phone": "800-922-2275 if the person is 60 or older. 800-426-9009 if the person is under 60 and has a disability",
     "web": "https://www.mass.gov/info-details/report-abuse-of-adults-aged-60",
+    "web_source": "https://www.mass.gov/info-details/report-abuse-of-adults-aged-60",
     "status": "VERIFIED",
     "source": "https://www.mass.gov/info-details/report-abuse-of-adults-aged-60",
     "date_checked": "2026-12-23"
@@ -1768,6 +1854,7 @@
     "office": "Massachusetts state survey agency",
     "phone": "800-462-5540",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -1777,6 +1864,7 @@
     "office": "Massachusetts Long-Term Care Ombudsman",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -1786,6 +1874,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -1795,6 +1884,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -1859,6 +1949,7 @@
     "office": "Maryland Adult Protective Services",
     "phone": "800-332-6347",
     "web": "https://aging.maryland.gov/Pages/ElderAbuseNonHealthCareFacilities.aspx",
+    "web_source": "https://aging.maryland.gov/Pages/ElderAbuseNonHealthCareFacilities.aspx",
     "status": "VERIFIED",
     "source": "https://aging.maryland.gov/Pages/ElderAbuseNonHealthCareFacilities.aspx",
     "date_checked": "2026-12-23"
@@ -1868,6 +1959,7 @@
     "office": "Maryland state survey agency",
     "phone": "410-402-8015",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -1877,6 +1969,7 @@
     "office": "Maryland Long-Term Care Ombudsman",
     "phone": "800-243-3425 or 410-767-1100",
     "web": "https://aging.maryland.gov/Pages/ElderAbuseNonHealthCareFacilities.aspx",
+    "web_source": "https://aging.maryland.gov/Pages/ElderAbuseNonHealthCareFacilities.aspx",
     "status": "VERIFIED",
     "source": "https://aging.maryland.gov/Pages/ElderAbuseNonHealthCareFacilities.aspx",
     "date_checked": "2026-12-23"
@@ -1886,6 +1979,7 @@
     "office": "Maryland Medicaid Fraud Control Unit",
     "phone": "410-576-6521",
     "web": "https://aging.maryland.gov/Pages/ElderAbuseNonHealthCareFacilities.aspx",
+    "web_source": "https://aging.maryland.gov/Pages/ElderAbuseNonHealthCareFacilities.aspx",
     "status": "VERIFIED",
     "source": "https://aging.maryland.gov/Pages/ElderAbuseNonHealthCareFacilities.aspx",
     "date_checked": "2026-12-23"
@@ -1895,6 +1989,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -1958,6 +2053,7 @@
     "office": "Maine Adult Protective Services",
     "phone": "800-624-8404",
     "web": "https://www.maine.gov/dhhs/oads/get-support/aps",
+    "web_source": "https://www.maine.gov/dhhs/oads/get-support/aps",
     "status": "VERIFIED",
     "source": "https://www.maine.gov/dhhs/oads/get-support/aps",
     "date_checked": "2026-12-23"
@@ -1967,6 +2063,7 @@
     "office": "Maine state survey agency",
     "phone": "800-621-8222",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -1976,6 +2073,7 @@
     "office": "Maine Long-Term Care Ombudsman",
     "phone": "207-621-1079",
     "web": "https://www.cms.gov/about-cms/contact/directory/maine-long-term-care-ombudsman-program/1553816",
+    "web_source": "https://www.cms.gov/about-cms/contact/directory/maine-long-term-care-ombudsman-program/1553816",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/about-cms/contact/directory/maine-long-term-care-ombudsman-program/1553816",
     "date_checked": "2026-12-23"
@@ -1985,6 +2083,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -1994,6 +2093,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -2059,6 +2159,7 @@
     "office": "Michigan Adult Protective Services",
     "phone": "855-444-3911",
     "web": "https://michigan.gov/elderabuse",
+    "web_source": "https://michigan.gov/elderabuse",
     "status": "VERIFIED",
     "source": "https://michigan.gov/elderabuse",
     "date_checked": "2026-12-23"
@@ -2068,6 +2169,7 @@
     "office": "Michigan state survey agency",
     "phone": "800-882-6006",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -2077,6 +2179,7 @@
     "office": "Michigan Long-Term Care Ombudsman",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -2086,6 +2189,7 @@
     "office": "Michigan Medicaid Fraud Control Unit",
     "phone": "800-242-2873",
     "web": "https://michigan.gov/elderabuse",
+    "web_source": "https://michigan.gov/elderabuse",
     "status": "VERIFIED",
     "source": "https://michigan.gov/elderabuse",
     "date_checked": "2026-12-23"
@@ -2095,6 +2199,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -2158,6 +2263,7 @@
     "office": "Minnesota Adult Protective Services",
     "phone": "844-880-1574",
     "web": "https://www.health.state.mn.us/facilities/regulation/filecomplaint.html",
+    "web_source": "https://www.health.state.mn.us/facilities/regulation/filecomplaint.html",
     "status": "VERIFIED",
     "source": "https://www.health.state.mn.us/facilities/regulation/filecomplaint.html",
     "date_checked": "2026-12-23"
@@ -2167,6 +2273,7 @@
     "office": "Minnesota state survey agency",
     "phone": "844-880-1574",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -2176,6 +2283,7 @@
     "office": "Minnesota Long-Term Care Ombudsman",
     "phone": "651-431-2555",
     "web": "https://www.cms.gov/about-cms/contact/directory/office-ombudsman-long-term-care/1553876",
+    "web_source": "https://www.cms.gov/about-cms/contact/directory/office-ombudsman-long-term-care/1553876",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/about-cms/contact/directory/office-ombudsman-long-term-care/1553876",
     "date_checked": "2026-12-23"
@@ -2185,6 +2293,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -2194,6 +2303,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -2259,6 +2369,7 @@
     "office": "Missouri Adult Protective Services",
     "phone": "800-392-0210",
     "web": "http://health.mo.gov/safety/abuse/",
+    "web_source": "http://health.mo.gov/safety/abuse/",
     "status": "VERIFIED",
     "source": "http://health.mo.gov/safety/abuse/",
     "date_checked": "2026-12-23"
@@ -2268,6 +2379,7 @@
     "office": "Missouri state survey agency",
     "phone": "800-392-0210",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -2277,6 +2389,7 @@
     "office": "Missouri Long-Term Care Ombudsman",
     "phone": "800-309-3282",
     "web": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-missouri/1553881",
+    "web_source": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-missouri/1553881",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-missouri/1553881",
     "date_checked": "2026-12-23"
@@ -2286,6 +2399,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -2295,6 +2409,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -2360,6 +2475,7 @@
     "office": "Mississippi Adult Protective Services",
     "phone": "844-437-6282",
     "web": "https://www.mdhs.ms.gov/aging/adult-protective-services/",
+    "web_source": "https://www.mdhs.ms.gov/aging/adult-protective-services/",
     "status": "VERIFIED",
     "source": "https://www.mdhs.ms.gov/aging/adult-protective-services/",
     "date_checked": "2026-12-23"
@@ -2369,6 +2485,7 @@
     "office": "Mississippi state survey agency",
     "phone": "800-227-7308",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -2378,6 +2495,7 @@
     "office": "Mississippi Long-Term Care Ombudsman",
     "phone": "888-844-0041",
     "web": "https://www.mdhs.ms.gov/aging/ombudsman/",
+    "web_source": "https://www.mdhs.ms.gov/aging/ombudsman/",
     "status": "VERIFIED",
     "source": "https://www.mdhs.ms.gov/aging/ombudsman/",
     "date_checked": "2026-12-23"
@@ -2387,6 +2505,7 @@
     "office": "Mississippi Medicaid Fraud Control Unit",
     "phone": "800-852-8341",
     "web": "https://www.mdhs.ms.gov/aging/adult-protective-services/",
+    "web_source": "https://www.mdhs.ms.gov/aging/adult-protective-services/",
     "status": "VERIFIED",
     "source": "https://www.mdhs.ms.gov/aging/adult-protective-services/",
     "date_checked": "2026-12-23"
@@ -2396,6 +2515,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -2460,6 +2580,7 @@
     "office": "Montana Adult Protective Services",
     "phone": "844-277-9300",
     "web": "https://dphhs.mt.gov/AboutUs/hotlinenumbers",
+    "web_source": "https://dphhs.mt.gov/AboutUs/hotlinenumbers",
     "status": "VERIFIED",
     "source": "https://dphhs.mt.gov/AboutUs/hotlinenumbers",
     "date_checked": "2026-12-23"
@@ -2469,6 +2590,7 @@
     "office": "Montana state survey agency",
     "phone": "800-762-4618",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -2478,6 +2600,7 @@
     "office": "Montana Long-Term Care Ombudsman",
     "phone": "800-332-2272",
     "web": "https://dphhs.mt.gov/AboutUs/hotlinenumbers",
+    "web_source": "https://dphhs.mt.gov/AboutUs/hotlinenumbers",
     "status": "VERIFIED",
     "source": "https://dphhs.mt.gov/AboutUs/hotlinenumbers",
     "date_checked": "2026-12-23"
@@ -2487,6 +2610,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -2496,6 +2620,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -2560,6 +2685,7 @@
     "office": "North Carolina Adult Protective Services",
     "phone": "the county Department of Social Services where the adult lives. If you do not know the county office, call 919-855-3400, the state office",
     "web": "https://policies.ncdhhs.gov/wp-content/uploads/APS-brochure-6.25.24_WEB.pdf",
+    "web_source": "https://policies.ncdhhs.gov/wp-content/uploads/APS-brochure-6.25.24_WEB.pdf",
     "status": "VERIFIED",
     "source": "https://policies.ncdhhs.gov/wp-content/uploads/APS-brochure-6.25.24_WEB.pdf",
     "date_checked": "2026-12-23"
@@ -2569,6 +2695,7 @@
     "office": "North Carolina state survey agency",
     "phone": "800-624-3004 (from outside North Carolina 919-855-4500)",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -2578,6 +2705,7 @@
     "office": "North Carolina Long-Term Care Ombudsman",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -2587,6 +2715,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -2596,6 +2725,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -2660,6 +2790,7 @@
     "office": "Nebraska Adult Protective Services",
     "phone": "800-652-1999",
     "web": "http://dhhs.ne.gov/Pages/Adult-Protective-Services.aspx",
+    "web_source": "http://dhhs.ne.gov/Pages/Adult-Protective-Services.aspx",
     "status": "VERIFIED",
     "source": "http://dhhs.ne.gov/Pages/Adult-Protective-Services.aspx",
     "date_checked": "2026-12-23"
@@ -2669,6 +2800,7 @@
     "office": "Nebraska state survey agency",
     "phone": "402-471-0316",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -2678,6 +2810,7 @@
     "office": "Nebraska Long-Term Care Ombudsman",
     "phone": "800-942-7830",
     "web": "https://www.cms.gov/about-cms/contact/directory/dept-health-human-services-nebraska-division-medicaid-long-term-care/1553891",
+    "web_source": "https://www.cms.gov/about-cms/contact/directory/dept-health-human-services-nebraska-division-medicaid-long-term-care/1553891",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/about-cms/contact/directory/dept-health-human-services-nebraska-division-medicaid-long-term-care/1553891",
     "date_checked": "2026-12-23"
@@ -2687,6 +2820,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -2696,6 +2830,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -2761,6 +2896,7 @@
     "office": "New Hampshire Adult Protective Services",
     "phone": "800-949-0470 or 603-271-7014",
     "web": "https://www.dhhs.nh.gov/report-concern/adult-abuse",
+    "web_source": "https://www.dhhs.nh.gov/report-concern/adult-abuse",
     "status": "VERIFIED",
     "source": "https://www.dhhs.nh.gov/report-concern/adult-abuse",
     "date_checked": "2026-12-23"
@@ -2770,6 +2906,7 @@
     "office": "New Hampshire state survey agency",
     "phone": "603-271-9049",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -2779,6 +2916,7 @@
     "office": "New Hampshire Long-Term Care Ombudsman",
     "phone": "800-442-5640 or 603-271-4375",
     "web": "https://www.dhhs.nh.gov/report-concern/adult-abuse",
+    "web_source": "https://www.dhhs.nh.gov/report-concern/adult-abuse",
     "status": "VERIFIED",
     "source": "https://www.dhhs.nh.gov/report-concern/adult-abuse",
     "date_checked": "2026-12-23"
@@ -2788,6 +2926,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -2797,6 +2936,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -2861,6 +3001,7 @@
     "office": "New Jersey Adult Protective Services",
     "phone": "855-835-5277",
     "web": "https://www.nj.gov/humanservices/doas/services/a-k/aps/offices.shtml",
+    "web_source": "https://www.nj.gov/humanservices/doas/services/a-k/aps/offices.shtml",
     "status": "VERIFIED",
     "source": "https://www.nj.gov/humanservices/doas/services/a-k/aps/offices.shtml",
     "date_checked": "2026-12-23"
@@ -2870,6 +3011,7 @@
     "office": "New Jersey state survey agency",
     "phone": "800-792-9770",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -2879,6 +3021,7 @@
     "office": "New Jersey Long-Term Care Ombudsman",
     "phone": "877-582-6995",
     "web": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-new-jersey/1553906",
+    "web_source": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-new-jersey/1553906",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-new-jersey/1553906",
     "date_checked": "2026-12-23"
@@ -2888,6 +3031,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -2897,6 +3041,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -2962,6 +3107,7 @@
     "office": "New Mexico Adult Protective Services",
     "phone": "866-654-3219",
     "web": "https://www.aging.nm.gov/protecting-adults/",
+    "web_source": "https://www.aging.nm.gov/protecting-adults/",
     "status": "VERIFIED",
     "source": "https://www.aging.nm.gov/protecting-adults/",
     "date_checked": "2026-12-23"
@@ -2971,6 +3117,7 @@
     "office": "New Mexico state survey agency",
     "phone": "800-752-8649",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -2980,6 +3127,7 @@
     "office": "New Mexico Long-Term Care Ombudsman",
     "phone": "866-451-2901",
     "web": "https://www.aging.nm.gov/protecting-adults/",
+    "web_source": "https://www.aging.nm.gov/protecting-adults/",
     "status": "VERIFIED",
     "source": "https://www.aging.nm.gov/protecting-adults/",
     "date_checked": "2026-12-23"
@@ -2989,6 +3137,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -2998,6 +3147,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -3062,6 +3212,7 @@
     "office": "Nevada Adult Protective Services",
     "phone": "888-729-0571. In Clark County, 702-486-6930",
     "web": "http://adsd.nv.gov/Programs/Seniors/EPS/EPS_Prog/",
+    "web_source": "http://adsd.nv.gov/Programs/Seniors/EPS/EPS_Prog/",
     "status": "VERIFIED",
     "source": "http://adsd.nv.gov/Programs/Seniors/EPS/EPS_Prog/",
     "date_checked": "2026-12-23"
@@ -3071,6 +3222,7 @@
     "office": "Nevada state survey agency",
     "phone": "800-225-3414",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -3080,6 +3232,7 @@
     "office": "Nevada Long-Term Care Ombudsman",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -3089,6 +3242,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -3098,6 +3252,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -3162,6 +3317,7 @@
     "office": "New York Adult Protective Services",
     "phone": "844-697-3505. In New York City, 718-557-1399",
     "web": "https://aging.ny.gov/programs/elder-abuse",
+    "web_source": "https://aging.ny.gov/programs/elder-abuse",
     "status": "VERIFIED",
     "source": "https://aging.ny.gov/programs/elder-abuse",
     "date_checked": "2026-12-23"
@@ -3171,6 +3327,7 @@
     "office": "New York state survey agency",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -3180,6 +3337,7 @@
     "office": "New York Long-Term Care Ombudsman",
     "phone": "518-408-1469",
     "web": "https://www.cms.gov/about-cms/contact/directory/office-aging-new-york-state/1553916",
+    "web_source": "https://www.cms.gov/about-cms/contact/directory/office-aging-new-york-state/1553916",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/about-cms/contact/directory/office-aging-new-york-state/1553916",
     "date_checked": "2026-12-23"
@@ -3189,6 +3347,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -3198,6 +3357,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -3262,6 +3422,7 @@
     "office": "Ohio Adult Protective Services",
     "phone": "855-644-6277",
     "web": "https://aps.jfs.ohio.gov/",
+    "web_source": "https://aps.jfs.ohio.gov/",
     "status": "VERIFIED",
     "source": "https://aps.jfs.ohio.gov/",
     "date_checked": "2026-12-23"
@@ -3271,6 +3432,7 @@
     "office": "Ohio state survey agency",
     "phone": "800-342-0553",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -3280,6 +3442,7 @@
     "office": "Ohio Long-Term Care Ombudsman",
     "phone": "800-282-1206",
     "web": "https://theconsumervoice.org/single-location/ohio/",
+    "web_source": "https://theconsumervoice.org/single-location/ohio/",
     "status": "VERIFIED",
     "source": "https://theconsumervoice.org/single-location/ohio/",
     "date_checked": "2026-12-23"
@@ -3289,6 +3452,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -3298,6 +3462,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -3363,6 +3528,7 @@
     "office": "Oklahoma Adult Protective Services",
     "phone": "800-522-3511",
     "web": "https://oklahoma.gov/okdhs/services/cap/aps.html",
+    "web_source": "https://oklahoma.gov/okdhs/services/cap/aps.html",
     "status": "VERIFIED",
     "source": "https://oklahoma.gov/okdhs/services/cap/aps.html",
     "date_checked": "2026-12-23"
@@ -3372,6 +3538,7 @@
     "office": "Oklahoma state survey agency",
     "phone": "800-747-8419",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -3381,6 +3548,7 @@
     "office": "Oklahoma Long-Term Care Ombudsman",
     "phone": "800-211-2116 or 405-521-6734",
     "web": "https://oklahoma.gov/oag/ltco.html",
+    "web_source": "https://oklahoma.gov/oag/ltco.html",
     "status": "VERIFIED",
     "source": "https://oklahoma.gov/oag/ltco.html",
     "date_checked": "2026-12-23"
@@ -3390,6 +3558,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -3399,6 +3568,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -3464,6 +3634,7 @@
     "office": "Oregon Adult Protective Services",
     "phone": "855-503-7233",
     "web": "https://www.oregon.gov/odhs/report-abuse/Pages/default.aspx",
+    "web_source": "https://www.oregon.gov/odhs/report-abuse/Pages/default.aspx",
     "status": "VERIFIED",
     "source": "https://www.oregon.gov/odhs/report-abuse/Pages/default.aspx",
     "date_checked": "2026-12-23"
@@ -3473,6 +3644,7 @@
     "office": "Oregon state survey agency",
     "phone": "877-280-4555",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -3482,6 +3654,7 @@
     "office": "Oregon Long-Term Care Ombudsman",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -3491,6 +3664,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -3500,6 +3674,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -3564,6 +3739,7 @@
     "office": "Pennsylvania Adult Protective Services",
     "phone": "800-490-8505",
     "web": "https://www.pa.gov/services/aging/report-abuse-of-an-older-adult",
+    "web_source": "https://www.pa.gov/services/aging/report-abuse-of-an-older-adult",
     "status": "VERIFIED",
     "source": "https://www.pa.gov/services/aging/report-abuse-of-an-older-adult",
     "date_checked": "2026-12-23"
@@ -3573,6 +3749,7 @@
     "office": "Pennsylvania state survey agency",
     "phone": "800-254-5164",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -3582,6 +3759,7 @@
     "office": "Pennsylvania Long-Term Care Ombudsman",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -3591,6 +3769,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -3600,6 +3779,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -3664,6 +3844,7 @@
     "office": "Rhode Island Adult Protective Services",
     "phone": "401-462-0555",
     "web": "https://www.oha.ri.gov/what-we-do/protect/elder-protective-services",
+    "web_source": "https://www.oha.ri.gov/what-we-do/protect/elder-protective-services",
     "status": "VERIFIED",
     "source": "https://www.oha.ri.gov/what-we-do/protect/elder-protective-services",
     "date_checked": "2026-12-23"
@@ -3673,6 +3854,7 @@
     "office": "Rhode Island state survey agency",
     "phone": "401-222-5200",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -3682,6 +3864,7 @@
     "office": "Rhode Island Long-Term Care Ombudsman",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -3691,6 +3874,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -3700,6 +3884,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -3764,6 +3949,7 @@
     "office": "South Carolina Adult Protective Services",
     "phone": "888-227-3487",
     "web": "https://dss.sc.gov/adult-protection/adult-protective-services/",
+    "web_source": "https://dss.sc.gov/adult-protection/adult-protective-services/",
     "status": "VERIFIED",
     "source": "https://dss.sc.gov/adult-protection/adult-protective-services/",
     "date_checked": "2026-12-23"
@@ -3773,6 +3959,7 @@
     "office": "South Carolina state survey agency",
     "phone": "800-922-6735",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -3782,6 +3969,7 @@
     "office": "South Carolina Long-Term Care Ombudsman",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -3791,6 +3979,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -3800,6 +3989,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -3864,6 +4054,7 @@
     "office": "Tennessee Adult Protective Services",
     "phone": "888-277-8366",
     "web": "https://www.tn.gov/humanservices/adults/adult-protective-services.html",
+    "web_source": "https://www.tn.gov/humanservices/adults/adult-protective-services.html",
     "status": "VERIFIED",
     "source": "https://www.tn.gov/humanservices/adults/adult-protective-services.html",
     "date_checked": "2026-12-23"
@@ -3873,6 +4064,7 @@
     "office": "Tennessee state survey agency",
     "phone": "877-287-0010",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -3882,6 +4074,7 @@
     "office": "Tennessee Long-Term Care Ombudsman",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -3891,6 +4084,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -3900,6 +4094,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -3964,6 +4159,7 @@
     "office": "Texas Adult Protective Services",
     "phone": "800-252-5400",
     "web": "https://www.dfps.texas.gov/Contact_Us/report_abuse.asp",
+    "web_source": "https://www.dfps.texas.gov/Contact_Us/report_abuse.asp",
     "status": "VERIFIED",
     "source": "https://www.dfps.texas.gov/Contact_Us/report_abuse.asp",
     "date_checked": "2026-12-23"
@@ -3973,6 +4169,7 @@
     "office": "Texas state survey agency",
     "phone": "800-458-9858",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -3982,6 +4179,7 @@
     "office": "Texas Long-Term Care Ombudsman",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -3991,6 +4189,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -4000,6 +4199,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -4064,6 +4264,7 @@
     "office": "Utah Adult Protective Services",
     "phone": "800-371-7897",
     "web": "http://daas.utah.gov/adult-protective-services/",
+    "web_source": "http://daas.utah.gov/adult-protective-services/",
     "status": "VERIFIED",
     "source": "http://daas.utah.gov/adult-protective-services/",
     "date_checked": "2026-12-23"
@@ -4073,6 +4274,7 @@
     "office": "Utah state survey agency",
     "phone": "800-662-4157",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -4082,6 +4284,7 @@
     "office": "Utah Long-Term Care Ombudsman",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -4091,6 +4294,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -4100,6 +4304,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -4164,6 +4369,7 @@
     "office": "Virginia Adult Protective Services",
     "phone": "888-832-3858",
     "web": "https://dars.virginia.gov/aps/AdultProtServ.htm",
+    "web_source": "https://dars.virginia.gov/aps/AdultProtServ.htm",
     "status": "VERIFIED",
     "source": "https://dars.virginia.gov/aps/AdultProtServ.htm",
     "date_checked": "2026-12-23"
@@ -4173,6 +4379,7 @@
     "office": "Virginia state survey agency",
     "phone": "800-955-1819",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -4182,6 +4389,7 @@
     "office": "Virginia Long-Term Care Ombudsman",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -4191,6 +4399,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -4200,6 +4409,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -4264,6 +4474,7 @@
     "office": "Vermont Adult Protective Services",
     "phone": "800-564-1612",
     "web": "https://ago.vermont.gov/elder-protection-initiative/vermont-attorney-generals-elder-protection-initiative-get-help",
+    "web_source": "https://ago.vermont.gov/elder-protection-initiative/vermont-attorney-generals-elder-protection-initiative-get-help",
     "status": "VERIFIED",
     "source": "https://ago.vermont.gov/elder-protection-initiative/vermont-attorney-generals-elder-protection-initiative-get-help",
     "date_checked": "2026-12-23"
@@ -4273,6 +4484,7 @@
     "office": "Vermont state survey agency",
     "phone": "888-700-5330",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -4282,6 +4494,7 @@
     "office": "Vermont Long-Term Care Ombudsman",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -4291,6 +4504,7 @@
     "office": "Vermont Medicaid Fraud Control Unit",
     "phone": "802-828-5511",
     "web": "https://ago.vermont.gov/elder-protection-initiative/vermont-attorney-generals-elder-protection-initiative-get-help",
+    "web_source": "https://ago.vermont.gov/elder-protection-initiative/vermont-attorney-generals-elder-protection-initiative-get-help",
     "status": "VERIFIED",
     "source": "https://ago.vermont.gov/elder-protection-initiative/vermont-attorney-generals-elder-protection-initiative-get-help",
     "date_checked": "2026-12-23"
@@ -4300,6 +4514,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -4363,6 +4578,7 @@
     "office": "Washington Adult Protective Services",
     "phone": "877-734-6277",
     "web": "https://www.dshs.wa.gov/ReportAdultAbuse",
+    "web_source": "https://www.dshs.wa.gov/ReportAdultAbuse",
     "status": "VERIFIED",
     "source": "https://www.dshs.wa.gov/ReportAdultAbuse",
     "date_checked": "2026-12-20"
@@ -4372,6 +4588,7 @@
     "office": "Washington state survey agency",
     "phone": "800-562-6078",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -4381,6 +4598,7 @@
     "office": "Washington Long-Term Care Ombudsman",
     "phone": "800-562-6028",
     "web": "https://www.waombudsman.org/file-a-complaint/",
+    "web_source": "https://www.waombudsman.org/file-a-complaint/",
     "status": "VERIFIED",
     "source": "https://www.waombudsman.org/file-a-complaint/",
     "date_checked": "2026-12-23"
@@ -4390,6 +4608,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -4399,6 +4618,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -4464,6 +4684,7 @@
     "office": "Wisconsin Adult Protective Services",
     "phone": "833-586-0107 if the person is 60 or older. If they are younger, the page lists each county agency",
     "web": "https://www.dhs.wisconsin.gov/aps/report.htm",
+    "web_source": "https://www.dhs.wisconsin.gov/aps/report.htm",
     "status": "VERIFIED",
     "source": "https://www.dhs.wisconsin.gov/aps/report.htm",
     "date_checked": "2026-12-23"
@@ -4473,6 +4694,7 @@
     "office": "Wisconsin state survey agency",
     "phone": "800-642-6552",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -4482,6 +4704,7 @@
     "office": "Wisconsin Long-Term Care Ombudsman",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -4491,6 +4714,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -4500,6 +4724,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"
@@ -4564,6 +4789,7 @@
     "office": "West Virginia Adult Protective Services",
     "phone": "800-352-6513",
     "web": "https://dhhr.wv.gov/bcf/Services/Pages/Adult-Protective-Services.aspx",
+    "web_source": "https://dhhr.wv.gov/bcf/Services/Pages/Adult-Protective-Services.aspx",
     "status": "VERIFIED",
     "source": "https://dhhr.wv.gov/bcf/Services/Pages/Adult-Protective-Services.aspx",
     "date_checked": "2026-12-23"
@@ -4573,6 +4799,7 @@
     "office": "West Virginia state survey agency",
     "phone": "304-558-0050",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
     "date_checked": "2026-12-23"
@@ -4582,6 +4809,7 @@
     "office": "West Virginia Long-Term Care Ombudsman",
     "phone": null,
     "web": null,
+    "web_source": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -4591,6 +4819,7 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
+    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
     "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
     "date_checked": "2026-12-23"
@@ -4600,6 +4829,7 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
+    "web_source": "https://eldercare.acl.gov",
     "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
     "date_checked": "2026-12-23"

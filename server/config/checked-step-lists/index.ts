@@ -9,7 +9,8 @@ import wage_theft from "./wage-theft.json";
  * those rows stay as they are and Find Help never reads them.
  */
 export interface StepListRecord {
-  id: string;
+  /** The workflow_registry list it replaces; null where none was stored. */
+  id: string | null;
   problem: string;
   state: string;
   date_checked: string;

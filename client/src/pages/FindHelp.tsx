@@ -108,7 +108,7 @@ export function CheckedSteps({ list, place_name }: { list: CheckedStepList; plac
           );
         })}
       </ol>
-      <p className="text-sm text-muted-foreground">Checked {format_date(list.checked_on)} at <SiteLinks urls={list.source_urls} />.</p>
+      <p className="text-sm text-muted-foreground">Checked {format_date(list.checked_on)} at <SiteLinks urls={list.source_urls} />. Numbers can change. If one doesn't work, call 211.</p>
     </section>
   );
 }

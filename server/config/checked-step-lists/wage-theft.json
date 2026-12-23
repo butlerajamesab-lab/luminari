@@ -54,6 +54,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -62,7 +64,9 @@
     "role": "state_labor_office",
     "office": "Alaska Department of Labor and Workforce Development",
     "phone": "907-465-2700",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://labor.state.ak.us",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -72,6 +76,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -139,6 +145,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -147,7 +155,9 @@
     "role": "state_labor_office",
     "office": "Alabama Department of Labor",
     "phone": "334-309-9000",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://labor.alabama.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -157,6 +167,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -224,6 +236,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -232,7 +246,9 @@
     "role": "state_labor_office",
     "office": "Arkansas Department of Labor and Licensing",
     "phone": "501-682-4500",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://labor.arkansas.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -242,6 +258,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -309,6 +327,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -318,6 +338,8 @@
     "office": "American Samoa labor office",
     "phone": null,
     "web": null,
+    "web_source": null,
+    "source_copy_date": null,
     "status": "NOT VERIFIED",
     "source": null,
     "date_checked": "2026-12-23"
@@ -327,6 +349,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -393,6 +417,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -401,7 +427,9 @@
     "role": "state_labor_office",
     "office": "Industrial Commission of Arizona",
     "phone": "602-542-4661",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://azica.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -411,6 +439,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -478,6 +508,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -486,7 +518,9 @@
     "role": "state_labor_office",
     "office": "California Labor and Workforce Development Agency",
     "phone": "833-526-4636",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://dir.ca.gov/contactus.html",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -496,6 +530,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -563,6 +599,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -571,7 +609,9 @@
     "role": "state_labor_office",
     "office": "Connecticut Department of Labor",
     "phone": "860-263-6000",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://ct.gov/dol",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -581,6 +621,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -648,6 +690,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -656,7 +700,9 @@
     "role": "state_labor_office",
     "office": "DC Department of Employment Services",
     "phone": "202-671-1900",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://does.dc.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -666,6 +712,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -733,6 +781,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -741,7 +791,9 @@
     "role": "state_labor_office",
     "office": "Delaware Department of Labor",
     "phone": "302-761-8176",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://labor.delaware.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -751,6 +803,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -818,6 +872,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -826,7 +882,9 @@
     "role": "state_labor_office",
     "office": "Florida Department of Business and Professional Regulation",
     "phone": "850-487-1395",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://myfloridalicense.com/DBPR/",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -836,6 +894,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -903,6 +963,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -911,7 +973,9 @@
     "role": "state_labor_office",
     "office": "Georgia Department of Labor",
     "phone": "404-232-7300",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://dol.georgia.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -921,6 +985,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -988,6 +1054,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -996,7 +1064,9 @@
     "role": "state_labor_office",
     "office": "Guam Department of Labor",
     "phone": "671-475-7044",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://dol.guam.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -1006,6 +1076,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -1073,6 +1145,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -1081,7 +1155,9 @@
     "role": "state_labor_office",
     "office": "Hawaii Department of Labor and Industrial Relations",
     "phone": "808-586-8844",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://labor.hawaii.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -1091,6 +1167,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -1158,6 +1236,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -1166,7 +1246,9 @@
     "role": "state_labor_office",
     "office": "Iowa Department of Inspections, Appeals and Licensing",
     "phone": "515-242-5870",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://iowadivisionoflabor.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -1176,6 +1258,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -1243,6 +1327,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -1251,7 +1337,9 @@
     "role": "state_labor_office",
     "office": "Idaho Department of Labor",
     "phone": "208-332-3570",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://labor.idaho.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -1261,6 +1349,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -1328,6 +1418,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -1336,7 +1428,9 @@
     "role": "state_labor_office",
     "office": "Illinois Department of Labor",
     "phone": "217-782-6206",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://labor.illinois.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -1346,6 +1440,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -1413,6 +1509,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -1421,7 +1519,9 @@
     "role": "state_labor_office",
     "office": "Indiana Department of Labor",
     "phone": "317-232-2655",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://in.gov/dol",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -1431,6 +1531,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -1498,6 +1600,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -1506,7 +1610,9 @@
     "role": "state_labor_office",
     "office": "Kansas Department of Labor",
     "phone": "785-296-5000",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://dol.ks.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -1516,6 +1622,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -1583,6 +1691,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -1591,7 +1701,9 @@
     "role": "state_labor_office",
     "office": "Kentucky Education and Labor Cabinet",
     "phone": "502-564-3534",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://elc.ky.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -1601,6 +1713,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -1668,6 +1782,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -1676,7 +1792,9 @@
     "role": "state_labor_office",
     "office": "Louisiana Workforce Commission",
     "phone": "225-342-3111",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://laworks.net",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -1686,6 +1804,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -1753,6 +1873,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -1761,7 +1883,9 @@
     "role": "state_labor_office",
     "office": "Massachusetts Executive Office of Labor and Workforce Development",
     "phone": "617-626-7100",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://mass.gov/orgs/executive-office-of-labor-and-workforce-development",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -1771,6 +1895,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -1838,6 +1964,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -1846,7 +1974,9 @@
     "role": "state_labor_office",
     "office": "Maryland Department of Labor",
     "phone": "410-230-6020",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://labor.maryland.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -1856,6 +1986,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -1923,6 +2055,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -1931,7 +2065,9 @@
     "role": "state_labor_office",
     "office": "Maine Department of Labor",
     "phone": "207-623-7900",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://maine.gov/labor",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -1941,6 +2077,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -2008,6 +2146,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -2016,7 +2156,9 @@
     "role": "state_labor_office",
     "office": "Michigan Department of Labor and Economic Opportunity",
     "phone": "517-284-7800",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://michigan.gov/leo",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -2026,6 +2168,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -2093,6 +2237,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -2101,7 +2247,9 @@
     "role": "state_labor_office",
     "office": "Minnesota Department of Labor and Industry",
     "phone": "651-284-5005",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://dli.mn.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -2111,6 +2259,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -2178,6 +2328,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -2186,7 +2338,9 @@
     "role": "state_labor_office",
     "office": "Missouri Department of Labor and Industrial Relations",
     "phone": "573-751-4091",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://labor.mo.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -2196,6 +2350,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -2263,6 +2419,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -2271,7 +2429,9 @@
     "role": "state_labor_office",
     "office": "CNMI Department of Labor",
     "phone": "670-664-3196",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://labor.cnmi.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -2281,6 +2441,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -2348,6 +2510,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -2356,7 +2520,9 @@
     "role": "state_labor_office",
     "office": "Mississippi Department of Employment Security",
     "phone": "601-321-6000",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://mdes.ms.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -2366,6 +2532,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -2433,6 +2601,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -2441,7 +2611,9 @@
     "role": "state_labor_office",
     "office": "Montana Department of Labor and Industry",
     "phone": "406-444-2840",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://dli.mt.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -2451,6 +2623,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -2518,6 +2692,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -2526,7 +2702,9 @@
     "role": "state_labor_office",
     "office": "North Carolina Department of Labor",
     "phone": "800-625-2267",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://labor.nc.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -2536,6 +2714,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -2603,6 +2783,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -2611,7 +2793,9 @@
     "role": "state_labor_office",
     "office": "North Dakota Department of Labor and Human Rights",
     "phone": "701-328-2660",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://nd.gov/labor",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -2621,6 +2805,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -2688,6 +2874,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -2696,7 +2884,9 @@
     "role": "state_labor_office",
     "office": "Nebraska Department of Labor",
     "phone": "402-471-9000",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://dol.nebraska.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -2706,6 +2896,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -2773,6 +2965,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -2781,7 +2975,9 @@
     "role": "state_labor_office",
     "office": "New Hampshire Department of Labor",
     "phone": "603-271-3176",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://dol.nh.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -2791,6 +2987,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -2858,6 +3056,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -2866,7 +3066,9 @@
     "role": "state_labor_office",
     "office": "New Jersey Department of Labor and Workforce Development",
     "phone": "609-292-2305",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://nj.gov/labor/",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -2876,6 +3078,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -2943,6 +3147,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -2951,7 +3157,9 @@
     "role": "state_labor_office",
     "office": "New Mexico Department of Workforce Solutions",
     "phone": "505-841-8405",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://dws.state.nm.us",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -2961,6 +3169,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -3028,6 +3238,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -3036,7 +3248,9 @@
     "role": "state_labor_office",
     "office": "Nevada Labor Commissioner (Department of Business and Industry)",
     "phone": "775-684-1890",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://labor.nv.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -3046,6 +3260,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -3113,6 +3329,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -3121,7 +3339,9 @@
     "role": "state_labor_office",
     "office": "New York Department of Labor",
     "phone": "518-457-9000",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://dol.ny.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -3131,6 +3351,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -3198,6 +3420,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -3206,7 +3430,9 @@
     "role": "state_labor_office",
     "office": "Ohio Department of Commerce",
     "phone": "614-466-3636",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://com.ohio.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -3216,6 +3442,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -3283,6 +3511,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -3291,7 +3521,9 @@
     "role": "state_labor_office",
     "office": "Oklahoma Department of Labor",
     "phone": "405-521-6100",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://oklahoma.gov/labor",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -3301,6 +3533,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -3368,6 +3602,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -3376,7 +3612,9 @@
     "role": "state_labor_office",
     "office": "Oregon Bureau of Labor and Industries",
     "phone": "971-245-3844",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://oregon.gov/boli",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -3386,6 +3624,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -3453,6 +3693,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -3461,7 +3703,9 @@
     "role": "state_labor_office",
     "office": "Pennsylvania Department of Labor and Industry",
     "phone": "717-787-5279",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://pa.gov/agencies/dli",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -3471,6 +3715,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -3538,6 +3784,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -3546,7 +3794,9 @@
     "role": "state_labor_office",
     "office": "Puerto Rico Department of Labor and Human Resources",
     "phone": "787-754-5353",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://trabajo.pr.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -3556,6 +3806,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -3623,6 +3875,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -3631,7 +3885,9 @@
     "role": "state_labor_office",
     "office": "Rhode Island Department of Labor and Training",
     "phone": "401-462-8550",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://dlt.ri.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -3641,6 +3897,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -3708,6 +3966,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -3716,7 +3976,9 @@
     "role": "state_labor_office",
     "office": "South Carolina Department of Labor, Licensing and Regulation",
     "phone": "803-896-4300",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://llr.sc.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -3726,6 +3988,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -3793,6 +4057,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -3801,7 +4067,9 @@
     "role": "state_labor_office",
     "office": "South Dakota Department of Labor and Regulation",
     "phone": "605-773-3101",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://dlr.sd.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -3811,6 +4079,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -3878,6 +4148,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -3886,7 +4158,9 @@
     "role": "state_labor_office",
     "office": "Tennessee Department of Labor and Workforce Development",
     "phone": "844-224-5818",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://tn.gov/workforce",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -3896,6 +4170,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -3964,6 +4240,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -3972,7 +4250,9 @@
     "role": "state_labor_office",
     "office": "Texas Workforce Commission",
     "phone": "800-628-5115",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://twc.texas.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -3982,6 +4262,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -3991,6 +4273,8 @@
     "office": "Texas Workforce Commission, Texas Payday Law page",
     "phone": null,
     "web": "https://twc.texas.gov/jobseekers/texas-payday-law",
+    "web_source": "https://twc.texas.gov/jobseekers/texas-payday-law",
+    "source_copy_date": "2026-12-21",
     "status": "VERIFIED",
     "source": "https://twc.texas.gov/jobseekers/texas-payday-law",
     "date_checked": "2026-12-23"
@@ -4059,6 +4343,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -4067,7 +4353,9 @@
     "role": "state_labor_office",
     "office": "Utah Labor Commission",
     "phone": "801-530-6800",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://laborcommission.utah.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -4077,6 +4365,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -4144,6 +4434,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -4152,7 +4444,9 @@
     "role": "state_labor_office",
     "office": "Virginia Department of Labor and Industry",
     "phone": "804-371-2327",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://doli.virginia.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -4162,6 +4456,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -4229,6 +4525,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -4237,7 +4535,9 @@
     "role": "state_labor_office",
     "office": "Virgin Islands Department of Labor",
     "phone": "340-773-1994 on St. Croix, 340-776-3700 on St. Thomas",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://vidol.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -4247,6 +4547,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -4314,6 +4616,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -4322,7 +4626,9 @@
     "role": "state_labor_office",
     "office": "Vermont Department of Labor",
     "phone": "802-828-4000",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://labor.vermont.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -4332,6 +4638,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -4399,6 +4707,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -4407,7 +4717,9 @@
     "role": "state_labor_office",
     "office": "Washington Department of Labor and Industries",
     "phone": "360-902-5800",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://lni.wa.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -4417,6 +4729,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -4484,6 +4798,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -4492,7 +4808,9 @@
     "role": "state_labor_office",
     "office": "Wisconsin Department of Workforce Development",
     "phone": "608-266-3131",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://dwd.wisconsin.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -4502,6 +4820,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -4569,6 +4889,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -4577,7 +4899,9 @@
     "role": "state_labor_office",
     "office": "West Virginia Division of Labor",
     "phone": "304-558-7890",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://labor.wv.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -4587,6 +4911,8 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
@@ -4654,6 +4980,8 @@
     "office": "US Department of Labor, Wage and Hour Division",
     "phone": "866-487-9243",
     "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/contact/complaints",
     "date_checked": "2026-12-23"
@@ -4662,7 +4990,9 @@
     "role": "state_labor_office",
     "office": "Wyoming Department of Workforce Services",
     "phone": "307-777-8650",
-    "web": "https://www.dol.gov/agencies/whd/state/contacts",
+    "web": "https://dws.wyo.gov",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
     "status": "VERIFIED",
     "source": "https://www.dol.gov/agencies/whd/state/contacts",
     "date_checked": "2026-12-23"
@@ -4672,6 +5002,99 @@
     "office": "Legal Services Corporation, find legal aid",
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
+    "status": "VERIFIED",
+    "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "date_checked": "2026-12-23"
+   }
+  ],
+  "official_sources": [
+   "https://www.dol.gov/agencies/whd/contact/complaints",
+   "https://www.dol.gov/agencies/whd/state/contacts",
+   "https://www.govinfo.gov/link/uscode/29/255",
+   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
+  ]
+ },
+ {
+  "id": null,
+  "problem": "wage_theft",
+  "state": "CO",
+  "date_checked": "2026-12-23",
+  "deadline": {
+   "plain": "Federal court: 2 years from each unpaid payday, 3 if the employer broke the law on purpose",
+   "source": [
+    "https://www.govinfo.gov/link/uscode/29/255"
+   ],
+   "state_limit": "NOT VERIFIED"
+  },
+  "steps": [
+   {
+    "step": "1",
+    "deadline": "Today",
+    "action_required": "Write down what you are owed\nList the dates and hours you worked, your pay rate, and what you were paid. Keep pay stubs, texts, schedules and photos of time cards.",
+    "agency___contact": "You",
+    "documents_needed": "Pay stubs, schedules, texts or emails about pay\nYour employer's name, address and phone number"
+   },
+   {
+    "step": "2",
+    "deadline": "As soon as you can",
+    "action_required": "Call the US Department of Labor, Wage and Hour Division\nCall 866-487-9243. This office handles unpaid minimum wage and overtime. Complaints are confidential, and your employer may not punish you for making one.\nhttps://www.dol.gov/agencies/whd/contact/complaints",
+    "agency___contact": "US Department of Labor, Wage and Hour Division: 866-487-9243",
+    "documents_needed": "Your notes from step 1"
+   },
+   {
+    "step": "3",
+    "deadline": "Soon. State time limits differ and some are short",
+    "action_required": "Call the Colorado Department of Labor and Employment\nCall 303-318-8441. Ask two things: does this office take unpaid wage claims, and what is the last day you can file? Not every state office takes them.\nhttps://cdle.colorado.gov/dlss",
+    "agency___contact": "Colorado Department of Labor and Employment: 303-318-8441",
+    "documents_needed": "Your notes from step 1"
+   },
+   {
+    "step": "4",
+    "deadline": "Federal court: 2 years from each unpaid payday, or 3 years if the employer broke the law on purpose",
+    "action_required": "Watch the time limit\nFor unpaid minimum wage or overtime, federal law gives 2 years to start a court case, or 3 years if the employer broke the law on purpose. The clock runs until a case is filed in court, so do not wait for an agency to finish.\n29 U.S.C. 255 and 256",
+    "agency___contact": "Federal court. A legal aid office or lawyer can file for you",
+    "documents_needed": "The date of each payday you were not paid in full"
+   },
+   {
+    "step": "5",
+    "deadline": "Any time, and before the time limit in step 4",
+    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area.\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "documents_needed": "Your notes, and any letters from an agency"
+   }
+  ],
+  "contacts": [
+   {
+    "role": "federal_wage_office",
+    "office": "US Department of Labor, Wage and Hour Division",
+    "phone": "866-487-9243",
+    "web": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "web_source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "source_copy_date": "2026-10-26",
+    "status": "VERIFIED",
+    "source": "https://www.dol.gov/agencies/whd/contact/complaints",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "state_labor_office",
+    "office": "Colorado Department of Labor and Employment",
+    "phone": "303-318-8441",
+    "web": "https://cdle.colorado.gov/dlss",
+    "web_source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "source_copy_date": "2026-10-25 (phones compared by the Lighthouse lane with the version last updated 2026-12-14)",
+    "status": "VERIFIED",
+    "source": "https://www.dol.gov/agencies/whd/state/contacts",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid_finder",
+    "office": "Legal Services Corporation, find legal aid",
+    "phone": null,
+    "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "web_source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "source_copy_date": "2026-12-22",
     "status": "VERIFIED",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "date_checked": "2026-12-23"
