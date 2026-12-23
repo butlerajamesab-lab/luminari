@@ -72,6 +72,8 @@ describe("checked step lists", () => {
     expect(office("ME", "2027-01-03")).toMatchObject({ list: { office: { name: "Pine Tree Legal Assistance (closed until January 4, 2027)", phone: "207-942-8322" } } });
     expect(office("MT", "2027-01-03")).toMatchObject({ list: { office: { name: "Montana Legal Services Association HelpLine (closed until January 4, 2027)" } } });
     expect(office("MT", "2027-01-04")).toMatchObject({ list: { office: { name: "Montana Legal Services Association HelpLine" } } });
+    expect(JSON.stringify(office("MT", "2027-01-03"))).toContain("The Montana HelpLine is closed until January 4, 2027.");
+    expect(JSON.stringify(office("MT", "2027-01-04"))).not.toContain("closed until");
   });
 
   it("drops the rent lottery date once it has passed and keeps the rest", () => {

@@ -30,15 +30,16 @@ function main_office(record: StepListRecord, today: string): StepListOffice {
   return closure?.expires ? { ...office, name: `${office.name} (closed until ${long_date(closure.expires)})` } : office;
 }
 
-/** The text without any sentence that names a date already past. */
+/** The text without any sentence whose date is over. "Closed until" a date is over that same day. */
 function drop_past_dates(text: string, contacts: StepListContact[], today: string): string {
-  const past_dates = contacts
-    .flatMap(contact => contact.expires && contact.expires < today ? [contact.expires] : [])
-    .map(long_date);
-  if (past_dates.length === 0) return text;
+  const over = contacts.flatMap(({ expires }) => {
+    if (!expires || expires > today) return [];
+    return [expires < today ? long_date(expires) : `until ${long_date(expires)}`];
+  });
+  if (over.length === 0) return text;
   return text
     .split("\n")
-    .map(line => line.split(/(?<=\.) /).filter(sentence => !past_dates.some(date => sentence.includes(date))).join(" "))
+    .map(line => line.split(/(?<=\.) /).filter(sentence => !over.some(words => sentence.includes(words))).join(" "))
     .filter(Boolean)
     .join("\n");
 }
