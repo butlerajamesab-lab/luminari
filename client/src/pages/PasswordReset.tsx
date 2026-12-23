@@ -23,6 +23,7 @@ export default function PasswordReset() {
   const [confirm_password, set_confirm_password] = useState("");
   const [busy, set_busy] = useState(false);
   const [error, set_error] = useState<string | null>(null);
+  const [signed_out, set_signed_out] = useState(false);
   const [back_to_sign_in] = useState(() => sign_in_url(window.location.search));
 
   // The email link signs the person in just long enough to choose a password.
@@ -37,7 +38,13 @@ export default function PasswordReset() {
       ask_again();
       return;
     }
-    supabase.auth.getSession()
+    // A link that fails leaves any earlier sign-in in place, which could be a
+    // different account. Only a link that opened cleanly may change a password.
+    supabase.auth.initialize()
+      .then(({ error: link_error }) => {
+        if (link_error) throw link_error;
+        return supabase.auth.getSession();
+      })
       .then(({ data }) => {
         if (cancelled) return;
         if (!data.session) return ask_again();
@@ -77,11 +84,18 @@ export default function PasswordReset() {
     if (password !== confirm_password) throw new Error("The passwords do not match.");
     const { error: failure } = await supabase.auth.updateUser({ password });
     if (failure) throw failure;
-    // Signs out every device, so anyone who had the old password is out too.
-    // The password is already changed, so a failure here must not say otherwise.
-    await supabase.auth.signOut().catch(() => undefined);
     set_step("done");
+    await sign_out_everywhere();
   });
+
+  // Anyone who had the old password is out too. Supabase returns a failure
+  // here instead of throwing it, and the password is changed either way.
+  const sign_out_everywhere = async () => {
+    set_busy(true);
+    const failure = await supabase.auth.signOut().then((result) => result.error, (thrown: unknown) => thrown);
+    set_signed_out(!failure);
+    set_busy(false);
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-950 p-4">
@@ -154,12 +168,21 @@ export default function PasswordReset() {
           </form>
         )}
 
-        {step === "done" ? (
+        {step === "done" && busy && <p role="status" className="text-sm text-slate-400 text-center">Signing out your devices...</p>}
+        {step === "done" && !busy && (signed_out ? (
           <>
             <p role="status" className="text-sm text-slate-400 text-center">Sign in with your new password on each device you use.</p>
             <a href={back_to_sign_in} className={BUTTON_CLASS}>Sign in</a>
           </>
         ) : (
+          <>
+            <p role="alert" className="text-sm text-amber-300 text-center">
+              Your new password works, but we couldn't sign out your devices. Anyone already signed in to your account still is.
+            </p>
+            <button type="button" onClick={() => void sign_out_everywhere()} className={BUTTON_CLASS}>Sign out every device</button>
+          </>
+        ))}
+        {step !== "done" && (
           <a href={back_to_sign_in} className="block text-sm text-teal-300 hover:text-teal-200 text-center">Back to sign in</a>
         )}
       </main>
