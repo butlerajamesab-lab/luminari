@@ -120,6 +120,7 @@ describe('stories that are not an eviction', () => {
     'My name is Dana Whitfield. My landlord is Example Harbor Property Management. I am scared I will be evicted.',
     'My name is Dana Whitfield. My landlord is Example Harbor Property Management. He gave me 14 days to pay the late fee.',
     'My name is Dana Whitfield. My landlord is Example Harbor Property Management. They threatened to give me an eviction notice.',
+    'My name is Dana Whitfield. My landlord is Example Harbor Property Management. He is threatening to have me evicted.',
     'My name is Dana Whitfield. My landlord is Example Harbor Property Management. If the landlord gives me an eviction notice I have nowhere to go.',
     'My name is Dana Whitfield. My landlord is Example Harbor Property Management. My sister was evicted last year.',
     'My name is Dana Whitfield. My landlord is Example Harbor Property Management. My sister said "I was evicted" last year.',
