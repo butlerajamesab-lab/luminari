@@ -3616,8 +3616,8 @@
    {
     "step": "4",
     "deadline": "Any time",
-    "action_required": "Ask the Long-Term Care Ombudsman for help\nThe ombudsman speaks up for people who live in nursing homes and other care homes.\nWe have not confirmed this state's phone number yet. The Eldercare Locator (800-677-1116) can connect you.",
-    "agency___contact": "Eldercare Locator: 800-677-1116",
+    "action_required": "Ask the Long-Term Care Ombudsman for help\nThe ombudsman speaks up for people who live in nursing homes and other care homes.\nCall 800-522-2602.",
+    "agency___contact": "Oregon Long-Term Care Ombudsman: 800-522-2602",
     "documents_needed": "Name of the care home and of the person who lives there"
    },
    {
@@ -3628,15 +3628,21 @@
     "documents_needed": "Any bills, statements or records you have"
    }
   ],
+  "official_sources": [
+   "https://eldercare.acl.gov",
+   "https://oig.hhs.gov/fraud/report-fraud/",
+   "https://theconsumervoice.org/single-location/oregon/",
+   "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+   "https://www.oregon.gov/odhs/report-abuse/Pages/default.aspx"
+  ],
   "contacts": [
    {
     "role": "adult_protective_services",
     "office": "Oregon Adult Protective Services",
     "phone": "855-503-7233",
     "web": "https://www.oregon.gov/odhs/report-abuse/Pages/default.aspx",
-    "web_source": "https://www.oregon.gov/odhs/report-abuse/Pages/default.aspx",
-    "status": "VERIFIED",
     "source": "https://www.oregon.gov/odhs/report-abuse/Pages/default.aspx",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
    {
@@ -3644,19 +3650,17 @@
     "office": "Oregon state survey agency",
     "phone": "877-280-4555",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
-    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
-    "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
    {
     "role": "long_term_care_ombudsman",
     "office": "Oregon Long-Term Care Ombudsman",
-    "phone": null,
-    "web": null,
-    "web_source": null,
-    "status": "NOT VERIFIED",
-    "source": null,
+    "phone": "800-522-2602",
+    "web": "https://theconsumervoice.org/single-location/oregon/",
+    "source": "https://theconsumervoice.org/single-location/oregon/",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
    {
@@ -3664,9 +3668,8 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
-    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
-    "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
    {
@@ -3674,17 +3677,10 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
-    "web_source": "https://eldercare.acl.gov",
-    "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
-  ],
-  "official_sources": [
-   "https://eldercare.acl.gov",
-   "https://oig.hhs.gov/fraud/report-fraud/",
-   "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
-   "https://www.oregon.gov/odhs/report-abuse/Pages/default.aspx"
   ]
  },
  {
@@ -3826,8 +3822,8 @@
    {
     "step": "4",
     "deadline": "Any time",
-    "action_required": "Ask the Long-Term Care Ombudsman for help\nThe ombudsman speaks up for people who live in nursing homes and other care homes.\nWe have not confirmed this state's phone number yet. The Eldercare Locator (800-677-1116) can connect you.",
-    "agency___contact": "Eldercare Locator: 800-677-1116",
+    "action_required": "Ask the Long-Term Care Ombudsman for help\nThe ombudsman speaks up for people who live in nursing homes and other care homes.\nCall 401-785-3340.",
+    "agency___contact": "Rhode Island Long-Term Care Ombudsman: 401-785-3340",
     "documents_needed": "Name of the care home and of the person who lives there"
    },
    {
@@ -3838,15 +3834,21 @@
     "documents_needed": "Any bills, statements or records you have"
    }
   ],
+  "official_sources": [
+   "https://eldercare.acl.gov",
+   "https://oig.hhs.gov/fraud/report-fraud/",
+   "https://theconsumervoice.org/single-location/rhode-island/",
+   "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+   "https://www.oha.ri.gov/what-we-do/protect/elder-protective-services"
+  ],
   "contacts": [
    {
     "role": "adult_protective_services",
     "office": "Rhode Island Adult Protective Services",
     "phone": "401-462-0555",
     "web": "https://www.oha.ri.gov/what-we-do/protect/elder-protective-services",
-    "web_source": "https://www.oha.ri.gov/what-we-do/protect/elder-protective-services",
-    "status": "VERIFIED",
     "source": "https://www.oha.ri.gov/what-we-do/protect/elder-protective-services",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
    {
@@ -3854,19 +3856,17 @@
     "office": "Rhode Island state survey agency",
     "phone": "401-222-5200",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
-    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
-    "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
    {
     "role": "long_term_care_ombudsman",
     "office": "Rhode Island Long-Term Care Ombudsman",
-    "phone": null,
-    "web": null,
-    "web_source": null,
-    "status": "NOT VERIFIED",
-    "source": null,
+    "phone": "401-785-3340",
+    "web": "https://theconsumervoice.org/single-location/rhode-island/",
+    "source": "https://theconsumervoice.org/single-location/rhode-island/",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
    {
@@ -3874,9 +3874,8 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
-    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
-    "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
    {
@@ -3884,17 +3883,10 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
-    "web_source": "https://eldercare.acl.gov",
-    "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
-  ],
-  "official_sources": [
-   "https://eldercare.acl.gov",
-   "https://oig.hhs.gov/fraud/report-fraud/",
-   "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
-   "https://www.oha.ri.gov/what-we-do/protect/elder-protective-services"
   ]
  },
  {
@@ -4351,8 +4343,8 @@
    {
     "step": "4",
     "deadline": "Any time",
-    "action_required": "Ask the Long-Term Care Ombudsman for help\nThe ombudsman speaks up for people who live in nursing homes and other care homes.\nWe have not confirmed this state's phone number yet. The Eldercare Locator (800-677-1116) can connect you.",
-    "agency___contact": "Eldercare Locator: 800-677-1116",
+    "action_required": "Ask the Long-Term Care Ombudsman for help\nThe ombudsman speaks up for people who live in nursing homes and other care homes.\nCall 804-565-1600.",
+    "agency___contact": "Virginia Long-Term Care Ombudsman: 804-565-1600",
     "documents_needed": "Name of the care home and of the person who lives there"
    },
    {
@@ -4363,15 +4355,21 @@
     "documents_needed": "Any bills, statements or records you have"
    }
   ],
+  "official_sources": [
+   "https://dars.virginia.gov/aps/AdultProtServ.htm",
+   "https://eldercare.acl.gov",
+   "https://oig.hhs.gov/fraud/report-fraud/",
+   "https://theconsumervoice.org/single-location/virginia/",
+   "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information"
+  ],
   "contacts": [
    {
     "role": "adult_protective_services",
     "office": "Virginia Adult Protective Services",
     "phone": "888-832-3858",
     "web": "https://dars.virginia.gov/aps/AdultProtServ.htm",
-    "web_source": "https://dars.virginia.gov/aps/AdultProtServ.htm",
-    "status": "VERIFIED",
     "source": "https://dars.virginia.gov/aps/AdultProtServ.htm",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
    {
@@ -4379,19 +4377,17 @@
     "office": "Virginia state survey agency",
     "phone": "800-955-1819",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
-    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
-    "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
    {
     "role": "long_term_care_ombudsman",
     "office": "Virginia Long-Term Care Ombudsman",
-    "phone": null,
-    "web": null,
-    "web_source": null,
-    "status": "NOT VERIFIED",
-    "source": null,
+    "phone": "804-565-1600",
+    "web": "https://theconsumervoice.org/single-location/virginia/",
+    "source": "https://theconsumervoice.org/single-location/virginia/",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
    {
@@ -4399,9 +4395,8 @@
     "office": "HHS Office of Inspector General hotline",
     "phone": "800-447-8477",
     "web": "https://oig.hhs.gov/fraud/report-fraud/",
-    "web_source": "https://oig.hhs.gov/fraud/report-fraud/",
-    "status": "VERIFIED",
     "source": "https://oig.hhs.gov/fraud/report-fraud/",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
    {
@@ -4409,17 +4404,10 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
-    "web_source": "https://eldercare.acl.gov",
-    "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
-  ],
-  "official_sources": [
-   "https://dars.virginia.gov/aps/AdultProtServ.htm",
-   "https://eldercare.acl.gov",
-   "https://oig.hhs.gov/fraud/report-fraud/",
-   "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information"
   ]
  },
  {
@@ -4456,8 +4444,8 @@
    {
     "step": "4",
     "deadline": "Any time",
-    "action_required": "Ask the Long-Term Care Ombudsman for help\nThe ombudsman speaks up for people who live in nursing homes and other care homes.\nWe have not confirmed this state's phone number yet. The Eldercare Locator (800-677-1116) can connect you.",
-    "agency___contact": "Eldercare Locator: 800-677-1116",
+    "action_required": "Ask the Long-Term Care Ombudsman for help\nThe ombudsman speaks up for people who live in nursing homes and other care homes.\nCall 800-889-2047, option 3.",
+    "agency___contact": "Vermont Long-Term Care Ombudsman: 800-889-2047, option 3",
     "documents_needed": "Name of the care home and of the person who lives there"
    },
    {
@@ -4468,15 +4456,20 @@
     "documents_needed": "Any bills, statements or records you have"
    }
   ],
+  "official_sources": [
+   "https://ago.vermont.gov/elder-protection-initiative/vermont-attorney-generals-elder-protection-initiative-get-help",
+   "https://eldercare.acl.gov",
+   "https://theconsumervoice.org/single-location/vermont/",
+   "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information"
+  ],
   "contacts": [
    {
     "role": "adult_protective_services",
     "office": "Vermont Adult Protective Services",
     "phone": "800-564-1612",
     "web": "https://ago.vermont.gov/elder-protection-initiative/vermont-attorney-generals-elder-protection-initiative-get-help",
-    "web_source": "https://ago.vermont.gov/elder-protection-initiative/vermont-attorney-generals-elder-protection-initiative-get-help",
-    "status": "VERIFIED",
     "source": "https://ago.vermont.gov/elder-protection-initiative/vermont-attorney-generals-elder-protection-initiative-get-help",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
    {
@@ -4484,19 +4477,17 @@
     "office": "Vermont state survey agency",
     "phone": "888-700-5330",
     "web": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
-    "web_source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
-    "status": "VERIFIED",
     "source": "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
    {
     "role": "long_term_care_ombudsman",
     "office": "Vermont Long-Term Care Ombudsman",
-    "phone": null,
-    "web": null,
-    "web_source": null,
-    "status": "NOT VERIFIED",
-    "source": null,
+    "phone": "800-889-2047, option 3",
+    "web": "https://theconsumervoice.org/single-location/vermont/",
+    "source": "https://theconsumervoice.org/single-location/vermont/",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
    {
@@ -4504,9 +4495,8 @@
     "office": "Vermont Medicaid Fraud Control Unit",
     "phone": "802-828-5511",
     "web": "https://ago.vermont.gov/elder-protection-initiative/vermont-attorney-generals-elder-protection-initiative-get-help",
-    "web_source": "https://ago.vermont.gov/elder-protection-initiative/vermont-attorney-generals-elder-protection-initiative-get-help",
-    "status": "VERIFIED",
     "source": "https://ago.vermont.gov/elder-protection-initiative/vermont-attorney-generals-elder-protection-initiative-get-help",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
    {
@@ -4514,16 +4504,10 @@
     "office": "Eldercare Locator",
     "phone": "800-677-1116",
     "web": "https://eldercare.acl.gov",
-    "web_source": "https://eldercare.acl.gov",
-    "status": "VERIFIED",
     "source": "https://eldercare.acl.gov",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
-  ],
-  "official_sources": [
-   "https://ago.vermont.gov/elder-protection-initiative/vermont-attorney-generals-elder-protection-initiative-get-help",
-   "https://eldercare.acl.gov",
-   "https://www.cms.gov/medicare/health-safety-standards/quality-safety-oversight-general-information/contact-information"
   ]
  },
  {
