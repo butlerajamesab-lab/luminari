@@ -38,6 +38,7 @@ import { declared_intake_submission_schema } from "@shared/declared-intake-conte
 import { register_declared_intake_context } from "./declared-intake-context";
 import { create_intake_case_with_compensation } from "./intake-case-creation";
 import { build_deterministic_intake_turn } from "./intake-conversation-state";
+import { match_story_to_find_help } from "./story-find-help";
 import { soften_intake_wording } from "./intake-conversation-assistant";
 import {
   editable_case_metadata_patch_schema,
@@ -128,6 +129,10 @@ const intakeRouter = router({
       return {
         reply: wording.reply,
         plan: deterministic.plan,
+        find_help: match_story_to_find_help(
+          userMessages.map(message => message.content),
+          input.situationType,
+        ),
         assistance: {
           mode: wording.mode,
           scope: "wording_only" as const,
@@ -310,7 +315,8 @@ const intakeRouter = router({
     }))
     .mutation(async ({ input }) => {
       const { autoDetect } = await import("./intake-autodetect");
-      return autoDetect(input);
+      const statements = Object.values(input).filter((value): value is string => Boolean(value));
+      return { ...autoDetect(input), find_help: match_story_to_find_help(statements) };
     }),
 
   /** Get the questionnaire questions (adaptive based on current answers) */
@@ -347,6 +353,7 @@ const intakeRouter = router({
 
       return {
         ...result,
+        find_help: match_story_to_find_help([input.text]),
         extracted_signals: null,
       };
     }),

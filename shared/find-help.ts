@@ -215,6 +215,14 @@ export function is_find_help_problem(value: string | null | undefined): value is
   return FIND_HELP_PROBLEM_KEYS.some(key => key === value);
 }
 
+/** What the intake could tell from a person's own words. Null means it has to ask. */
+export interface StoryFindHelp {
+  problem: FindHelpProblemKey | null;
+  state_code: string | null;
+  /** The story describes a partner hurting or threatening them. */
+  partner_danger: boolean;
+}
+
 /** Address of Find Help for one of the Welcome links, or null when it matches no problem. */
 export function find_help_path(situation: string): string | null {
   const problem = Object.hasOwn(FIND_HELP_BY_SITUATION, situation) ? FIND_HELP_BY_SITUATION[situation] : null;

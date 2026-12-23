@@ -4,6 +4,8 @@ import { useAuth } from "@/core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { StoryHelpCard } from "@/components/StoryHelpCard";
+import type { StoryFindHelp } from "@shared/find-help";
 import { SpeakButton } from "@/components/SpeakButton";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -49,6 +51,7 @@ interface AutoDetectResult {
   suggested_pre_lenses: string[];
   next_questions: IntakeQuestion[];
   ready_to_recommend: boolean;
+  find_help?: StoryFindHelp;
 }
 
 const GUIDED_INTAKE_DRAFT_KEY = "luminari-guided-intake-draft:v1";
@@ -720,6 +723,8 @@ export default function GuidedIntake() {
                   Based on what you've told me, these are the best matches. Select the one that feels right.
                 </p>
               </div>
+
+              <StoryHelpCard match={detectResult?.find_help} default_state={mapState} />
 
               {/* Expanded deterministic rule pass */}
               {!useSmartDetect && answeredCount >= 1 && (

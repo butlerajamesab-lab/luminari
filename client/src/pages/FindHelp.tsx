@@ -181,7 +181,9 @@ export default function FindHelp() {
   const params = new URLSearchParams(useSearch());
   const requested_problem = params.get("problem");
   const requested_state = params.get("state")?.toUpperCase();
-  const [problem_key, set_problem_key] = useState(is_find_help_problem(requested_problem) ? requested_problem : "");
+  const [problem_key, set_problem_key] = useState(
+    is_find_help_problem(requested_problem) || requested_problem === NOT_LISTED ? requested_problem : "",
+  );
   const [state_code, set_state_code] = useState(PLACES.find(place => place.code === requested_state)?.code ?? "");
 
   const problem = FIND_HELP_PROBLEMS.find(item => item.key === problem_key);
