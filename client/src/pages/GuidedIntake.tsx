@@ -4,6 +4,7 @@ import { useAuth } from "@/core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { ActByDateField, use_act_by_date } from "@/components/ActByDateField";
 import { StoryHelpCard } from "@/components/StoryHelpCard";
 import type { StoryFindHelp } from "@shared/find-help";
 import { SpeakButton } from "@/components/SpeakButton";
@@ -62,6 +63,7 @@ type GuidedIntakeDraft = {
   detectResult: AutoDetectResult | null;
   selectedPipeline: string | null;
   phase: "questions" | "suggestions" | "confirm";
+  actByDate?: string | null;
 };
 
 function readGuidedIntakeDraft(): GuidedIntakeDraft | null {
@@ -172,6 +174,7 @@ export default function GuidedIntake() {
   );
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [currentInput, setCurrentInput] = useState(restoredDraft?.currentInput ?? "");
+  const act_by = use_act_by_date(Object.values(answers).join("\n"), restoredDraft?.actByDate ?? null);
   const [isDetecting, setIsDetecting] = useState(false);
   const [isSmartDetecting, setIsSmartDetecting] = useState(false);
   const [detectResult, setDetectResult] = useState<AutoDetectResult | null>(
@@ -206,8 +209,9 @@ export default function GuidedIntake() {
       detectResult,
       selectedPipeline,
       phase,
+      actByDate: act_by.edited,
     } satisfies GuidedIntakeDraft));
-  }, [answers, currentInput, detectResult, selectedPipeline, phase]);
+  }, [answers, currentInput, detectResult, selectedPipeline, phase, act_by.edited]);
 
   // Pre-populate from map session context
   useEffect(() => {
@@ -427,6 +431,7 @@ export default function GuidedIntake() {
             : "deterministic_rules",
           selected_pipeline: suggestion.pipeline_id,
           statements,
+          ...act_by.declaration,
         },
       });
 
@@ -920,6 +925,8 @@ export default function GuidedIntake() {
                           </div>
                         )}
                       </div>
+
+                      <ActByDateField act_by={act_by} />
 
                       <div className="space-y-3 pt-2">
                         <Button

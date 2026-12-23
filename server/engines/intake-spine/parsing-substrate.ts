@@ -1,4 +1,9 @@
 import crypto from 'crypto';
+import {
+  DECLARED_INTAKE_CONTEXT_CONTRACT_VERSION,
+  DECLARED_INTAKE_CONTEXT_MIME_TYPE,
+  declared_intake_context_schema,
+} from '../../../shared/declared-intake-context';
 import { computeRuleManifestHash } from './utils';
 import {
   detectSupportedImageMime,
@@ -28,7 +33,7 @@ export interface TextSpan {
   page?: number;
   paragraph_index?: number;
   source_artifact_key: string;
-  source_kind?: 'sms_message' | 'ocr_page' | 'archive_ocr_page';
+  source_kind?: 'sms_message' | 'ocr_page' | 'archive_ocr_page' | 'declared_statement';
   source_record_index?: number;
   source_record_char_offset?: number;
   occurred_at?: string;
@@ -46,6 +51,7 @@ export type ExtractionMethod =
   | 'pdf_text'
   | 'docx_xml'
   | 'utf8_text'
+  | 'declared_intake'
   | 'sms_backup_xml'
   | 'sms_backup_html'
   | 'tesseract_ocr'
@@ -72,8 +78,8 @@ export interface ParsedArtifact {
 
 export const PDF_PARSE_VERSION = '2.4.5';
 export const JSZIP_VERSION = '3.10.1';
-export const PARSER_VERSION = `luminari.intake.parser.v2.3.0+pdf-parse@${PDF_PARSE_VERSION}+jszip@${JSZIP_VERSION}+tesseract.js@${TESSERACT_JS_VERSION}+eng@${TESSERACT_ENG_DATA_VERSION}+heic-convert@${HEIC_CONVERT_VERSION}`;
-export const RULE_VERSION = '2.3.0';
+export const PARSER_VERSION = `luminari.intake.parser.v2.4.0+pdf-parse@${PDF_PARSE_VERSION}+jszip@${JSZIP_VERSION}+tesseract.js@${TESSERACT_JS_VERSION}+eng@${TESSERACT_ENG_DATA_VERSION}+heic-convert@${HEIC_CONVERT_VERSION}`;
+export const RULE_VERSION = '2.4.0';
 
 export const PARSER_RULE_MANIFEST = {
   mime_detection: {
@@ -95,6 +101,12 @@ export const PARSER_RULE_MANIFEST = {
     paragraph_tag: 'w:p',
     token_order: ['w:t', 'w:tab', 'w:br', 'w:cr'],
     paragraph_separator: '\\n',
+  },
+  declared_intake: {
+    contract_version: DECLARED_INTAKE_CONTEXT_CONTRACT_VERSION,
+    text: 'declaration_texts_in_order_joined_by_newline',
+    span: 'one_per_nonempty_line',
+    invalid_contract_policy: 'preserve_as_plain_text',
   },
   sms_backup: {
     format_version: SMS_BACKUP_FORMAT_VERSION,
@@ -210,6 +222,18 @@ export async function parseArtifact(
 
     if (effective_mime.startsWith('text/')) {
       const text = decodeUtf8(bytes);
+      const statements = normalizedDeclaredMime === DECLARED_INTAKE_CONTEXT_MIME_TYPE
+        ? readDeclaredStatements(text)
+        : null;
+      if (statements) {
+        return {
+          ...base,
+          mime_type: DECLARED_INTAKE_CONTEXT_MIME_TYPE,
+          ...declaredStatementSpans(statements, artifact_key),
+          extraction_status: 'success',
+          extraction_method: 'declared_intake',
+        };
+      }
       return {
         ...base,
         extracted_text: text,
@@ -393,6 +417,37 @@ function normalizeSourceFilename(value: string | undefined): string | undefined 
   if (!value) return undefined;
   const normalized = value.replaceAll('\\', '/').split('/').pop()?.trim();
   return normalized || undefined;
+}
+
+/** What the person typed into the intake, or null when the bytes are not that contract. */
+function readDeclaredStatements(text: string): string[] | null {
+  try {
+    const parsed = declared_intake_context_schema.safeParse(JSON.parse(text));
+    return parsed.success ? parsed.data.declarations.map(declaration => declaration.text) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The person's own sentences, without the JSON around them. The stored bytes stay as they are. */
+function declaredStatementSpans(
+  statements: string[],
+  artifact_key: string,
+): { extracted_text: string; spans: TextSpan[] } {
+  let offset = 0;
+  const spans = statements.flatMap((statement, index) => {
+    const statementSpans = textLineSpans(statement, artifact_key).map((span): TextSpan => ({
+      ...span,
+      start_offset: offset + span.start_offset,
+      end_offset: offset + span.end_offset,
+      source_kind: 'declared_statement',
+      source_record_index: index,
+      source_record_char_offset: span.start_offset,
+    }));
+    offset += statement.length + 1;
+    return statementSpans;
+  });
+  return { extracted_text: statements.join('\n'), spans };
 }
 
 function textLineSpans(text: string, artifact_key: string): TextSpan[] {

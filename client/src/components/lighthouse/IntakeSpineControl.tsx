@@ -63,6 +63,7 @@ export function IntakeSpineControl({
     { caseId },
     { refetchInterval: 15_000, retry: false },
   );
+  const utils = trpc.useUtils();
   const runIntakeSpine = trpc.analyze.runIntakeSpine.useMutation();
 
   const selectedSession = (status.data ?? []).find(
@@ -121,7 +122,10 @@ export function IntakeSpineControl({
       toast.success(
         `Evidence review completed with ${result.receipts.length} sealed audit receipt${result.receipts.length === 1 ? "" : "s"}.`,
       );
-      await status.refetch();
+      await Promise.all([
+        status.refetch(),
+        utils.analyze.get_case_foothold.invalidate({ case_id: caseId }),
+      ]);
     } catch (error: any) {
       toast.error(error?.message || "Evidence review could not be completed.");
     }

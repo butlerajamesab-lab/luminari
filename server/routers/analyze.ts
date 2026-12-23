@@ -14,6 +14,7 @@ import type { DetectedPattern } from '../engines/intake-spine/layer-10-pattern_r
 import type { CascadeChain } from '../engines/intake-spine/layer-11-cascade_registry';
 import type { ClaimCandidate } from '../engines/intake-spine/layer-12-rights_and_duties_matrix';
 import type { ActionPath } from '../engines/intake-spine/layer-14-action_paths';
+import { read_case_foothold } from '../case-foothold';
 import { read_case_intake_continuity } from '../intake-case-continuity';
 import { read_case_pipeline_candidate_projection } from '../case-pipeline-candidate-projection';
 
@@ -470,6 +471,14 @@ export const analyzeRouter = router({
           paths: output.data,
         })),
       };
+    }),
+
+  /** The date the person gave, and the Find Help page when the engine read an eviction. */
+  get_case_foothold: protectedProcedure
+    .input(z.object({ case_id: z.number().int().positive() }))
+    .query(async ({ ctx, input }) => {
+      await db_helpers.verifyCaseOwnership(input.case_id, ctx.user.id);
+      return read_case_foothold(input.case_id);
     }),
 
   /** Receipt-bound structural pattern and cascade signals from Layers 10/11. */

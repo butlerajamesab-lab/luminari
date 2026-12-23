@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { is_calendar_date } from "./act-by-date";
 import { case_intake_continuity_origin_context_schema } from "./case-intake-continuity";
 
 export const DECLARED_INTAKE_CONTEXT_CONTRACT_VERSION =
@@ -31,6 +32,11 @@ export const declared_intake_submission_schema = z.object({
   selected_pipeline: z.string().trim().min(1).max(120),
   statements: z.array(declared_intake_statement_schema).min(1).max(24),
   urgent_situation: z.string().trim().min(1).max(2_000).optional(),
+  /** Dates the person gave themselves, never a legal deadline worked out for them. */
+  deadlines: z.array(z.object({
+    description: z.string().trim().min(1).max(200),
+    date: z.string().refine(is_calendar_date, "Use a real date"),
+  })).max(12).optional(),
   origin_context: case_intake_continuity_origin_context_schema.optional(),
   language_assistance: z.object({
     requested: z.boolean(),
