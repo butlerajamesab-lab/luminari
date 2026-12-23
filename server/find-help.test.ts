@@ -47,6 +47,7 @@ describe("checked step lists", () => {
     const text = JSON.stringify(result);
     expect(text).toContain("a 14-day notice you got on December 23 ends on January 6");
     expect(result.status === "checked" && result.list.local.map(place => place.place)).toEqual(["Pierce County", "Tacoma", "King County"]);
+    expect(text).toContain("If that day is a Saturday, Sunday or holiday");
     expect(text).toContain("253-572-5134");
     expect(text).not.toContain("206-");
     expect(text).toContain("Your landlord's lawyer, and the court clerk if there is a case number");
