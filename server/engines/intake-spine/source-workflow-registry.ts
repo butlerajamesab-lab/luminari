@@ -84,6 +84,22 @@ function stepsFromSource(value: unknown, id: string): GovernedWorkflowStep[] | n
   return steps.sort((a, b) => a.step_number - b.step_number);
 }
 
+/**
+ * Stored lists whose steps answer a different problem than the one they are
+ * filed under (read in full 2026-12-23). A person asking about one problem
+ * would get another problem's steps and deadlines. Remove an id once its
+ * stored steps are right.
+ */
+export const MISFILED_WORKFLOW_IDS: ReadonlySet<string> = new Set([
+  'sdw_ca_elder_abuse', // in-home care hours appeals
+  'sdw_fl_benefits_denial', // wage claims
+  'sdw_fl_housing_violation', // unemployment claims
+  'sdw_fl_insurance_denial', // eviction
+  'sdw_fl_wage_theft', // benefits fair hearings
+  'sdw_tx_housing_violation', // unemployment claims
+  'sdw_tx_insurance_denial', // workers' compensation
+]);
+
 /** Source text is a procedural candidate, never a verified deadline or legal conclusion. */
 export function connectSourceWorkflows(rows: SourceWorkflowRow[]): {
   workflows: GovernedWorkflowRecord[];
@@ -96,6 +112,7 @@ export function connectSourceWorkflows(rows: SourceWorkflowRow[]): {
   for (const [id, matches] of [...groups].sort(([a], [b]) => a.localeCompare(b))) {
     const row = matches[0];
     const hold = (reason: string) => holds.push({ source_table: 'workflow_registry', source_id: id, reason });
+    if (MISFILED_WORKFLOW_IDS.has(id)) { hold('steps_answer_another_problem'); continue; }
     if (matches.length !== 1) { hold('ambiguous_promotion_binding'); continue; }
     if (!row.candidate_group_id || !row.run_id || row.disposition !== 'inserted') {
       hold('missing_source_workflow_binding'); continue;
