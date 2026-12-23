@@ -43,7 +43,9 @@ import {
   Compass,
   DoorOpen,
 } from "lucide-react";
+import { CommunityBoardClosed } from "@/components/lighthouse/CommunityBoardClosed";
 import { DomesticViolenceHelp } from "@/components/lighthouse/DomesticViolenceHelp";
+import { COMMUNITY_BOARD_CLOSED_MESSAGE, COMMUNITY_BOARD_OPEN } from "@shared/community-board";
 import { toast } from "sonner";
 import { useWorldIndex } from "@/hooks/useWorldIndex";
 import { StationNav } from "@/components/station-nav";
@@ -244,7 +246,9 @@ export const stations: StationCard[] = [
     icon: MessageCircle,
     title: "Community Board",
     subtitle: "Help Wanted & Help Offered",
-    description: "A place to ask for help, offer skills, share resources, and connect with neighbors. The digital break room.",
+    description: COMMUNITY_BOARD_OPEN
+      ? "A place to ask for help, offer skills, share resources, and connect with neighbors. The digital break room."
+      : `${COMMUNITY_BOARD_CLOSED_MESSAGE} It will be a place to ask for help, offer skills, and share resources.`,
     color: lh.amber,
     items: [
       { label: "Ask for Help", description: "Post what you need — someone may be able to help", icon: Megaphone },
@@ -2291,8 +2295,9 @@ export default function Lighthouse() {
       )}
 
       {/* Community Board modal (live DB) */}
-      {showCommunityBoard && (
-        <CommunityBoardPanel onClose={() => setShowCommunityBoard(false)} />
+      {showCommunityBoard && (COMMUNITY_BOARD_OPEN
+        ? <CommunityBoardPanel onClose={() => setShowCommunityBoard(false)} />
+        : <CommunityBoardClosed onClose={() => setShowCommunityBoard(false)} />
       )}
 
       {/* Animations */}
