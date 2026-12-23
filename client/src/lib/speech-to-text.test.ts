@@ -28,3 +28,10 @@ describe("speech to text", () => {
     expect(speech_problem_message("aborted")).toBeNull();
   });
 });
+
+it("gives the Speak button a new key for each answer, so a session can't run into the next one", async () => {
+  const { readFile } = await import("node:fs/promises");
+  for (const page of ["GuidedIntake", "Intake"]) {
+    expect(await readFile(new URL(`../pages/${page}.tsx`, import.meta.url), "utf8")).toMatch(/<SpeakButton key=\{/);
+  }
+});
