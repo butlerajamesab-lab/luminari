@@ -247,7 +247,7 @@ describe("lists drawn from many cases", () => {
 
 describe("a procedure that takes a case has to check it", () => {
   /** The owner checks written before `case_access`, called inside the procedure. */
-  const OWN_CHECK = /\b(verifyCaseOwnership|verifyCaseWriteAccess|verify_case_ownership|commit_legal_reference)\b|\.getCase\(input\.caseId, ctx\.user\.id\)/;
+  const OWN_CHECK = /\b(verifyCaseOwnership|verifyCaseWriteAccess|verify_case_ownership|commit_legal_reference|require_case_delete)\b|\.getCase\(input\.caseId, ctx\.user\.id\)/;
 
   /** Not checked in the procedure itself, with the reason it is safe. */
   const WHY_NOT_HERE: Record<string, string> = {
