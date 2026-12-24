@@ -1400,6 +1400,87 @@ export default function Lighthouse() {
 
   const expandedStationData = stations.find((s) => s.id === expandedStation);
 
+  // The same links sit in the bar on a wide screen and in their own row under it on a narrow one.
+  const page_links = (
+    <>
+      <button
+        onClick={() => navigate("/mudroom")}
+        style={{
+          fontFamily: fontMono, fontSize: 11, letterSpacing: "0.05em",
+          color: lh.muted, background: "transparent", border: "none", cursor: "pointer", padding: "6px 12px",
+        }}
+      >
+        Mudroom
+      </button>
+      <button
+        onClick={() => navigate("/workshop")}
+        style={{
+          fontFamily: fontMono, fontSize: 11, letterSpacing: "0.05em",
+          color: "#06b6d4", background: "transparent", border: "none", cursor: "pointer", padding: "6px 12px",
+          display: "flex", alignItems: "center", gap: 5,
+        }}
+      >
+        <Wrench size={12} />
+        Workshop
+      </button>
+      <button
+        onClick={() => navigate("/categories")}
+        style={{
+          fontFamily: fontMono, fontSize: 11, letterSpacing: "0.05em",
+          color: "#f59e0b", background: "transparent", border: "none", cursor: "pointer", padding: "6px 12px",
+          display: "flex", alignItems: "center", gap: 5,
+        }}
+      >
+        <Compass size={12} />
+        Pipelines
+      </button>
+      <button
+        onClick={() => navigate("/civic-map")}
+        style={{
+          fontFamily: fontMono, fontSize: 11, letterSpacing: "0.05em",
+          color: lh.teal, background: "transparent", border: "none", cursor: "pointer", padding: "6px 12px",
+          display: "flex", alignItems: "center", gap: 5,
+        }}
+      >
+        <MapPin size={12} />
+        Civic Map
+      </button>
+      <button
+        onClick={() => navigate("/veterans/facilities")}
+        style={{
+          fontFamily: fontMono, fontSize: 11, letterSpacing: "0.05em",
+          color: "#7eb3e8", background: "transparent", border: "none", cursor: "pointer", padding: "6px 12px",
+          display: "flex", alignItems: "center", gap: 5,
+        }}
+      >
+        <Shield size={12} />
+        Veterans
+      </button>
+      <button
+        onClick={() => navigate("/viewfinder")}
+        style={{
+          fontFamily: fontMono, fontSize: 11, letterSpacing: "0.05em",
+          color: "#E8A820", background: "transparent", border: "none", cursor: "pointer", padding: "6px 12px",
+          display: "flex", alignItems: "center", gap: 5,
+        }}
+      >
+        <Eye size={12} />
+        Viewfinder
+      </button>
+      <button
+        onClick={() => navigate("/docket")}
+        style={{
+          fontFamily: fontMono, fontSize: 11, letterSpacing: "0.05em",
+          color: "#4a8cc7", background: "transparent", border: "none", cursor: "pointer", padding: "6px 12px",
+          display: "flex", alignItems: "center", gap: 5,
+        }}
+      >
+        <Scale size={12} />
+        Docket Room
+      </button>
+    </>
+  );
+
   return (
     <div
       style={{
@@ -1422,11 +1503,11 @@ export default function Lighthouse() {
 
       {/* Nav bar */}
       <nav
+        className="px-4 xl:px-10"
         style={{
           background: "rgba(15,10,5,0.85)",
           backdropFilter: "blur(12px)",
           borderBottom: `1px solid ${lh.goldBorder}`,
-          padding: "0 40px",
           height: 56,
           display: "flex",
           alignItems: "center",
@@ -1444,6 +1525,7 @@ export default function Lighthouse() {
             Lumina<em style={{ color: lh.gold, fontStyle: "italic" }}>ri</em>
           </div>
           <div
+            className="hidden min-[360px]:block"
             style={{
               fontFamily: fontMono,
               fontSize: 9,
@@ -1454,95 +1536,22 @@ export default function Lighthouse() {
               border: `1px solid ${lh.goldBorder}`,
               padding: "3px 10px",
               borderRadius: 100,
+              whiteSpace: "nowrap",
             }}
           >
             The Lighthouse
           </div>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <button
-            onClick={() => navigate("/mudroom")}
-            style={{
-              fontFamily: fontMono, fontSize: 11, letterSpacing: "0.05em",
-              color: lh.muted, background: "transparent", border: "none", cursor: "pointer", padding: "6px 12px",
-            }}
-          >
-            Mudroom
-          </button>
-          <button
-            onClick={() => navigate("/workshop")}
-            style={{
-              fontFamily: fontMono, fontSize: 11, letterSpacing: "0.05em",
-              color: "#06b6d4", background: "transparent", border: "none", cursor: "pointer", padding: "6px 12px",
-              display: "flex", alignItems: "center", gap: 5,
-            }}
-          >
-            <Wrench size={12} />
-            Workshop
-          </button>
-          <button
-            onClick={() => navigate("/categories")}
-            style={{
-              fontFamily: fontMono, fontSize: 11, letterSpacing: "0.05em",
-              color: "#f59e0b", background: "transparent", border: "none", cursor: "pointer", padding: "6px 12px",
-              display: "flex", alignItems: "center", gap: 5,
-            }}
-          >
-            <Compass size={12} />
-            Pipelines
-          </button>
-          <button
-            onClick={() => navigate("/civic-map")}
-            style={{
-              fontFamily: fontMono, fontSize: 11, letterSpacing: "0.05em",
-              color: lh.teal, background: "transparent", border: "none", cursor: "pointer", padding: "6px 12px",
-              display: "flex", alignItems: "center", gap: 5,
-            }}
-          >
-            <MapPin size={12} />
-            Civic Map
-          </button>
-          <button
-            onClick={() => navigate("/veterans/facilities")}
-            style={{
-              fontFamily: fontMono, fontSize: 11, letterSpacing: "0.05em",
-              color: "#7eb3e8", background: "transparent", border: "none", cursor: "pointer", padding: "6px 12px",
-              display: "flex", alignItems: "center", gap: 5,
-            }}
-          >
-            <Shield size={12} />
-            Veterans
-          </button>
-          <button
-            onClick={() => navigate("/viewfinder")}
-            style={{
-              fontFamily: fontMono, fontSize: 11, letterSpacing: "0.05em",
-              color: "#E8A820", background: "transparent", border: "none", cursor: "pointer", padding: "6px 12px",
-              display: "flex", alignItems: "center", gap: 5,
-            }}
-          >
-            <Eye size={12} />
-            Viewfinder
-          </button>
-          <button
-            onClick={() => navigate("/docket")}
-            style={{
-              fontFamily: fontMono, fontSize: 11, letterSpacing: "0.05em",
-              color: "#4a8cc7", background: "transparent", border: "none", cursor: "pointer", padding: "6px 12px",
-              display: "flex", alignItems: "center", gap: 5,
-            }}
-          >
-            <Scale size={12} />
-            Docket Room
-          </button>
+        <div style={{ display: "flex", alignItems: "center", gap: 12, flexShrink: 0 }}>
+          <div className="hidden xl:flex" style={{ alignItems: "center", gap: 12 }}>{page_links}</div>
           {isAuthenticated ? (
             <button
               onClick={() => navigate("/")}
               style={{
                 fontFamily: fontMono, fontSize: 11, letterSpacing: "0.05em",
                 color: lh.paper, background: lh.goldSoft, border: `1px solid ${lh.goldBorder}`,
-                borderRadius: 6, cursor: "pointer", padding: "6px 14px",
+                borderRadius: 6, cursor: "pointer", padding: "6px 14px", minHeight: 40, whiteSpace: "nowrap",
               }}
             >
               Dashboard
@@ -1553,7 +1562,7 @@ export default function Lighthouse() {
               style={{
                 fontFamily: fontMono, fontSize: 11, letterSpacing: "0.05em",
                 color: lh.paper, background: lh.goldSoft, border: `1px solid ${lh.goldBorder}`,
-                borderRadius: 6, cursor: "pointer", padding: "6px 14px",
+                borderRadius: 6, cursor: "pointer", padding: "6px 14px", minHeight: 40, whiteSpace: "nowrap",
               }}
             >
               Sign In
@@ -1561,6 +1570,12 @@ export default function Lighthouse() {
           )}
         </div>
       </nav>
+      <div
+        className="flex xl:hidden"
+        style={{ flexWrap: "wrap", justifyContent: "center", gap: 4, padding: "8px 16px", position: "relative", zIndex: 1 }}
+      >
+        {page_links}
+      </div>
 
       {/* Content */}
       <div style={{ position: "relative", zIndex: 1, maxWidth: 1100, margin: "0 auto", padding: "40px 24px 80px" }}>
