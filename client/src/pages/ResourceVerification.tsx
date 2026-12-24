@@ -1,3 +1,4 @@
+import { main_phone_number } from "@shared/contact-details";
 import { useState, useMemo } from "react";
 import { trpc } from "@/lib/trpc";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -588,9 +589,9 @@ function ResourceList() {
                       </td>
                       <td className="p-3">
                         <div className="flex gap-1.5">
-                          {r.phone && (
+                          {main_phone_number(r.phone) && (
                             <a
-                              href={`tel:${r.phone}`}
+                              href={main_phone_number(r.phone)?.href}
                               className="text-muted-foreground hover:text-foreground"
                               title={r.phone}
                             >

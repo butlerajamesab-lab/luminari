@@ -1,0 +1,43 @@
+import type { ReactNode } from "react";
+import { find_phone_numbers, type PhoneLink } from "@shared/contact-details";
+
+export const NO_PHONE_NUMBER = "No phone number on file";
+
+const SEPARATE_LINK = "underline underline-offset-2";
+
+/** A value with each number in it as its own link, and the words around them kept. */
+function linked_numbers(value: string, links: PhoneLink[]): ReactNode[] {
+  return links.flatMap((link, index) => [
+    value.slice(links[index - 1]?.end ?? 0, link.start),
+    <a key={link.start} href={link.href} className={SEPARATE_LINK}>{link.text}</a>,
+    index === links.length - 1 ? value.slice(link.end) : "",
+  ]);
+}
+
+/**
+ * A stored phone, as links a person can tap. One number makes the whole line
+ * the link; several make one link each. A value nobody can dial isn't shown.
+ */
+export function PhoneNumbers({ value, className, style, icon, children }: {
+  value: string | null | undefined;
+  className?: string;
+  style?: React.CSSProperties;
+  icon?: ReactNode;
+  /** Shown beside the numbers, such as what the number is for. */
+  children?: ReactNode;
+}) {
+  const links = find_phone_numbers(value);
+  if (!value || links.length === 0) return <span className="text-sm">{NO_PHONE_NUMBER}</span>;
+  if (links.length === 1) {
+    return (
+      <a href={links[0].href} className={className} style={style} onClick={event => event.stopPropagation()}>
+        {icon}<span className="min-w-0 break-words">{value}</span>{children}
+      </a>
+    );
+  }
+  return (
+    <span className={className} style={style} onClick={event => event.stopPropagation()}>
+      {icon}<span className="min-w-0 break-words">{linked_numbers(value, links)}</span>{children}
+    </span>
+  );
+}

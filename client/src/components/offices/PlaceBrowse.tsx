@@ -7,6 +7,7 @@
  * as the address search; other resources render only what their record
  * carries. A statewide resource is labeled statewide, never placed in a city.
  */
+import { PhoneNumbers } from "@/components/PhoneNumbers";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { OFFICE_FAMILY_KEYS, OFFICE_FAMILY_META } from "@shared/office-families";
@@ -136,9 +137,7 @@ function ResourceCard({ resource }: { resource: PlaceResource }) {
       {resource.phone ? (
         <p style={{ margin: 0, fontSize: "0.92rem" }}>
           <span style={{ color: tone.muted }}>Phone </span>
-          <a href={`tel:${resource.phone.replace(/[^0-9+]/g, "")}`} style={{ color: tone.paper }}>
-            {resource.phone}
-          </a>
+          <PhoneNumbers value={resource.phone} style={{ color: tone.paper }} />
         </p>
       ) : null}
       {resource.url && website_href(resource.url) ? (

@@ -1,3 +1,4 @@
+import { NO_PHONE_NUMBER, PhoneNumbers } from "@/components/PhoneNumbers";
 import {
   Accessibility,
   ArrowLeft,
@@ -304,12 +305,6 @@ function normalizeExternalUrl(value: string): string | null {
   }
 }
 
-function phoneHref(value: string): string | null {
-  const extensionless = value.split(/[·|]/)[0] ?? value;
-  const digits = extensionless.replace(/\D/g, "");
-  return digits.length >= 3 ? `tel:${digits}` : null;
-}
-
 // A contact renders as the kind of contact it claims to be: an email
 // action exists only for email-shaped values (the legacy corpus carries
 // non-email values in email fields).
@@ -338,23 +333,20 @@ function locationLabel(resource: DirectoryResource): string {
   return "Serves communities nationwide";
 }
 
+const is_phone_contact = (contact: Contact) => ["phone", "hotline"].includes(contact.contact_type.toLowerCase());
+
 function ContactAction({ contact }: { contact: Contact }) {
   const type = contact.contact_type.toLowerCase();
   const commonClass =
     "inline-flex max-w-full items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition hover:-translate-y-0.5";
 
-  if (type === "phone" || type === "hotline") {
-    const href = phoneHref(contact.contact_value);
-    if (!href) return null;
+  if (is_phone_contact(contact)) {
     return (
-      <a
-        href={href}
+      <PhoneNumbers
+        value={contact.contact_value}
         className={`${commonClass} border-emerald-400/25 bg-emerald-400/10 text-emerald-200 hover:border-emerald-300/50`}
-        title={contact.contact_value}
-      >
-        <Phone className="h-3.5 w-3.5 shrink-0" />
-        <span className="truncate">{contact.contact_value}</span>
-      </a>
+        icon={<Phone className="h-3.5 w-3.5 shrink-0" />}
+      />
     );
   }
 
@@ -532,6 +524,7 @@ function ResourceCard({ resource }: { resource: DirectoryResource }) {
         )}
 
       <div className="mt-auto pt-5">
+        {!visibleContacts.some(is_phone_contact) && <p className="mb-2 text-xs text-slate-400">{NO_PHONE_NUMBER}</p>}
         {visibleContacts.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {visibleContacts.map((contact) => (

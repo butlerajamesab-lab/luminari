@@ -16,6 +16,7 @@
  * never translated into a verdict. It performs no write or contact
  * action — it only renders the official info stored on the row.
  */
+import { PhoneNumbers } from "@/components/PhoneNumbers";
 import type { ReactNode } from "react";
 
 /**
@@ -178,12 +179,7 @@ export default function VaFacilityCard({
       >
         <Row label="Phone">
           {facility.phone_main ? (
-            <a
-              href={`tel:${facility.phone_main}`}
-              style={{ color: tone.blue, textDecoration: "none" }}
-            >
-              {facility.phone_main}
-            </a>
+            <PhoneNumbers value={facility.phone_main} style={{ color: tone.blue, textDecoration: "none" }} />
           ) : (
             "Not listed"
           )}

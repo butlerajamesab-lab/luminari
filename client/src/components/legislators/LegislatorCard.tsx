@@ -14,6 +14,7 @@
  * a case through the shared CommitToCase resource path (member_key as
  * the resource ref). It never writes legislator data itself.
  */
+import { PhoneNumbers } from "@/components/PhoneNumbers";
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { CommitToCase } from "../CommitToCase";
@@ -280,9 +281,7 @@ export default function LegislatorCard({
           </dt>
           <dd style={{ margin: 0 }}>
             {member.phone ? (
-              <a href={`tel:${member.phone}`} style={contactLinkStyle}>
-                {member.phone}
-              </a>
+              <PhoneNumbers value={member.phone} style={contactLinkStyle} />
             ) : (
               "Not listed"
             )}

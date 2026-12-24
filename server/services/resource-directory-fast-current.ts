@@ -1,5 +1,6 @@
 import { getPool as get_pool, query_with_diagnostics } from "../db";
 import { ENV } from "../_core/env";
+import { street_address } from "@shared/contact-details";
 import { resource_source_access } from "./resource-source-access";
 
 export type publishable_resource_directory_search_input = {
@@ -174,7 +175,7 @@ function contacts_for(row: any) {
 }
 
 function locations_for(row: any) {
-  if (!row.address) return [];
+  if (!street_address(row.address)) return [];
   const resource_id = stable_resource_id(row);
   return [
     {

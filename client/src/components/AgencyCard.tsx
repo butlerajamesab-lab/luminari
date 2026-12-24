@@ -3,6 +3,7 @@
  * Displays agency information with contact methods and available forms
  */
 
+import { PhoneNumbers } from "@/components/PhoneNumbers";
 import React from "react";
 import { Phone, Globe, MapPin, Mail, MessageSquare } from "lucide-react";
 import { Card } from "@/components/ui/card";
@@ -52,13 +53,11 @@ export function AgencyCard({ agencyId, compact = false, className }: AgencyCardP
         <p className="font-semibold text-sm mb-2">{agency.agencyName}</p>
         <div className="space-y-1">
           {agency.contactMethods.phone && (
-            <a
-              href={`tel:${agency.contactMethods.phone}`}
+            <PhoneNumbers
+              value={agency.contactMethods.phone}
               className="flex items-center gap-2 text-xs text-blue-600 hover:underline"
-            >
-              <Phone className="w-3 h-3" />
-              {agency.contactMethods.phone}
-            </a>
+              icon={<Phone className="w-3 h-3" />}
+            />
           )}
           {agency.contactMethods.web && (
             <a
@@ -93,13 +92,11 @@ export function AgencyCard({ agencyId, compact = false, className }: AgencyCardP
         <h4 className="text-sm font-semibold mb-3">Contact</h4>
         <div className="space-y-2">
           {agency.contactMethods.phone && (
-            <a
-              href={`tel:${agency.contactMethods.phone}`}
-              className="flex items-center gap-3 p-2 rounded hover:bg-gray-100 transition-colors"
-            >
-              <Phone className="w-4 h-4 text-blue-600" />
-              <span className="text-sm">{agency.contactMethods.phone}</span>
-            </a>
+            <PhoneNumbers
+              value={agency.contactMethods.phone}
+              className="flex items-center gap-3 p-2 rounded text-sm hover:bg-gray-100 transition-colors"
+              icon={<Phone className="w-4 h-4 text-blue-600" />}
+            />
           )}
           {agency.contactMethods.web && (
             <a

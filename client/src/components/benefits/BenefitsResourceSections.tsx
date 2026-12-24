@@ -1,3 +1,4 @@
+import { PhoneNumbers } from "@/components/PhoneNumbers";
 import { Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
@@ -60,7 +61,7 @@ export function Benefits_resource_cards({ result, kind }: { result: benefits_pro
             <h3 className="font-medium text-sm">{row.name || "Unnamed source record"}</h3>
             <p className="text-xs text-muted-foreground">{[row.address_line1, row.address_line2, row.city, row.state, row.postal_code].filter(Boolean).join(", ") || "Address not recorded"}</p>
             {row.eligibility_summary && <p className="text-xs">Recorded eligibility: {row.eligibility_summary}</p>}
-            {row.phone && <p className="text-xs">Phone: <a href={`tel:${String(row.phone).replace(/[^+\d,;#*]/g, "")}`} className="underline">{row.phone}</a></p>}
+            {row.phone && <p className="text-xs">Phone: <PhoneNumbers value={String(row.phone)} className="underline" /></p>}
             {website && <a href={website} target="_blank" rel="noreferrer" className="text-xs underline">Open organization website</a>}
             {(row.languages?.length > 0 || row.accessibility_features?.length > 0) && <p className="text-xs">{[row.languages?.join(", "), row.accessibility_features?.join(", ")].filter(Boolean).join(" · ")}</p>}
             {row.source_snapshot_hash && <details className="text-xs text-muted-foreground"><summary>Source version</summary><code className="break-all">{row.source_snapshot_hash}</code></details>}

@@ -1,4 +1,5 @@
 import { getPool } from "../db";
+import { street_address } from "@shared/contact-details";
 import { sanitize_office_families } from "@shared/office-families";
 import { CANONICAL_DIRECTORY_CATEGORIES } from "@shared/directory-categories";
 import {
@@ -328,7 +329,7 @@ export async function browse_place(input: {
       category: String(row.category),
       scope: row.scope === "statewide" ? "statewide" : "local",
       address:
-        [row.address_line1, row.address_line2]
+        [street_address(row.address_line1), row.address_line2]
           .map((part: string | null) => (part ?? "").trim())
           .filter(Boolean)
           .join(", ") || null,

@@ -1560,9 +1560,10 @@
       const type = String(contact.contact_type || "").toLowerCase();
       const value = String(contact.contact_value || "");
       if (type === "phone" || type === "hotline") {
-        const digits = value.split(/[·|]/)[0].replace(/\D/g, "");
-        if (digits.length < 3) return "";
-        return `<a class="action primary" href="tel:${digits}">Call ${escapeHtml(value)}</a>`;
+        // The server finds the number to dial (shared/contact-details.ts).
+        const phone = contact.main_phone;
+        if (!phone) return "";
+        return `<a class="action primary" href="${escapeHtml(phone.href)}">Call ${escapeHtml(phone.text)}</a>`;
       }
       if (type === "email") {
         return `<a class="action" href="mailto:${encodeURIComponent(value)}">Email</a>`;
@@ -1671,6 +1672,7 @@
         <section class="detail-section">
           <div class="detail-heading">Public location</div>
           ${detailRow("Address", address || "Jurisdiction coverage only")}
+          ${contacts.some((contact) => contact.main_phone) ? "" : detailRow("Phone", "No phone number on file")}
         </section>
         ${resource.eligibility_summary ? `
           <section class="detail-section">

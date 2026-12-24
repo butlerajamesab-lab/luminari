@@ -1,3 +1,4 @@
+import { PhoneNumbers } from "@/components/PhoneNumbers";
 import { LegalSourceRecord } from "@/components/LegalSourceRecord";
 import { useState, useMemo, useEffect } from "react";
 import { useAuth } from "@/core/hooks/useAuth";
@@ -987,7 +988,7 @@ function EnforcementCard({ record }: { record: any }) {
                 {agencyInfo.phone && (
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                     <span style={{ fontFamily: fontMono, fontSize: 10, color: ll.muted, minWidth: 60 }}>Phone</span>
-                    <a href={`tel:${agencyInfo.phone}`} onClick={e => e.stopPropagation()} style={{ fontFamily: fontMono, fontSize: 11, color: "#34d399", textDecoration: "none", ...wrapText }}>{agencyInfo.phone}</a>
+                    <PhoneNumbers value={agencyInfo.phone} style={{ fontFamily: fontMono, fontSize: 11, color: "#34d399", textDecoration: "none", ...wrapText }} />
                   </div>
                 )}
                 {agencyInfo.address && (

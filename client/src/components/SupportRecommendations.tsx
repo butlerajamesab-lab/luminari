@@ -1,3 +1,4 @@
+import { PhoneNumbers } from "@/components/PhoneNumbers";
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -111,14 +112,11 @@ function ResourceCard({ resource, rank }: { resource: ResourceResult; rank: numb
           {hasContactInfo && (
             <div className="flex flex-wrap gap-3 mt-2">
               {resource.phone && (
-                <a
-                  href={`tel:${resource.phone}`}
-                  onClick={(e) => e.stopPropagation()}
+                <PhoneNumbers
+                  value={resource.phone}
                   className="inline-flex items-center gap-1 text-xs text-blue-600 hover:text-blue-800 font-medium"
-                >
-                  <Phone className="w-3 h-3" />
-                  {resource.phone}
-                </a>
+                  icon={<Phone className="w-3 h-3" />}
+                />
               )}
               {resource.website && (
                 <a
