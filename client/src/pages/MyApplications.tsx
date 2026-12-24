@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Progress } from "@/components/ui/progress";
+import { useCase } from "@/contexts/CaseContext";
 import {
   Select,
   SelectContent,
@@ -108,7 +109,7 @@ const STATUS_ORDER = [
 
 /* ─── Application Card Component ─── */
 
-function ApplicationCard({ app, onRefetch }: { app: any; onRefetch: () => void }) {
+function ApplicationCard({ app, case_name, onRefetch }: { app: any; case_name?: string; onRefetch: () => void }) {
   const [, setLocation] = useLocation();
   const [isExpanded, setIsExpanded] = useState(false);
   const [editingNotes, setEditingNotes] = useState(false);
@@ -195,7 +196,7 @@ function ApplicationCard({ app, onRefetch }: { app: any; onRefetch: () => void }
   const progressPercent = app.status === "approved" ? 100
     : app.status === "denied" ? 75
     : app.status === "expired" ? 0
-    : Math.round(((statusIndex + 1) / 5) * 100);
+    : Math.round((statusIndex / STATUS_ORDER.indexOf("approved")) * 100);
 
   const isDeadlineSoon = app.nextDeadline && (app.nextDeadline - Date.now()) < 7 * 24 * 60 * 60 * 1000;
   const isDeadlinePast = app.nextDeadline && app.nextDeadline < Date.now();
@@ -225,6 +226,7 @@ function ApplicationCard({ app, onRefetch }: { app: any; onRefetch: () => void }
                 <p className="text-xs text-muted-foreground mt-0.5">
                   {statusConfig.description}
                 </p>
+                {app.caseId && <p className="text-xs text-muted-foreground mt-0.5">Case: {case_name ?? `number ${app.caseId}`}</p>}
                 {app.stateCode && (
                   <span className="inline-flex items-center gap-1 text-[10px] text-primary/70 mt-1">
                     <MapPin className="w-2.5 h-2.5" />
@@ -611,14 +613,12 @@ function ApplicationCard({ app, onRefetch }: { app: any; onRefetch: () => void }
 /* ─── Summary Dashboard ─── */
 
 function SummaryDashboard({ summary, deadlines }: { summary: any; deadlines: any[] }) {
-  const totalApps = summary?.total || 0;
-  const activeApps = (summary?.byStatus?.not_started || 0) +
-    (summary?.byStatus?.gathering_docs || 0) +
-    (summary?.byStatus?.applied || 0) +
-    (summary?.byStatus?.waiting || 0) +
-    (summary?.byStatus?.appealing || 0);
-  const approvedApps = summary?.byStatus?.approved || 0;
-  const deniedApps = summary?.byStatus?.denied || 0;
+  const count = (status: string) => summary?.[status] ?? 0;
+  const totalApps = STATUS_ORDER.reduce((total, status) => total + count(status), 0);
+  const activeApps = ["not_started", "gathering_docs", "applied", "waiting", "appealing"]
+    .reduce((total, status) => total + count(status), 0);
+  const approvedApps = count("approved");
+  const deniedApps = count("denied");
 
   return (
     <div className="space-y-4">
@@ -697,6 +697,7 @@ function SummaryDashboard({ summary, deadlines }: { summary: any; deadlines: any
 export default function MyApplications() {
   const [, navigate] = useLocation();
   const { user } = useAuth();
+  const { cases } = useCase();
   const [statusFilter, setStatusFilter] = useState<string>("all");
 
   const { data: queriedApps, isLoading, refetch } = trpc.benefitApps.list.useQuery(
@@ -811,7 +812,7 @@ export default function MyApplications() {
             {/* Application Cards */}
             <div className="space-y-3">
               {filteredApps.map((app: any) => (
-                <ApplicationCard key={app.id} app={app} onRefetch={refetch} />
+                <ApplicationCard key={app.id} app={app} case_name={cases?.find(item => item.id === Number(app.caseId))?.name} onRefetch={refetch} />
               ))}
             </div>
 

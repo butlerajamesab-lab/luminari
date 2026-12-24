@@ -25,6 +25,7 @@ vi.mock("@/components/benefits/BenefitsRegistryPrograms", () => ({ default: () =
 vi.mock("@/components/NextStepBar", () => ({ NextStepBar: () => null }));
 vi.mock("@/components/CommitToCase", () => ({ FlagArea: () => null }));
 vi.mock("@/lib/trpc", () => ({ trpc: {
+  lighthouseFindHelp: { for_story: { useQuery: () => ({ data: undefined }) } },
   benefits: {
     categories: { useQuery: () => ({ data: [] }) },
     statesWithOverlays: { useQuery: () => ({ data: ["CO"] }) },

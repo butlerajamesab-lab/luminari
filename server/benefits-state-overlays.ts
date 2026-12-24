@@ -15,6 +15,7 @@
  */
 
 import type { BenefitProgram, BenefitCategory, UrgencyLevel } from "./benefits-navigator";
+import { states_in_text } from "../shared/state-in-text";
 import { food_help_rule } from "./benefits-snap-rules";
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -198,8 +199,9 @@ const CITY_TO_STATE: Record<string, StateCode> = {
   // Alabama
   "birmingham": "AL", "montgomery": "AL", "mobile": "AL",
   // District of Columbia
-  "washington": "DC",
+  "d.c.": "DC",
   // Territories
+  "cnmi": "MP",
   "san juan": "PR", "ponce": "PR", "bayamon": "PR", "carolina": "PR",
   "hagatna": "GU", "tamuning": "GU", "dededo": "GU",
   "charlotte amalie": "VI", "christiansted": "VI", "frederiksted": "VI",
@@ -216,7 +218,7 @@ const PROGRAM_NAME_SIGNALS: Record<string, StateCode> = {
   "soonercare": "OK",
   "apple health": "WA",
   "badgercare": "WI",
-  "husky health": "CT", "husky": "CT",
+  "husky health": "CT", "husky a": "CT", "husky b": "CT", "husky c": "CT", "husky d": "CT",
   "kancare": "KS",
   "mainecare": "ME",
   "nj familycare": "NJ",
@@ -231,56 +233,46 @@ const PROGRAM_NAME_SIGNALS: Record<string, StateCode> = {
   "link card": "IL",
   "ohio direction card": "OH",
   "ohio works first": "OH",
-  "compass": "PA",
+  "pa compass": "PA", "compass account": "PA", "compass application": "PA",
   "yourtexasbenefits": "TX",
   "myaccess": "FL", "myaccess florida": "FL",
 };
 
+const as_words = (names: string[]) =>
+  new RegExp(`(?<![a-z])(${names.sort((a, b) => b.length - a.length).map(name => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![a-z])`);
+const PROGRAM_NAME = as_words(Object.keys(PROGRAM_NAME_SIGNALS));
+const CITY_NAME = as_words(Object.keys(CITY_TO_STATE));
+/** Cities that are also ordinary words or people's names. They count only after "in" or a word like it. */
+const ALSO_A_WORD = new Set(["mobile", "reading", "flint", "queens", "charlotte", "eugene", "madison", "savannah", "augusta", "alexandria", "phoenix", "carolina", "columbia", "austin", "houston", "dallas", "arlington", "lexington", "trenton", "salem", "mesa", "ponce", "rota", "dayton", "lansing", "raleigh", "stockton", "riverside"]);
+const IN_A_PLACE = /\b(?:in|near|from|around|outside)(?: (?:north|south|east|west|downtown))? $/;
+/** Capital letters on their own that usually mean something else: Veterans Affairs, a CT scan, an M.D., Los Angeles. */
+const NOT_A_STATE_ALONE = new Set(["IN", "OR", "ME", "OK", "HI", "OH", "ID", "AL", "AS", "VA", "MS", "CT", "MD", "PA", "LA", "MA", "CO", "DE"]);
+
 /**
- * Detect the user's state from their text input.
- * Returns the detected state code, or null if no state is detected.
- * Priority: program name signals > city names > state names > abbreviations
+ * The state a person's words name, or null when they name none or more than one.
+ * A state named outright decides it, so "Tacoma, Washington" is the state and
+ * "Washington, DC" is the District. A state program's own name comes next, then
+ * a large city, then a state's letters.
  */
 export function detectState(text: string): StateCode | null {
-  const normalized = text.toLowerCase().trim();
+  const named = states_in_text([text]);
+  if (named.size > 0) return named.size === 1 ? [...named][0] as StateCode : null;
 
-  // 1. Check program name signals (most specific)
-  for (const [signal, state] of Object.entries(PROGRAM_NAME_SIGNALS)) {
-    if (normalized.includes(signal)) {
-      return state;
-    }
+  const normalized = text.toLowerCase();
+  const program = PROGRAM_NAME.exec(normalized)?.[1];
+  if (program) return PROGRAM_NAME_SIGNALS[program];
+  for (const { 1: city, index } of normalized.matchAll(new RegExp(CITY_NAME, "g"))) {
+    if (!ALSO_A_WORD.has(city) || normalized.trim() === city
+      || (IN_A_PLACE.test(normalized.slice(0, index)) && !/^ (?:home|phone)/.test(normalized.slice(index + city.length)))) return CITY_TO_STATE[city];
   }
 
-  // 2. Check city names (sorted by length descending to match longer names first)
-  const sortedCities = Object.entries(CITY_TO_STATE)
-    .sort((a, b) => b[0].length - a[0].length);
-  for (const [city, state] of sortedCities) {
-    if (normalized.includes(city)) {
-      return state;
-    }
+  for (const [, place] of text.matchAll(/\b(?:live|living|moved|located|based) (?:in|to) ([A-Za-z]{2})\b/g)) {
+    const code = place.toUpperCase();
+    if (code !== "LA" && STATE_ABBREVIATIONS.has(code)) return code as StateCode;
   }
-
-  // 3. Check full state names (sorted by length descending)
-  const sortedNames = Object.entries(STATE_NAMES)
-    .sort((a, b) => b[0].length - a[0].length);
-  for (const [name, code] of sortedNames) {
-    if (normalized.includes(name)) {
-      return code;
-    }
+  for (const [code] of text.matchAll(/\b[A-Z]{2}\b/g)) {
+    if (STATE_ABBREVIATIONS.has(code) && !NOT_A_STATE_ALONE.has(code)) return code as StateCode;
   }
-
-  // 4. Check abbreviations (word-boundary match to avoid false positives)
-  const words = text.toUpperCase().split(/\b/);
-  for (const word of words) {
-    if (STATE_ABBREVIATIONS.has(word.trim())) {
-      // Avoid common false positives
-      const fp = new Set(["IN", "OR", "ME", "OK", "HI", "OH", "ID", "AL"]);
-      if (!fp.has(word.trim())) {
-        return word.trim() as StateCode;
-      }
-    }
-  }
-
   return null;
 }
 

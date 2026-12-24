@@ -133,7 +133,7 @@ export function InterpretationPanel({ caseId }: InterpretationPanelProps) {
   return (
     <div className="space-y-6">
       {/* ── Claim Ledger ─────────────────────────────────────────────── */}
-      <Card>
+      {interpretation.claimLedger?.[0] && <Card>
         <CardHeader>
           <CardTitle>Claim Ledger</CardTitle>
         </CardHeader>
@@ -151,7 +151,7 @@ export function InterpretationPanel({ caseId }: InterpretationPanelProps) {
             </div>
           </div>
         </CardContent>
-      </Card>
+      </Card>}
 
       {/* ── Comparison Matrix ─────────────────────────────────────────── */}
       {comparisonRows.length > 0 && (

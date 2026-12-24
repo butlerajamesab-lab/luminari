@@ -41,6 +41,7 @@ import { StationNav } from "@/components/station-nav";
 import { Benefits_directory_categories, Benefits_resource_sections } from "@/components/benefits/BenefitsResourceSections";
 import Benefits_registry_programs from "@/components/benefits/BenefitsRegistryPrograms";
 import { Crisis_line, Crisis_numbers } from "@/components/benefits/CrisisNumbers";
+import { StoryHelpCard } from "@/components/StoryHelpCard";
 import { CRISIS_NUMBERS } from "@shared/crisis-numbers";
 import { format_date } from "./FindHelp";
 import { use_handed_words } from "@/lib/typed-words";
@@ -82,7 +83,6 @@ const CRISIS_CATEGORY = "crisis_hotline";
 
 function ProgramCard({
   program,
-  relevanceScore,
   matchReasons,
   isLocalized,
   stateDetected,
@@ -92,7 +92,6 @@ function ProgramCard({
   isTracked,
 }: {
   program: any;
-  relevanceScore?: number;
   matchReasons?: string[];
   isLocalized?: boolean;
   stateDetected?: string | null;
@@ -142,11 +141,6 @@ function ProgramCard({
               <Badge variant="outline" className={cn("text-[10px] px-1.5 py-0.5 border", urgMeta.bgColor, urgMeta.color)}>
                 {urgMeta.label}
               </Badge>
-              {relevanceScore !== undefined && relevanceScore > 0 && (
-                <span className="text-[10px] text-muted-foreground">
-                  {Math.round(relevanceScore * 10)}% match
-                </span>
-              )}
               {isTracked && (
                 <Badge variant="outline" className="text-[10px] px-1.5 py-0.5 border bg-green-500/10 border-green-500/30 text-green-400">
                   Tracking
@@ -566,7 +560,7 @@ export default function BenefitsNavigator() {
     { placeholderData: keepPreviousData },
   );
 
-  const { data: matchResults, isLoading: isMatching, refetch: refetchMatches } = trpc.benefits.match.useQuery(
+  const { data: matchResults, isLoading: isMatching, isError: match_failed, refetch: refetchMatches } = trpc.benefits.match.useQuery(
     {
       situation_text: submitted_text || undefined,
       pipeline_category: pipelineCategory,
@@ -575,6 +569,14 @@ export default function BenefitsNavigator() {
     },
     { enabled: hasSearched && submitted_text.length > 0 },
   );
+
+  // Reads the same words for the Find Help problem they fit.
+  const { data: story_help } = trpc.lighthouseFindHelp.for_story.useQuery(
+    { story: submitted_text.trim() },
+    { enabled: hasSearched && submitted_text.trim().length > 0 },
+  );
+  // A state the person picked stands before one read from their words.
+  const help_match = story_help && { ...story_help, state_code: selectedState ?? story_help.state_code };
 
   // Track existing applications
   const { data: existingApps } = trpc.benefitApps.list.useQuery(
@@ -917,8 +919,27 @@ export default function BenefitsNavigator() {
           state_code={selectedState}
         />
 
+        {hasSearched && match_failed && (
+          <div role="alert" className="space-y-3">
+            <p className="text-sm">The search didn't finish, so we can't say which programs fit. Your words are still in the box.</p>
+            <Button variant="outline" size="sm" onClick={() => refetchMatches()}>Search again</Button>
+            <StoryHelpCard match={help_match} default_state={selectedState} in_intake={false} />
+          </div>
+        )}
+
         {/* Results */}
-        {hasSearched && matchResults && (
+        {hasSearched && matchResults?.length === 0 && (
+          <div className="space-y-4">
+            <div role="status" className="space-y-1">
+              <h2 className="text-base font-semibold">We don't have a program that clearly fits what you wrote</h2>
+              <p className="text-sm text-muted-foreground">
+                That doesn't mean there is no help. Lighthouse holds only a few programs so far, and we'd rather say so than send you to the wrong one.
+              </p>
+            </div>
+            <StoryHelpCard match={help_match} default_state={selectedState} in_intake={false} />
+          </div>
+        )}
+        {hasSearched && matchResults && matchResults.length > 0 && (
           <>
             {/* State Detection Banner */}
             {(detectedState || selectedState) && localizedCount > 0 && (
@@ -951,7 +972,7 @@ export default function BenefitsNavigator() {
             )}
 
             {/* Results Summary */}
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-sm font-semibold text-foreground">
                   {filteredResults.length} guided program match{filteredResults.length !== 1 ? "es" : ""}
@@ -1007,7 +1028,6 @@ export default function BenefitsNavigator() {
                 <ProgramCard
                   key={match.program.id}
                   program={match.program}
-                  relevanceScore={match.relevance_score}
                   matchReasons={match.match_reasons}
                   isLocalized={match.is_localized}
                   stateDetected={match.state_detected}
@@ -1024,6 +1044,8 @@ export default function BenefitsNavigator() {
                 No guided programs match your current filters. Search the registry above by program or organization name, or change your guided filters.
               </p>
             )}
+
+            {help_match?.problem && <StoryHelpCard match={help_match} default_state={selectedState} in_intake={false} />}
 
             {/* Bottom Help */}
             <Card className="bg-muted/20 border-border/30">
