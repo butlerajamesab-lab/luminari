@@ -36,7 +36,8 @@ const STORED: StoredEntry[] = [
   { name: "Working Families Tax Credit", category: "benefits_office", state_code: "WA", phone: "", website: "https://workingfamiliescredit.wa.gov" },
   { name: "AARP", category: "senior_advocacy_organization", state_code: "national", phone: "888-687-2277", website: "https://www.aarp.org/" },
   { name: "LawHelp.org", category: "legal_resource_directory", state_code: "national", phone: "unresolved_public_phone", website: "https://www.lawhelp.org/" },
-  { name: "Community Legal Aid Society", category: "legal_aid", state_code: "DE", phone: "302-555-0100", website: "https://example.org/clasi" },
+  { name: "Community Legal Aid Society", category: "Legal Aid", state_code: "DE", phone: "302-575-0408", website: "https://clasi.org" },
+  { name: "Community Legal Aid Society (Delaware)", category: "legal_aid", state_code: "delaware", phone: "https://cladsociety.org", website: "https://cladsociety.org" },
   // These must never show.
   ...[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map(table => ({ name: `luminari-delaware-registry.docx table ${table}`, category: "legal_aid", state_code: "DE", phone: `302-555-01${table}` })),
   { source_table: "normalized_civic_resource", source_id: "cc1e93c8-ec71-4a11-a342-6cfc95db24b6", name: "Housing Justice Project Eviction Defense", category: "legal_aid", state_code: "WA", phone: "206-267-7090", website: "https://tenantlawcenter.org" },
@@ -197,6 +198,9 @@ describe("help chosen by state and kind", () => {
     for (const topic of ["tenant_rights", "domestic_violence"]) {
       const { state_help } = await find_support(topic, { code: "DE", name: "Delaware" });
       expect(names(state_help), topic).toEqual([["Free legal help", "Community Legal Aid Society"]]);
+      // Stored with two different websites, so neither shows until one is confirmed.
+      expect(state_help[0].entries[0], topic).toMatchObject({ phone: "302-575-0408", website: null });
+      expect(JSON.stringify(state_help), topic).not.toMatch(/clasi\.org|cladsociety/);
     }
   });
 

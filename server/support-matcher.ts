@@ -130,6 +130,13 @@ export const HELD_BACK: ReadonlyArray<{ source_table: string; source_ids: readon
   { source_table: "registry_programs", source_ids: ["lmn_92cfd5ca4deca2e22decf2c4"], name: "Section 184 Indian Home Loan (WA)", reason: "Its website is a county housing authority's, not the loan program's." },
   { source_table: "registry_programs", source_ids: ["lmn_cdee12933cf663a582ccabf6"], name: "Working Families Tax Credit", reason: "Filed as food. The same credit is also stored under benefits, where it shows." },
 ];
+/**
+ * Websites not shown until one is confirmed on the office's own page. Delaware's
+ * Community Legal Aid Society is stored with two different ones, so its entry
+ * shows its phone alone. Remove both here once the rows are repaired.
+ */
+const UNCONFIRMED_WEBSITES = ["clasi.org", "cladsociety.org"];
+
 const HELD_BACK_ROWS = HELD_BACK.flatMap(({ source_table, source_ids }) => source_ids.map(source_id => ({ source_table, source_id })));
 
 /** A web address with or without its https://. File names and sentences stored as websites don't match. */
@@ -192,7 +199,7 @@ export async function read_entries(kinds: readonly HelpKindKey[], state: case_st
 
 function to_entry(row: ResourceRow): SupportEntry | null {
   const address = row.website?.trim() ?? "";
-  const website = !IS_WEB_ADDRESS.test(address) ? null : /^https?:/i.test(address) ? address : `https://${address}`;
+  const website = !IS_WEB_ADDRESS.test(address) || UNCONFIRMED_WEBSITES.includes(plain_page(address)) ? null : /^https?:/i.test(address) ? address : `https://${address}`;
   const phone = !/^https?:/i.test(row.phone ?? "") && find_phone_numbers(row.phone).length > 0 ? row.phone : null;
   if (!website && !phone) return null;
   const who_for = row.eligibility_notes?.trim() || null;
