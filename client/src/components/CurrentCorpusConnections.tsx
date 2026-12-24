@@ -126,7 +126,7 @@ export default function CurrentCorpusConnections({ object_classes }: { object_cl
           </dl>
           <ResourceReviewPresentation value={selected.presentation} />
           {selected_source.data?.source_access.url ? <a className="text-sm text-cyan-200 underline" href={selected_source.data.source_access.url} target="_blank" rel="noopener noreferrer">Open original source document</a>
-            : selected_source.data?.source_access.status === "private_source_available" ? <PrivateSourceButton key={selected_node_id} node_id={selected_node_id} />
+            : selected_source.data?.source_access.status === "private_source_available" ? <PrivateSourceButton key={selected_node_id} node_id={selected_node_id} source_name={text_value(selected.artifact_key ?? selected.label)} />
             : selected_source.error ? <p role="alert" className="text-xs">Source access could not be checked. <button className="underline" onClick={() => selected_source.refetch()}>Retry source access</button></p>
               : <p className="text-xs text-muted-foreground">{selected_source.isLoading ? "Checking source access…" : selected_source.data?.source_access.status === "source_access_restricted" ? "This source requires authorized access." : "An accessible, version-bound original source has not been established."}</p>}
         </>}

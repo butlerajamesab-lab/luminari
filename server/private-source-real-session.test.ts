@@ -27,8 +27,10 @@ describe("private sources with public reading switched on", () => {
     expect(source.check).not.toHaveBeenCalled();
   });
 
-  it("opens the file for a person who signed in, and keeps the read check for the admin", async () => {
-    expect(await caller("user").graph_node_source_link({ node_id: "object:d" })).toMatchObject({ url: "https://files.example/x" });
+  it("refuses both to an ordinary member, and answers the admin", async () => {
+    await expect(caller("user").graph_node_source_link({ node_id: "object:d" })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect(source.open).not.toHaveBeenCalled();
+    expect(await caller("admin").graph_node_source_link({ node_id: "object:d" })).toMatchObject({ url: "https://files.example/x" });
     await expect(caller("user").registry_source_read_check({ object_name: "source.docx" })).rejects.toMatchObject({ code: "FORBIDDEN" });
     expect(await caller("admin").registry_source_read_check({ object_name: "source.docx" })).toEqual({ status: "read" });
   });

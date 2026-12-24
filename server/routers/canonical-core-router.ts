@@ -91,8 +91,8 @@ export const canonicalCoreRouter = router({
     .input(z.object({ node_id: z.string().trim().min(1).max(180) }))
     .query(async ({ input }) => read_current_graph_source(input.node_id)),
 
-  /** Asked for when a signed-in person opens the file, so the link is always fresh. Public reading never opens it. */
-  graph_node_source_link: protectedProcedure
+  /** Admin only until it is decided who else may open source files. Asked for on the click, so the link is always fresh. */
+  graph_node_source_link: adminProcedure
     .input(z.object({ node_id: z.string().trim().min(1).max(180) }))
     .query(async ({ ctx, input }) => {
       assertGateContentAccess(ctx);

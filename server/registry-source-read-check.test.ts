@@ -63,11 +63,12 @@ describe("one read of a private registry file", () => {
   });
 });
 
-describe("the link a person opens", () => {
-  it("is given to a signed-in person and refused without a sign-in", async () => {
-    expect((await caller("user").graph_node_source_link({ node_id: "object:d" })).url).toBe("https://test.supabase.co/signed");
+describe("the link to a private source", () => {
+  it("is given to the admin and refused to everyone else", async () => {
+    expect((await caller("admin").graph_node_source_link({ node_id: "object:d" })).url).toBe("https://test.supabase.co/signed");
     bridge.open.mockClear();
-    await expect(caller().graph_node_source_link({ node_id: "object:d" })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(caller("user").graph_node_source_link({ node_id: "object:d" })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await expect(caller().graph_node_source_link({ node_id: "object:d" })).rejects.toThrow();
     expect(bridge.open).not.toHaveBeenCalled();
   });
 });

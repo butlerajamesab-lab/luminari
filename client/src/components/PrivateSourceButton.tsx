@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { useAuth } from "@/core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
 
-/** Opens a private source file. The link lasts a minute, so it is asked for on the click. */
-export function PrivateSourceButton({ node_id }: { node_id: string }) {
+/** Opens a private source file for the admin. The link lasts a minute, so it is asked for on the click. */
+export function PrivateSourceButton({ node_id, source_name }: { node_id: string; source_name: string }) {
+  const { user, isAuthenticated: signed_in } = useAuth();
   const utils = trpc.useUtils();
   const [failed, set_failed] = useState(false);
 
@@ -22,12 +24,16 @@ export function PrivateSourceButton({ node_id }: { node_id: string }) {
     }
   }
 
+  if (!signed_in || user?.role !== "admin") {
+    return <p className="text-xs text-muted-foreground break-words">The original file isn't open to view yet: {source_name}</p>;
+  }
+
   return (
     <div>
       <button type="button" className="min-h-11 text-sm text-cyan-200 underline" onClick={() => void open()}>
         Open original source document
       </button>
-      {failed && <p role="alert" className="text-xs">The document couldn't be opened. Sign in and try again.</p>}
+      {failed && <p role="alert" className="text-xs">The document couldn't be opened. Please try again.</p>}
     </div>
   );
 }
