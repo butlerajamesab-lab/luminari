@@ -63,6 +63,11 @@ describe("what people say, on Benefits", () => {
     ["I am having trouble paying rent", ["section8", "211"]],
     ["I got my tooth pulled and can't pay the dentist", ["medicaid"]],
     ["I can't make rent", ["section8", "211"]],
+    ["Can't get food", ["snap"]],
+    ["I can't get groceries", ["snap"]],
+    ["can't get my medication", ["medicaid"]],
+    ["Pregnancy", ["medicaid"]],
+    ["homelessness", ["section8"]],
     ["I got pregnant", ["medicaid"]],
     ["I am not suicidal, I just need help with rent", ["section8", "211"]],
   ])("%s", (words, programs) => {
@@ -89,6 +94,8 @@ describe("what people say, on Benefits", () => {
   const RELEVANT = "Relevant to domestic violence";
   it.each([
     ["domestic violence", [["section8", RELEVANT], ["tanf", RELEVANT], ["national_dv_hotline", RELEVANT]]],
+    ...["stalking", "my ex is stalking me", "a stalking protection order"].map(said => [said, [["national_dv_hotline", 'Matches your situation: "stalking"']]] as const),
+    ...["crisis", "I am in crisis and need help", "family crisis", "mental health crisis"].map(said => [said, [["211", 'Matches your situation: "crisis"']]] as const),
     ["abuse", [["national_dv_hotline", 'Matches your situation: "abuse"', RELEVANT], ["section8", RELEVANT], ["tanf", RELEVANT]]],
   ])("still shows what it always has for: %s", (words, shown) => {
     expect(matchBenefits({ situation_text: words }).map(match => [match.program.id, ...match.match_reasons])).toEqual(shown);
@@ -123,6 +130,12 @@ describe("what people say, on What to File and Where", () => {
     expect(topics("I have a section 8 voucher and my landlord is nice")).not.toContain(voucher);
     expect(topics("my landlord refused my section 8 voucher")).toContain(voucher);
   });
+
+  it.each(["the hospital didn't help me with my bill", "I didn't see the bill from the hospital", "my landlord does not know I have a section 8 voucher"])(
+    "isn't about being turned away: %s", words => { expect(topics(words)).toEqual([]); });
+
+  it.each(["the hospital wouldn't see me", "the emergency room turned my son away", "the ER sent me home", "the hospital refused me treatment", "the hospital won't help my mother"])(
+    "is about being turned away: %s", words => { expect(topics(words)).toContain("hlt_002_emtala_emergency_medical_treatment"); });
 
   it("needs both halves of a phrase that has two", () => {
     expect(topics("there is mold in my car")).toEqual([]);

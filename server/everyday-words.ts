@@ -28,7 +28,16 @@ const HOME = "(?:landlord|property manager|tenant|lease|rental|apartment)";
 const FOOD = "(?:food(?! (?:allerg\\w*|poison\\w*|truck|service|handler|court|(?:at|in|from) (?:the |this |that |our |my )?(?:jail|prison|school|cafeteria|restaurant|detention|facility|hospital|nursing home)))|groceries)";
 const MEDICINE = "(?:medicines?|medications?|meds|prescriptions?|insulin|inhalers?|doctors?|dentist|hospital|surgery|medical (?:bills?|care)|treatment)";
 
+const CANT_GET = "(?:can't|cannot|can not|cant|couldn't|unable to) get(?: any| enough| my| our| the)?";
+
 const words = (...patterns: string[]) => new RegExp(`(?<![\\w'])(?:${patterns.join("|")})(?![\\w'])`);
+
+const PERSON = "(?:me|us|him|her|them|my [\\w']+)";
+/** Said when a hospital wouldn't care for the person. Not helping with a bill isn't that. */
+const TURNED_AWAY = words(
+  `(?:refus\\w+(?: to)?|won't|wouldn't|didn't|will not|would not)(?: \\w+)? (?:treat|admit|examine)`, `refus\\w+(?: ${PERSON})?(?: \\w+)? (?:care|treatment)`,
+  `(?:refus\\w+ to|won't|wouldn't|didn't|will not|would not)(?: \\w+)? (?:see|help) ${PERSON}(?! (?:with|pay|find|fill|get|understand)\\b)`, `(?:turn(?:ed|ing)|refus(?:ed|ing)) ${PERSON} away`, `sen[dt] ${PERSON} (?:home|away)`,
+);
 
 /** Said when someone in care is being hurt or left without help. Needing a care home isn't that. */
 export const HURT = /\b(?:abus\w*|neglect\w*|hit|hits|hitting|hurt\w*|bruis\w*|bed ?sores?|steal\w*|stole|stolen|scam\w*|exploit\w*|understaffed|not being cared for|left (?:her|him|them|alone)|money (?:is )?missing|fell|falls)\b/;
@@ -59,6 +68,7 @@ export const NEEDS: Readonly<Record<string, Need>> = {
       "food stamps?", "ebt", "calfresh", "basic food", "wic", "snap (?:benefits?|application|card|case|office|was|were|got|denied|stopped)", "^snap$", "(?:on|for|get|getting|my|lost|need|want|(?:denied|refused|cut off)(?: me| my| from)?) snap(?! (?:decision|judg\\w+|out|at))",
       "food (?:bank|pantry|assistance|help|money)", "hungry(?! for)", "starving", "nothing to eat", "feed (?:my|the|our) (?:kids|children|family|baby|son|daughter)",
       `${CANT_PAY}${ANY_FEW} ${FOOD}`, `(?:out of|low on|no|not enough|without|need|help with|money for)(?: any| more| some)? ${FOOD}`, "(?:out of|no|enough) money(?: left)? for food",
+      `${CANT_GET} ${FOOD}`,
     ),
     programs: ["snap"],
     claims_if_refused: ["ben_002_snap_food_stamps_wrongful_denial_or_termination"],
@@ -79,13 +89,13 @@ export const NEEDS: Readonly<Record<string, Need>> = {
   },
   medicine: {
     about: "paying for medicine or care",
-    said: words(`${CANT_PAY}${ANY_FEW} ${MEDICINE}`, `(?:help (?:paying|with paying|to pay)(?: for)?|help with)${ANY_FEW} ${MEDICINE}`),
+    said: words(`${CANT_PAY}${ANY_FEW} ${MEDICINE}`, `(?:help (?:paying|with paying|to pay)(?: for)?|help with)${ANY_FEW} ${MEDICINE}`, `${CANT_GET} (?:medicines?|medications?|meds|prescriptions?|insulin|inhalers?)`),
     programs: ["medicaid", "ny_essential_plan", "mn_minnesotacare", "dc_healthcare_alliance"],
     intake_list: "medicaid:medicaid_denial",
   },
   pregnancy: {
     about: "a pregnancy",
-    said: words("(?:i'm|i am|i got|i was|she's|she is|(?:wife|girlfriend|daughter|sister|partner) is|months|weeks) pregnant", "prenatal", "expecting a baby", "baby on the way"),
+    said: words("(?:i'm|i am|i got|i was|she's|she is|(?:wife|girlfriend|daughter|sister|partner) is|months|weeks) pregnant", "prenatal", "expecting a baby", "baby on the way", "^pregnan(?:t|cy)$"),
     programs: ["medicaid"],
     life_events: ["pregnancy"],
   },
@@ -117,7 +127,7 @@ export const NEEDS: Readonly<Record<string, Need>> = {
   },
   homeless: {
     about: "having nowhere to live",
-    said: words("homeless", "(?:nowhere|no place|no where) to (?:live|stay|go|sleep)", "(?:sleeping|living|sleep|live) in (?:my|our|a|the) (?:car|van|truck|tent)", "need (?:a )?shelter"),
+    said: words("homeless(?:ness)?", "(?:nowhere|no place|no where) to (?:live|stay|go|sleep)", "(?:sleeping|living|sleep|live) in (?:my|our|a|the) (?:car|van|truck|tent)", "need (?:a )?shelter"),
     programs: ["section8", "211"],
     life_events: ["homelessness"],
     intake_list: "housing:emergency_shelter_access",
@@ -162,7 +172,7 @@ export const NEEDS: Readonly<Record<string, Need>> = {
   },
   voucher_refused: {
     about: "a refused housing voucher",
-    said: words("(?:won't|will not|wouldn't|doesn't|does not|don't|didn't|refus\\w+(?: to)?|reject\\w+|den(?:ied|ies)|not)(?: [\\w']+){0,6} (?:section 8|vouchers?)", "no section 8"),
+    said: words("(?:won't|will not|wouldn't|doesn't|does not|don't|didn't|refus\\w+(?: to)?|reject\\w+|den(?:ied|ies)|not)(?! (?:know|realize|mind|care)\\b)(?: [\\w']+){0,6} (?:section 8|vouchers?)", "no section 8"),
     and: words(HOME, "rent", "apartments?"),
     claims: ["hou_003_source_of_income_discrimination_housing_voucher_section_8"],
   },
@@ -237,7 +247,7 @@ export const NEEDS: Readonly<Record<string, Need>> = {
   emergency_care: {
     about: "emergency care",
     said: words("emergency (?:room|department)", "the er", "emergency care", "hospital"),
-    and: /\b(?:refus\w+ (?:to )?(?:\w+ ){0,2}(?:treat|see|help|admit|examine|care|treatment)|turn(?:ed|ing) (?:me|us|him|her|them) away|sen[dt] (?:me|us|him|her|them) (?:home|away)|(?:won't|wouldn't|didn't|will not|would not) (?:\w+ )?(?:treat|see|help|admit|examine))\b/,
+    and: TURNED_AWAY,
     claims: ["hlt_002_emtala_emergency_medical_treatment"],
   },
   mental_health_coverage: {
