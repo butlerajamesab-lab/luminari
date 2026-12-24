@@ -97,6 +97,22 @@ describe("known errors in the registry source files", () => {
       .toEqual(["washington-civil-rights-deadlines", "washington-wages-and-unemployment"]);
   });
 
+  it("gives Washington's child abuse line its real number, with the regional lines beside it", () => {
+    const row = {
+      contact: "800-END-HARM = 800-363-4276 (24/7) dcyf.wa.gov",
+      complaint_path_sol: "dcyf.wa.gov — ICWA: tribal notification required for all 29 WA federally recognized tribal members in child welfare proceedings.",
+      source_document_id: "luminari-washington-ENRICHED-PASS3-2026",
+    };
+    const result = apply_source_corrections(WORKBOOK, { phone: "800-363-4276", payload: { row } });
+    const fixed = result.payload.row as Record<string, string>;
+    expect(result.phone).toBe("866-363-4276");
+    expect(fixed.contact).toBe("866-363-4276 dcyf.wa.gov");
+    expect(fixed.complaint_path_sol).toMatch(/King County: 800-609-8764.*ICWA: tribal notification required/);
+    // Other states' files use the same sentence for their own agencies.
+    const what_to_report = "What to report: Child abuse/neglect, ICWA violations, CPS worker misconduct";
+    expect(correct_row({ what_to_report, source_document_id: "luminari-oregon-ENRICHED-PASS3-2026" }).payload.row).toMatchObject({ what_to_report });
+  });
+
   it("names the Human Rights Commission's site, with the date it was read", () => {
     const value = "June 2026 — app.leg.wa.gov, washingtonconnection.org, lni.wa.gov, hr.wa.gov, esd.wa.gov, insurance.wa.gov, eeoc.gov, dol.gov";
     const row = correct_row({ value, jurisdiction_code: "WA" }).payload.row as Record<string, string>;
@@ -137,6 +153,20 @@ describe("known errors in the registry source files", () => {
     expect(apply_source_corrections(WORKBOOK, yakima)).toMatchObject({ phone: "509-575-5593", payload: { row: { contact: "Columbia Legal: 509-575-5593" } } });
     const other = { name: "Tenant Law Center", phone: "206-267-7000", payload: { row: { phone: "206-267-7000" } } };
     expect(apply_source_corrections(WORKBOOK, other)).toBe(other);
+  });
+
+  it("gives each Washington legal help office its own address and website, in sheets that name no document", () => {
+    const correct = (name: string, row: Record<string, string>) =>
+      apply_source_corrections(WORKBOOK, { name, payload: { row } }).payload.row as Record<string, string>;
+    expect(correct("Tenant Law Center (Section 8 + benefits)", { website: "https://tenantlawcenter.org" }).website)
+      .toBe("https://ccsww.org/services/tenant-law-center/");
+    const housing = correct("Housing Justice Project", { website: "https://tenantlawcenter.org", address: "1108 8th Ave, Seattle WA 98101 (King County Courthouse)" });
+    expect(housing.website).toBe("https://www.kcba.org/?pg=Housing-Justice-Project");
+    expect(housing.address).toContain("516 Third Avenue, Room W314");
+    expect(housing.address).toContain("401 Fourth Avenue North, Room 1281, Kent");
+    // The sentence is matched with the number the phone entry has already corrected.
+    expect(correct("Wage theft", { note: "Eastern WA farmworkers: Columbia Legal Services (509-865-5200) FIRST." }).note)
+      .toBe("Farmworkers: Northwest Justice Project farmworker unit (888-201-1018) first.");
   });
 
   it("leaves Washington's court limit, wage limit and the DC file alone", () => {
