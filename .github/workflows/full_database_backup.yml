@@ -4,6 +4,9 @@ name: Full database backup (quarterly, with restore test)
 # stored off-platform in Google Drive, then restored into a scratch database
 # and checked table by table against the source row counts.
 # Setup: ops/full_database_backup/README.md
+# This log is public. Every step that touches the database, its copy or Google
+# Drive goes through run_quietly.py, and nothing is uploaded to GitHub: the full
+# output and reports are stored beside the backup in Google Drive.
 
 on:
   schedule:
@@ -30,6 +33,8 @@ env:
   drive_remote: luminari_drive
   drive_folder: ${{ vars.LUMINARI_BACKUP_DRIVE_FOLDER || 'luminari_database_backups' }}
   scratch_image: supabase/postgres:17.6.1.104
+  # One name per run and attempt, so a later report never replaces an earlier one.
+  run_name: ${{ github.run_id }}_${{ github.run_attempt }}
 
 # ubuntu-24.04 on purpose: ubuntu-latest moved to 26.04, whose Python has no
 # psycopg-binary 3.2.3 build, so the install step failed (run 51057074189).
@@ -67,18 +72,21 @@ jobs:
           LUMINARI_BACKUP_DATABASE_URL: ${{ secrets.LUMINARI_BACKUP_DATABASE_URL }}
         run: |
           pg_dump --version
-          python3 scripts/full_database_backup/dump_full_database.py --output "$RUNNER_TEMP/backup" --jobs "$backup_jobs"
-          du -sh "$RUNNER_TEMP/backup"
+          python3 scripts/full_database_backup/run_quietly.py --name "Dump" --log "$RUNNER_TEMP/dump_log_$run_name.txt" --public-stdout -- \
+            python3 scripts/full_database_backup/dump_full_database.py --output "$RUNNER_TEMP/backup" --jobs "$backup_jobs"
       - name: Copy to Google Drive and check every file
         run: |
           target="$drive_remote:$drive_folder/${{ steps.stamp.outputs.stamp }}"
-          rclone copy "$RUNNER_TEMP/backup" "$target" --transfers 4 --drive-chunk-size 128M
-          rclone check "$RUNNER_TEMP/backup" "$target" --one-way
-      - uses: actions/upload-artifact@v4
-        with:
-          name: backup_manifest_${{ steps.stamp.outputs.stamp }}
-          path: ${{ runner.temp }}/backup/manifest.json
-          retention-days: 90
+          quietly() { python3 scripts/full_database_backup/run_quietly.py --log "$RUNNER_TEMP/dump_log_$run_name.txt" "$@"; }
+          quietly --name "Copy to Google Drive" -- rclone copy "$RUNNER_TEMP/backup" "$target" --transfers 4 --drive-chunk-size 128M
+          quietly --name "Check of the copy" -- rclone check "$RUNNER_TEMP/backup" "$target" --one-way
+      - name: Store the full output next to the backup
+        if: always()
+        run: |
+          log="$RUNNER_TEMP/dump_log_$run_name.txt"
+          test -f "$log" || exit 0
+          rclone copyto "$log" "$drive_remote:$drive_folder/${{ steps.stamp.outputs.stamp }}/dump_log_$run_name.txt" >/dev/null 2>&1 \
+            || echo "The full output could not be stored in Google Drive."
 
   restore_test:
     needs: dump_and_store
@@ -110,7 +118,7 @@ jobs:
         run: |
           for i in 1 2 3; do docker pull -q "$scratch_image" && break; sleep 30; done
           docker run -d --name scratch -p 54329:5432 -e POSTGRES_PASSWORD=postgres "$scratch_image"
-          wait_ready() { for i in $(seq 1 60); do psql "$scratch_url/postgres" -qAtc "select 1" >/dev/null 2>&1 && return 0; sleep 2; done; docker logs --tail 50 scratch; return 1; }
+          wait_ready() { for i in $(seq 1 60); do psql "$scratch_url/postgres" -qAtc "select 1" >/dev/null 2>&1 && return 0; sleep 2; done; docker logs --tail 50 scratch >> "$RUNNER_TEMP/restore_log_$run_name.txt" 2>&1; echo "The scratch database did not start."; return 1; }
           wait_ready
           psql "$scratch_url/postgres" -v ON_ERROR_STOP=1 -c "create database restore_check"
           # pg_cron installs only in the database named here. Restored cron jobs
@@ -123,26 +131,32 @@ jobs:
           test "$(psql "$scratch_url/postgres" -qAtc "select current_setting('cron.launch_active_jobs')||' '||current_setting('cron.database_name')")" = "off restore_check"
       - name: Fetch the stored copy back from Google Drive
         run: |
-          rclone copy "$drive_remote:$drive_folder/$stamp" "$RUNNER_TEMP/backup" --transfers 4
-          rm -f "$RUNNER_TEMP/backup/restore_report.json"  # an earlier test's report must not pass for this one
-          du -sh "$RUNNER_TEMP/backup"
+          # Reports and logs of earlier tests stay in Drive. An earlier report must
+          # not pass for this one, whether it has the old name or a run's own.
+          python3 scripts/full_database_backup/run_quietly.py --name "Fetch from Google Drive" --log "$RUNNER_TEMP/restore_log_$run_name.txt" -- \
+            rclone copy "$drive_remote:$drive_folder/$stamp" "$RUNNER_TEMP/backup" --transfers 4 \
+              --exclude "/restore_report*.json" --exclude "/dump_log_*.txt" --exclude "/restore_log_*.txt"
       - name: Restore and compare row counts table by table
         run: |
-          python3 scripts/full_database_backup/verify_restore.py --backup "$RUNNER_TEMP/backup" \
-            --scratch-url "$scratch_url/restore_check" --jobs "$backup_jobs"
-      - name: Store the restore report next to the backup
+          python3 scripts/full_database_backup/run_quietly.py --name "Restore test" --log "$RUNNER_TEMP/restore_log_$run_name.txt" --public-stdout -- \
+            python3 scripts/full_database_backup/verify_restore.py --backup "$RUNNER_TEMP/backup" \
+              --scratch-url "$scratch_url/restore_check" --jobs "$backup_jobs" --report-name "restore_report_$run_name.json"
+      - name: Store the restore report and the full output next to the backup
         if: always()
         run: |
-          test -f "$RUNNER_TEMP/backup/restore_report.json" && \
-            rclone copyto "$RUNNER_TEMP/backup/restore_report.json" \
-              "$drive_remote:$drive_folder/$stamp/restore_report.json" || true
-      - uses: actions/upload-artifact@v4
+          store() {
+            test -f "$1" || return 0
+            rclone copyto "$1" "$drive_remote:$drive_folder/$stamp/$(basename "$1")" >/dev/null 2>&1 \
+              || echo "$(basename "$1") could not be stored in Google Drive."
+          }
+          store "$RUNNER_TEMP/backup/restore_report_$run_name.json"
+          store "$RUNNER_TEMP/restore_log_$run_name.txt"
+      - name: Remove the scratch database and the fetched copy
         if: always()
-        with:
-          name: restore_report_${{ env.stamp }}
-          path: ${{ runner.temp }}/backup/restore_report.json
-          retention-days: 90
-          if-no-files-found: ignore
+        run: |
+          docker rm --force --volumes scratch >/dev/null 2>&1 || true
+          sudo rm -rf "$RUNNER_TEMP/backup"
+          test -z "$(docker ps --all --quiet --filter name=scratch)"
 
   alert_on_failure:
     needs: [dump_and_store, restore_test]
