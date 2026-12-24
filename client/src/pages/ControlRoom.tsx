@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { CaseFoothold } from "@/components/CaseFoothold";
 import { IntakeSpineControl } from "@/components/lighthouse/IntakeSpineControl";
 import {
   Collapsible,
@@ -1128,6 +1129,8 @@ function AuthenticatedControlRoom() {
           </p>
         </div>
       </div>
+
+      <CaseFoothold case_id={caseId} />
 
       {/* Canonical governed execution control */}
       <IntakeSpineControl caseId={caseId} />

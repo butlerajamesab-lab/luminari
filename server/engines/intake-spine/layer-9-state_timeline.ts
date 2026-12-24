@@ -41,18 +41,28 @@ export interface Layer9Input {
   artifacts: ParsedArtifact[];
 }
 
-export const LAYER_VERSION = '2.7.1';
-export const RULE_VERSION = '2.7.1';
+export const LAYER_VERSION = '2.8.0';
+export const RULE_VERSION = '2.8.0';
 
 type StateRule = {
   regex: { source: string; flags: string };
   to_state: string;
   domain: string;
+  /** Words just before the marker that mean it has not happened to this person. */
+  not_yet_before?: { source: string; flags: string };
 };
 
 type DateRule = {
   regex: { source: string; flags: string };
   format: 'month_day_year' | 'us_numeric' | 'iso_date';
+};
+
+// "I have not received an eviction notice" and "if I get evicted" are not
+// evictions. "May" stays out because it is also a month.
+// "My sister was evicted" and a quoted "I was evicted" are someone else's.
+const EVICTION_NOT_YET = {
+  source: "(?:(?:\\b(?:not|never)|n['’]t)(?:\\s+(?:yet|ever|actually|been|received?|gotten|got|get|had|have|given|served|gave|give|sent|seen|me|us|an?|any|the|my|written|formal))*|\\b(?:[Nn]o|[Ww]ithout|[Ii]f|[Uu]nless|afraid|scared|worried|threaten(?:s|ed|ing)?|might|could|would|will|going to)\\b(?:\\s+(?:(?:the|my|our) (?:landlord|manager|owner)|I['’]ll|I|he|she|they|we|you|it|be|being|been|have|having|gets?|getting|got|receiv(?:e|es|ed|ing)|giv(?:e|es|en|ing)|gave|serv(?:e|es|ed|ing)|sen[dt]s?|hands?|posts?|files?|me|us|an?|any|another|of|with|by|to|that|will|would|might|could|going|soon|eventually|just|also|formal|written|official))*|\\b(?:[Mm]y|[Hh]is|[Hh]er|[Tt]heir|[Tt]he|[Aa]) (?:sister|brother|mother|mom|father|dad|parents|son|daughter|cousin|aunt|uncle|friend|neighbou?r|coworker|boss)s?\\b(?:(?!\\b(?:I|me|we|us|my|our)\\b)[^.!?])*|[\"“]I\\b[^\"”]*)\\s*$",
+  flags: '',
 };
 
 export const RULE_MANIFEST: {
@@ -77,8 +87,17 @@ export const RULE_MANIFEST: {
     { regex: { source: '\\b(?:was |been |got )?promoted\\b', flags: 'gi' }, to_state: 'promoted', domain: 'employment' },
     { regex: { source: '\\b(?:was |been |got )?demoted\\b', flags: 'gi' }, to_state: 'demoted', domain: 'employment' },
     { regex: { source: '\\b(?:was |been |got )?suspended\\b', flags: 'gi' }, to_state: 'suspended', domain: 'employment' },
-    { regex: { source: '\\b(?:was |been |got )?evicted\\b', flags: 'gi' }, to_state: 'evicted', domain: 'housing' },
-    { regex: { source: '\\beviction notice\\b', flags: 'gi' }, to_state: 'eviction_notice_served', domain: 'housing' },
+    { regex: { source: '\\b(?:was |been |got )?evicted\\b', flags: 'gi' }, to_state: 'evicted', domain: 'housing', not_yet_before: EVICTION_NOT_YET },
+    { regex: { source: '\\beviction notice\\b', flags: 'gi' }, to_state: 'eviction_notice_served', domain: 'housing', not_yet_before: EVICTION_NOT_YET },
+    {
+      regex: {
+        source: "\\b(?:\\d{1,3}|three|five|seven|ten|fourteen|twenty|thirty|sixty|ninety)[ -]days?[’\\']?(?: notice)? to (?:(?:pay|fix|comply)\\b.{0,60}?\\bor (?:move|leave|vacate|get out|quit)|move out|vacate|leave (?:the|my|our) (?:apartment|house|home|unit|place|property|premises))\\b",
+        flags: 'gi',
+      },
+      to_state: 'eviction_notice_served',
+      domain: 'housing',
+      not_yet_before: EVICTION_NOT_YET,
+    },
     { regex: { source: '\\bmoved in\\b', flags: 'gi' }, to_state: 'housed', domain: 'housing' },
     { regex: { source: '\\blease (?:was )?(?:signed|executed)\\b', flags: 'gi' }, to_state: 'lease_active', domain: 'housing' },
     { regex: { source: '\\blease (?:was )?terminated\\b', flags: 'gi' }, to_state: 'lease_terminated', domain: 'housing' },
@@ -136,7 +155,11 @@ export const RULE_MANIFEST: {
 };
 
 export const RULE_MANIFEST_HASH = computeRuleManifestHash(RULE_MANIFEST);
-const STATE_RULES = RULE_MANIFEST.state_rules.map(rule => ({ ...rule, pattern: regexFromManifest(rule.regex) }));
+const STATE_RULES = RULE_MANIFEST.state_rules.map(rule => ({
+  ...rule,
+  pattern: regexFromManifest(rule.regex),
+  notYetBefore: rule.not_yet_before ? regexFromManifest(rule.not_yet_before) : null,
+}));
 const DATE_RULES = RULE_MANIFEST.date_rules.map(rule => ({ ...rule, pattern: regexFromManifest(rule.regex) }));
 
 export function processLayer9(input: Layer9Input): EngineResult<StateTransition[]> {
@@ -193,6 +216,14 @@ export function processLayer9(input: Layer9Input): EngineResult<StateTransition[
           const bounds = semanticSentenceBounds(span.text, match.index);
           const sentence = span.text.substring(bounds.start, bounds.end).trim();
           const sentenceAbsoluteOffset = span.start_offset + bounds.start;
+          if (rule.notYetBefore?.test(span.text.substring(bounds.start, match.index))) {
+            unresolved.push({
+              field: `transition:${rule.to_state}:${artifact.artifact_key}:${sentenceAbsoluteOffset}`,
+              reason: 'unresolved',
+              detail: 'The sentence says this has not happened, might happen, or happened to someone else',
+            });
+            continue;
+          }
           const entities = entitiesMentionedInSentence(
             input.entities,
             artifact.artifact_key,
