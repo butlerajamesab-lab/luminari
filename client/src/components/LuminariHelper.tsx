@@ -21,6 +21,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { server_refusal } from "@/lib/server-refusal";
+import { find_registered_client_route } from "@shared/client-route-registry";
 import { FEEDBACK_NEEDS_SIGN_IN, FEEDBACK_NOT_SAVED, WHO_READS_FEEDBACK } from "@shared/feedback";
 
 const FEEDBACK_TYPES = [
@@ -78,7 +79,7 @@ export function LuminariHelper() {
     submitFeedback.mutate({
       feedbackType,
       message: message.trim(),
-      currentPage: window.location.pathname,
+      currentPage: find_registered_client_route(window.location.pathname) ?? undefined,
     });
   };
 
