@@ -45,6 +45,7 @@ import type {
 } from "../drizzle/schema";
 import { createHash } from "crypto";
 import { TRPCError } from "@trpc/server";
+import type { CreateNotificationRuntimeInput } from "./notifications-runtime-store";
 import { signSnapshot, type SnapshotSigningPayload } from "./crypto-signing";
 import { resolveTemporalOrder } from "./phase2-temporal-ordering";
 
@@ -4163,27 +4164,33 @@ export async function findApproachingDeadlineFoiaRequests(userId: number) {
   return rows;
 }
 
+/** Saves a reminder with the Postgres notice store. Loaded when used, because the store imports this module. */
+async function save_records_reminder(reminder: CreateNotificationRuntimeInput) {
+  const { createNotificationRuntime } = await import("./notifications-runtime-store");
+  await createNotificationRuntime(reminder);
+}
+
 /** Notify user about FOIA deadline approaching */
 export async function notifyFoiaDeadlineApproaching(userId: number, requestId: number, caseId: number, agencyName: string, recordType: string, daysRemaining: number) {
-  await createNotification({
+  await save_records_reminder({
     userId,
     type: "foia_deadline_approaching",
     title: "FOIA response deadline approaching",
     message: `Your records request to ${agencyName || "the agency"} for "${recordType.replace(/_/g, " ")}" has a response deadline in ${daysRemaining} day${daysRemaining !== 1 ? "s" : ""}. If no response is received by the deadline, you may have grounds for an appeal.`,
     metadata: { caseId, requestId, agencyName, recordType, daysRemaining },
-    linkUrl: `/`,
+    linkUrl: "/foia",
   });
 }
 
 /** Notify user about overdue FOIA request */
 export async function notifyFoiaOverdue(userId: number, requestId: number, caseId: number, agencyName: string, recordType: string, daysOverdue: number) {
-  await createNotification({
+  await save_records_reminder({
     userId,
     type: "foia_overdue",
     title: "FOIA response overdue",
     message: `The response deadline for your records request to ${agencyName || "the agency"} for "${recordType.replace(/_/g, " ")}" has passed (${daysOverdue} day${daysOverdue !== 1 ? "s" : ""} overdue). Consider following up with the agency or preparing an appeal.`,
     metadata: { caseId, requestId, agencyName, recordType, daysOverdue },
-    linkUrl: `/`,
+    linkUrl: "/foia",
   });
 }
 

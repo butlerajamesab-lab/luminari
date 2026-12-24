@@ -559,12 +559,13 @@
   "state": "CT",
   "date_checked": "2026-12-23",
   "deadline": {
-   "plain": "EEOC: 180 days, or 300 where a state or local agency enforces a similar law. Aim for 180. Federal job: 45 days",
+   "plain": "EEOC: 180 days, or 300 where a state or local agency enforces a similar law. Aim for 180. Connecticut Commission on Human Rights and Opportunities: 300 days from the discriminatory act. Federal job: 45 days",
    "source": [
     "https://www.eeoc.gov/time-limits-filing-charge",
-    "https://www.ecfr.gov/current/title-29/section-1601.13"
+    "https://www.ecfr.gov/current/title-29/section-1601.13",
+    "https://portal.ct.gov/chro/file-complaint"
    ],
-   "state_limit": "NOT VERIFIED"
+   "state_limit": "VERIFIED"
   },
   "steps": [
    {
@@ -583,10 +584,10 @@
    },
    {
     "step": "3",
-    "deadline": "Ask on your first call. It can be shorter than the federal limit",
-    "action_required": "Ask about filing with the state too\nThe EEOC lists this state agency: Connecticut Commission on Human Rights and Opportunities. We have not confirmed its phone number yet. When you call the EEOC at 800-669-4000, ask for that number and ask, \"What is the last day I can file with the state?\"",
-    "agency___contact": "EEOC: 800-669-4000",
-    "documents_needed": "Your notes from step 1"
+    "deadline": "Within 300 days of the discriminatory act",
+    "action_required": "File with the state too\nConnecticut Commission on Human Rights and Opportunities (CHRO): 860-541-3400, or 800-477-5737 toll free in Connecticut.\nA formal, notarized complaint must be filed within 300 days of the discriminatory act.\nStart early. Contacting CHRO, sending its online form or meeting its intake officer does not count as filing.\nAn intake officer can help you write the complaint.\nFind the office for the town where it happened: https://portal.ct.gov/chro/about-us/find-your-office\nhttps://portal.ct.gov/chro/file-complaint",
+    "agency___contact": "Connecticut Commission on Human Rights and Opportunities: 860-541-3400",
+    "documents_needed": "Your notes from step 1\nYour employer's name and address"
    },
    {
     "step": "4",
@@ -605,16 +606,38 @@
   ],
   "official_sources": [
    "https://info.ctlawhelp.org/?p=1084",
+   "https://portal.ct.gov/chro/about-us/contact-offices",
+   "https://portal.ct.gov/chro/about-us/find-your-office",
+   "https://portal.ct.gov/chro/discrimination",
+   "https://portal.ct.gov/chro/file-complaint",
    "https://www.ecfr.gov/current/title-29/section-1601.13",
    "https://www.eeoc.gov/time-limits-filing-charge",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
-   "Whether 180 or 300 days applies to each kind of discrimination in this state",
-   "The state civil rights agency phone number",
-   "The state time limit"
+   "Whether 180 or 300 days applies to each kind of discrimination at the EEOC in this state",
+   "Whether a complaint about a criminal record has a shorter state limit",
+   "How many employees an employer must have for the state law to apply"
   ],
   "contacts": [
+   {
+    "role": "state_agency",
+    "office": "Connecticut Commission on Human Rights and Opportunities",
+    "phone": "860-541-3400",
+    "web": "https://portal.ct.gov/chro/file-complaint",
+    "source": "https://portal.ct.gov/chro/about-us/contact-offices",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-24"
+   },
+   {
+    "role": "state_agency",
+    "office": "Connecticut Commission on Human Rights and Opportunities (toll free in Connecticut)",
+    "phone": "800-477-5737",
+    "web": "https://portal.ct.gov/chro/file-complaint",
+    "source": "https://portal.ct.gov/chro/about-us/contact-offices",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-24"
+   },
    {
     "role": "federal_agency",
     "office": "US Equal Employment Opportunity Commission (EEOC)",

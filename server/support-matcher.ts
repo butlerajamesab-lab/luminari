@@ -120,6 +120,10 @@ interface HelpKind {
   category: string;
   /** Offices, where one phone means one office however often it is listed. Programs can share a phone. */
   one_per_phone: boolean;
+  /** Offices of this kind that the table files under another category, by the start of their name. */
+  also_named?: string;
+  /** The nationwide office and the state's own take the same complaint, so both are shown together, first. */
+  starts_the_list?: boolean;
 }
 
 export const HELP_KINDS = {
@@ -130,6 +134,13 @@ export const HELP_KINDS = {
   appeals: { label: "Benefits appeals", category: "benefits_appeals|fair hearings|administrative hearings", one_per_phone: true },
   benefits: { label: "Benefits programs and offices", category: "^benefits_office$|^cash_assistance$|^government_benefit$", one_per_phone: false },
   food: { label: "Food", category: "^food_(nutrition|resource|support|bank|security_network)$|food_security_organization", one_per_phone: true },
+  discrimination: {
+    label: "Job discrimination complaints",
+    category: "^civil_rights_enforcement$|employment_([a-z_]*_)?(discrimination|civil_rights)|^age_and_disability_discrimination$",
+    one_per_phone: true,
+    also_named: "^(alaska state commission for human rights|hawaii civil rights commission|idaho human rights commission|vt attorney general . civil rights unit)",
+    starts_the_list: true,
+  },
   work_rights: { label: "Workers' rights complaints", category: "^wage|labor_(board|enforcement|relations)|_labor_enforcement|workplace_|employment_discrimination|employment_and_|_and_employment|employment_rights", one_per_phone: true },
   jobs: { label: "Jobs and unemployment", category: "^employment$|^employment_(service|resource)$|state_employment_agency|^unemployment", one_per_phone: false },
   coverage: { label: "Health coverage complaints and appeals", category: "insurance_appeals|medicaid_and_medicare|medicare_appeals|medical_claims", one_per_phone: true },
@@ -138,10 +149,13 @@ export const HELP_KINDS = {
   children: { label: "Children and families", category: "^child(care|_advocacy|_abuse)|foster", one_per_phone: true },
   elder: { label: "Help for older adults", category: "elder|senior|nursing", one_per_phone: true },
   disability: { label: "Disability rights", category: "disability|^ada_", one_per_phone: true },
+  // For care and facilities. The wider kind above also holds offices for jobs and public places.
+  care_rights: { label: "Disability rights", category: "disability_(rights|advocacy)_|institutional_rights", one_per_phone: true },
   consumer: { label: "Consumer complaints", category: "consumer|credit reporting", one_per_phone: true },
 } as const satisfies Record<string, HelpKind>;
 
 export type HelpKindKey = keyof typeof HELP_KINDS;
+const help_kind = (kind: HelpKindKey): HelpKind => HELP_KINDS[kind];
 
 /** Which kinds of help each area of life needs, in the order they are shown. */
 export const KINDS_BY_DOMAIN: Readonly<Record<string, readonly HelpKindKey[]>> = {
@@ -160,12 +174,16 @@ export const KINDS_BY_DOMAIN: Readonly<Record<string, readonly HelpKindKey[]>> =
 /** Topics whose help isn't their whole area's, or comes in another order. */
 const KINDS_BY_TOPIC: Readonly<Record<string, readonly HelpKindKey[]>> = {
   snap_denial: ["appeals", "food", "benefits", "legal"],
+  // Wage and labor offices don't take most discrimination complaints. The EEOC and the state's civil rights office do.
+  workplace_discrimination: ["discrimination", "legal", "work_rights", "jobs"],
+  lgbtq_workplace_harassment: ["discrimination", "legal", "work_rights", "jobs"],
   // Who takes a complaint comes before hospitals and clinics.
   lgbtq_healthcare_denial: ["coverage", "legal", "health"],
   // A parent needs a lawyer. The area's other entries are child care offices and abuse hotlines.
   parental_rights_termination: ["legal"],
-  // Consumer complaint offices don't take tax problems.
+  // Consumer complaint offices don't take tax problems, and the consumer bureau doesn't take investments.
   tax_dispute: ["legal"],
+  securities_fraud: ["legal"],
   // An owner's problem, which renters' groups and shelters don't take.
   hoa_disputes: ["legal"],
   property_rights: ["legal"],
@@ -179,7 +197,7 @@ const KINDS_BY_TOPIC: Readonly<Record<string, readonly HelpKindKey[]>> = {
   medicaid_ltc_eligibility: ["coverage", "appeals", "legal"],
   // The person has a job, so not job offices.
   labor_violation: ["work_rights", "legal"],
-  workplace_harassment: ["work_rights", "legal"],
+  workplace_harassment: ["discrimination", "legal", "work_rights"],
   gig_worker_misclassification: ["work_rights", "legal"],
   non_compete_dispute: ["work_rights", "legal"],
   workplace_surveillance: ["work_rights", "legal"],
@@ -195,11 +213,12 @@ const KINDS_BY_TOPIC: Readonly<Record<string, readonly HelpKindKey[]>> = {
   // The words that lead here are about SSDI and SSI. Social Security hears those appeals, not a state office.
   disability_claim_denial: ["legal", "benefits"],
   // Rights inside a facility. Each state's disability rights group takes these.
-  involuntary_hold: ["disability", "legal"],
-  polypharmacy_harm: ["disability", "legal"],
-  discharge_failure: ["disability", "legal"],
-  restraint_seclusion: ["disability", "legal"],
-  record_correction: ["disability", "legal"],
+  involuntary_hold: ["care_rights", "legal"],
+  polypharmacy_harm: ["care_rights", "legal"],
+  discharge_failure: ["care_rights", "legal"],
+  restraint_seclusion: ["care_rights", "legal"],
+  record_correction: ["care_rights", "legal"],
+  home_health_agency_misconduct: ["care_rights", "legal"],
   // Court problems. The area's other entries are child care offices and abuse hotlines.
   foster_care: ["legal"],
   guardianship: ["legal"],
@@ -230,6 +249,7 @@ const FIND_HELP_BY_TOPIC: Readonly<Record<string, FindHelpProblemKey | null>> = 
   medicare_elder_fraud: null,
   prior_authorization_abuse: "insurance_denial",
   disability_claim_denial: "benefits_denial",
+  workplace_harassment: "employment_discrimination",
 };
 
 /** Legal help that says it takes one kind of problem is shown for that problem only, and ahead of general help when it is the topic's main one. */
@@ -266,6 +286,9 @@ export const HELD_BACK: ReadonlyArray<{
   { source_table: "normalized_civic_resource", source_ids: ["cc1e93c8-ec71-4a11-a342-6cfc95db24b6", "d8aa7b5a-1928-4f3a-9073-e403734b71b3"], name: "Housing Justice Project", reason: "Its phone and website aren't confirmed. Other entries for it, with the county bar's own page, still show." },
   { source_table: "registry_programs", source_ids: ["lmn_92cfd5ca4deca2e22decf2c4"], name: "Section 184 Indian Home Loan (WA)", reason: "Its website is a county housing authority's, not the loan program's." },
   { source_table: "registry_programs", source_ids: ["lmn_cdee12933cf663a582ccabf6"], name: "Working Families Tax Credit", reason: "Filed as food. The same credit is also stored under benefits, where it shows." },
+  { source_table: "legal_enforcement_records", source_ids: ["345"], name: "Hawaii Civil Rights Commission", reason: "Its website is the labor department's front page. Another entry has the commission's own page, and shows." },
+  { source_table: "registry_programs", source_ids: ["lmn_582942820df056b10d23115b"], name: "Tennessee Human Rights Commission", reason: "Which Tennessee office takes these complaints now isn't confirmed on the state's own page.", unconfirmed: { state: "TN", kind: "discrimination" } },
+  { source_table: "registry_programs", source_ids: ["lmn_f6379b55f429c1541d779728"], name: "Puerto Rico Anti-Discrimination Unit", reason: "Its phone field also says the number isn't published, and it has no website.", unconfirmed: { state: "PR", kind: "discrimination" } },
   ...[
     { source_table: "legal_aid_organizations", source_ids: ["30011"] },
     { source_table: "normalized_civic_resource", source_ids: ["58275d45-ef3d-4a2a-9eb5-7517dfa62dd7", "b502c139-92f7-4d23-aae4-f1de1b013b7f"] },
@@ -325,14 +348,14 @@ export async function read_entries(kinds: readonly HelpKindKey[], state: case_st
        from public.unified_resources
       where is_active = 1
         and coalesce(verification_status, '') <> 'flagged'
-        and category ~* $1
+        and (category ~* $1 or name ~* any($7::text[]))
         and lower(btrim(state_code)) = any($2::text[])
         and (btrim(website) ~* $3 or phone ~ '[0-9]{3}')
         and name !~* $4
         and not exists (select 1 from unnest($5::text[], $6::text[]) as held(source_table, source_id)
                          where held.source_table = unified_resources.source_table and held.source_id = unified_resources.source_id)
       order by name, id`,
-    [kinds.map(kind => HELP_KINDS[kind].category).join("|"), places, WEB_ADDRESS, FILE_NAME, HELD_BACK_ROWS.map(row => row.source_table), HELD_BACK_ROWS.map(row => row.source_id)],
+    [kinds.map(kind => HELP_KINDS[kind].category).join("|"), places, WEB_ADDRESS, FILE_NAME, HELD_BACK_ROWS.map(row => row.source_table), HELD_BACK_ROWS.map(row => row.source_id), kinds.flatMap(kind => help_kind(kind).also_named ?? [])],
   );
   return rows;
 }
@@ -346,7 +369,7 @@ function to_entry(row: ResourceRow): SupportEntry | null {
   const about = row.description?.trim() || null;
   return {
     id: row.id,
-    name: row.name.trim(),
+    name: row.name.replace(/[\s★]+$/, "").trim(),
     about: about === who_for ? null : about,
     who_for,
     how_to_apply: row.apply_notes?.trim() || null,
@@ -372,8 +395,11 @@ function in_order(a: SupportEntry, b: SupportEntry): number {
 
 /** The stored entries of one kind that a person could use for this topic, before duplicates and the limit. */
 function candidates_for(kind: HelpKindKey, kinds: readonly HelpKindKey[], rows: ResourceRow[]): SupportEntry[] {
-  const pattern = new RegExp(HELP_KINDS[kind].category, "i");
-  return rows.filter(row => pattern.test(row.category)).flatMap(row => to_entry(row) ?? [])
+  const { category, also_named, starts_the_list } = help_kind(kind);
+  const is_kind = (row: ResourceRow) => new RegExp(category, "i").test(row.category) || (!!also_named && new RegExp(also_named, "i").test(row.name));
+  return rows.filter(is_kind).flatMap(row => to_entry(row) ?? [])
+    // The heading says what these offices take. The stored words name only some of it, and some give a time limit nobody checked.
+    .map(entry => starts_the_list ? { ...entry, about: null, who_for: null, how_to_apply: null } : entry)
     .filter(entry => kind !== "legal" || LEGAL_SPECIALTIES.every(({ says, needs }) =>
       kinds.includes(needs) || !takes_one_problem(entry, says)));
 }
@@ -438,15 +464,25 @@ export function kinds_for(topic: string | null | undefined): readonly HelpKindKe
 }
 
 /** Puts read entries into groups by kind, the state's own apart from nationwide ones. */
-export function arrange_help(kinds: readonly HelpKindKey[], rows: ResourceRow[], state: case_state | null = null): Pick<SupportHelp, "state_help" | "federal_help" | "nothing_for" | "unconfirmed_for"> {
+export function arrange_help(kinds: readonly HelpKindKey[], rows: ResourceRow[], state: case_state | null = null): Pick<SupportHelp, "start_with" | "state_help" | "federal_help" | "nothing_for" | "unconfirmed_for"> {
   const is_federal = (row: ResourceRow) => FEDERAL_SPELLINGS.includes(row.state_code?.trim().toLowerCase() ?? "");
   const state_rows = rows.filter(row => !is_federal(row));
   const missing = kinds.filter(kind => candidates_for(kind, kinds, state_rows).length === 0);
   const is_unconfirmed = (kind: HelpKindKey) => HELD_BACK.some(({ unconfirmed }) => unconfirmed?.kind === kind && unconfirmed.state === state?.code);
-  const labels = (some: HelpKindKey[]) => some.map(kind => HELP_KINDS[kind].label);
+  const labels = (some: HelpKindKey[]) => some.map(kind => help_kind(kind).label);
+  const state_groups = group_entries(kinds, state_rows);
+  const federal_groups = group_entries(kinds, rows.filter(is_federal));
+  const first_labels = labels(kinds.filter(kind => help_kind(kind).starts_the_list));
+  const is_first = ({ label }: SupportGroup) => first_labels.includes(label);
+  const first_of = (groups: SupportGroup[], label: string, place: string | null) =>
+    groups.filter(group => group.label === label).flatMap(group => group.entries.map(entry => ({ ...entry, place: entry.place ?? place })));
   return {
-    state_help: group_entries(kinds, state_rows),
-    federal_help: group_entries(kinds, rows.filter(is_federal)),
+    start_with: first_labels.flatMap(label => {
+      const entries = [...first_of(federal_groups, label, "the whole country"), ...first_of(state_groups, label, state?.name ?? null)];
+      return entries.length ? [{ label, entries }] : [];
+    }),
+    state_help: state_groups.filter(group => !is_first(group)),
+    federal_help: federal_groups.filter(group => !is_first(group)),
     // Counted before duplicates go, so an office shown under one kind isn't called missing under another.
     nothing_for: labels(missing.filter(kind => !is_unconfirmed(kind))),
     unconfirmed_for: labels(missing.filter(is_unconfirmed)),
@@ -460,6 +496,6 @@ export function arrange_help(kinds: readonly HelpKindKey[], rows: ResourceRow[],
 export async function find_support(topic: string | null | undefined, state: case_state | null): Promise<SupportHelp> {
   const kinds = kinds_for(topic);
   const base = { topic: topic ?? null, state, find_help_path: find_help_for(topic ?? "", state) };
-  if (!kinds) return { ...base, topic_known: false, state_help: [], federal_help: [], nothing_for: [], unconfirmed_for: [] };
+  if (!kinds) return { ...base, topic_known: false, start_with: [], state_help: [], federal_help: [], nothing_for: [], unconfirmed_for: [] };
   return { ...base, topic_known: true, ...arrange_help(kinds, await read_entries(kinds, state), state) };
 }

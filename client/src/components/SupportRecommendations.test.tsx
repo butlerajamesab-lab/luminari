@@ -15,6 +15,7 @@ const entry = (id: number, more: Partial<SupportEntry> = {}): SupportEntry => ({
 });
 const HELP: SupportHelp = {
   topic: "tenant_rights", topic_known: true, state: { code: "WA", name: "Washington" },
+  start_with: [],
   state_help: [{ label: "Free legal help", entries: [entry(1), entry(2, { place: "Seattle" }), entry(3), entry(4)] }],
   federal_help: [{ label: "Free legal help", entries: [entry(9)] }],
   nothing_for: ["Housing and help with rent"],
@@ -43,6 +44,16 @@ describe("Support Resources For You", () => {
     expect(page).not.toContain("Office 4");
     expect(page).toContain("nothing on file in Washington for: Housing and help with rent");
     expect(page).toContain('href="/find-help?problem=housing_violation&state=WA"');
+  });
+
+  it("puts the offices that take the complaint above everything else", () => {
+    const start_with = [{ label: "Job discrimination complaints", entries: [entry(21, { place: "the whole country" }), entry(22, { place: "Washington" })] }];
+    const page = show({ data: { ...HELP, start_with } });
+    const order = ["Start here", "Office 21", "Serves the whole country", "Office 22", "Serves Washington", "In Washington", "Anywhere in the country"].map(words => page.indexOf(words));
+    expect(order).not.toContain(-1);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(show({ data: HELP })).not.toContain("Start here");
+    expect(show({ data: { ...HELP, start_with, state_help: [], federal_help: [] } })).toContain("We haven't checked every number");
   });
 
   it("shows no percent, rank or crisis label", () => {

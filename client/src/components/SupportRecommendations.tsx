@@ -71,7 +71,7 @@ export function SupportHelpCard({ help, loading, failed, on_retry }: {
 }) {
   const place = help?.state?.name ?? null;
   const own_page = topic_help(help?.topic ?? null, help?.state?.code ?? null);
-  const found = !!help && help.state_help.length + help.federal_help.length > 0;
+  const found = !!help && help.start_with.length + help.state_help.length + help.federal_help.length > 0;
   return (
     <Card>
       <CardHeader className="pb-3">
@@ -94,6 +94,12 @@ export function SupportHelpCard({ help, loading, failed, on_retry }: {
             <>
               {!help.topic_known && <p className="text-sm">We don't have a list for this kind of problem yet. The link below shows who to call.</p>}
               {help.topic_known && !place && <p className="text-sm">This case has no state set, so only nationwide help is shown. You can pick a state in Find Help.</p>}
+              {help.start_with.length > 0 && (
+                <div className="space-y-4">
+                  <h3 className="text-sm font-semibold">Start here</h3>
+                  {help.start_with.map(group => <Group key={group.label} group={group} />)}
+                </div>
+              )}
               {place && help.state_help.length > 0 && (
                 <div className="space-y-4">
                   <h3 className="text-sm font-semibold">In {place}</h3>

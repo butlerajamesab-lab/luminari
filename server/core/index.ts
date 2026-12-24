@@ -12,7 +12,7 @@ import { registerCdaExportRoute } from "../cda-export-route";
 import { registerBundleSyncRoute } from "../bundle-sync";
 import { registerBundleDownloadRoute } from "../bundle-download-route";
 import { expireStaleUploadSessions } from "../db";
-import { startDeadlineScheduler } from "../deadline-scheduler";
+import { start_deadline_scheduler_on_local_database } from "../deadline-scheduler";
 import { initializeScheduler } from "../ingestion/scheduler";
 import { startOutcomeFeedbackScheduler } from "../outcome-feedback-scheduler";
 import { loadPipelineRegistry } from "../pipeline-resolver";
@@ -138,8 +138,8 @@ async function startServer() {
     } catch (err) {
       console.error("[Startup] Lens registry load error:", err);
     }
-    // Start FOIA deadline scheduler (checks every 24h, first run immediate)
-    startDeadlineScheduler();
+    // Start FOIA deadline scheduler (checks every 24h, first run immediate). Never on a hosted database.
+    start_deadline_scheduler_on_local_database();
     // Start live data ingestion scheduler
     // DISABLED: Auto-start disabled to prevent socket crashes from broken external API endpoints.
     // Streams are triggered manually via Mission Control → Live Data → Ingest button.

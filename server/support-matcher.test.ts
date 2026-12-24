@@ -31,6 +31,10 @@ const STORED: StoredEntry[] = [
   { name: "WIC - Washington State", category: "benefits_office", state_code: "WA", phone: "800-841-1410", website: "https://doh.wa.gov/wic" },
   { name: "Washington Office of Administrative Hearings", category: "benefits_appeals", state_code: "wa", phone: "https://oah.wa.gov/", website: "https://oah.wa.gov/" },
   { name: "Washington Department of Labor and Industries", category: "workplace_safety_and_retaliation_enforcement", state_code: "wa", website: "https://www.lni.wa.gov/workers-rights/workplace-complaints/worker-rights-complaints" },
+  { name: "Washington Human Rights Commission", category: "civil_rights_enforcement", state_code: "wa", phone: "https://www.hum.wa.gov/", website: "https://www.hum.wa.gov/", eligibility_notes: "Employment discrimination, Housing discrimination, Public accommodations discrimination" },
+  { name: "Equal Employment Opportunity Commission", category: "age_and_disability_discrimination", state_code: "federal", phone: "https://www.eeoc.gov/filing-charge-discrimination", website: "https://www.eeoc.gov/filing-charge-discrimination", eligibility_notes: "ADA violations, ADEA violations, Retaliation" },
+  { name: "Oregon Bureau of Labor and Industries", category: "employment_and_housing_civil_rights", state_code: "or", website: "https://www.oregon.gov/boli/" },
+  { name: "Idaho Human Rights Commission (IHRC)", category: "enforcement", state_code: "ID", phone: "https://humanrights.idaho.gov", website: "https://humanrights.idaho.gov", eligibility_notes: "Employment and housing discrimination under Idaho Human Rights Act. 1-year SOL." },
   { name: "Wage and Hour Division", category: "federal_labor_enforcement_agency", state_code: "federal", phone: "866-487-9243", website: "https://www.dol.gov/agencies/whd" },
   { name: "Southern Arizona Legal Aid (SALA)", category: "legal_aid", state_code: "AZ", phone: "520-623-9461 / 800-248-6789", website: "sazlegalaid.org" },
   { name: "Working Families Tax Credit", category: "benefits_office", state_code: "WA", phone: "", website: "https://workingfamiliescredit.wa.gov" },
@@ -50,7 +54,13 @@ const STORED: StoredEntry[] = [
   { name: "Puget Sound Energy Assistance Programs", category: "regional_utility_assistance_program", state_code: "Washington", phone: "888-225-5773", website: "https://www.pse.com/" },
   { name: "Washington State Coalition Against Domestic Violence", category: "state_domestic_violence_coalition", state_code: "Washington", phone: "360-586-1022", website: "https://wscadv.org/" },
   { name: "National Domestic Violence Hotline", category: "national_domestic_violence_hotline", state_code: "national", phone: "800-799-7233", website: "https://www.thehotline.org/" },
+  { name: "Hawaii Civil Rights Commission", category: "housing", state_code: "hi", phone: "https://labor.hawaii.gov/hcrc/", website: "https://labor.hawaii.gov/hcrc/" },
+  { name: "VT Attorney General — Civil Rights Unit (Private Employment Discrimination)    ★", category: "resource", state_code: "VERMONT", phone: "802-828-3171 (general) │ 888-745-9195 (VT toll-free)", website: "https://ago.vermont.gov/divisions/civil-rights" },
+  { name: "VT Human Rights Commission (VHRC) — Housing, Public Accommodations, State Employment    ★", category: "resource", state_code: "VERMONT", website: "https://hrc.vermont.gov/" },
   // These must never show.
+  { source_table: "registry_programs", source_id: "lmn_582942820df056b10d23115b", name: "Tennessee Human Rights Commission", category: "employment_and_housing_discrimination", state_code: "tn", website: "https://www.tn.gov/humanrights.html" },
+  { source_table: "registry_programs", source_id: "lmn_f6379b55f429c1541d779728", name: "Puerto Rico Anti-Discrimination Unit (UAD) -- FEPA Civil Rights Gateway    ★", category: "resource", state_code: "PUERTO RICO", phone: "787-754-5806 | Not published -- use website" },
+  { source_table: "legal_enforcement_records", source_id: "345", name: "Hawaii Civil Rights Commission", category: "enforcement", state_code: "Hawaii (HI)", website: "https://labor.hawaii.gov/" },
   { source_table: "legal_aid_organizations", source_id: "30011", name: "Community Legal Aid Society", category: "Legal Aid", state_code: "DE", phone: "302-575-0408", website: "https://clasi.org" },
   { source_table: "normalized_civic_resource", source_id: "58275d45-ef3d-4a2a-9eb5-7517dfa62dd7", name: "Community Legal Aid Society Delaware", category: "legal_aid", state_code: "DE", phone: "302-575-0408", website: "https://clasi.org" },
   { source_table: "normalized_civic_resource", source_id: "b502c139-92f7-4d23-aae4-f1de1b013b7f", name: "Community Legal Aid Society Delaware", category: "legal_aid", state_code: "DE", phone: "302-575-0408", website: "https://clasi.org" },
@@ -154,8 +164,8 @@ describe("help chosen by state and kind", () => {
 
   it("holds back the entries named as wrong, and still gives renters legal help and Find Help", async () => {
     for (const topic of Object.keys(PIPELINE_DOMAIN_MAP)) {
-      const { state_help, federal_help } = await find_support(topic, WASHINGTON);
-      const shown = [...state_help, ...federal_help].flatMap(group => group.entries);
+      const { start_with, state_help, federal_help } = await find_support(topic, WASHINGTON);
+      const shown = [...start_with, ...state_help, ...federal_help].flatMap(group => group.entries);
       expect(JSON.stringify(shown), topic).not.toMatch(/267-7090|tenantlawcenter|kcha\.org/);
     }
     for (const topic of Object.keys(PIPELINE_DOMAIN_MAP).filter(topic => kinds_for(topic)!.includes("housing_rights"))) {
@@ -169,8 +179,8 @@ describe("help chosen by state and kind", () => {
     const all_shown = async () => {
       const shown = new Set<string>();
       for (const topic of Object.keys(PIPELINE_DOMAIN_MAP)) {
-        const { state_help, federal_help } = await find_support(topic, WASHINGTON);
-        for (const { entries } of [...state_help, ...federal_help]) for (const { name, website } of entries) shown.add(`${name} ${website}`);
+        const { start_with, state_help, federal_help } = await find_support(topic, WASHINGTON);
+        for (const { entries } of [...start_with, ...state_help, ...federal_help]) for (const { name, website } of entries) shown.add(`${name} ${website}`);
       }
       return [...shown].sort();
     };
@@ -267,27 +277,28 @@ const LEGAL = ["Free legal help", "Northwest Justice Project"];
 const LEGAL_FOR_RENTERS = [...LEGAL, "Housing Justice Project (legal aid)"];
 const LAWHELP = ["Free legal help", "LawHelp.org"];
 
+const JOB_DISCRIMINATION = ["Job discrimination complaints", "Equal Employment Opportunity Commission", "Washington Human Rights Commission"];
+
 /** Each topic Welcome offers, and what a person in Washington gets for it from the stored entries above. */
 const WELCOME_TOPICS: Array<[topic: string, in_washington: string[][], nationwide: string[][], nothing_for: string[]]> = [
   ["tribal_housing", [RENTERS, LEGAL_FOR_RENTERS, HOUSING], [LAWHELP], []],
   ["lgbtq_housing_discrimination", [RENTERS, LEGAL_FOR_RENTERS, HOUSING], [LAWHELP], []],
   ["lgbtq_workplace_harassment",
-    [["Workers' rights complaints", "Washington Department of Labor and Industries"], LEGAL, ["Jobs and unemployment", "Washington Employment Security Department"]],
-    [["Workers' rights complaints", "Wage and Hour Division"], LAWHELP], []],
+    [LEGAL, ["Workers' rights complaints", "Washington Department of Labor and Industries"], ["Jobs and unemployment", "Washington Employment Security Department"]],
+    [LAWHELP, ["Workers' rights complaints", "Wage and Hour Division"]], []],
   ["lgbtq_healthcare_denial", [["Health coverage complaints and appeals", "Washington Insurance Consumer Complaint System"], LEGAL, ["Health care and coverage", "Harborview Medical Center"]], [LAWHELP], []],
   ["parental_rights_termination", [LEGAL], [LAWHELP], []],
   ["guardianship_abuse", [LEGAL], [["Help for older adults", "AARP"], LAWHELP], ["Help for older adults"]],
   ["elder_financial_exploitation", [LEGAL], [["Help for older adults", "AARP"], LAWHELP], ["Help for older adults"]],
   ["tax_dispute", [LEGAL], [LAWHELP], []],
-  ["securities_fraud",
-    [["Consumer complaints", "Washington State Office of the Attorney General Consumer Protection Division"], LEGAL],
-    [["Consumer complaints", "Consumer Financial Protection Bureau"], LAWHELP], []],
+  ["securities_fraud", [LEGAL], [LAWHELP], []],
 ];
 
 describe("the topics Welcome offers", () => {
   it.each(WELCOME_TOPICS)("%s", async (topic, in_washington, nationwide, nothing_for) => {
     const help = await find_support(topic, WASHINGTON);
     expect(help.topic_known).toBe(true);
+    expect(names(help.start_with)).toEqual(topic === "lgbtq_workplace_harassment" ? [JOB_DISCRIMINATION] : []);
     expect(names(help.state_help)).toEqual(in_washington);
     expect(names(help.federal_help)).toEqual(nationwide);
     expect(help.nothing_for).toEqual(nothing_for);
@@ -322,7 +333,7 @@ const FOUND_TOPICS: Array<[topic: string, in_washington: string[][], nationwide:
   ["benefits_overpayment_recoupment", [APPEALS, LEGAL, BENEFITS], [LAWHELP], "benefits_denial"],
   ["medicaid_ltc_eligibility", [COVERAGE, APPEALS, LEGAL], [LAWHELP], "benefits_denial"],
   ["labor_violation", [WORK, LEGAL], [WAGE_AND_HOUR, LAWHELP], null],
-  ["workplace_harassment", [WORK, LEGAL], [WAGE_AND_HOUR, LAWHELP], null],
+  ["workplace_harassment", [LEGAL, WORK], [LAWHELP, WAGE_AND_HOUR], "employment_discrimination"],
   ["gig_worker_misclassification", [WORK, LEGAL], [WAGE_AND_HOUR, LAWHELP], null],
   ["non_compete_dispute", [WORK, LEGAL], [WAGE_AND_HOUR, LAWHELP], null],
   ["wage_garnishment_error", [LEGAL, CONSUMER], [LAWHELP, CFPB], null],
@@ -363,6 +374,7 @@ const FOUND_TOPICS: Array<[topic: string, in_washington: string[][], nationwide:
 describe("the topics the intake finds and the mental health page offers", () => {
   it.each(FOUND_TOPICS)("%s", async (topic, in_washington, nationwide, problem, nothing_for = []) => {
     const help = await find_support(topic, WASHINGTON);
+    expect(names(help.start_with)).toEqual(topic === "workplace_harassment" ? [JOB_DISCRIMINATION] : []);
     expect(names(help.state_help)).toEqual(in_washington);
     expect(names(help.federal_help)).toEqual(nationwide);
     expect(help.nothing_for).toEqual(nothing_for);
@@ -377,6 +389,62 @@ describe("the topics the intake finds and the mental health page offers", () => 
   it.each(["child_abuse", "child_endangerment", "missing_person"])("%s has no list, rather than one that doesn't fit", async topic => {
     expect(await find_support(topic, WASHINGTON)).toMatchObject({ topic_known: false, state_help: [], federal_help: [], nothing_for: [] });
   });
+});
+
+describe.each(["workplace_discrimination", "lgbtq_workplace_harassment"])("%s", topic => {
+  it("starts with the EEOC and the state's civil rights office, before wage and labor offices", async () => {
+    const help = await find_support(topic, WASHINGTON);
+    expect(names(help.start_with)).toEqual([JOB_DISCRIMINATION]);
+    expect(help.start_with[0].entries.map(entry => entry.place)).toEqual(["the whole country", "Washington"]);
+    expect(names(help.state_help).map(([label]) => label)).toEqual(["Free legal help", "Workers' rights complaints", "Jobs and unemployment"]);
+    expect(help.nothing_for).toEqual([]);
+    expect(help.find_help_path).toBe("/find-help?problem=employment_discrimination&state=WA");
+  });
+
+  it("shows an office once, though it also fits another kind", async () => {
+    const help = await find_support(topic, { code: "OR", name: "Oregon" });
+    expect(names(help.start_with)[0].slice(1)).toEqual(["Equal Employment Opportunity Commission", "Oregon Bureau of Labor and Industries"]);
+    expect(JSON.stringify([help.state_help, help.federal_help])).not.toMatch(/Oregon Bureau|Equal Employment/);
+  });
+
+  it("finds an office filed under another category", async () => {
+    const office_in = async (code: string, name: string) => (await find_support(topic, { code, name })).start_with[0].entries.slice(1);
+    expect(await office_in("ID", "Idaho")).toMatchObject([{ name: "Idaho Human Rights Commission (IHRC)", website: "https://humanrights.idaho.gov" }]);
+    expect(await office_in("VT", "Vermont")).toMatchObject([{ name: "VT Attorney General — Civil Rights Unit (Private Employment Discrimination)", website: "https://ago.vermont.gov/divisions/civil-rights" }]);
+  });
+
+  it("leaves out the stored words, which name only some complaints or an unchecked time limit", async () => {
+    for (const place of [WASHINGTON, { code: "ID", name: "Idaho" }]) {
+      for (const entry of (await find_support(topic, place)).start_with[0].entries) expect(entry).toMatchObject({ about: null, who_for: null, how_to_apply: null });
+    }
+  });
+
+  it.each([["TN", "Tennessee"], ["PR", "Puerto Rico"]])("says the office in %s isn't confirmed, and still shows the EEOC", async (code, name) => {
+    const help = await find_support(topic, { code, name });
+    expect(names(help.start_with)).toEqual([JOB_DISCRIMINATION.slice(0, 2)]);
+    expect(help.unconfirmed_for).toEqual(["Job discrimination complaints"]);
+    expect(help.nothing_for).not.toContain("Job discrimination complaints");
+  });
+
+  it("opens the commission's own page in Hawaii, not the labor department's", async () => {
+    const [group] = (await find_support(topic, { code: "HI", name: "Hawaii" })).start_with;
+    expect(group.entries.slice(1).map(entry => entry.website)).toEqual(["https://labor.hawaii.gov/hcrc/"]);
+  });
+
+  it("still starts with the EEOC where the state's office isn't on file, and says so", async () => {
+    const help = await find_support(topic, { code: "GA", name: "Georgia" });
+    expect(names(help.start_with)).toEqual([JOB_DISCRIMINATION.slice(0, 2)]);
+    expect(help.nothing_for).toContain("Job discrimination complaints");
+    expect(names((await find_support(topic, null)).start_with)).toEqual([JOB_DISCRIMINATION.slice(0, 2)]);
+  });
+});
+
+it("other work topics still start with workers' rights offices", async () => {
+  for (const topic of ["wage_theft", "wrongful_termination", "workers_compensation", "unemployment_benefits"]) {
+    const help = await find_support(topic, WASHINGTON);
+    expect(help.start_with, topic).toEqual([]);
+    expect(help.state_help[0].label, topic).toBe("Workers' rights complaints");
+  }
 });
 
 /** What each topic led to before the Welcome ones came back. */
@@ -394,12 +462,15 @@ const TOPICS_BEFORE = {
 };
 
 describe("what the lookup is built from", () => {
-  it("keeps the 44 topics from before, with the same area for each", () => {
+  it("keeps the 44 topics from before, with the same area for each, and the same kinds for all but job discrimination", () => {
     expect(PIPELINE_DOMAIN_MAP).toMatchObject(TOPICS_BEFORE);
     expect(Object.keys(TOPICS_BEFORE)).toHaveLength(44);
     expect(Object.keys(PIPELINE_DOMAIN_MAP)).toHaveLength(44 + WELCOME_TOPICS.length + FOUND_TOPICS.length);
     for (const [topic, area] of Object.entries(TOPICS_BEFORE)) {
-      expect(kinds_for(topic), topic).toEqual(topic === "snap_denial" ? ["appeals", "food", "benefits", "legal"] : KINDS_BY_DOMAIN[area]);
+      expect(kinds_for(topic), topic).toEqual({
+        snap_denial: ["appeals", "food", "benefits", "legal"],
+        workplace_discrimination: ["discrimination", "legal", "work_rights", "jobs"],
+      }[topic] ?? KINDS_BY_DOMAIN[area]);
     }
   });
 
