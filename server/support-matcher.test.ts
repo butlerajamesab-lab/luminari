@@ -12,19 +12,19 @@ vi.mock("./db", () => ({ pool: { query: state.query } }));
 
 import type { SupportGroup } from "@shared/support-help";
 import { ALL_PLACES } from "@shared/jurisdiction-substrate";
-import { find_support, HELP_KINDS, KINDS_BY_DOMAIN, kinds_for, PIPELINE_DOMAIN_MAP, state_spellings } from "./support-matcher";
+import { find_support, HELD_BACK, HELP_KINDS, KINDS_BY_DOMAIN, kinds_for, PIPELINE_DOMAIN_MAP, state_spellings } from "./support-matcher";
 
 const MIGRATION = "supabase/migrations/20260816063000_visibility_legacy_tables_foundation.sql";
 const WASHINGTON = { code: "WA", name: "Washington" };
 const database = new PGlite();
 
-interface StoredEntry { name: string; category: string; state_code: string | null; phone?: string; website?: string; eligibility_notes?: string; is_active?: number }
+interface StoredEntry { id?: number; name: string; category: string; state_code: string | null; phone?: string; website?: string; eligibility_notes?: string; is_active?: number }
 const HOUSING_AUTHORITY = { name: "Seattle Housing Authority", category: "housing_provider", state_code: "WA", phone: "206-615-3300", website: "https://seattlehousing.org", eligibility_notes: "Income-qualified Seattle residents" };
 const STORED: StoredEntry[] = [
   { name: "Tenants Union of Washington State", category: "tenant_advocacy_organization", state_code: "Washington", phone: "206-723-0500", website: "https://tenantsunion.org/" },
   { name: "Northwest Justice Project", category: "legal_aid_organization", state_code: "Washington", phone: "888-201-1014", website: "https://nwjustice.org/" },
   { name: "Northwest Justice Project", category: "legal_aid", state_code: "WA", phone: "888-201-1014", website: "https://nwjustice.org", eligibility_notes: "Low-income Washingtonians" },
-  { name: "Housing Justice Project Eviction Defense", category: "legal_aid", state_code: "WA", phone: "206-267-7090", website: "https://tenantlawcenter.org", eligibility_notes: "King County renters facing eviction" },
+  { name: "Housing Justice Project (legal aid)", category: "legal_aid", state_code: "wa-seattle", phone: "https://www.kcba.org/?pg=Housing-Justice-Project", website: "https://www.kcba.org/?pg=Housing-Justice-Project", eligibility_notes: "King County renters facing eviction" },
   HOUSING_AUTHORITY,
   { name: "Plymouth Housing", category: "housing_rent", state_code: "wa-seattle", phone: "https://plymouthhousing.org", website: "https://plymouthhousing.org", eligibility_notes: "Chronically homeless adults" },
   { name: "Basic Food (WA SNAP)", category: "food_nutrition", state_code: "wa-state", phone: "https://washingtonconnection.org", website: "https://washingtonconnection.org" },
@@ -32,9 +32,17 @@ const STORED: StoredEntry[] = [
   { name: "Washington Office of Administrative Hearings", category: "benefits_appeals", state_code: "wa", phone: "https://oah.wa.gov/", website: "https://oah.wa.gov/" },
   { name: "Washington Department of Labor and Industries", category: "workplace_safety_and_retaliation_enforcement", state_code: "wa", website: "https://www.lni.wa.gov/workers-rights/workplace-complaints/worker-rights-complaints" },
   { name: "Wage and Hour Division", category: "federal_labor_enforcement_agency", state_code: "federal", phone: "866-487-9243", website: "https://www.dol.gov/agencies/whd" },
+  { name: "Southern Arizona Legal Aid (SALA)", category: "legal_aid", state_code: "AZ", phone: "520-623-9461 / 800-248-6789", website: "sazlegalaid.org" },
+  { name: "Working Families Tax Credit", category: "benefits_office", state_code: "WA", phone: "", website: "https://workingfamiliescredit.wa.gov" },
   { name: "AARP", category: "senior_advocacy_organization", state_code: "national", phone: "888-687-2277", website: "https://www.aarp.org/" },
   { name: "LawHelp.org", category: "legal_resource_directory", state_code: "national", phone: "unresolved_public_phone", website: "https://www.lawhelp.org/" },
   // These must never show.
+  { id: 39107, name: "Housing Justice Project Eviction Defense", category: "legal_aid", state_code: "WA", phone: "206-267-7090", website: "https://tenantlawcenter.org" },
+  { id: 41167, name: "Housing Justice Project - Eviction Defense", category: "legal_aid", state_code: "WA", phone: "206-267-7090", website: "https://tenantlawcenter.org" },
+  { id: 51542, name: "Section 184 Indian Home Loan (WA)", category: "housing_rent", state_code: "wa-state", phone: "https://kcha.org", website: "https://kcha.org" },
+  { id: 52621, name: "Working Families Tax Credit", category: "food_nutrition", state_code: "wa-state", website: "https://workingfamiliescredit.wa.gov" },
+  { name: "Wage office with a file name", category: "wage_enforcement", state_code: "Federal", website: "luminari-federal-master-4.docx |" },
+  { name: "Wage office with a sentence", category: "wage_enforcement", state_code: "WA", website: "dol.gov/whd SOL: 2 years (3 if willful)" },
   { name: "LADWP EZ-SAVE Program", category: "general_resource", state_code: null },
   { name: "King County Bar Association – Lawyer Referral", category: "legal_aid", state_code: "WA" },
   { name: "NHTSA", category: "enforcement", state_code: "Federal", website: "https://www.nhtsa.gov/vehicle-safety" },
@@ -69,7 +77,7 @@ describe("help chosen by state and kind", () => {
     const help = await find_support("tenant_rights", WASHINGTON);
     expect(names(help.state_help)).toEqual([
       ["Renters' rights and housing complaints", "Tenants Union of Washington State"],
-      ["Free legal help", "Housing Justice Project Eviction Defense", "Northwest Justice Project"],
+      ["Free legal help", "Northwest Justice Project", "Housing Justice Project (legal aid)"],
       ["Housing and help with rent", "Seattle Housing Authority", "Plymouth Housing"],
     ]);
     expect(names(help.federal_help)).toEqual([["Free legal help", "LawHelp.org"]]);
@@ -82,7 +90,7 @@ describe("help chosen by state and kind", () => {
     expect(names(help.state_help)).toEqual([
       ["Benefits appeals", "Washington Office of Administrative Hearings"],
       ["Food", "Basic Food (WA SNAP)"],
-      ["Benefits programs and offices", "WIC - Washington State"],
+      ["Benefits programs and offices", "WIC - Washington State", "Working Families Tax Credit"],
       ["Free legal help", "Northwest Justice Project"],
     ]);
   });
@@ -117,6 +125,27 @@ describe("help chosen by state and kind", () => {
     const { state_help } = await find_support("tenant_rights", WASHINGTON);
     const plymouth = state_help.flatMap(group => group.entries).find(entry => entry.name === "Plymouth Housing");
     expect(plymouth).toMatchObject({ phone: null, website: "https://plymouthhousing.org", place: "Seattle" });
+  });
+
+  it("holds back the entries named as wrong, and still gives renters legal help and Find Help", async () => {
+    const held = HELD_BACK.flatMap(({ ids }) => ids);
+    for (const topic of Object.keys(PIPELINE_DOMAIN_MAP)) {
+      const { state_help, federal_help } = await find_support(topic, WASHINGTON);
+      const shown = [...state_help, ...federal_help].flatMap(group => group.entries);
+      expect(shown.filter(entry => held.includes(entry.id)), topic).toEqual([]);
+      expect(JSON.stringify(shown), topic).not.toMatch(/267-7090|tenantlawcenter|kcha\.org/);
+    }
+    for (const topic of Object.keys(PIPELINE_DOMAIN_MAP).filter(topic => PIPELINE_DOMAIN_MAP[topic] === "housing")) {
+      const help = await find_support(topic, WASHINGTON);
+      expect(help.state_help.find(group => group.label === "Free legal help")?.entries[0], topic).toMatchObject({ name: "Northwest Justice Project", phone: "888-201-1014" });
+      expect(help.find_help_path, topic).toMatch(/^\/find-help\?problem=\w+&state=WA$/);
+    }
+  });
+
+  it("opens an address stored without https, and no file name or sentence", async () => {
+    const { state_help } = await find_support("tenant_rights", { code: "AZ", name: "Arizona" });
+    expect(state_help.flatMap(group => group.entries)).toMatchObject([{ name: "Southern Arizona Legal Aid (SALA)", website: "https://sazlegalaid.org" }]);
+    expect(JSON.stringify(await find_support("wage_theft", WASHINGTON))).not.toContain("Wage office with");
   });
 
   it("leaves out offices that share one office-finder page", async () => {

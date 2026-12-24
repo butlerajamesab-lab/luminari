@@ -119,6 +119,22 @@ const LOCAL_PLACES: Readonly<Record<string, string>> = {
   "az-tus": "Tucson",
 };
 
+/**
+ * Stored entries kept off the list because what they say is wrong or not
+ * confirmed. The rows themselves are untouched. Remove each one here once its
+ * rows are repaired.
+ */
+export const HELD_BACK: ReadonlyArray<{ ids: readonly number[]; name: string; reason: string }> = [
+  { ids: [39107, 41167], name: "Housing Justice Project", reason: "Its phone and website aren't confirmed. Other entries for it, with the county bar's own page, still show." },
+  { ids: [51542], name: "Section 184 Indian Home Loan (WA)", reason: "Its website is a county housing authority's, not the loan program's." },
+  { ids: [52621], name: "Working Families Tax Credit", reason: "Filed as food. The same credit is also stored under benefits, where it shows." },
+];
+const HELD_BACK_IDS = HELD_BACK.flatMap(({ ids }) => ids);
+
+/** A web address with or without its https://. File names and sentences stored as websites don't match. */
+const WEB_ADDRESS = "^(https?://\\S+|([a-z0-9-]+\\.)+(gov|org|com|net|edu|us)(/\\S*)?)$";
+const IS_WEB_ADDRESS = new RegExp(WEB_ADDRESS, "i");
+
 const ENTRIES_PER_KIND = 10;
 /** A page that this many entries without a phone share is a list of offices, not one office's page. */
 const SHARED_PAGE_ENTRIES = 6;
@@ -159,15 +175,17 @@ export async function read_entries(kinds: readonly HelpKindKey[], state: case_st
         and coalesce(verification_status, '') <> 'flagged'
         and category ~* $1
         and lower(btrim(state_code)) = any($2::text[])
-        and (website ~* '^https?://' or phone ~ '[0-9]{3}')
+        and (btrim(website) ~* $3 or phone ~ '[0-9]{3}')
+        and id <> all($4::int[])
       order by name, id`,
-    [kinds.map(kind => HELP_KINDS[kind].category).join("|"), places],
+    [kinds.map(kind => HELP_KINDS[kind].category).join("|"), places, WEB_ADDRESS, HELD_BACK_IDS],
   );
   return rows;
 }
 
 function to_entry(row: ResourceRow): SupportEntry | null {
-  const website = /^https?:\/\//i.test(row.website ?? "") ? row.website : null;
+  const address = row.website?.trim() ?? "";
+  const website = !IS_WEB_ADDRESS.test(address) ? null : /^https?:/i.test(address) ? address : `https://${address}`;
   const phone = !/^https?:/i.test(row.phone ?? "") && find_phone_numbers(row.phone).length > 0 ? row.phone : null;
   if (!website && !phone) return null;
   const who_for = row.eligibility_notes?.trim() || null;
