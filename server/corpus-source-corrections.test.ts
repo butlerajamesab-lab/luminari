@@ -120,6 +120,25 @@ describe("known errors in the registry source files", () => {
     expect(row.federal).toBe("Required before federal lawsuit. Workshares with WSHRC. 300-day federal window.");
   });
 
+  it("gives each Washington legal help office its own number, in sheets that name no document", () => {
+    const old_number = "206-267-7090";
+    const correct = (name: string, row: Record<string, string>) =>
+      apply_source_corrections(WORKBOOK, { name, phone: old_number, payload: { row: { phone: old_number, ...row } } });
+    const tenant = "206-580-0762";
+    expect(correct("Tenant Law Center (Section 8 + benefits)", {})).toMatchObject({ phone: tenant, payload: { row: { phone: tenant } } });
+    expect(correct("78", { program_name: "Tenant Law Center" })).toMatchObject({ phone: tenant });
+    expect(correct("2222", { org_code: "WAREG-078" })).toMatchObject({ phone: tenant });
+    const housing = "206-267-7100";
+    expect(correct("Housing Justice Project (eviction defense)", {})).toMatchObject({ phone: housing, payload: { row: { phone: housing } } });
+    // The shared list keeps the Housing Justice Project's number, though it names the Tenant Law Center too.
+    expect(correct("Housing Justice Project", { notes: `Also: Tenant Law Center. Call ${old_number}` }).payload.row)
+      .toMatchObject({ notes: `Also: Tenant Law Center. Call ${housing}` });
+    const yakima = { name: "78", phone: "509-865-5200", payload: { row: { contact: "Columbia Legal: 509-865-5200" } } };
+    expect(apply_source_corrections(WORKBOOK, yakima)).toMatchObject({ phone: "509-575-5593", payload: { row: { contact: "Columbia Legal: 509-575-5593" } } });
+    const other = { name: "Tenant Law Center", phone: "206-267-7000", payload: { row: { phone: "206-267-7000" } } };
+    expect(apply_source_corrections(WORKBOOK, other)).toBe(other);
+  });
+
   it("leaves Washington's court limit, wage limit and the DC file alone", () => {
     const deadline = "3-year WLAD SOL for private action";
     const source_document_id = "luminari-washington-ENRICHED-PASS3-2026";
