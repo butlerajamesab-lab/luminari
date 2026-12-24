@@ -1,5 +1,5 @@
-import { NoPhone } from "@/components/PhoneNumbers";
-import { main_phone_number } from "@shared/contact-details";
+import { NoPhone, PhoneChoices } from "@/components/PhoneNumbers";
+import { main_phone_number, phone_choices } from "@shared/contact-details";
 import { trpc } from "@/lib/trpc";
 import {
   BookOpen,
@@ -192,15 +192,18 @@ export function ResourceDirectory({
           )}
 
           {result?.items.map((resource) => {
-            const phone = resource.contacts.find((contact) =>
-              ["phone", "hotline"].includes(contact.contact_type.toLowerCase()),
-            );
+            // An entry can keep its numbers in one row or in several.
+            const phones = resource.contacts
+              .filter((contact) => ["phone", "hotline"].includes(contact.contact_type.toLowerCase()))
+              .map((contact) => contact.contact_value)
+              .join(" | ");
             const website = resource.contacts.find((contact) =>
               ["website", "portal", "filing_portal"].includes(
                 contact.contact_type.toLowerCase(),
               ),
             );
-            const call_href = main_phone_number(phone?.contact_value)?.href;
+            const numbers = phone_choices(phones);
+            const call_href = numbers.length > 1 ? null : main_phone_number(phones)?.href;
             const visitHref = website
               ? websiteHref(website.contact_value)
               : null;
@@ -227,8 +230,15 @@ export function ResourceDirectory({
                     </span>
                   )}
                 </div>
+                {numbers.length > 1 && (
+                  <PhoneChoices
+                    choices={numbers}
+                    className="mt-3 flex flex-col items-start gap-1.5"
+                    link_class="inline-flex max-w-full items-center rounded-xl border border-emerald-400/20 px-2.5 py-1.5 text-xs font-semibold text-emerald-300"
+                  />
+                )}
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {!call_href && <NoPhone entry={resource} className="text-xs text-muted-foreground" />}
+                  {!call_href && numbers.length < 2 && <NoPhone entry={resource} className="text-xs text-muted-foreground" />}
                   {call_href && (
                     <a
                       href={call_href}
