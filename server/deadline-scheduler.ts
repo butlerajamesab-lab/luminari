@@ -31,6 +31,7 @@ import {
   notifyFoiaDeadlineApproaching,
   notifyFoiaOverdue,
 } from "./db";
+import { database_is_local } from "./pg-config";
 
 // ─── D1. Configuration ───
 
@@ -233,6 +234,20 @@ export function startDeadlineScheduler(intervalMs: number = DEFAULT_INTERVAL_MS)
       console.error("[DeadlineScheduler] Scheduled run error:", err)
     );
   }, safeInterval);
+}
+
+/**
+ * For the development server, which runs this check for everyone as it starts.
+ * On a hosted database that would leave real reminders for real people, so it
+ * starts on a local one only.
+ */
+export function start_deadline_scheduler_on_local_database(): boolean {
+  if (!database_is_local()) {
+    console.warn("[DeadlineScheduler] Not started: the database isn't a local one.");
+    return false;
+  }
+  startDeadlineScheduler();
+  return true;
 }
 
 /**

@@ -1,4 +1,4 @@
-import { Pool } from "pg";
+import { Client, Pool } from "pg";
 import { install_database_pool_lease_guard } from "./database-pool-lease-guard";
 
 const fast_fail_connection_string = "postgresql://x:x@127.0.0.1:1/x";
@@ -73,6 +73,23 @@ export function get_database_host_label(connection_string = get_database_url()):
     return new URL(connection_string).hostname;
   } catch {
     return "invalid-url";
+  }
+}
+
+const LOCAL_HOSTS = ["localhost", "127.0.0.1", "::1", "[::1]"];
+
+/**
+ * Whether the configured database is on this computer. The database client
+ * itself says which host it would reach, because an address can name one host
+ * and carry another in its options.
+ */
+export function database_is_local(connection_string = get_database_url()): boolean {
+  if (!connection_string) return false;
+  try {
+    const { host } = new Client({ connectionString: sanitize_database_url_for_pg(connection_string) });
+    return LOCAL_HOSTS.includes(host);
+  } catch {
+    return false;
   }
 }
 
