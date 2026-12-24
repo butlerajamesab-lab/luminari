@@ -188,7 +188,9 @@ export async function getRecordTypesForDomain(domain: string): Promise<AkbRecord
  * Resolve candidate agencies + statute for a missing record.
  *
  * 1. Routing table (foia_agency_records) — curated, confidence-scored matches.
- *    Only agencies and laws of the state asked for, or federal ones.
+ *    Only agencies and laws of the state asked for, or federal ones. A federal
+ *    match rated low is one whose own note says the state holds the record, so
+ *    the state's law is used instead.
  * 2. Fallback: statute-only match (agency = null) so generated letters still cite
  *    the correct statute and deadline even when no agency is mapped yet.
  *
@@ -214,7 +216,8 @@ export async function getAgenciesForRecord(
        join public.foia_agencies a on a.id = ar.agency_id
        join public.foia_statutes s on s.id = ar.statute_id
       where rt.domain = $1 and rt.record_type = $2
-        and a.state_code in ($3, 'US') and s.state_code = a.state_code`,
+        and a.state_code in ($3, 'US') and s.state_code = a.state_code
+        and not (a.state_code = 'US' and ar.confidence = 'low')`,
     [normalizeDomainKey(domain), recordType, (stateCode ?? "").toUpperCase().trim()],
   );
 

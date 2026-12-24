@@ -59,8 +59,8 @@ beforeAll(async () => {
       ('OR', 'Oregon stored name', 'OR stored citation', 15, 'business_days'),
       ('US', 'Federal stored name', 'US stored citation', 20, 'business_days');
     insert into foia_agencies (state_code, agency_name) values ('US', 'A federal agency'), ('WA', 'A Washington agency');
-    insert into foia_record_types (domain, record_type) values ('elderabuse', 'staffing_records'), ('elderabuse', 'state_only');
-    insert into foia_agency_records (agency_id, record_type_id, statute_id, confidence) values (1, 1, 3, 'high'), (2, 2, 1, 'high');
+    insert into foia_record_types (domain, record_type) values ('elderabuse', 'staffing_records'), ('elderabuse', 'state_only'), ('elderabuse', 'aps_investigation');
+    insert into foia_agency_records (agency_id, record_type_id, statute_id, confidence) values (1, 1, 3, 'high'), (2, 2, 1, 'high'), (1, 3, 3, 'low');
   `);
 });
 beforeEach(() => database.exec("truncate cases, documents, case_identity_bridge, intake_sessions, case_intake_links, missing_records; truncate foia_requests restart identity"));
@@ -115,6 +115,11 @@ describe("a records request uses the case's own state", () => {
   it("never sends one state's case to another state's agency", async () => {
     const matches = await getAgenciesForRecord("elderabuse", "state_only", "OR");
     expect(matches.map(match => [match.agency, match.statute?.stateCode])).toEqual([[null, "OR"]]);
+  });
+
+  it("uses the state's own law where the federal agency is only a weak match", async () => {
+    const matches = await getAgenciesForRecord("elderabuse", "aps_investigation", "WA");
+    expect(matches.map(match => [match.agency, match.statute?.stateCode])).toEqual([[null, "WA"]]);
   });
 
   it("doesn't offer a record it has already asked for, agency known or not", async () => {
