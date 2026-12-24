@@ -30,6 +30,7 @@ import ProvenanceHistory from "./pages/ProvenanceHistory";
 import ExtractionFailures from "./pages/ExtractionFailures";
 import IntegrityDashboard from "./pages/IntegrityDashboard";
 import GlobalUploadIndicator from "./components/GlobalUploadIndicator";
+import { AdminPages } from "./components/AdminPages";
 import { LuminariHelper } from "./components/LuminariHelper";
 import { ValidationRouteWrapper } from "./components/ValidationRouteWrapper";
 import { SovereignHeader } from "./components/Navigation/SovereignHeader";
@@ -181,6 +182,7 @@ function App() {
                   its own main): page footers and pagers can scroll clear of
                   the fixed bottom-corner helper cluster. */}
               <div className="pb-20">
+              <AdminPages>
               <Switch>
                 <Route path="/oauth/consent" component={OAuthConsent} />
                 <Route path="/welcome" component={Welcome} />
@@ -273,6 +275,7 @@ function App() {
                 <Route path="/business-analytics" component={BusinessAnalytics} />
                 <Route><DashboardRouter /></Route>
               </Switch>
+              </AdminPages>
               </div>
               <MobileBottomNav />
               <GlobalUploadIndicator />

@@ -45,9 +45,8 @@ export const signalGovernanceRouter = router({
    * now protected. The public read of signals is
    * signalPublication.listPublished / getPublished (promoted +
    * published only, field-whitelisted). The resolver additionally
-   * asserts gate-content access, so the single-operator public-read
-   * fallback (which lists the "signalGovernance." prefix) cannot
-   * carry candidate content to anonymous callers when enabled.
+   * asserts gate-content access, so public reading cannot carry
+   * candidate content to anonymous callers when enabled.
    */
   dashboard: protectedProcedure
     .input(z.object({

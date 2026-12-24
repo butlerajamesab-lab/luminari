@@ -19,7 +19,7 @@ export const middleware = t.middleware;
 /**
  * Outermost step of every procedure: estimate scores go only to a real
  * admin sign-in. It reads the caller's own session, before the
- * single-operator public-read fallback attaches its synthesized user.
+ * public reader below stands in for a caller who hasn't signed in.
  */
 const estimate_score_gate = t.middleware(async (opts) => {
   const allowed = can_view_estimate_scores(opts.ctx);
@@ -41,78 +41,51 @@ export const publicProcedure = base_procedure;
 const unresolvedProfileMessage =
   "Authenticated Supabase identity requires a resolved runtime profile for this operation.";
 
-const SINGLE_OPERATOR_PUBLIC_READ_ENABLED =
-  process.env.SINGLE_OPERATOR_PUBLIC_READ === "1";
+const PUBLIC_READING_ENABLED = process.env.SINGLE_OPERATOR_PUBLIC_READ === "1";
 
-function singleOperatorPublicReadUser(): RuntimeUser | null {
-  if (!SINGLE_OPERATOR_PUBLIC_READ_ENABLED) return null;
-  const id = Number(process.env.SINGLE_OPERATOR_PUBLIC_READ_USER_ID ?? "1");
-  if (!Number.isInteger(id) || id <= 0) return null;
-  return {
-    id,
-    open_id: null,
-    name: "Single Operator",
-    email: null,
-    login_method: "single_operator_public_read",
-    role: "admin",
-    plan: "internal",
-    created_at: 0,
-    updated_at: 0,
-    last_signed_in: 0,
-  };
-}
+/**
+ * Everything public reading may open for a caller who hasn't signed in. All of
+ * it is reference data: names of states, subjects and kinds of claim, the same
+ * for everyone. Anything not named here is refused, so a new lookup stays
+ * closed until someone adds it. Never add one that reads a case, a person, a
+ * file, or anything only the admin may see.
+ */
+export const PUBLIC_REFERENCE_LOOKUPS: ReadonlySet<string> = new Set([
+  "claimValidation.claimTypes",
+  "knowledgeIngestion.getDomains",
+  "knowledgeIngestion.getJurisdictions",
+  "proceduralPathEngine.availableClaimTypes",
+  "proceduralPathEngine.availableJurisdictions",
+  "proceduralPathEngine.claimTypes",
+  "proceduralPathEngine.jurisdictions",
+]);
 
-const SINGLE_OPERATOR_PUBLIC_READ_PREFIXES = [
-  "architectureMap.",
-  "campaignEngine.",
-  "canonicalCore.",
-  "claimValidation.",
-  "coalitionAdvocacy.",
-  "coalitionIntelligence.",
-  "enforcementIntel.",
-  "engines.",
-  "enginesV2.",
-  "enginesV3.",
-  "enginesV4.",
-  "evidenceConfidence.",
-  "ingestion.",
-  "interventionNetwork.",
-  "knowledgeHealth.",
-  "knowledgeIngestion.",
-  "legalLibrary.",
-  "lighthouse.",
-  "operationalWorkflow.",
-  "policyImpact.",
-  "proceduralPathEngine.",
-  "reformPackage.",
-  "registry.",
-  "remedyFeasibility.",
-  "remedyTemplate.",
-  "resourceDirectory.",
-  "s76.",
-  "settlementCalculator.",
-  "signalGovernance.",
-  "streams.",
-  "system.",
-  "systemHardeningPipeline.",
-  "timeTravel.",
-  "trendEngine.",
-  "unified.",
-] as const;
+/** Stands in for a caller who hasn't signed in. It is nobody's account and never an admin. */
+const PUBLIC_READER: RuntimeUser = {
+  id: 0,
+  open_id: null,
+  name: "Public reader",
+  email: null,
+  login_method: "single_operator_public_read",
+  role: "user",
+  plan: "free",
+  created_at: 0,
+  updated_at: 0,
+  last_signed_in: 0,
+};
 
-function singleOperatorQueryUser(opts: { type: string; path: string }): RuntimeUser | null {
-  if (opts.type !== "query") return null;
-  if (!SINGLE_OPERATOR_PUBLIC_READ_PREFIXES.some(prefix => opts.path.startsWith(prefix))) return null;
-  return singleOperatorPublicReadUser();
+function public_reader_for(opts: { type: string; path: string }): RuntimeUser | null {
+  if (!PUBLIC_READING_ENABLED || opts.type !== "query") return null;
+  return PUBLIC_REFERENCE_LOOKUPS.has(opts.path) ? PUBLIC_READER : null;
 }
 
 const requireAuthenticated = t.middleware(async (opts) => {
   const { ctx, next } = opts;
 
   if (ctx.auth.auth_status === "unauthenticated") {
-    const operator = singleOperatorQueryUser(opts);
-    if (operator) {
-      return next({ ctx: { ...ctx, user: operator } });
+    const reader = public_reader_for(opts);
+    if (reader) {
+      return next({ ctx: { ...ctx, user: reader } });
     }
     throw new TRPCError({
       code: "UNAUTHORIZED",
@@ -129,12 +102,12 @@ const requireUser = t.middleware(async (opts) => {
   const { ctx, next } = opts;
 
   if (!ctx.user) {
-    const operator = singleOperatorQueryUser(opts);
-    if (operator) {
+    const reader = public_reader_for(opts);
+    if (reader) {
       return next({
         ctx: {
           ...ctx,
-          user: operator,
+          user: reader,
         },
       });
     }
@@ -162,7 +135,7 @@ export const protectedProcedure = base_procedure.use(requireUser);
 
 const requireAdmin = t.middleware(async (opts) => {
   const { ctx, next } = opts;
-  const user = ctx.user ?? singleOperatorQueryUser(opts);
+  const user = ctx.user;
 
   if (!user) {
     throw new TRPCError({
@@ -197,15 +170,14 @@ export const adminProcedure = base_procedure.use(requireAdmin);
 /**
  * Gate-content guard (Gate B Kernel 2 exposure closure, 2026-11-20).
  *
- * The single-operator public-read fallback above synthesizes an
- * operator user for anonymous QUERIES under listed router prefixes
- * when SINGLE_OPERATOR_PUBLIC_READ=1. That mode must never become a
- * public path to unreviewed governed content: procedures that return
- * observation-candidate / review-hold signal content call this guard
- * first, so candidate content requires a real authenticated session
- * even when the fallback is enabled. (The synthesized user is the
- * only one carrying login_method "single_operator_public_read"; a
- * real operator session is unaffected.)
+ * The public reader above stands in for a signed-out caller on the lookups
+ * named in PUBLIC_REFERENCE_LOOKUPS when SINGLE_OPERATOR_PUBLIC_READ=1. That
+ * mode must never become a public path to unreviewed governed content:
+ * procedures that return observation-candidate / review-hold signal content,
+ * or a private file, call this guard first, so they need a real authenticated
+ * session whatever that list says. (The public reader is the only user
+ * carrying login_method "single_operator_public_read"; a real session is
+ * unaffected.)
  */
 export function assertGateContentAccess(ctx: {
   user?: RuntimeUser | null;
