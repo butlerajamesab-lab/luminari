@@ -1,5 +1,5 @@
 import { find_phone_numbers } from "@shared/contact-details";
-import { FIND_HELP_BY_CATEGORY, FIND_HELP_BY_SITUATION, is_find_help_problem } from "@shared/find-help";
+import { FIND_HELP_BY_CATEGORY, FIND_HELP_BY_SITUATION, is_find_help_problem, type FindHelpProblemKey } from "@shared/find-help";
 import type { SupportEntry, SupportGroup, SupportHelp } from "@shared/support-help";
 import { pool } from "./db";
 import type { case_state } from "./case-state";
@@ -59,6 +59,54 @@ export const PIPELINE_DOMAIN_MAP: Record<string, string> = {
   elder_financial_exploitation: "elder",
   tax_dispute: "consumer",
   securities_fraud: "consumer",
+  // Topics the intake can find in what a person writes, or a person can pick on the mental health page.
+  hoa_disputes: "housing",
+  landlord_harassment: "housing",
+  foreclosure_dispute: "housing",
+  property_rights: "housing",
+  mobile_home_park_dispute: "housing",
+  utility_shutoff_abuse: "housing",
+  code_enforcement_retaliation: "housing",
+  short_term_rental_dispute: "housing",
+  benefits_overpayment_recoupment: "benefits",
+  medicaid_ltc_eligibility: "benefits",
+  labor_violation: "employment",
+  workplace_harassment: "employment",
+  gig_worker_misclassification: "employment",
+  non_compete_dispute: "employment",
+  wage_garnishment_error: "employment",
+  workplace_surveillance: "employment",
+  hospital_billing_abuse: "healthcare",
+  medical_record_access: "healthcare",
+  disability_claim_denial: "healthcare",
+  prior_authorization_abuse: "healthcare",
+  surprise_billing: "healthcare",
+  pharmacy_benefit_manager_dispute: "healthcare",
+  medical_device_injury: "healthcare",
+  involuntary_hold: "healthcare",
+  polypharmacy_harm: "healthcare",
+  discharge_failure: "healthcare",
+  restraint_seclusion: "healthcare",
+  record_correction: "healthcare",
+  domestic_violence_emergency: "safety",
+  foster_care: "family",
+  guardianship: "family",
+  family_services_failure: "family",
+  child_support_modification: "family",
+  adoption_disruption: "family",
+  kinship_placement_dispute: "family",
+  supervised_visitation_dispute: "family",
+  family_separation_case: "family",
+  long_term_care_neglect: "elder",
+  vulnerable_adult_protection: "elder",
+  medicare_elder_fraud: "elder",
+  home_health_agency_misconduct: "disability",
+  bankruptcy_dispute: "consumer",
+  financial_exploitation: "consumer",
+  crypto_fraud: "consumer",
+  online_marketplace_fraud: "consumer",
+  subscription_trap_billing: "consumer",
+  bank_account_closure: "consumer",
 };
 
 /**
@@ -78,6 +126,7 @@ export const HELP_KINDS = {
   legal: { label: "Free legal help", category: "legal[ _]aid(_organization|_hotline|_system)?$|legal_self_help|legal_resource_directory|pro_bono", one_per_phone: true },
   housing_rights: { label: "Renters' rights and housing complaints", category: "tenant|landlord|fair[ _]housing|housing_discrimination|housing_and_|_and_housing|housing_legal", one_per_phone: true },
   housing: { label: "Housing and help with rent", category: "^housing$|^housing_(rent|provider|resource|assistance_program|counseling_network)$|supportive_housing", one_per_phone: false },
+  utilities: { label: "Help with utility bills", category: "^(regional_)?utilit(y|ies)(_assistance(_program)?)?$", one_per_phone: false },
   appeals: { label: "Benefits appeals", category: "benefits_appeals|fair hearings|administrative hearings", one_per_phone: true },
   benefits: { label: "Benefits programs and offices", category: "^benefits_office$|^cash_assistance$|^government_benefit$", one_per_phone: false },
   food: { label: "Food", category: "^food_(nutrition|resource|support|bank|security_network)$|food_security_organization", one_per_phone: true },
@@ -117,6 +166,70 @@ const KINDS_BY_TOPIC: Readonly<Record<string, readonly HelpKindKey[]>> = {
   parental_rights_termination: ["legal"],
   // Consumer complaint offices don't take tax problems.
   tax_dispute: ["legal"],
+  // An owner's problem, which renters' groups and shelters don't take.
+  hoa_disputes: ["legal"],
+  property_rights: ["legal"],
+  code_enforcement_retaliation: ["legal"],
+  foreclosure_dispute: ["legal", "consumer"],
+  // The home is theirs or the bill is the problem, so not shelters and rent help.
+  mobile_home_park_dispute: ["housing_rights", "legal"],
+  utility_shutoff_abuse: ["utilities", "legal"],
+  short_term_rental_dispute: ["consumer", "legal"],
+  benefits_overpayment_recoupment: ["appeals", "legal", "benefits"],
+  medicaid_ltc_eligibility: ["coverage", "appeals", "legal"],
+  // The person has a job, so not job offices.
+  labor_violation: ["work_rights", "legal"],
+  workplace_harassment: ["work_rights", "legal"],
+  gig_worker_misclassification: ["work_rights", "legal"],
+  non_compete_dispute: ["work_rights", "legal"],
+  workplace_surveillance: ["work_rights", "legal"],
+  wage_garnishment_error: ["legal", "consumer"],
+  // A bill or a refusal, so who takes a complaint and not hospitals and clinics.
+  hospital_billing_abuse: ["coverage", "consumer", "legal"],
+  surprise_billing: ["coverage", "legal"],
+  prior_authorization_abuse: ["coverage", "legal"],
+  pharmacy_benefit_manager_dispute: ["coverage", "legal"],
+  medicare_elder_fraud: ["coverage", "elder", "legal"],
+  medical_record_access: ["legal"],
+  medical_device_injury: ["legal"],
+  // The words that lead here are about SSDI and SSI. Social Security hears those appeals, not a state office.
+  disability_claim_denial: ["legal", "benefits"],
+  // Rights inside a facility. Each state's disability rights group takes these.
+  involuntary_hold: ["disability", "legal"],
+  polypharmacy_harm: ["disability", "legal"],
+  discharge_failure: ["disability", "legal"],
+  restraint_seclusion: ["disability", "legal"],
+  record_correction: ["disability", "legal"],
+  // Court problems. The area's other entries are child care offices and abuse hotlines.
+  foster_care: ["legal"],
+  guardianship: ["legal"],
+  family_services_failure: ["legal"],
+  child_support_modification: ["legal"],
+  adoption_disruption: ["legal"],
+  kinship_placement_dispute: ["legal"],
+  supervised_visitation_dispute: ["legal"],
+  family_separation_case: ["legal"],
+  bankruptcy_dispute: ["legal"],
+};
+
+/**
+ * Three topics the intake can find have no list, because nothing stored fits:
+ * child_abuse, child_endangerment and missing_person. No state's child abuse
+ * line is stored here, and nobody stored takes a missing person report. The
+ * box points to who to call instead.
+ */
+
+/** Topics whose Find Help problem isn't their area's. With null, a person picks it there. */
+const FIND_HELP_BY_TOPIC: Readonly<Record<string, FindHelpProblemKey | null>> = {
+  hoa_disputes: null,
+  property_rights: null,
+  code_enforcement_retaliation: null,
+  foreclosure_dispute: null,
+  utility_shutoff_abuse: null,
+  short_term_rental_dispute: null,
+  medicare_elder_fraud: null,
+  prior_authorization_abuse: "insurance_denial",
+  disability_claim_denial: "benefits_denial",
 };
 
 /** Legal help that says it takes one kind of problem is shown for that problem only, and ahead of general help when it is the topic's main one. */
@@ -309,6 +422,7 @@ const domain_of = (topic: string) => Object.hasOwn(PIPELINE_DOMAIN_MAP, topic) ?
 function find_help_for(topic: string, state: case_state | null): string {
   const domain = domain_of(topic);
   const problem = is_find_help_problem(topic) ? topic
+    : Object.hasOwn(FIND_HELP_BY_TOPIC, topic) ? FIND_HELP_BY_TOPIC[topic]
     : Object.hasOwn(FIND_HELP_BY_SITUATION, topic) ? FIND_HELP_BY_SITUATION[topic]
       : Object.hasOwn(FIND_HELP_BY_CATEGORY, domain) ? FIND_HELP_BY_CATEGORY[domain] : null;
   const parts = new URLSearchParams({ ...(problem && { problem }), ...(state && { state: state.code }) }).toString();

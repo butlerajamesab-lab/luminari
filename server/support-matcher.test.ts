@@ -46,6 +46,10 @@ const STORED: StoredEntry[] = [
   { name: "Consumer Financial Protection Bureau", category: "consumer_financial_protection", state_code: "federal", website: "https://www.consumerfinance.gov/complaint/" },
   { name: "Nevada Legal Services", category: "legal_aid", state_code: "NV", phone: "775-284-3491", website: "https://nlslaw.net" },
   { name: "Office at health.state.md.us", category: "legal_aid", state_code: "MD", phone: "410-555-0100" },
+  { name: "Disability Rights Washington", category: "disability_rights_organization", state_code: "Washington", phone: "800-562-2702", website: "https://www.disabilityrightswa.org/" },
+  { name: "Puget Sound Energy Assistance Programs", category: "regional_utility_assistance_program", state_code: "Washington", phone: "888-225-5773", website: "https://www.pse.com/" },
+  { name: "Washington State Coalition Against Domestic Violence", category: "state_domestic_violence_coalition", state_code: "Washington", phone: "360-586-1022", website: "https://wscadv.org/" },
+  { name: "National Domestic Violence Hotline", category: "national_domestic_violence_hotline", state_code: "national", phone: "800-799-7233", website: "https://www.thehotline.org/" },
   // These must never show.
   { source_table: "legal_aid_organizations", source_id: "30011", name: "Community Legal Aid Society", category: "Legal Aid", state_code: "DE", phone: "302-575-0408", website: "https://clasi.org" },
   { source_table: "normalized_civic_resource", source_id: "58275d45-ef3d-4a2a-9eb5-7517dfa62dd7", name: "Community Legal Aid Society Delaware", category: "legal_aid", state_code: "DE", phone: "302-575-0408", website: "https://clasi.org" },
@@ -154,7 +158,7 @@ describe("help chosen by state and kind", () => {
       const shown = [...state_help, ...federal_help].flatMap(group => group.entries);
       expect(JSON.stringify(shown), topic).not.toMatch(/267-7090|tenantlawcenter|kcha\.org/);
     }
-    for (const topic of Object.keys(PIPELINE_DOMAIN_MAP).filter(topic => PIPELINE_DOMAIN_MAP[topic] === "housing")) {
+    for (const topic of Object.keys(PIPELINE_DOMAIN_MAP).filter(topic => kinds_for(topic)!.includes("housing_rights"))) {
       const help = await find_support(topic, WASHINGTON);
       expect(help.state_help.find(group => group.label === "Free legal help")?.entries[0], topic).toMatchObject({ name: "Northwest Justice Project", phone: "888-201-1014" });
       expect(help.find_help_path, topic).toMatch(/^\/find-help\?problem=\w+&state=WA$/);
@@ -295,6 +299,86 @@ describe("the topics Welcome offers", () => {
   });
 });
 
+const APPEALS = ["Benefits appeals", "Washington Office of Administrative Hearings"];
+const BENEFITS = ["Benefits programs and offices", "WIC - Washington State", "Working Families Tax Credit"];
+const WORK = ["Workers' rights complaints", "Washington Department of Labor and Industries"];
+const WAGE_AND_HOUR = ["Workers' rights complaints", "Wage and Hour Division"];
+const COVERAGE = ["Health coverage complaints and appeals", "Washington Insurance Consumer Complaint System"];
+const DISABILITY = ["Disability rights", "Disability Rights Washington"];
+const CONSUMER = ["Consumer complaints", "Washington State Office of the Attorney General Consumer Protection Division"];
+const CFPB = ["Consumer complaints", "Consumer Financial Protection Bureau"];
+const AARP = ["Help for older adults", "AARP"];
+
+/** Each topic the intake can find or the mental health page offers, what a person in Washington gets, and the problem Find Help opens on. */
+const FOUND_TOPICS: Array<[topic: string, in_washington: string[][], nationwide: string[][], problem: string | null, nothing_for?: string[]]> = [
+  ["hoa_disputes", [LEGAL], [LAWHELP], null],
+  ["landlord_harassment", [RENTERS, LEGAL_FOR_RENTERS, HOUSING], [LAWHELP], "housing_violation"],
+  ["foreclosure_dispute", [LEGAL, CONSUMER], [LAWHELP, CFPB], null],
+  ["property_rights", [LEGAL], [LAWHELP], null],
+  ["mobile_home_park_dispute", [RENTERS, LEGAL_FOR_RENTERS], [LAWHELP], "housing_violation"],
+  ["utility_shutoff_abuse", [["Help with utility bills", "Puget Sound Energy Assistance Programs"], LEGAL], [LAWHELP], null],
+  ["code_enforcement_retaliation", [LEGAL], [LAWHELP], null],
+  ["short_term_rental_dispute", [CONSUMER, LEGAL], [CFPB, LAWHELP], null],
+  ["benefits_overpayment_recoupment", [APPEALS, LEGAL, BENEFITS], [LAWHELP], "benefits_denial"],
+  ["medicaid_ltc_eligibility", [COVERAGE, APPEALS, LEGAL], [LAWHELP], "benefits_denial"],
+  ["labor_violation", [WORK, LEGAL], [WAGE_AND_HOUR, LAWHELP], null],
+  ["workplace_harassment", [WORK, LEGAL], [WAGE_AND_HOUR, LAWHELP], null],
+  ["gig_worker_misclassification", [WORK, LEGAL], [WAGE_AND_HOUR, LAWHELP], null],
+  ["non_compete_dispute", [WORK, LEGAL], [WAGE_AND_HOUR, LAWHELP], null],
+  ["wage_garnishment_error", [LEGAL, CONSUMER], [LAWHELP, CFPB], null],
+  ["workplace_surveillance", [WORK, LEGAL], [WAGE_AND_HOUR, LAWHELP], null],
+  ["hospital_billing_abuse", [COVERAGE, CONSUMER, LEGAL], [CFPB, LAWHELP], null],
+  ["medical_record_access", [LEGAL], [LAWHELP], null],
+  ["disability_claim_denial", [LEGAL, BENEFITS], [LAWHELP], "benefits_denial"],
+  ["prior_authorization_abuse", [COVERAGE, LEGAL], [LAWHELP], "insurance_denial"],
+  ["surprise_billing", [COVERAGE, LEGAL], [LAWHELP], null],
+  ["pharmacy_benefit_manager_dispute", [COVERAGE, LEGAL], [LAWHELP], null],
+  ["medical_device_injury", [LEGAL], [LAWHELP], null],
+  ["involuntary_hold", [DISABILITY, LEGAL], [LAWHELP], null],
+  ["polypharmacy_harm", [DISABILITY, LEGAL], [LAWHELP], null],
+  ["discharge_failure", [DISABILITY, LEGAL], [LAWHELP], null],
+  ["restraint_seclusion", [DISABILITY, LEGAL], [LAWHELP], null],
+  ["record_correction", [DISABILITY, LEGAL], [LAWHELP], null],
+  ["domestic_violence_emergency", [["Domestic violence and safety", "Washington State Coalition Against Domestic Violence"], LEGAL], [["Domestic violence and safety", "National Domestic Violence Hotline"], LAWHELP], null],
+  ["foster_care", [LEGAL], [LAWHELP], null],
+  ["guardianship", [LEGAL], [LAWHELP], null],
+  ["family_services_failure", [LEGAL], [LAWHELP], null],
+  ["child_support_modification", [LEGAL], [LAWHELP], null],
+  ["adoption_disruption", [LEGAL], [LAWHELP], null],
+  ["kinship_placement_dispute", [LEGAL], [LAWHELP], null],
+  ["supervised_visitation_dispute", [LEGAL], [LAWHELP], null],
+  ["family_separation_case", [LEGAL], [LAWHELP], null],
+  ["long_term_care_neglect", [LEGAL], [AARP, LAWHELP], "elder_abuse", ["Help for older adults"]],
+  ["vulnerable_adult_protection", [LEGAL], [AARP, LAWHELP], "elder_abuse", ["Help for older adults"]],
+  ["medicare_elder_fraud", [COVERAGE, LEGAL], [AARP, LAWHELP], null, ["Help for older adults"]],
+  ["home_health_agency_misconduct", [DISABILITY, LEGAL], [LAWHELP], null],
+  ["bankruptcy_dispute", [LEGAL], [LAWHELP], null],
+  ["financial_exploitation", [CONSUMER, LEGAL], [CFPB, LAWHELP], null],
+  ["crypto_fraud", [CONSUMER, LEGAL], [CFPB, LAWHELP], null],
+  ["online_marketplace_fraud", [CONSUMER, LEGAL], [CFPB, LAWHELP], null],
+  ["subscription_trap_billing", [CONSUMER, LEGAL], [CFPB, LAWHELP], null],
+  ["bank_account_closure", [CONSUMER, LEGAL], [CFPB, LAWHELP], null],
+];
+
+describe("the topics the intake finds and the mental health page offers", () => {
+  it.each(FOUND_TOPICS)("%s", async (topic, in_washington, nationwide, problem, nothing_for = []) => {
+    const help = await find_support(topic, WASHINGTON);
+    expect(names(help.state_help)).toEqual(in_washington);
+    expect(names(help.federal_help)).toEqual(nationwide);
+    expect(help.nothing_for).toEqual(nothing_for);
+    expect(help.find_help_path).toBe(problem ? `/find-help?problem=${problem}&state=WA` : "/find-help?state=WA");
+  });
+
+  it("are all still found there", () => {
+    const places = ["server/intake-autodetect.ts", "client/src/pages/MentalHealth.tsx"].map(file => readFileSync(resolve(process.cwd(), file), "utf8")).join("\n");
+    for (const [topic] of FOUND_TOPICS) expect(places).toMatch(new RegExp(`^ +(${topic}: \\{|id: "${topic}")`, "m"));
+  });
+
+  it.each(["child_abuse", "child_endangerment", "missing_person"])("%s has no list, rather than one that doesn't fit", async topic => {
+    expect(await find_support(topic, WASHINGTON)).toMatchObject({ topic_known: false, state_help: [], federal_help: [], nothing_for: [] });
+  });
+});
+
 /** What each topic led to before the Welcome ones came back. */
 const TOPICS_BEFORE = {
   tenant_rights: "housing", housing_discrimination: "housing", eviction_defense: "housing", section8_disputes: "housing", voucher_termination: "housing",
@@ -313,7 +397,7 @@ describe("what the lookup is built from", () => {
   it("keeps the 44 topics from before, with the same area for each", () => {
     expect(PIPELINE_DOMAIN_MAP).toMatchObject(TOPICS_BEFORE);
     expect(Object.keys(TOPICS_BEFORE)).toHaveLength(44);
-    expect(Object.keys(PIPELINE_DOMAIN_MAP)).toHaveLength(44 + WELCOME_TOPICS.length);
+    expect(Object.keys(PIPELINE_DOMAIN_MAP)).toHaveLength(44 + WELCOME_TOPICS.length + FOUND_TOPICS.length);
     for (const [topic, area] of Object.entries(TOPICS_BEFORE)) {
       expect(kinds_for(topic), topic).toEqual(topic === "snap_denial" ? ["appeals", "food", "benefits", "legal"] : KINDS_BY_DOMAIN[area]);
     }
