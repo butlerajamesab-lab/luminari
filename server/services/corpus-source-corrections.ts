@@ -20,10 +20,16 @@ type source_correction = {
   replacements: ReadonlyArray<readonly [string, string]>;
 };
 
+const washington_child_abuse_lines = "Report child abuse or neglect: 866-363-4276, or your region's intake line. DCYF gives 866-363-4276 for evenings, weekends and holidays. King County: 800-609-8764. Kitsap, Pierce: 888-713-6115. Island, San Juan, Skagit, Snohomish, Whatcom: 866-829-2153. Adams, Asotin, Chelan, Douglas, Ferry, Garfield, Grant, Lincoln, Okanogan, Pend Oreille, Spokane, Stevens, Whitman: 800-557-9671. Benton, Columbia, Franklin, Kittitas, Klickitat, Walla Walla, Yakima: 855-420-5888. Clallam, Clark, Cowlitz, Grays Harbor, Jefferson, Lewis, Mason, Pacific, Skamania, Thurston, Wahkiakum: 866-764-2233. Source: dcyf.wa.gov/safety/report-abuse.";
+
 type row_owner = { names: ReadonlyArray<string>; org_code: unknown };
 
 const is_tenant_law_center = ({ names, org_code }: row_owner) =>
   names.some(name => name.startsWith("Tenant Law Center")) || org_code === "WAREG-078" || org_code === "WAREG-151";
+
+const king_county_clinic_rooms = "King County Courthouse, 516 Third Avenue, Room W314, Seattle, WA 98104 (Monday to Friday, 10 a.m. to 12 p.m.) · Regional Justice Center, 401 Fourth Avenue North, Room 1281, Kent, WA 98032 (Monday to Thursday, 10 a.m. to 12 p.m.)";
+const king_county_eviction_clinics = `Free legal help for renters facing eviction in King County, at two courthouse clinics: ${king_county_clinic_rooms}`;
+const columbia_group_cases = "normally takes only cases affecting a group of 100 people or more";
 
 export const CORPUS_SOURCE_CORRECTIONS: ReadonlyArray<source_correction> = [
   {
@@ -253,6 +259,31 @@ export const CORPUS_SOURCE_CORRECTIONS: ReadonlyArray<source_correction> = [
     ],
   },
   {
+    id: "washington-child-abuse-hotline",
+    // The file gives 800-363-4276 and 24/7. The state's pages give neither.
+    authority: "Washington State Department of Children, Youth, and Families: https://dcyf.wa.gov/safety/report-abuse. Read December 24, 2026.",
+    source_document: "luminari-washington-ENRICHED-PASS3-2026",
+    jurisdiction_code: "WA",
+    every_document: true,
+    replacements: [
+      ["800-END-HARM = 800-363-4276 (24/7)", "866-363-4276"],
+      ["800-363-4276", "866-363-4276"],
+    ],
+  },
+  {
+    id: "washington-child-abuse-regional-lines",
+    // Other states' files share the second sentence, so this stays with the Washington file.
+    authority: "Washington State Department of Children, Youth, and Families, regional sheets of November 2024: https://www.dcyf.wa.gov/sites/default/files/pubs/CWP_0036A.pdf through CWP_0036F.pdf. Read December 24, 2026.",
+    source_document: "luminari-washington-ENRICHED-PASS3-2026",
+    jurisdiction_code: "WA",
+    replacements: [
+      ["dcyf.wa.gov — ICWA: tribal notification",
+        `dcyf.wa.gov — ${washington_child_abuse_lines} ICWA: tribal notification`],
+      ["What to report: Child abuse/neglect, ICWA violations, CPS worker misconduct",
+        `What to report: Child abuse/neglect, ICWA violations, CPS worker misconduct. ${washington_child_abuse_lines}`],
+    ],
+  },
+  {
     id: "washington-tenant-law-center-phone",
     // The files give it the Housing Justice Project's old number. Comes before the entry that corrects that number.
     authority: "Tenant Law Center, Catholic Community Services: https://ccsww.org/services/tenant-law-center/. Read December 24, 2026.",
@@ -274,6 +305,135 @@ export const CORPUS_SOURCE_CORRECTIONS: ReadonlyArray<source_correction> = [
       ["509-865-5200", "509-575-5593"],
       ["206-408-4274", "206-686-7252"],
       ["206-233-5030", "206-684-8797"],
+    ],
+  },
+  {
+    id: "washington-tenant-law-center-website",
+    // The files give the Housing Justice Project this address too. Comes before the entry that corrects those.
+    authority: "Tenant Law Center, Catholic Community Services: https://ccsww.org/services/tenant-law-center/. Read December 24, 2026.",
+    source_document: "luminari-washington-ENRICHED-PASS3-2026",
+    jurisdiction_code: "WA",
+    every_document: true,
+    only_for: is_tenant_law_center,
+    replacements: [
+      ["https://tenantlawcenter.org",
+        "https://ccsww.org/services/tenant-law-center/"],
+      ["tenantlawcenter.org",
+        "ccsww.org/services/tenant-law-center/"],
+    ],
+  },
+  {
+    id: "washington-legal-help-addresses",
+    // Comes after the phone entries: some sentences are matched with the corrected numbers.
+    authority: "Read on the organizations' own pages, 2026-12-24. Housing Justice Project: https://www.kcba.org/?pg=Housing-Justice-Project and https://www.kcba.org/?pg=Get-Help-Contact-Us. Tenant Law Center: https://ccsww.org/services/tenant-law-center/. Columbia Legal Services: https://columbialegal.org/about/ and https://columbialegal.org/get-help/. Northwest Justice Project farmworker unit: https://www.washingtonlawhelp.org/en/topics/farmworkers/njp-farmworker-unit.",
+    source_document: "luminari-washington-ENRICHED-PASS3-2026",
+    jurisdiction_code: "WA",
+    every_document: true,
+    replacements: [
+      ["1108 8th Ave, Seattle WA 98101 (King County Courthouse)",
+        `${king_county_clinic_rooms}`],
+      ["1108 8th Ave, Seattle 98101 · tenantlawcenter.org",
+        `${king_county_clinic_rooms} · www.kcba.org/?pg=Housing-Justice-Project`],
+      ["tenantlawcenter.org — COURTHOUSE-BASED legal help. Go HERE on day of eviction hearing.",
+        `www.kcba.org/?pg=Housing-Justice-Project. ${king_county_eviction_clinics}. It cannot guarantee an attorney. For urgent eviction help, call 2-1-1 or 1-877-211-9274.`],
+      ["nwjustice.org · tenantlawcenter.org · 211.org",
+        "nwjustice.org · www.kcba.org/?pg=Housing-Justice-Project · 211.org"],
+      ["tenantlawcenter.org — free legal help at courthouse",
+        `www.kcba.org/?pg=Housing-Justice-Project · ${king_county_eviction_clinics}`],
+      ["tenantlawcenter.org — free courthouse legal help",
+        `www.kcba.org/?pg=Housing-Justice-Project · ${king_county_eviction_clinics}`],
+      ["tenantlawcenter.org — courthouse-based legal help",
+        `www.kcba.org/?pg=Housing-Justice-Project · ${king_county_eviction_clinics}`],
+      ["tentantlawcenter.org — free legal help at courthouse",
+        `www.kcba.org/?pg=Housing-Justice-Project · ${king_county_eviction_clinics}`],
+      ["https://tenantlawcenter.org",
+        "https://www.kcba.org/?pg=Housing-Justice-Project"],
+      ["tenantlawcenter.org",
+        "www.kcba.org/?pg=Housing-Justice-Project"],
+      ["https://tentantlawcenter.org",
+        "https://www.kcba.org/?pg=Housing-Justice-Project"],
+      ["Housing Justice Project at courthouse (206-267-7100)",
+        "Housing Justice Project clinics, 10 a.m. to 12 p.m.: King County Courthouse Room W314, Seattle (Monday to Friday) or Regional Justice Center Room 1281, Kent (Monday to Thursday); 206-267-7100"],
+      ["Housing Justice Project at King County Courthouse for emergency day-of representation",
+        "Housing Justice Project clinics, 10 a.m. to 12 p.m.: King County Courthouse Room W314, Seattle (Monday to Friday) or Regional Justice Center Room 1281, Kent (Monday to Thursday); it cannot guarantee an attorney"],
+      ["101 E 2nd Ave Ste 200, Kennewick WA 99336 (Eastern WA) · Seattle: 101 Yesler Way Ste 300",
+        "Yakima: 315 Holton Avenue, Suite 201, Yakima, WA 98902 (509-575-5593) · Kennewick: 7103 W Clearwater Avenue, Suite C, Kennewick, WA 99336 (509-374-9855) · Seattle: 1301 Fifth Avenue, Suite 1200, Seattle, WA 98101 (206-464-5911)"],
+      ["Columbia Legal Services Kennewick: 101 E 2nd Ave Ste 200, Kennewick WA 99336 · NJP Yakima: 311 N 4th St Ste 100",
+        "Columbia Legal Services Yakima: 315 Holton Avenue, Suite 201, Yakima, WA 98902 (509-575-5593) · Columbia Legal Services Kennewick: 7103 W Clearwater Avenue, Suite C, Kennewick, WA 99336 (509-374-9855) · NJP Yakima: 311 N 4th St Ste 201"],
+      ["101 E 2nd Ave Ste 200, Kennewick 99336 · columbialegal.org",
+        "Yakima: 315 Holton Avenue, Suite 201, Yakima, WA 98902 (509-575-5593) · Kennewick: 7103 W Clearwater Avenue, Suite C, Kennewick, WA 99336 (509-374-9855) · columbialegal.org"],
+      ["101 Yesler Way, Suite 300, Seattle, WA 98104-2528",
+        "1301 Fifth Avenue, Suite 1200, Seattle, WA 98101"],
+      ["101 Yesler Way, Suite 300, Seattle, WA 98104",
+        "1301 Fifth Avenue, Suite 1200, Seattle, WA 98101"],
+      ["101 Yesler Way Ste 300",
+        "1301 Fifth Avenue, Suite 1200"],
+      ["206-464-1122",
+        "206-464-5911"],
+      ["206-464-8000",
+        "206-464-5911"],
+      ["CONFLICT:** some sources list 1301 Fifth Ave, Suite 1200, Seattle; confirm current address via columbialegal.org.",
+        "Seattle address read on columbialegal.org December 24, 2026."],
+      ["CRITICAL for Eastern WA agricultural workers. Labor camp housing violations, H-2A contract violations, wage theft. Yakima, Wenatchee, Kennewick offices.",
+        "Normally takes only cases affecting a group of 100 people or more. If you were fired unjustly or not paid proper wages, contact the Northwest Justice Project farmworker unit: 888-201-1018, press 0. Columbia offices: Yakima, Wenatchee, Kennewick."],
+      ["Agricultural Workers — Columbia Legal Services FIRST",
+        "Agricultural Workers — Northwest Justice Project farmworker unit first"],
+      ["For Eastern WA H-2A violations: Columbia Legal Services (509-575-5593 · columbialegal.org) has specialized capacity.",
+        `If you were fired unjustly or not paid proper wages: Northwest Justice Project farmworker unit, 888-201-1018 (press 0), or CLEAR, 888-201-1014, weekdays 9:15 a.m. to 12:15 p.m. Columbia Legal Services (509-575-5593 · columbialegal.org) ${columbia_group_cases}.`],
+      ["Columbia Legal Services (509-575-5593) for MSPA housing standard violations. File WA L&I AND Columbia Legal simultaneously.",
+        `Northwest Justice Project serves farmworkers across the state: 888-201-1018 (press 0), or CLEAR, 888-201-1014, weekdays 9:15 a.m. to 12:15 p.m. Columbia Legal Services (509-575-5593) ${columbia_group_cases}. File with WA L&I as well.`],
+      ["Agricultural Worker Discrimination — Columbia Legal",
+        "Agricultural Worker Discrimination — Northwest Justice Project farmworker unit"],
+      ["For Eastern WA agricultural worker discrimination: Columbia Legal (509-575-5593).",
+        "For agricultural worker discrimination: Northwest Justice Project farmworker unit, 888-201-1018 (press 0)."],
+      ["Eastern WA farmworkers: Columbia Legal Services (509-575-5593) FIRST.",
+        "Farmworkers: Northwest Justice Project farmworker unit (888-201-1018) first."],
+      ["At intake for any Eastern WA agricultural worker: Columbia Legal Services (509-575-5593) FIRST — they have specialized H-2A and MSPA expertise.",
+        "For an agricultural worker, start with the Northwest Justice Project farmworker unit: 888-201-1018 (press 0), or CLEAR, 888-201-1014."],
+      ["Columbia Legal Services (509-575-5593 · columbialegal.org) is the primary legal aid for agricultural workers and rural Eastern WA. Northwest Justice Project Yakima office (509-574-4310) handles civil matters.",
+        `The Northwest Justice Project farmworker unit (888-201-1018) serves farmworkers across the state; its Yakima office (509-574-4310) handles civil matters. Columbia Legal Services (509-575-5593 · columbialegal.org) ${columbia_group_cases}.`],
+      ["Columbia Legal Services is the primary legal aid for farmworkers.",
+        "The Northwest Justice Project farmworker unit (888-201-1018) serves farmworkers across the state."],
+      ["Columbia Legal for farmworkers.",
+        "Northwest Justice Project farmworker unit for farmworkers: 888-201-1018."],
+      ["Columbia Legal Services (H-2A/farmworker wage/housing: 509-575-5593 · columbialegal.org — Kennewick + Yakima + Wenatchee offices).",
+        `Northwest Justice Project farmworker unit (888-201-1018, press 0). Columbia Legal Services (509-575-5593 · columbialegal.org — Kennewick + Yakima + Wenatchee offices; ${columbia_group_cases}).`],
+      ["Columbia Legal: 509-575-5593\nWHD Yakima",
+        "NJP farmworker unit: 888-201-1018\nColumbia Legal: 509-575-5593\nWHD Yakima"],
+      ["Columbia Legal: 509-575-5593\nWA L&I Eastern",
+        "NJP farmworker unit: 888-201-1018\nColumbia Legal: 509-575-5593\nWA L&I Eastern"],
+      ["Columbia Legal: 509-575-5593 WHD Yakima",
+        "NJP farmworker unit: 888-201-1018 Columbia Legal: 509-575-5593 WHD Yakima"],
+      ["Columbia Legal: 509-575-5593 WA L&I Eastern",
+        "NJP farmworker unit: 888-201-1018 Columbia Legal: 509-575-5593 WA L&I Eastern"],
+      ["Columbia Legal: 509-575-5593 · NJP Yakima",
+        "NJP farmworker unit: 888-201-1018 · Columbia Legal: 509-575-5593 · NJP Yakima"],
+    ],
+  },
+  {
+    id: "connecticut-civil-rights-deadline",
+    // The files give 180 days. The Commission's pages give 300 for every kind of
+    // complaint; its 2017 housing leaflet, still online, says 180.
+    authority: "Connecticut Commission on Human Rights and Opportunities: https://portal.ct.gov/chro/file-complaint. Read December 24, 2026",
+    source_document: "luminari-CONNECTICUT-RESOURCE-DIRECTORY-2026",
+    jurisdiction_code: "CT",
+    // Several sheets hold these rows with neither the document nor the state.
+    every_document: true,
+    replacements: [
+      ["(Chapter 814c). SOL: 180 DAYS from discriminatory act.",
+        "(Chapter 814c). File with CHRO within 300 days of the discriminatory act, for work, housing, public places and credit. Contacting CHRO, sending its online form or meeting its intake officer does not count as filing. For housing, an older CHRO leaflet still online says 180 days, so file before day 180 if you can, and still file after it. (portal.ct.gov/chro, read December 24, 2026.)"],
+      ["(Chapter 814c). SOL: 300 DAYS from discriminatory act.",
+        "(Chapter 814c). File with CHRO within 300 days of the discriminatory act, for work, housing, public places and credit. Contacting CHRO, sending its online form or meeting its intake officer does not count as filing. For housing, an older CHRO leaflet still online says 180 days, so file before day 180 if you can, and still file after it. (portal.ct.gov/chro, read December 24, 2026.)"],
+      ["(180-day SOL to CHRO; then",
+        "(300 days to file with CHRO; then"],
+      ["SOL: 180 days to CHRO.",
+        "File with CHRO within 300 days of the discriminatory act. Contacting CHRO, sending its online form or meeting its intake officer does not count as filing."],
+      ["Filing: complaint with CHRO or CT Fair Housing Center within 180 days.",
+        "Filing: complaint with CHRO within 300 days, by its current pages. For housing, an older CHRO leaflet still online says 180 days, so file before day 180 if you can, and still file after it. Contacting CHRO, sending its online form or meeting its intake officer does not count as filing."],
+      ["CHRO SOL 180 days. EEOC 300 days.",
+        "CHRO 300 days to file. EEOC 300 days."],
+      ["https://portal.ct.gov/chro/services/file-a-complaint",
+        "https://portal.ct.gov/chro/file-complaint"],
     ],
   },
 ];

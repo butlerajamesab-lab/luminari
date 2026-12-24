@@ -4,6 +4,7 @@ import JSZip from "jszip";
 import { workbookSheets, create_worksheet_validator, resolve_shared_string, workbook_elements } from "./xlsx-workbook-structure";
 import { getPool } from "../db";
 import { download_resolved_corpus_artifact } from "./corpus-source-resolution";
+import { apply_entry_contacts } from "./corpus-entry-contacts";
 import { apply_source_corrections } from "./corpus-source-corrections";
 import { import_waiting_for_check } from "./corpus-import-release";
 
@@ -474,7 +475,10 @@ function jurisdictionState(artifact: SourceArtifact, excerpt: string, own_state_
 }
 
 function candidate(ctx: ParseContext, source_input: Omit<Candidate, "candidate_key" | "run_id" | "artifact_key" | "parser_version" | "candidate_hash" | "source_content_sha256" | "jurisdiction_resolution_state" | "candidate_state" | "jurisdiction" | "state_code"> & { excerptForJurisdiction?: string; own_state_code?: string | null; candidateState?: string }): Candidate {
-  const input = apply_source_corrections(ctx.artifact.artifact_key, source_input);
+  const input = apply_entry_contacts(
+    ctx.artifact.artifact_key,
+    apply_source_corrections(ctx.artifact.artifact_key, source_input),
+  );
   const excerpt = compact(input.excerptForJurisdiction ?? input.raw_excerpt ?? input.name ?? "").slice(0, 2000);
   const jurisdiction = jurisdictionState(ctx.artifact, excerpt, input.own_state_code);
   const material = {
