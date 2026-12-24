@@ -114,6 +114,18 @@ describe("checked step lists", () => {
     expect(steps[2]).toMatchObject({ deadline: expect.stringContaining("300 days"), contact: expect.stringContaining("EEOC") });
   });
 
+  it("gives Connecticut's 300 days and its phone, and warns that a first contact isn't a filing", () => {
+    const result = find_checked_step_list("employment_discrimination", "CT");
+    if (result.status !== "checked") throw new Error("CT");
+    const { deadline, confirmed, not_confirmed, steps } = result.list;
+    expect(confirmed).toMatchObject({ time_limit: true, offices: expect.arrayContaining([expect.objectContaining({ phone: "860-541-3400" })]) });
+    expect(deadline.text).toContain("Connecticut Commission on Human Rights and Opportunities: 300 days");
+    expect(steps[1]).toMatchObject({ deadline: expect.stringContaining("180 days"), contact: expect.stringContaining("EEOC") });
+    expect(steps[2]).toMatchObject({ deadline: expect.stringContaining("300 days"), contact: expect.stringContaining("860-541-3400") });
+    expect(JSON.stringify(steps[2])).toContain("does not count as filing");
+    expect(not_confirmed).toContain("Whether a complaint about a criminal record has a shorter state limit");
+  });
+
   it("names what is missing for a state and never leaves an unconfirmed phone unsaid", () => {
     const facts = (problem: "benefits_denial" | "employment_discrimination" | "insurance_denial" | "wage_theft", state: string) => {
       const result = find_checked_step_list(problem, state);
