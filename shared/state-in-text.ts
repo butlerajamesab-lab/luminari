@@ -32,6 +32,12 @@ const WORD_CODES = new Set(["al", "as", "co", "de", "hi", "id", "in", "la", "ma"
  * or more than one. A city alone is not enough, because many states share city names.
  */
 export function find_state_in_text(statements: readonly string[]): string | null {
+  const found = states_in_text(statements);
+  return found.size === 1 ? [...found][0] : null;
+}
+
+/** Every state or territory the statements name. */
+export function states_in_text(statements: readonly string[]): Set<string> {
   const found = new Set<string>();
   for (const statement of statements) {
     const text = statement.trim();
@@ -49,5 +55,5 @@ export function find_state_in_text(statements: readonly string[]): string | null
       if (CODES.has(code) && !WORD_CODES.has(match[1])) found.add(code);
     }
   }
-  return found.size === 1 ? [...found][0] : null;
+  return found;
 }

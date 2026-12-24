@@ -42,9 +42,17 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { InterpretationPanel } from "@/components/InterpretationPanel";
+import { StoryHelpCard } from "@/components/StoryHelpCard";
+import { US_PLACES } from "@shared/state-in-text";
 import { WhereToFile } from "@/components/resolve/WhereToFile";
 import { hand_over_words, use_handed_words } from "@/lib/typed-words";
 import { EVIDENCE_CAN_BE_SAVED, EVIDENCE_NOT_SAVED_MESSAGE } from "@shared/case-evidence";
+
+/** A claim's name in words, when the page has only its key: "habitability_violation" reads "Habitability violation". */
+function claim_words(claim_type: string): string {
+  const name = claim_type.replace(/^[a-z]{3}_\d{3}_/, "").replace(/_/g, " ").trim();
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
 
 // ─── Resolution Pipeline Steps ───
 type PipelineStep = "problem" | "claims" | "proof" | "barriers" | "agency" | "action";
@@ -189,6 +197,15 @@ export default function CaseResolutionLens() {
     { problem_description: problem_text, jurisdiction: jurisdiction || undefined, category: selected_domain || undefined },
     { enabled: step !== "problem" && problem_text.length > 4 }
   );
+
+  // Reads the same words for the Find Help problem they fit.
+  const story_help_query = trpc.lighthouseFindHelp.for_story.useQuery(
+    { story: problem_text.trim() },
+    { enabled: step !== "problem" && problem_text.trim().length > 4 }
+  );
+  const picked_place = US_PLACES.find(place => [place.code, place.name.toUpperCase()].includes(jurisdiction.trim().toUpperCase()));
+  const story_help = story_help_query.data && { ...story_help_query.data, state_code: picked_place?.code ?? story_help_query.data.state_code };
+  const selected_claim_name = claims_query.data?.matches?.find((match: any) => match.claim_type === selected_claim_type)?.canonical_name ?? claim_words(selected_claim_type);
 
   const proof_query = trpc.dualLens.get_proof_checklist.useQuery(
     { claim_type: selected_claim_type, domain: selected_domain || undefined },
@@ -467,7 +484,7 @@ export default function CaseResolutionLens() {
                         <div className="flex gap-2 mt-1.5 flex-wrap">
                           {match.jurisdiction && <Badge variant="outline" className="text-[10px]">{match.jurisdiction}</Badge>}
                           {match.domain && <Badge variant="outline" className="text-[10px]">{match.domain}</Badge>}
-                          <span className="text-xs text-muted-foreground">Matched terms: {match.matched_keywords.join(", ")}</span>
+                          <span className="text-xs text-muted-foreground">Because you wrote: {match.matched_keywords.join(", ")}</span>
                         </div>
                       </div>
                       <ArrowRight className="w-4 h-4 text-muted-foreground shrink-0" />
@@ -476,7 +493,15 @@ export default function CaseResolutionLens() {
                 ))}
               </div>
             ) : (
-              <EmptyState message="No strong claim matches found. Try rephrasing your description with more specific details." />
+              <div className="space-y-4">
+                <div role="status" className="space-y-1">
+                  <h3 className="text-base font-semibold">We don't have a legal topic that clearly fits what you wrote</h3>
+                  <p className="text-sm text-muted-foreground">
+                    That doesn't mean you have no claim. You can add more about what happened, or go straight to someone who can help.
+                  </p>
+                </div>
+                <StoryHelpCard match={story_help} default_state={picked_place?.code} in_intake={false} />
+              </div>
             )}
           </div>
         )}
@@ -486,7 +511,7 @@ export default function CaseResolutionLens() {
           <div className="space-y-6">
             <StepHeader
               title="Proof Checklist"
-              description={`Source and proof references for: ${selected_claim_type}`}
+              description={`Source and proof references for: ${selected_claim_name}`}
               onBack={goBack}
             />
 
@@ -569,7 +594,7 @@ export default function CaseResolutionLens() {
                       <CardHeader className="pb-2">
                         <CardTitle className="text-base flex items-center gap-2">
                           <Scale className="w-4 h-4 text-primary" />
-                          {fw.claim_type}
+                          {claim_words(fw.claim_type)}
                         </CardTitle>
                         {fw.burden_of_proof && (
                           <CardDescription className="text-xs">
@@ -1042,7 +1067,7 @@ export default function CaseResolutionLens() {
                                 <p className="text-xs text-muted-foreground">{action.detail}</p>
                                 {action.href && <Button variant="link" className="px-0" onClick={() => navigate(action.href)}>{action.type === "deadline" ? "Open Find Help" : "Open referenced guidance"}</Button>}
                               </div>
-                              <span className="text-xs text-muted-foreground/50 shrink-0">#{action.priority}</span>
+                              <span className="text-xs text-muted-foreground shrink-0">Step {i + 1}</span>
                             </div>
                           </CardContent>
                         </Card>
@@ -1066,7 +1091,7 @@ export default function CaseResolutionLens() {
                           <p className="text-sm font-medium">See the broader institutional pattern</p>
                           <p className="text-xs text-muted-foreground">
                             Explore systemic barriers, doctrine clusters, and institutional signals related to{" "}
-                            <span className="text-purple-400">{selected_claim_type}</span>
+                            <span className="text-purple-400">{selected_claim_name}</span>
                             {jurisdiction && <> in <span className="text-purple-400">{jurisdiction}</span></>}
                           </p>
                         </div>
@@ -1111,7 +1136,7 @@ export default function CaseResolutionLens() {
                     <CardHeader className="pb-2">
                       <CardTitle className="text-sm flex items-center gap-2">
                         <Network className="w-4 h-4 text-muted-foreground" />
-                        Knowledge Graph — {selected_claim_type}
+                        Knowledge Graph: {selected_claim_name}
                       </CardTitle>
                       <CardDescription className="text-xs">
                         Connected nodes in the legal knowledge graph. This is a structural view — not your recommended path.

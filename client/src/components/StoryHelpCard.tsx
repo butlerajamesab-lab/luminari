@@ -14,10 +14,12 @@ interface StoryHelpCardProps {
   /** The opening the person came through, so Find Help can bring them back to the same conversation. */
   situation?: string;
   default_state?: string | null;
+  /** Only the intake keeps a person's words when they leave, and shows the hotline it always has. */
+  in_intake?: boolean;
 }
 
 /** Leads a person from what they typed to who can help, or asks for the part it couldn't tell. */
-export function StoryHelpCard({ match, situation, default_state }: StoryHelpCardProps) {
+export function StoryHelpCard({ match, situation, default_state, in_intake = true }: StoryHelpCardProps) {
   // Null until the person chooses. Their choice stays when a later message changes the match.
   const [picked_problem, pick_problem] = useState<string | null>(null);
   const [picked_state, pick_state] = useState<string | null>(null);
@@ -35,7 +37,7 @@ export function StoryHelpCard({ match, situation, default_state }: StoryHelpCard
   return (
     <section aria-labelledby="story-help" className="space-y-4 rounded-lg border border-primary/30 bg-primary/5 p-4 text-base leading-relaxed sm:p-6">
       <h2 id="story-help" className="text-lg font-semibold">Who can help with this</h2>
-      {match?.partner_danger && <div className="rounded-lg bg-[#0c0f14]"><DomesticViolenceHelp /></div>}
+      {in_intake && match?.partner_danger && <div className="rounded-lg bg-[#0c0f14]"><DomesticViolenceHelp /></div>}
       <p role="status">
         {recognized
           ? <>This sounds like: <strong>{problem.label}</strong>. If that's wrong, change it below.{!place_name && " Which state or territory is it in?"}</>
@@ -66,7 +68,7 @@ export function StoryHelpCard({ match, situation, default_state }: StoryHelpCard
           See who to call in {place_name} <ArrowRight size={18} aria-hidden="true" />
         </Link>
       )}
-      <p className="text-sm text-muted-foreground">This doesn't create a case or contact anyone. What you typed is still here if you come back in this tab.</p>
+      <p className="text-sm text-muted-foreground">This doesn't create a case or contact anyone.{in_intake && " What you typed is still here if you come back in this tab."}</p>
     </section>
   );
 }

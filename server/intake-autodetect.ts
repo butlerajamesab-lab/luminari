@@ -21,6 +21,7 @@
 
 import { readFileSync } from "fs";
 import { join } from "path";
+import { HURT, read_everyday_needs } from "./everyday-words";
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // TYPES
@@ -1372,6 +1373,9 @@ export function scorePipeline(
   return { score, matchedSignals };
 }
 
+/** The same weight as one of the intake's own strong words. */
+const EVERYDAY_PHRASE_WEIGHT = 8;
+
 /**
  * Run auto-detection against all pipelines.
  * Returns ranked suggestions with confidence scores.
@@ -1414,6 +1418,24 @@ export function autoDetect(
     const { score, matchedSignals } = scorePipeline(profile, normalizedText);
     if (score > (best_by_pipeline.get(profile.pipeline_id)?.score ?? 0)) {
       best_by_pipeline.set(profile.pipeline_id, { profile, score, matchedSignals });
+    }
+  }
+  const needs = read_everyday_needs(combinedText);
+  // Needing a nursing home isn't a report of harm in one.
+  if (needs.some(need => need.key === "long_term_care") && !HURT.test(combinedText.toLowerCase())) {
+    for (const topic of ["nursing", "elderabuse"]) best_by_pipeline.delete(topic);
+  }
+  // Everyday phrases fill in only where the intake's own words find nothing strong.
+  if (![...best_by_pipeline.values()].some(({ matchedSignals }) => matchedSignals.some(signal => signal.startsWith("primary:")))) {
+    for (const need of needs) {
+      const profile = need.intake_list && profiles.get(need.intake_list);
+      if (!profile) continue;
+      const current = best_by_pipeline.get(profile.pipeline_id);
+      best_by_pipeline.set(profile.pipeline_id, {
+        profile: current?.profile ?? profile,
+        score: (current?.score ?? 0) + EVERYDAY_PHRASE_WEIGHT,
+        matchedSignals: [...(current?.matchedSignals ?? []), `primary:${need.words}(${EVERYDAY_PHRASE_WEIGHT})`],
+      });
     }
   }
   const scored = [...best_by_pipeline.values()];

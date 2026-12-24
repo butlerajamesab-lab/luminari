@@ -280,7 +280,7 @@ export const dualLensRouter = router({
       actions.push({
         priority: 3,
         action: "Gather supporting evidence",
-        detail: `Collect documents, communications, and records related to your ${input.claim_type} claim`,
+        detail: "Collect the documents, messages and records about what happened.",
         urgency: "medium",
         type: "evidence",
       });

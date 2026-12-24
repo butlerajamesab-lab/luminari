@@ -30,6 +30,7 @@ import {
   type StateCode,
 } from "./benefits-state-overlays";
 import type { RuleSource } from "./benefits-snap-rules";
+import { read_everyday_needs } from "./everyday-words";
 
 // Re-export state functions for convenience
 export { _detectState as detectState, _getStateInfo as getStateInfo, _getAllStates as getAllStates, _getStatesWithOverlays as getStatesWithOverlays };
@@ -233,29 +234,22 @@ export function detectDemographics(text: string): BenefitMatchInput["demographic
   };
 }
 
+const as_phrase = (phrase: string) => new RegExp(`(?<![\\w'])${phrase.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w'])`);
+
 /**
- * Match benefit programs to a user's situation.
+ * Programs that fit what the person wrote, each with the reason.
  *
- * Returns programs sorted by relevance, with match reasons explaining
- * why each program was suggested.
+ * A typed story matches on whole phrases, read by `everyday-words`. A single
+ * shared word is never a match, so an empty list is a real answer: Lighthouse
+ * holds no program that clearly fits.
  */
 export function matchBenefits(input: BenefitMatchInput): BenefitMatch[] {
-  const allText = [
-    input.situation_text,
-    input.pipeline_category,
-    input.pipeline_id,
-  ].filter(Boolean).join(" ").toLowerCase();
-
-  // Detect life events from text
-  const detectedEvents = input.life_events?.length
-    ? input.life_events
-    : detectLifeEvents(allText);
-
-  // Detect demographics from text
-  const demographics = input.demographics || detectDemographics(allText);
+  const story = input.situation_text ?? "";
+  const needs = read_everyday_needs(story);
+  const story_text = story.toLowerCase().replace(/[\u2018\u2019]/g, "'");
 
   // Detect state from text or use explicitly provided state
-  const detectedStateCode = input.state_code || _detectState(input.situation_text || "");
+  const detectedStateCode = input.state_code || _detectState(story);
 
   // Get programs — localized if state detected, otherwise federal baseline
   const programs = detectedStateCode
@@ -268,15 +262,23 @@ export function matchBenefits(input: BenefitMatchInput): BenefitMatch[] {
     let score = 0;
     const reasons: string[] = [];
 
-    // 1. Situation signal matching (keyword match)
-    for (const signal of program.situation_signals) {
-      if (allText.includes(signal.toLowerCase())) {
-        score += 3;
-        reasons.push(`Matches your situation: "${signal}"`);
+    // 1. What the person said they need
+    for (const need of needs) {
+      const named = need.programs?.includes(program.id);
+      if (named || need.life_events?.some(event => program.life_events.includes(event))) {
+        score += named ? 5 : 4;
+        reasons.push(need.reason ?? `You wrote about ${need.about}`);
       }
     }
 
-    // 2. Pipeline category matching
+    // 2. A state program's own phrases
+    const phrase = program.situation_signals.find(signal => signal.includes(" ") && as_phrase(signal).test(story_text));
+    if (phrase) {
+      score += 3;
+      reasons.push(`You wrote "${phrase}"`);
+    }
+
+    // 3. Pipeline category matching
     if (input.pipeline_category) {
       const normalizedCat = input.pipeline_category.toLowerCase().replace(/[\s&]+/g, "_");
       for (const cat of program.pipeline_categories) {
@@ -288,63 +290,33 @@ export function matchBenefits(input: BenefitMatchInput): BenefitMatch[] {
       }
     }
 
-    // 3. Pipeline ID matching
-    if (input.pipeline_id) {
-      if (program.pipeline_ids.includes(input.pipeline_id)) {
-        score += 7;
-        reasons.push(`Directly related to your case type`);
-      }
+    // 4. Pipeline ID matching
+    if (input.pipeline_id && program.pipeline_ids.includes(input.pipeline_id)) {
+      score += 7;
+      reasons.push(`Directly related to your case type`);
     }
 
-    // 4. Life event matching
-    for (const event of detectedEvents) {
+    // 5. Life events the caller named
+    for (const event of input.life_events ?? []) {
       if (program.life_events.includes(event)) {
         score += 4;
-        const eventLabel = event.replace(/_/g, " ");
-        reasons.push(`Relevant to ${eventLabel}`);
+        reasons.push(`Relevant to ${event.replace(/_/g, " ")}`);
       }
     }
 
-    // 5. Demographic matching — category-based boosting
-    if (demographics) {
-      if (demographics.has_children && program.category === "children_families") {
-        score += 3;
-        reasons.push("You have children who may benefit");
-      }
-      if (demographics.is_elderly && (program.category === "elder_care" || ["medicare", "medicaid_ltc", "pace"].includes(program.id))) {
-        score += 3;
-        reasons.push("Relevant for seniors and their families");
-      }
-      if (demographics.is_veteran && (program.category === "veterans" || ["va_burial"].includes(program.id))) {
-        score += 5;
-        reasons.push("Available to veterans and their families");
-      }
-      if (demographics.is_disabled && (program.category === "disability" || ["ssi", "ssdi"].includes(program.id))) {
-        score += 3;
-        reasons.push("Relevant for people with disabilities");
-      }
-      if (demographics.is_tribal && (program.category === "tribal_indigenous")) {
-        score += 5;
-        reasons.push("Available to tribal members");
-      }
-      if (demographics.is_immigrant && (program.category === "immigration")) {
-        score += 5;
-        reasons.push("Relevant for immigration situations");
-      }
-      if (demographics.is_pregnant && ["wic", "medicaid"].includes(program.id)) {
-        score += 3;
-        reasons.push("Available for pregnant women");
+    // 6. Facts the caller gave about the person
+    for (const [fact, category, ids, points, reason] of ABOUT_THE_PERSON) {
+      if (input.demographics?.[fact] && (program.category === category || ids.includes(program.id))) {
+        score += points;
+        reasons.push(reason);
       }
     }
 
-    // Only include programs with a meaningful score
-    if (score >= 3) {
-      // Deduplicate reasons
-      const uniqueReasons = Array.from(new Set(reasons));
+    if (score > 0) {
       matches.push({
         program,
         relevance_score: score,
-        match_reasons: uniqueReasons.slice(0, 4), // Top 4 reasons
+        match_reasons: Array.from(new Set(reasons)).slice(0, 4),
         urgency: program.urgency,
         state_detected: detectedStateCode || undefined,
         is_localized: !!detectedStateCode,
@@ -352,15 +324,22 @@ export function matchBenefits(input: BenefitMatchInput): BenefitMatch[] {
     }
   }
 
-  // Sort by relevance score (descending), then urgency
-  const urgencyOrder: Record<UrgencyLevel, number> = { immediate: 0, soon: 1, when_ready: 2 };
-  matches.sort((a, b) => {
-    if (b.relevance_score !== a.relevance_score) return b.relevance_score - a.relevance_score;
-    return urgencyOrder[a.urgency] - urgencyOrder[b.urgency];
-  });
-
-  return matches;
+  // The best fit first, in the list's own order when two fit equally.
+  return matches.sort((a, b) => b.relevance_score - a.relevance_score);
 }
+
+/** Facts that count only when the caller gives them, never when guessed from a word such as "kids" or "old". */
+const ABOUT_THE_PERSON: ReadonlyArray<readonly [
+  keyof NonNullable<BenefitMatchInput["demographics"]>, BenefitCategory | null, readonly string[], number, string,
+]> = [
+  ["has_children", "children_families", [], 3, "You have children who may benefit"],
+  ["is_elderly", "elder_care", ["medicare", "medicaid_ltc", "pace"], 3, "Relevant for seniors and their families"],
+  ["is_veteran", "veterans", ["va_burial"], 5, "Available to veterans and their families"],
+  ["is_disabled", "disability", ["ssi", "ssdi"], 3, "Relevant for people with disabilities"],
+  ["is_tribal", "tribal_indigenous", [], 5, "Available to tribal members"],
+  ["is_immigrant", "immigration", [], 5, "Relevant for immigration situations"],
+  ["is_pregnant", null, ["wic", "medicaid"], 3, "Available for pregnant women"],
+];
 
 /**
  * Get all benefit programs in a specific category.
