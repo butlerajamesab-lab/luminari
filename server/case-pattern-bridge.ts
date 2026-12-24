@@ -468,8 +468,10 @@ async function promoteCandidate(candidateDbId: number, candidateUuid: string): P
     // Create entry in pattern_registry
     await db.insert(patternRegistry).values({
       patternId,
-      patternName: candidate.patternName,
-      patternDescription: candidate.patternDescription,
+      // Every signed-in account can read the registry, so the entry carries no
+      // name from a case. The candidate keeps it, for the admin.
+      patternName: nameless_pattern_name(candidate),
+      patternDescription: `Pattern confirmed by ${candidate.signalCount} matching signals: ${nameless_pattern_name(candidate)}.`,
       patternType: candidate.patternType,
       signalType: "case_bridge",
       triggerThreshold: candidate.confirmationThreshold,
@@ -577,7 +579,16 @@ export async function getCasePatterns(caseId: number): Promise<any[]> {
     .where(eq(casePatternLinks.caseId, caseId))
     .orderBy(desc(casePatternLinks.linkedAt));
 
-  return links;
+  // A candidate can be linked by claim type alone, and then its name comes
+  // from someone else's case. Show a name only when this case holds it too.
+  const case_names: Array<{ entityName: string | null }> = await db
+    .selectDistinct({ entityName: caseSignals.entityName })
+    .from(caseSignals)
+    .where(eq(caseSignals.caseId, caseId));
+  const own_names = new Set(case_names.map((signal) => signal.entityName));
+  return links.map((link: any) => link.entityName === null || own_names.has(link.entityName)
+    ? link
+    : { ...link, entityName: null, patternName: nameless_pattern_name(link) });
 }
 
 export async function getPatternCandidateDashboard(): Promise<{
@@ -725,6 +736,14 @@ function buildPatternName(signal: ExtractedSignal): string {
   if (signal.claimType) parts.push(signal.claimType);
   if (signal.jurisdiction) parts.push(`in ${signal.jurisdiction}`);
   return parts.length > 0 ? parts.join(" — ") : "Unnamed Pattern";
+}
+
+/** What a pattern is about, without the name of anyone in the cases behind it. */
+export function nameless_pattern_name(
+  pattern: { patternType: string; claimType: string | null; jurisdiction: string | null },
+): string {
+  const subject = pattern.claimType || pattern.patternType;
+  return pattern.jurisdiction ? `${subject} — in ${pattern.jurisdiction}` : subject;
 }
 
 function buildPatternDescription(signal: ExtractedSignal, matchCount: number): string {

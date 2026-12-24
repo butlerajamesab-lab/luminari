@@ -538,13 +538,15 @@ export const patternEngineRouter = router({
     }),
 
   // ─── Read Endpoints ─────────────────────────────────────────────────
-  getEntityClusters: protectedProcedure
+  // Rows built from several people's cases (names, case numbers) are for the
+  // admin. Counts by claim type, period or industry stay open to members.
+  getEntityClusters: adminProcedure
     .query(async () => {
       return db.select().from(patternEntityClusters)
         .orderBy(desc(patternEntityClusters.caseCount));
     }),
 
-  getConductClusters: protectedProcedure
+  getConductClusters: adminProcedure
     .query(async () => {
       return db.select().from(patternConductClusters)
         .orderBy(desc(patternConductClusters.caseCount));
@@ -570,7 +572,7 @@ export const patternEngineRouter = router({
       return db.select().from(patternOutcomeDivergence);
     }),
 
-  getSystemicInferences: protectedProcedure
+  getSystemicInferences: adminProcedure
     .query(async () => {
       return db.select().from(patternSystemicInferences)
         .orderBy(desc(patternSystemicInferences.confidenceScore));
@@ -586,7 +588,7 @@ export const patternEngineRouter = router({
       return db.select().from(patternTemporalTrends);
     }),
 
-  getGeographicHotspots: protectedProcedure
+  getGeographicHotspots: adminProcedure
     .query(async () => {
       return db.select().from(patternGeographicHotspots)
         .orderBy(desc(patternGeographicHotspots.densityScore));
@@ -630,7 +632,7 @@ export const patternEngineRouter = router({
       return db.select().from(patternCaseLinks);
     }),
 
-  getAggregationRuns: protectedProcedure
+  getAggregationRuns: adminProcedure
     .query(async () => {
       return db.select().from(patternAggregationRuns)
         .orderBy(desc(patternAggregationRuns.createdAt));
@@ -638,6 +640,7 @@ export const patternEngineRouter = router({
 
   getFeedbackLoop: protectedProcedure
     .input(z.object({ strategyPathId: z.number().optional() }))
+    .use(case_access("read", { records: { strategyPathId: "strategy_path" } }))
     .query(async ({ input }) => {
       if (input.strategyPathId) {
         return db.select().from(patternFeedbackLoop)

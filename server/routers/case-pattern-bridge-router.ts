@@ -49,8 +49,9 @@ export const casePatternBridgeRouter = router({
       return getCasePatterns(input.caseId);
     }),
 
-  // Get the pattern candidate dashboard (all candidates with stats)
-  candidateDashboard: protectedProcedure
+  // Get the pattern candidate dashboard (all candidates with stats).
+  // Candidates join several people's cases, so this is for the admin.
+  candidateDashboard: adminProcedure
     .query(async () => {
       return getPatternCandidateDashboard();
     }),

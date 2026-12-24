@@ -654,12 +654,30 @@ export async function runPatternDetection(params: {
 // ─── T5. Query Helpers ───
 
 /**
+ * The stored description of a recurring name quotes whichever case was read
+ * first, which can be someone else's. Tell a person about it with the name as
+ * their own case spells it.
+ */
+function described_for_own_case(patternType: string, description: string, own_name: string | null): string {
+  if (patternType !== "entity_recurrence") return description;
+  return own_name
+    ? `"${own_name}" appears across multiple cases.`
+    : "A name in your case appears across multiple cases.";
+}
+
+/** The entity an occurrence points to, as recorded in that occurrence's own case. */
+const own_entity = and(
+  eq(entities.id, patternOccurrences.entityId as any),
+  eq(entities.caseId, patternOccurrences.caseId as any),
+);
+
+/**
  * Get all patterns detected for a specific case, with occurrence details.
+ * The signature stays out: it is made from the first case's wording.
  */
 export async function getPatternsForCase(caseId: number): Promise<{
   patternId: number;
   patternType: string;
-  signature: string;
   description: string;
   occurrenceCount: number;
   firstSeenAt: number;
@@ -684,15 +702,16 @@ export async function getPatternsForCase(caseId: number): Promise<{
     occurrenceCreatedAt: patternOccurrences.createdAt,
     // Pattern fields
     patternType: patternTypes.patternType,
-    signature: patterns.signature,
     description: patterns.description,
     occurrenceCount: patterns.occurrenceCount,
     firstSeenAt: patterns.firstSeenAt,
     lastSeenAt: patterns.lastSeenAt,
+    ownName: entities.name,
   })
     .from(patternOccurrences)
     .innerJoin(patterns, eq(patternOccurrences.patternId as any, patterns.id))
     .innerJoin(patternTypes, eq(patterns.patternType, patternTypes.patternType))
+    .leftJoin(entities, own_entity)
     .where(eq(patternOccurrences.caseId, caseId))
     .orderBy(desc(patterns.occurrenceCount));
 
@@ -700,7 +719,6 @@ export async function getPatternsForCase(caseId: number): Promise<{
   const patternMap = new Map<number, {
     patternId: number;
     patternType: string;
-    signature: string;
     description: string;
     occurrenceCount: number;
     firstSeenAt: number;
@@ -720,8 +738,7 @@ export async function getPatternsForCase(caseId: number): Promise<{
       patternMap.set(row.patternId, {
         patternId: row.patternId,
         patternType: row.patternType,
-        signature: row.signature,
-        description: row.description,
+        description: described_for_own_case(row.patternType, row.description, row.ownName),
         occurrenceCount: row.occurrenceCount,
         firstSeenAt: row.firstSeenAt,
         lastSeenAt: row.lastSeenAt,
@@ -794,11 +811,13 @@ export async function getPatternSummary(userId: number): Promise<{
     caseCount: sql<number>`COUNT(DISTINCT ${patternOccurrences.caseId})`,
     firstSeenAt: patterns.firstSeenAt,
     lastSeenAt: patterns.lastSeenAt,
+    ownName: sql<string | null>`MIN(${entities.name})`,
   })
     .from(patterns)
     .innerJoin(patternTypes, eq(patterns.patternType, patternTypes.patternType))
     .innerJoin(patternOccurrences, eq(patternOccurrences.patternId as any, patterns.id))
     .innerJoin(cases, eq(patternOccurrences.caseId as any, cases.id))
+    .leftJoin(entities, own_entity)
     .where(eq(cases.userId, userId as any))
     .groupBy(patterns.id, patternTypes.patternType, patterns.description,
       patterns.occurrenceCount, patterns.firstSeenAt, patterns.lastSeenAt)
@@ -807,7 +826,7 @@ export async function getPatternSummary(userId: number): Promise<{
   return rows.map((r: any) => ({
     patternId: r.patternId,
     patternType: r.patternType,
-    description: r.description,
+    description: described_for_own_case(r.patternType, r.description, r.ownName),
     occurrenceCount: r.occurrenceCount,
     caseCount: Number(r.caseCount),
     firstSeenAt: r.firstSeenAt,
