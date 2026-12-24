@@ -103,6 +103,17 @@ describe("checked step lists", () => {
     expect(maine("2027-01-05")).toContain("https://www.ptla.org/eviction");
   });
 
+  it("puts Washington's shorter state job discrimination limit before the federal one", () => {
+    const result = find_checked_step_list("employment_discrimination", "WA");
+    if (result.status !== "checked") throw new Error("WA");
+    const { deadline, office, steps } = result.list;
+    expect(office).toMatchObject({ name: "Washington State Human Rights Commission", phone: "800-233-3247" });
+    expect(deadline.text).toMatch(/^Washington State Human Rights Commission: 6 months .*12 months .*pregnancy.*EEOC: 300 days/);
+    expect(steps.map(step => step.step_number)).toEqual([1, 2, 3, 4, 5]);
+    expect(steps[1]).toMatchObject({ deadline: expect.stringContaining("6 months"), contact: expect.stringContaining("Human Rights Commission") });
+    expect(steps[2]).toMatchObject({ deadline: expect.stringContaining("300 days"), contact: expect.stringContaining("EEOC") });
+  });
+
   it("names what is missing for a state and never leaves an unconfirmed phone unsaid", () => {
     const facts = (problem: "benefits_denial" | "employment_discrimination" | "insurance_denial" | "wage_theft", state: string) => {
       const result = find_checked_step_list(problem, state);
