@@ -18,13 +18,16 @@ vi.mock("@/components/ui/button", () => ({
 vi.mock("@/lib/trpc", () => {
   const run = { id: 5, status: "complete", startedAt: 0, completedAt: 0, specVersion: "1", activeFailureFlags: [] };
   const answers: Record<string, unknown> = { listRuns: [run], getRunBundle: { run, artifacts: [], flags: [] } };
-  return { trpc: { cda: new Proxy({}, { get: (_, name: string) => ({ useQuery: () => ({ data: answers[name], isLoading: false }) }) }) } };
+  const useMutation = () => ({ mutate: vi.fn(), isPending: false });
+  const cases = { list: { useQuery: () => ({ data: [] }) }, create: { useMutation } };
+  return { trpc: { cases, analytics: { logEvent: { useMutation } }, cda: new Proxy({}, { get: (_, name: string) => ({ useQuery: () => ({ data: answers[name], isLoading: false }) }) }) } };
 });
 
-import { DOWNLOAD_NOT_READY, IMPORT_NOT_READY, OFFLINE_BUNDLE_NOT_AVAILABLE } from "@/lib/not-ready-yet";
+import { DOWNLOAD_NOT_READY, IMPORT_IS_CONNECTED, IMPORT_NOT_READY, OFFLINE_BUNDLE_NOT_AVAILABLE } from "@/lib/not-ready-yet";
 import CdaRunDetail from "./CdaRunDetail";
 import CdaRunList from "./CdaRunList";
 import ImportBundle from "./ImportBundle";
+import Welcome from "./Welcome";
 
 const open = vi.fn();
 const page_at = (path: string, page: React.ReactNode) => renderToStaticMarkup(<Router ssrPath={path}>{page}</Router>);
@@ -39,10 +42,11 @@ describe("a button whose address isn't connected says so", () => {
   it.each([
     ["the list of analyses", "/cda", <CdaRunList />, "Download (not ready yet)"],
     ["one analysis", "/cda/5", <CdaRunDetail />, "Export Bundle (not ready yet)"],
-  ])("on %s", (_name, path, page, label) => {
+    ["Welcome", "/welcome", <Welcome />, "Offline Bundle (not available right now)", OFFLINE_BUNDLE_NOT_AVAILABLE],
+  ])("on %s", (_name, path, page, label, message = DOWNLOAD_NOT_READY) => {
     page_at(path, page);
     press(label);
-    expect(shown.info).toHaveBeenCalledWith(DOWNLOAD_NOT_READY);
+    expect(shown.info).toHaveBeenCalledWith(message);
     expect(open).not.toHaveBeenCalled();
   });
 
@@ -52,6 +56,13 @@ describe("a button whose address isn't connected says so", () => {
     expect(html).toContain(OFFLINE_BUNDLE_NOT_AVAILABLE);
     expect(html).not.toContain("drag and drop");
   });
+});
+
+it("the import button stays off until the import is connected", () => {
+  const source = readFileSync("client/src/pages/ImportBundle.tsx", "utf8");
+  const [button] = source.match(/<Button(?:(?!<Button)[\s\S])*?onClick=\{handleUpload\}[\s\S]*?>/)!;
+  expect(button).toMatch(/disabled=\{[^}]*\|\| !IMPORT_IS_CONNECTED\}/);
+  expect(IMPORT_IS_CONNECTED).toBe(false);
 });
 
 it("no page opens an address the live server doesn't have, or says a timer runs", () => {

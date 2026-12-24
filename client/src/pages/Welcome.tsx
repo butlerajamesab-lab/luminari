@@ -2705,7 +2705,7 @@ export default function Welcome() {
           )}
 
           {/* Offline Intake Bundle */}
-          <div className="flex items-center justify-center gap-3 pt-4">
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
             <Button
               variant="outline"
               size="sm"

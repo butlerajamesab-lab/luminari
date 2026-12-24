@@ -293,7 +293,7 @@ export default function ImportBundle() {
                   Bundle Contents
                 </CardTitle>
                 <CardDescription>
-                  Review the contents before importing
+                  {IMPORT_IS_CONNECTED ? "Review the contents before importing" : "What's in your file"}
                 </CardDescription>
               </CardHeader>
               <CardContent>
