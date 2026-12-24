@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { getPool } from "../db";
-import { SUPABASE_PROJECT } from "../_core/health-diagnostics";
+import { download_corpus_storage_artifact } from "./corpus-storage-download";
 
 export const ATOMIC_SQL_RECOVERY_ENGINE_VERSION = "fresh_atomic_sql_recovery_v1.0.0";
 export const ATOMIC_SQL_RECOVERY_PARSER_VERSION = "fresh_atomic_sql_bounded_v1.0.0";
@@ -43,29 +43,6 @@ function stable(value: unknown): string {
     return `{${Object.keys(record).sort().map(key => `${JSON.stringify(key)}:${stable(record[key])}`).join(",")}}`;
   }
   return JSON.stringify(value);
-}
-
-function encodeStoragePath(value: string): string {
-  return value.split("/").filter(Boolean).map(encodeURIComponent).join("/");
-}
-
-function supabaseBaseUrl(): string {
-  return (process.env.SUPABASE_URL || process.env.LIGHTHOUSE_SUPABASE_URL || process.env.VITE_SUPABASE_URL || `https://${SUPABASE_PROJECT}.supabase.co`).replace(/\/+$/, "");
-}
-
-async function downloadArtifact(artifact: SourceArtifact): Promise<Buffer> {
-  const url = `${supabaseBaseUrl()}/storage/v1/object/public/${encodeURIComponent(artifact.bucket_id)}/${encodeStoragePath(artifact.object_name)}`;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 120_000);
-  try {
-    const response = await fetch(url, { signal: controller.signal, headers: { Accept: "application/octet-stream" } });
-    if (!response.ok) throw new Error(`storage_download_http_${response.status}`);
-    const buffer = Buffer.from(await response.arrayBuffer());
-    if (buffer.byteLength !== Number(artifact.byte_size)) throw new Error(`storage_byte_size_mismatch_${artifact.byte_size}_${buffer.byteLength}`);
-    return buffer;
-  } finally {
-    clearTimeout(timer);
-  }
 }
 
 function normalizeRelation(value: string): string {
@@ -343,7 +320,7 @@ export async function resumeAtomicSqlRecoveryFromDatabase() {
   `, [runId, artifact.artifact_key]);
 
   try {
-    const buffer = await downloadArtifact(artifact);
+    const buffer = await download_corpus_storage_artifact(artifact);
     const result = await parseSqlBounded(runId, artifact, buffer);
     const artifactReceipt = sha256(stable({ engine: ATOMIC_SQL_RECOVERY_ENGINE_VERSION, parser: ATOMIC_SQL_RECOVERY_PARSER_VERSION, artifact_key: artifact.artifact_key, content_sha256: result.sourceFileSha256, generated: result.generated }));
     await pool.query(`

@@ -1,5 +1,6 @@
 import { query_with_diagnostics } from "../db";
 import { ENV } from "../_core/env";
+import { registry_source_signed_url } from "../storage";
 import { resource_source_access } from "./resource-source-access";
 
 /** The graph view's artifact branch, projected before any civic-object payload
@@ -28,11 +29,11 @@ function current_jurisdiction_nodes() {
        from public.v_lighthouse_civic_object_current_v1) c where jurisdiction_code is not null`;
 }
 
-export async function read_current_graph_source(node_id: string) {
+async function read_bound_source(node_id: string) {
   // Jurisdiction anchors do not carry a source artifact. Neither they nor
   // unknown graph ID namespaces can establish a document-opening permission.
   if (!node_id.startsWith("artifact:") && !node_id.startsWith("object:"))
-    return { node_id, source_access: resource_source_access(undefined, ENV.lighthouseSupabaseUrl) };
+    return { row: undefined, source_access: resource_source_access(undefined, ENV.lighthouseSupabaseUrl) };
   // Source access needs only exact current identity and its expected hash. The
   // broad graph view also hydrates every action payload, which is unnecessary
   // for this check and competes with the selected record's relationship page.
@@ -57,7 +58,19 @@ export async function read_current_graph_source(node_id: string) {
     { label: "current_graph_bound_source_access", pool_acquire_timeout_ms: 1_000, query_timeout_ms: 5_000 },
   );
   const row = rows[0];
-  return { node_id, source_access: resource_source_access(row, ENV.lighthouseSupabaseUrl, row?.expected_sha256) };
+  return { row, source_access: resource_source_access(row, ENV.lighthouseSupabaseUrl, row?.expected_sha256) };
+}
+
+export async function read_current_graph_source(node_id: string) {
+  const { source_access } = await read_bound_source(node_id);
+  return { node_id, source_access };
+}
+
+/** A link that opens one registry file for a minute. The caller must already be signed in. */
+export async function open_current_graph_source(node_id: string) {
+  const { row, source_access } = await read_bound_source(node_id);
+  if (source_access.status !== "private_source_available") return source_access;
+  return { status: source_access.status, url: await registry_source_signed_url(String(row!.object_name)) };
 }
 
 function bounded_page_size(value: unknown, fallback: number) {

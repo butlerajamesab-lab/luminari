@@ -5,6 +5,7 @@ const ui = vi.hoisted(() => ({
   search: '', hook_index: 0, stored_state: [] as unknown[],
   selected: {} as Record<string, any>, edges: {} as Record<string, any>, source: {} as Record<string, any>,
   node_query: vi.fn(),edge_query: vi.fn(),source_query: vi.fn(),unresolved_query: vi.fn(),navigate: vi.fn(),
+  auth: {} as Record<string, any>,
 }));
 vi.mock('react', async import_original => {
   const actual = await import_original<typeof import('react')>();
@@ -14,10 +15,11 @@ vi.mock('react', async import_original => {
   } };
 });
 vi.mock('wouter', () => ({ useSearch: () => ui.search,useLocation: () => ['/architecture-map',ui.navigate] }));
-vi.mock("@/lib/trpc", () => ({ trpc: { canonicalCore: {
+vi.mock("@/lib/trpc", () => ({ trpc: { useUtils: () => ({}),canonicalCore: {
   graph_node_page: { useQuery: ui.node_query },graph_edge_page: { useQuery: ui.edge_query },
   graph_node_source: { useQuery: ui.source_query },unresolved_relationship_page: { useQuery: ui.unresolved_query },
 } } }));
+vi.mock("@/core/hooks/useAuth", () => ({ useAuth: () => ui.auth }));
 import CurrentCorpusConnections, { ResourceReviewPresentation } from "./CurrentCorpusConnections";
 
 const pending = () => ({ isLoading: true,isFetching: true,isSuccess: false,isError: false,refetch: vi.fn() });
@@ -32,6 +34,7 @@ function open_selection(node_type: string, node_id: string) {
 beforeEach(() => {
   vi.clearAllMocks();
   ui.search = ''; ui.hook_index = 0; ui.stored_state = [];
+  ui.auth = { user: null,isAuthenticated: false };
   ui.selected = pending(); ui.edges = pending(); ui.source = pending();
   ui.node_query.mockImplementation(input => input.node_id ? ui.selected : {
     isSuccess: true,data: { total: 1,items: [{ node_id: 'object:old',label: 'Cached class result' }] },
@@ -122,4 +125,30 @@ it("shows reviewed categories, original values and both limited review receipts"
 
 it("does not imply a review exists for an unreviewed source", () => {
   expect(render_markup(<ResourceReviewPresentation value={null} />)).toBe("");
+});
+
+it('offers the admin a private source as a button that asks for a link, with no address in the page', () => {
+  open_selection('source_artifact','artifact:exact');
+  ui.auth = { user: { role: 'admin' },isAuthenticated: true };
+  ui.source = { isSuccess: true,isLoading: false,data: { source_access: { status: 'private_source_available',url: null } } };
+  const html = render_inspector();
+  expect(html).toContain('Open original source document</button>');
+  expect(html).not.toContain('requires authorized access');
+  expect(html).not.toContain('/storage/');
+  ui.source = { isSuccess: true,isLoading: false,data: { source_access: { status: 'source_access_restricted',url: null } } };
+  expect(render_inspector()).toContain('This source requires authorized access.');
+});
+
+it.each([
+  ['a visitor', { user: null,isAuthenticated: false }],
+  ['a visitor the page treats as the operator', { user: { role: 'admin' },isAuthenticated: false }],
+  ['a member', { user: { role: 'user' },isAuthenticated: true }],
+])('tells %s the file is not open yet, by name, with no button', (_who, auth) => {
+  open_selection('source_artifact','artifact:exact');
+  ui.selected.data.items[0].artifact_key = 'housing/source.docx';
+  ui.auth = auth;
+  ui.source = { isSuccess: true,isLoading: false,data: { source_access: { status: 'private_source_available',url: null } } };
+  const html = render_inspector();
+  expect(html).toContain('The original file isn&#x27;t open to view yet: housing/source.docx');
+  expect(html).not.toContain('Open original source document');
 });

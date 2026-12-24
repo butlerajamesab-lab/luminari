@@ -20,12 +20,10 @@ export async function read_registered_queue_storage(row, pool, environment = pro
   }
   const segments = target.object_name.split("/");
   if (segments.some(segment => !segment || segment === "." || segment === "..")) throw new Error("invalid_storage_object_path");
-  const private_bucket = target.bucket_id === "Batch";
   const key = environment.SUPABASE_SERVICE_ROLE_KEY || environment.LIGHTHOUSE_SUPABASE_SERVICE_ROLE_KEY || environment.SUPABASE_SERVICE_KEY;
-  if (private_bucket && !key) throw new Error("private_storage_server_credential_unavailable");
-  const headers = { Accept: "application/octet-stream" };
-  if (private_bucket) { headers.Authorization = `Bearer ${key}`; headers.apikey = key; }
-  const url = `${base.origin}/storage/v1/object/${private_bucket ? "authenticated" : "public"}/${encodeURIComponent(target.bucket_id)}/${segments.map(encodeURIComponent).join("/")}`;
+  if (!key) throw new Error("private_storage_server_credential_unavailable");
+  const headers = { Accept: "application/octet-stream", Authorization: `Bearer ${key}`, apikey: key };
+  const url = `${base.origin}/storage/v1/object/authenticated/${encodeURIComponent(target.bucket_id)}/${segments.map(encodeURIComponent).join("/")}`;
   const response = await request(url, { headers, redirect: "error", signal: AbortSignal.timeout(90_000) });
   if (!response.ok) throw new Error(`registered_storage_http_${response.status}`);
   const buffer = Buffer.from(await response.arrayBuffer());

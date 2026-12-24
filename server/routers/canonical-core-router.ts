@@ -6,7 +6,7 @@
  */
 
 import { z } from "zod";
-import { router, publicProcedure, adminProcedure } from "../_core/trpc";
+import { assertGateContentAccess, router, publicProcedure, protectedProcedure, adminProcedure } from "../_core/trpc";
 import { getPool } from "../db";
 import {
   getPipelineCompletionState,
@@ -23,9 +23,11 @@ import {
 import {
   read_current_graph_edge_page,
   read_current_graph_node_page,
+  open_current_graph_source,
   read_current_graph_source,
   read_current_unresolved_relationship_page,
 } from "../services/current-corpus-page-reader";
+import { check_registry_source_read } from "../services/registry-source-read-check";
 import { readCurrentDiscoveryFacts } from "../services/current-discovery-facts";
 import { read_current_legal_authorities, read_current_legal_authority } from "../services/current-legal-authority-reader";
 import { reconnectAllSectors } from "../services/knowledge-reconnect";
@@ -88,6 +90,21 @@ export const canonicalCoreRouter = router({
   graph_node_source: publicProcedure
     .input(z.object({ node_id: z.string().trim().min(1).max(180) }))
     .query(async ({ input }) => read_current_graph_source(input.node_id)),
+
+  /** Admin only until it is decided who else may open source files. Asked for on the click, so the link is always fresh. */
+  graph_node_source_link: adminProcedure
+    .input(z.object({ node_id: z.string().trim().min(1).max(180) }))
+    .query(async ({ ctx, input }) => {
+      assertGateContentAccess(ctx);
+      return open_current_graph_source(input.node_id);
+    }),
+
+  registry_source_read_check: adminProcedure
+    .input(z.object({ object_name: z.string().min(1).max(500) }))
+    .query(async ({ ctx, input }) => {
+      assertGateContentAccess(ctx);
+      return check_registry_source_read(input.object_name);
+    }),
 
   graph_edge_page: publicProcedure
     .input(z.object({

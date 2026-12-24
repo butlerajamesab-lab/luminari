@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { ENV } from "./_core/env";
+import { REGISTRY_SOURCE_BUCKET, is_held_source } from "./services/resource-source-access";
 
 type StorageMode = "supabase" | "forge";
 type StorageResult = { key: string; url: string };
@@ -13,6 +14,7 @@ type SupabaseStorageConfig = {
 const DEFAULT_DOCUMENT_BUCKET = "case-documents";
 const SUPABASE_KEY_SCHEME = "supabase://";
 const SIGNED_URL_TTL_SECONDS = 15 * 60;
+const REGISTRY_LINK_TTL_SECONDS = 60;
 const CASE_DOCUMENT_PATH_PATTERN = /^cases\/\d+\/documents\//;
 
 let supabase_storage_client: SupabaseClient | null = null;
@@ -406,5 +408,15 @@ export async function export_bundle_signed_url(storage_key: string): Promise<str
   if (error || !data?.signedUrl) {
     throw new Error(`Export download URL failed: ${error?.message || "missing signed URL"}`);
   }
+  return data.signedUrl;
+}
+
+/** Opens one file in the registry bucket, and no other bucket, for one minute. */
+export async function registry_source_signed_url(object_name: string): Promise<string> {
+  if (is_held_source(object_name)) throw new Error("registry_source_held");
+  const { data, error } = await get_supabase_storage_client(get_supabase_storage_config()).storage
+    .from(REGISTRY_SOURCE_BUCKET)
+    .createSignedUrl(object_name, REGISTRY_LINK_TTL_SECONDS);
+  if (error || !data?.signedUrl) throw new Error("registry_source_link_unavailable");
   return data.signedUrl;
 }

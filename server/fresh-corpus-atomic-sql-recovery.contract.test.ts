@@ -16,6 +16,11 @@ describe("bounded atomic SQL recovery", () => {
     expect(recovery).not.toContain("psql");
   });
 
+  it("reads its source through the shared storage reader, which can sign in", () => {
+    expect(recovery).toContain("await download_corpus_storage_artifact(artifact)");
+    expect(recovery).not.toContain("/object/public/");
+  });
+
   it("flushes bounded row batches instead of materializing the whole parsed corpus", () => {
     expect(recovery).toContain("INSERT_BATCH_SIZE = 250");
     expect(recovery).toContain("await flush(runId, artifact.artifact_key, batch)");
