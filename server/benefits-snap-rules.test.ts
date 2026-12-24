@@ -22,6 +22,12 @@ describe("food help rules by state", () => {
     expect(food_help("OR").phone).toBe("1-800-699-9075");
   });
 
+  it("gives Arkansas both of its limits", () => {
+    const program = food_help("AR");
+    expect(program.who_qualifies).toMatch(/165% .* 60 or older or has a disability, or 130% for other homes/);
+    expect(program.income_threshold).toMatch(/165% .*130%/);
+  });
+
   it("labels the 130% rule as federal when no state is chosen", () => {
     const program = BENEFIT_PROGRAMS.find(item => item.id === "snap");
     expect(program?.who_qualifies).toMatch(/^Federal rule: .*130%.*Many states allow more/);

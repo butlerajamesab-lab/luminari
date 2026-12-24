@@ -4,7 +4,8 @@
  * The federal rule and each state's own rule are kept apart, because many
  * states allow more income than the federal rule and don't count savings.
  * Every figure comes from the pages in SOURCES. The maximum amounts and the
- * federal dollar limits run October 1, 2026 to September 30, 2027.
+ * federal dollar limits run October 1, 2026 to September 30, 2027. Washington's
+ * dollar limits run through March 2027 and Oregon's through February 2027.
  */
 
 import type { StateCode } from "./benefits-state-overlays";
@@ -48,7 +49,7 @@ const limit = (income_percent: number, savings = NO_SAVINGS_LIMIT): StateLimit =
 /** States USDA lists as setting their own limits. A state that is not here uses the federal rule. */
 export const STATE_FOOD_HELP_LIMITS: Partial<Record<StateCode, StateLimit>> = {
   AL: limit(130), AK: limit(200), AZ: limit(200),
-  AR: limit(130, "Countable savings can be up to $5,500 for 12 months, then the lower federal limit applies."),
+  AR: limit(130, "Countable savings can be up to $5,500 for 12 months, then $3,000, or $4,500 if someone is 60 or older or has a disability."),
   CA: limit(200), CO: limit(200), CT: limit(200), DE: limit(200), DC: limit(200), FL: limit(200),
   GA: limit(130), GU: limit(165), HI: limit(200), IL: limit(165), IA: limit(160), KY: limit(200),
   LA: limit(200, FEDERAL_SAVINGS),
@@ -91,6 +92,16 @@ export function food_help_rule(code: StateCode, name: string): FoodHelpRule {
     return {
       who_qualifies: `New York's rule: income before deductions up to 150% of the federal poverty level if someone works, or 200% if you pay for care of a child or other dependent. ${NO_SAVINGS_LIMIT} Other homes use the federal rule: 130%, with a savings limit. ${ASK_ANYWAY}`,
       income_threshold: "150% or 200% of the federal poverty level (New York's rule), 130% for other homes (federal rule)",
+      max_benefit,
+      rule_sources: [SOURCES.state_rules, SOURCES.federal_rule, SOURCES.maximums],
+    };
+  }
+
+  if (code === "AR") {
+    const { savings } = STATE_FOOD_HELP_LIMITS.AR!;
+    return {
+      who_qualifies: `Arkansas's rule: income before deductions up to 165% of the federal poverty level if someone is 60 or older or has a disability, or 130% for other homes. ${savings} Other rules apply too, so let the food office decide.`,
+      income_threshold: "165% of the federal poverty level if someone is 60 or older or has a disability, 130% for other homes (Arkansas's rule)",
       max_benefit,
       rule_sources: [SOURCES.state_rules, SOURCES.federal_rule, SOURCES.maximums],
     };
