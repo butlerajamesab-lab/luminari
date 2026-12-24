@@ -8,6 +8,7 @@ import { create_database_pool, get_database_host_label, resolve_canonical_pool_i
 import { get_database_pool_lease_guard_snapshot } from "./database-pool-lease-guard";
 import { create_receiver_bound_lazy_proxy } from "./lazy-receiver-bound-proxy";
 import { describe_case_metadata_changes } from "./case-metadata-correction";
+import { access_after_invite } from "./invite-access";
 import {
   users, cases, documents, quotes, entities, entityRoles,
   relationships, relationshipEvidence, claims, findings,
@@ -3817,10 +3818,16 @@ export async function redeemInvite(invite_id: number, user_id: number, target_ro
     INSERT INTO public.invite_redemptions (invite_id, user_id, redeemed_at)
     VALUES (${invite_id}, ${user_id}, ${now})
   `);
-  // Apply role and plan to user
-  await db.update(users)
-    .set({ role: target_role as any, plan: target_plan as any, updatedAt: now })
-    .where(eq(users.id, user_id));
+  // Add the offered role and plan to the account, never lowering either
+  return db.transaction(async (tx: typeof db) => {
+    const [current] = await tx.select({ role: users.role, plan: users.plan })
+      .from(users).where(eq(users.id, user_id)).for("update");
+    const account = access_after_invite(current, { role: target_role, plan: target_plan });
+    await tx.update(users)
+      .set({ role: account.role as any, plan: account.plan as any, updatedAt: now })
+      .where(eq(users.id, user_id));
+    return account;
+  });
 }
 
 export async function listInviteRedemptions(invite_id: number) {
