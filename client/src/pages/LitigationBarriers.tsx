@@ -1,3 +1,4 @@
+import { AfterSignIn } from "@/components/SignInNotice";
 import { Reviewed_claim_references } from "@/components/ReviewedClaimReferences";
 import { useState, useMemo } from "react";
 import { trpc } from "@/lib/trpc";
@@ -381,7 +382,7 @@ export default function LitigationBarriers() {
       {filtered.length === 0 && (
         <div style={{ textAlign: "center", padding: 48 }}>
           <Ban size={40} style={{ color: c.muted, marginBottom: 12 }} />
-          <p style={{ color: c.muted, fontSize: 14 }}>No barriers match your search criteria.</p>
+          <AfterSignIn to_see="the barriers"><p style={{ color: c.muted, fontSize: 14 }}>No barriers match your search criteria.</p></AfterSignIn>
         </div>
       )}
       <NextStepBar

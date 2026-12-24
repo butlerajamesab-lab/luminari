@@ -1,3 +1,4 @@
+import { AfterSignIn } from "@/components/SignInNotice";
 import { useState, useMemo } from "react";
 import { trpc } from "@/lib/trpc";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -203,7 +204,7 @@ export default function InvestigationGuidancePage() {
           </SelectContent>
         </Select>
         <div className="flex-1" />
-        <Badge variant="outline" className="text-xs">{data?.length ?? 0} guides</Badge>
+        {data && <Badge variant="outline" className="text-xs">{data.length} guides</Badge>}
       </div>
 
       <div className="space-y-3">
@@ -213,7 +214,7 @@ export default function InvestigationGuidancePage() {
           <Card className="border-white/10">
             <CardContent className="p-8 text-center">
               <Compass className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
-              <p className="text-muted-foreground">No investigation guidance found.</p>
+              <AfterSignIn to_see="the guides"><p className="text-muted-foreground">No investigation guidance found.</p></AfterSignIn>
             </CardContent>
           </Card>
         )}

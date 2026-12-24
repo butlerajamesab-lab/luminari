@@ -1,3 +1,4 @@
+import { AfterSignIn } from "@/components/SignInNotice";
 import { useMemo, useState } from "react";
 import { useLocation } from "wouter";
 import {
@@ -105,8 +106,10 @@ export default function IntegrityDashboard() {
   if (!currentCaseId) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4">
-        <p className="text-muted-foreground">Select a case first</p>
-        <Button variant="outline" onClick={() => setLocation("/cases")}>Manage Cases</Button>
+        <AfterSignIn to_see="your cases">
+          <p className="text-muted-foreground">Select a case first</p>
+          <Button variant="outline" onClick={() => setLocation("/cases")}>Manage Cases</Button>
+        </AfterSignIn>
       </div>
     );
   }

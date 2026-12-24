@@ -1,3 +1,4 @@
+import { AfterSignIn } from "@/components/SignInNotice";
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { useCase } from "@/contexts/CaseContext";
@@ -234,7 +235,7 @@ export default function StatementOfFacts() {
               Statement of Facts
             </CardTitle>
             <CardDescription>
-              Select a case from the sidebar to generate a Statement of Facts.
+              <AfterSignIn to_see="your cases">Select a case from the sidebar to generate a Statement of Facts.</AfterSignIn>
             </CardDescription>
           </CardHeader>
         </Card>

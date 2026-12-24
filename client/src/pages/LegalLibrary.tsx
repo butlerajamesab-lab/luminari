@@ -210,10 +210,10 @@ export default function LegalLibrary() {
 
   const tabs = [
     { key: "source_authorities" as const, label: "Source Authorities", icon: FileText, count: null },
-    { key: "statutes" as const, label: "Statutes & Regulations", icon: BookOpen, count: stats?.statutes || 0 },
-    { key: "case_law" as const, label: "Case Law", icon: Gavel, count: stats?.case_law || 0 },
-    { key: "enforcement" as const, label: "Enforcement Records", icon: Shield, count: stats?.enforcement_records || 0 },
-    { key: "contradictions" as const, label: "Systemic Contradictions", icon: AlertTriangle, count: stats?.contradictions || 0 },
+    { key: "statutes" as const, label: "Statutes & Regulations", icon: BookOpen, count: stats ? stats.statutes || 0 : null },
+    { key: "case_law" as const, label: "Case Law", icon: Gavel, count: stats ? stats.case_law || 0 : null },
+    { key: "enforcement" as const, label: "Enforcement Records", icon: Shield, count: stats ? stats.enforcement_records || 0 : null },
+    { key: "contradictions" as const, label: "Systemic Contradictions", icon: AlertTriangle, count: stats ? stats.contradictions || 0 : null },
   ];
 
   return (
