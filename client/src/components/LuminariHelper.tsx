@@ -20,7 +20,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { FEEDBACK_NOT_SAVED, WHO_READS_FEEDBACK } from "@shared/feedback";
+import { server_refusal } from "@/lib/server-refusal";
+import { FEEDBACK_NEEDS_SIGN_IN, FEEDBACK_NOT_SAVED, WHO_READS_FEEDBACK } from "@shared/feedback";
 
 const FEEDBACK_TYPES = [
   { id: "question" as const, label: "Ask a Question", icon: HelpCircle, color: "text-blue-400" },
@@ -51,13 +52,14 @@ export function LuminariHelper() {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const submitFeedback = trpc.feedback.submit.useMutation({
+    meta: { keeps_words: true },
     onSuccess: () => {
       toast.success("Thank you! Your feedback has been received.");
       setMessage("");
       setView("menu");
     },
-    onError: () => {
-      toast.error(FEEDBACK_NOT_SAVED);
+    onError: (error) => {
+      toast.error(server_refusal(error) === "sign_in" ? FEEDBACK_NEEDS_SIGN_IN : FEEDBACK_NOT_SAVED);
     },
   });
 

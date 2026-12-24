@@ -101,7 +101,8 @@ queryClient.getQueryCache().subscribe(event => {
 queryClient.getMutationCache().subscribe(event => {
   if (event.type === "updated" && event.action.type === "error") {
     const error = event.mutation.state.error;
-    redirectToLoginIfUnauthorized(error);
+    // A form that says so keeps the person's words on screen, and tells them to sign in itself.
+    if (!event.mutation.meta?.keeps_words) redirectToLoginIfUnauthorized(error);
     // Don't log cancel/abort errors as they're benign
     if (error?.message?.includes('cancel') || error?.name === 'AbortError') return;
     console.error("[API Mutation Error]", error);
