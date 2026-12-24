@@ -8,7 +8,7 @@
  */
 import { z } from "zod";
 import { router, protectedProcedure } from "../_core/trpc";
-import { case_access, only_open_evidence } from "../_core/case-access";
+import { case_access, only_open_evidence, require_case_delete } from "../_core/case-access";
 import { TRPCError } from "@trpc/server";
 import * as dbHelpers from "../db";
 import { EVIDENCE_TYPES } from "../../drizzle/schema";
@@ -84,7 +84,7 @@ export const evidenceLayerRouter = router({
     .mutation(async ({ ctx, input }) => {
       const item = await dbHelpers.getEvidenceItem(input.id);
       if (!item) throw new TRPCError({ code: "NOT_FOUND", message: "Evidence item not found" });
-      await dbHelpers.verifyCaseOwnership(item.caseId, ctx.user.id);
+      await require_case_delete(ctx.user, item.caseId);
       await dbHelpers.deleteEvidenceItem(input.id);
       return { success: true };
     }),
