@@ -264,20 +264,9 @@ class SDKServer {
     }
 
     const sessionUserId = session.openId;
-    console.log("[OPENID MAPPING] session.openId:", sessionUserId);
-    
     const signedInAt = new Date();
     let user = await db.getUserByOpenId(sessionUserId);
     
-    if (user) {
-      console.log("[OPENID MAPPING] Found user in DB:");
-      console.log("  - user.id:", user.id, "(type:", typeof user.id + ")");
-      console.log("  - user.openId:", user.openId);
-      console.log("  - user.email:", user.email);
-    } else {
-      console.log("[OPENID MAPPING] User NOT found in DB for openId:", sessionUserId);
-    }
-
     // If user not in DB, sync from OAuth server automatically
     if (!user) {
       try {
