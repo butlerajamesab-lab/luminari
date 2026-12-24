@@ -43,7 +43,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Label } from "@/components/ui/label";
 import { InterpretationPanel } from "@/components/InterpretationPanel";
 import { WhereToFile } from "@/components/resolve/WhereToFile";
-import { use_handed_words } from "@/lib/typed-words";
+import { hand_over_words, use_handed_words } from "@/lib/typed-words";
+import { EVIDENCE_CAN_BE_SAVED, EVIDENCE_NOT_SAVED_MESSAGE } from "@shared/case-evidence";
 
 // ─── Resolution Pipeline Steps ───
 type PipelineStep = "problem" | "claims" | "proof" | "barriers" | "agency" | "action";
@@ -228,14 +229,14 @@ export default function CaseResolutionLens() {
   // Evidence queries (enabled when on proof step with a case)
   const evidenceListQuery = trpc.evidenceLayer.list.useQuery(
     { caseId: current_case?.id ?? 0 },
-    { enabled: !!current_case && (step === "proof" || step === "action") }
+    { enabled: EVIDENCE_CAN_BE_SAVED && !!current_case && (step === "proof" || step === "action") }
   );
 
   // Evidence coverage per framework
   const firstFrameworkId = proof_query.data?.frameworks?.[0]?.id;
   const coverageQuery = trpc.evidenceLayer.coverage.useQuery(
     { caseId: current_case?.id ?? 0, frameworkId: firstFrameworkId ?? 0 },
-    { enabled: !!current_case && !!firstFrameworkId && step === "proof" }
+    { enabled: EVIDENCE_CAN_BE_SAVED && !!current_case && !!firstFrameworkId && step === "proof" }
   );
 
   const addEvidenceMutation = trpc.evidenceLayer.create.useMutation({
@@ -489,8 +490,12 @@ export default function CaseResolutionLens() {
               onBack={goBack}
             />
 
+            {current_case && !EVIDENCE_CAN_BE_SAVED && (
+              <p role="status" className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-4 text-base">{EVIDENCE_NOT_SAVED_MESSAGE}</p>
+            )}
+
             {/* Evidence Inventory */}
-            {current_case && (
+            {current_case && EVIDENCE_CAN_BE_SAVED && (
               <Card className="border-emerald-500/20 bg-emerald-500/5">
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between">
@@ -608,11 +613,11 @@ export default function CaseResolutionLens() {
                                       <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center">
                                         <span className="text-[10px] font-bold text-primary">{elementNum}</span>
                                       </div>
-                                      <CoverageIcon className={`w-3.5 h-3.5 ${coverageColor}`} />
+                                      {EVIDENCE_CAN_BE_SAVED && <CoverageIcon className={`w-3.5 h-3.5 ${coverageColor}`} />}
                                     </div>
                                     <div className="flex-1 min-w-0">
                                       <p className="text-sm">{typeof el === "string" ? el : el.name || el.element || JSON.stringify(el)}</p>
-                                      <p className={`text-[10px] mt-0.5 ${coverageColor}`}>{coverageLabel}</p>
+                                      {EVIDENCE_CAN_BE_SAVED && <p className={`text-[10px] mt-0.5 ${coverageColor}`}>{coverageLabel}</p>}
                                     </div>
                                     {current_case && evidenceListQuery.data && evidenceListQuery.data.length > 0 && (
                                       <Button
@@ -1078,7 +1083,7 @@ export default function CaseResolutionLens() {
                 )}
 
                 {/* Interpretation Panel */}
-                <InterpretationPanel caseId={caseId} />
+                {current_case && <InterpretationPanel caseId={current_case.id} />}
 
                 {/* Pattern Bridge — handoff to Structural Diagnostics */}
                 <Card className="border-purple-500/20 bg-purple-500/5">
@@ -1103,7 +1108,7 @@ export default function CaseResolutionLens() {
                         onClick={() => {
                           const params = new URLSearchParams();
                           params.set("claimType", selected_claim_type);
-                          if (jurisdiction) params.set("jurisdiction", jurisdiction);
+                          if (jurisdiction) hand_over_words("diagnostics", jurisdiction);
                           if (selected_domain) params.set("domain", selected_domain);
                           navigate(`/diagnostics?${params.toString()}`);
                         }}
