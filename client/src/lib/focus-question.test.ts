@@ -4,21 +4,26 @@ import { describe, expect, it, vi } from "vitest";
 import { focus_question } from "./focus-question";
 
 describe("putting the cursor in a question's box", () => {
-  it("leaves the page at its top for the first question, and scrolls to every later one", () => {
+  it("leaves the page at its top when it opens, and brings the question into view once the person moves on", () => {
     const box = { focus: vi.fn(), scrollIntoView: vi.fn() };
-    focus_question(box, 0);
+    focus_question(box, false);
     expect(box.focus).toHaveBeenCalledWith({ preventScroll: true });
     expect(box.scrollIntoView).not.toHaveBeenCalled();
-    focus_question(box, 1);
-    focus_question(box, 4);
-    expect(box.focus).toHaveBeenCalledTimes(3);
-    expect(box.scrollIntoView.mock.calls).toEqual([[{ block: "center" }], [{ block: "center" }]]);
-    expect(() => focus_question(null, 1)).not.toThrow();
+    focus_question(box, true);
+    expect(box.focus).toHaveBeenCalledTimes(2);
+    expect(box.scrollIntoView.mock.calls).toEqual([[{ block: "center" }]]);
+    expect(() => focus_question(null, true)).not.toThrow();
   });
 
-  it("is how the guided questions do it, with the number of answers given", () => {
+  it("counts only the person's own steps on the guided page, not answers restored from a draft", () => {
     const page = readFileSync(resolve(process.cwd(), "client/src/pages/GuidedIntake.tsx"), "utf8");
-    expect(page).toContain("focus_question(textareaRef.current, answeredCount)");
+    expect(page).toContain("const person_moved_on = useRef(false);");
+    expect(page).toContain("focus_question(textareaRef.current, person_moved_on.current)");
     expect(page).not.toContain("textareaRef.current?.focus(");
+    for (const step of ["handleSubmitAnswer", "handleBackToQuestions"]) {
+      const body = page.slice(page.indexOf(`const ${step} =`)).split("\n  };")[0];
+      expect(body, step).toContain("person_moved_on.current = true;");
+    }
+    expect(page.match(/person_moved_on\.current = true/g)).toHaveLength(2);
   });
 });

@@ -197,6 +197,8 @@ export default function GuidedIntake() {
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const suggestionsRef = useRef<HTMLDivElement>(null);
+  /** True once the person sends an answer or goes back to the questions, so a restored draft opens at the top. */
+  const person_moved_on = useRef(false);
 
   // tRPC mutations
   const autoDetect = trpc.intake.autoDetect.useMutation();
@@ -320,7 +322,7 @@ export default function GuidedIntake() {
   // Focus textarea when question changes
   useEffect(() => {
     if (phase === "questions") {
-      setTimeout(() => focus_question(textareaRef.current, answeredCount), 300);
+      setTimeout(() => focus_question(textareaRef.current, person_moved_on.current), 300);
     }
   }, [currentQuestion, phase]);
 
@@ -354,6 +356,7 @@ export default function GuidedIntake() {
     const text = currentInput.trim();
     if (!text || !currentQuestion) return;
 
+    person_moved_on.current = true;
     const updatedAnswers = { ...answers, [currentQuestion.id]: text };
     setAnswers(updatedAnswers);
     setCurrentInput("");
@@ -499,6 +502,7 @@ export default function GuidedIntake() {
 
   // Go back to questions
   const handleBackToQuestions = () => {
+    person_moved_on.current = true;
     setPhase("questions");
     setSelectedPipeline(null);
   };
