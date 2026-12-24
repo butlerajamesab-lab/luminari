@@ -571,7 +571,7 @@ const SIGNAL_MAP: Record<string, SignalProfileConfig> = {
 
   // ═══ HOUSING & PROPERTY ═══
   tenant_rights: {
-    primary: [["tenant", 8], ["landlord", 8], ["lease", 7], ["rent", 6], ["tenant rights", 10]],
+    primary: [["tenant", 8], ["landlord", 8], ["lease", 7], ["rent", 6], ["tenant rights", 10], ["pay rent or move out", 10], ["pay rent or leave", 10], ["pay rent or vacate", 10], ["pay rent or quit", 10], ["notice to move out", 10], ["notice to vacate", 10], ["days to move out", 10]],
     secondary: [["apartment", 4], ["rental", 4], ["property manager", 5], ["maintenance", 4]],
     entities: ["landlord", "tenant", "property_manager"],
     documents: ["lease", "correspondence", "photos", "repair_request"],
