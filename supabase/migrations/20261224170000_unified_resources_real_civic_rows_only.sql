@@ -1,8 +1,11 @@
 -- Keeps extractor leftovers out of public.unified_resources and keeps every whole office.
 -- An earlier extractor stored single table cells, field names and second copies in
 -- normalized_civic_resource, each with a program_id in its payload. Some of those cells
--- hold a whole office: a name on one line and a phone on a later one. Each of those also has
--- a parsed copy (backfill raw_parse_v1) under the office's own name. That copy stays.
+-- hold a whole office: a name on one line, then a line with a ten-digit phone or the original's
+-- contact mark (211 lines and websites). Each of those also has a parsed copy (backfill
+-- raw_parse_v1) under the office's own name. That copy stays.
+-- Those offices are found through raw_table_cells. If that table is ever emptied or reloaded
+-- with new ids, they leave this view without an error.
 -- No row is deleted. A second run changes nothing.
 do $filter$
 declare
@@ -13,7 +16,7 @@ declare
              OR ((ncr.normalized_payload ->> 'backfill') = 'raw_parse_v1' AND EXISTS (
                   SELECT 1 FROM public.raw_table_cells cell
                   WHERE cell.id = substring(ncr.source_key from '^RTCELL_([0-9]{1,9})$')::integer
-                    AND cell.cell_text ~ '\n.*[0-9]{3}[^0-9]{1,3}[0-9]{3}[^0-9]{1,2}[0-9]{4}'))$rule$;
+                    AND cell.cell_text ~ '\n(📞|.*[0-9]{3}[^0-9]{1,3}[0-9]{3}[^0-9]{1,2}[0-9]{4})'))$rule$;
 begin
   if (length(definition) - length(replace(definition, source_line, ''))) / length(source_line) <> 1 then
     raise exception 'unified_resources does not read normalized_civic_resource exactly once';

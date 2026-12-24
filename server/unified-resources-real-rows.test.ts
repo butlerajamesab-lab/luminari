@@ -17,6 +17,7 @@ beforeAll(async () => {
     insert into raw_table_cells values
       (17275, 'Purpose / Who It Helps'),
       (13, E'Min. Wage\\n$7.25/hr (federal floor)'),
+      (5899, E'2-1-1 Florida — Crisis Helpline & Resource Navigation\\nStatewide network, ,  \\n📞 2-1-1  ·  myflorida211.org\\nEligibility: All Florida residents'),
       (6764, E'Greater Chicago Food Depository\\n📞 773-247-3663 · chicagosfoodbank.org\\nEligibility: Anyone in Cook County needing food assistance');
     insert into registry_programs values ('lmn_1', 'Basic Food (WA SNAP)');
     insert into normalized_civic_resource values
@@ -26,6 +27,7 @@ beforeAll(async () => {
       ('d', 'Basic Food (WA SNAP)', 'registry_entity_extraction_v4', '{"program_id": "RP_lmn_1"}'),
       ('e', 'Min. Wage', 'RTCELL_13', '{"program_id": "RTCELL_13", "backfill": "raw_parse_v1"}'),
       ('f', E'Greater Chicago Food Depository\\n📞 773-247-3663 · chicagosfood', 'registry_entity_extraction_v4', '{"program_id": "RTCELL_6764"}'),
+      ('h', '2-1-1 Florida — Crisis Helpline & Resource Navigation', 'RTCELL_5899', '{"program_id": "RTCELL_5899", "backfill": "raw_parse_v1"}'),
       ('g', 'Greater Chicago Food Depository', 'RTCELL_6764', '{"program_id": "RTCELL_6764", "backfill": "raw_parse_v1"}');
     create view unified_resources with (security_invoker = true) as
       select row_number() over (order by sub.source_table, sub.source_id)::int as id, sub.name from (
@@ -36,14 +38,14 @@ beforeAll(async () => {
 }, 60_000);
 afterAll(() => database.close());
 
-const kept_names = ["An office with no payload", "Basic Food (WA SNAP)", "Greater Chicago Food Depository", "Kelso Community Services Office"];
+const kept_names = ["2-1-1 Florida — Crisis Helpline & Resource Navigation", "An office with no payload", "Basic Food (WA SNAP)", "Greater Chicago Food Depository", "Kelso Community Services Office"];
 
 it("keeps real offices, whole-office cells included, and deletes nothing", async () => {
-  expect(await names()).toHaveLength(8);
+  expect(await names()).toHaveLength(9);
   await database.exec(migration);
   expect(await names()).toEqual(kept_names);
   const { rows } = await database.query("select count(*)::int as stored from normalized_civic_resource");
-  expect(rows).toEqual([{ stored: 7 }]);
+  expect(rows).toEqual([{ stored: 8 }]);
   const options = await database.query("select reloptions from pg_class where relname = 'unified_resources'");
   expect(options.rows).toEqual([{ reloptions: ["security_invoker=true"] }]);
 });
