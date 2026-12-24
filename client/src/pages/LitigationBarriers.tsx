@@ -385,11 +385,11 @@ export default function LitigationBarriers() {
         </div>
       )}
       <NextStepBar
-        context="Barriers identified. Now validate your claim elements or choose a procedural path."
+        context="Next, see what a claim needs, or where to file it."
         steps={[
-          { label: "Validate Claim", href: "/claim-validation", icon: "shield", variant: "primary", description: "Check which claim elements you can prove" },
+          { label: "Claim Elements", href: "/claim-elements", icon: "shield", variant: "primary", description: "See what each claim needs you to show" },
           { label: "Procedural Paths", href: "/enforcement-pathway", icon: "scale", description: "See which enforcement routes are available" },
-          { label: "Remedy Strategy", href: "/remedy-feasibility", icon: "gavel", description: "Assess what outcomes are achievable" },
+          { label: "What to File and Where", href: "/resolve", icon: "gavel", description: "Find the office that takes your kind of problem" },
         ]}
       />
     </div>

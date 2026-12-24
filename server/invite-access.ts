@@ -14,3 +14,10 @@ export function access_after_invite(current: AccountAccess, offered: AccountAcce
   const plan = plan_rank >= 0 && PLANS.indexOf(offered.plan) > plan_rank ? offered.plan : current.plan;
   return { role, plan, changed: role !== current.role || plan !== current.plan };
 }
+
+type StoredInvite = { invite_status: string; expires_at: number | string; use_count: number; max_uses: number };
+
+/** Whether an invitation can still be used. */
+export function invite_is_open(invite: StoredInvite | null | undefined): invite is StoredInvite {
+  return !!invite && invite.invite_status === "active" && Number(invite.expires_at) > Date.now() && Number(invite.use_count) < Number(invite.max_uses);
+}

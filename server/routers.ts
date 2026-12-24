@@ -3,7 +3,8 @@ import { z } from "zod";
 import { signalExtractionRouter } from "./routers/signal-extraction-router";
 import { router, publicProcedure, protectedProcedure, authenticatedProcedure, adminProcedure } from "./_core/trpc";
 import { case_access, only_open_cases, require_case_delete } from "./_core/case-access";
-import { SHARED_LINK_NOT_OPENED } from "../shared/shared-link";
+import { INVITATION_NOT_OPENED, SHARED_LINK_NOT_OPENED } from "../shared/shared-link";
+import { invite_is_open } from "./invite-access";
 import { systemRouter } from "./_core/systemRouter";
 import * as db_helpers from "./db";
 import { db } from "./db";
@@ -2152,22 +2153,14 @@ const invitesRouter = router({
     .input(z.object({ token: z.string() }))
     .query(async ({ input }) => {
       const invite = await db_helpers.getInviteByToken(input.token);
-      if (!invite) return { valid: false, reason: "Invite not found" } as const;
-      if (invite.invite_status === "revoked") return { valid: false, reason: "This invite has been revoked" } as const;
-      if (invite.invite_status === "exhausted") return { valid: false, reason: "This invite has reached its usage limit" } as const;
-      if (invite.expires_at < Date.now()) return { valid: false, reason: "This invite has expired" } as const;
-      if (invite.use_count >= invite.max_uses) return { valid: false, reason: "This invite has reached its usage limit" } as const;
+      if (!invite_is_open(invite)) return { valid: false, reason: INVITATION_NOT_OPENED } as const;
       return { valid: true, invite: { target_role: invite.target_role, target_plan: invite.target_plan, label: invite.label } } as const;
     }),
   redeem: protectedProcedure
     .input(z.object({ token: z.string() }))
     .mutation(async ({ ctx, input }) => {
       const invite = await db_helpers.getInviteByToken(input.token);
-      if (!invite) throw new TRPCError({ code: "NOT_FOUND", message: "Invite not found" });
-      if (invite.invite_status === "revoked") throw new TRPCError({ code: "BAD_REQUEST", message: "This invite has been revoked" });
-      if (invite.invite_status === "exhausted") throw new TRPCError({ code: "BAD_REQUEST", message: "This invite has reached its usage limit" });
-      if (invite.expires_at < Date.now()) throw new TRPCError({ code: "BAD_REQUEST", message: "This invite has expired" });
-      if (invite.use_count >= invite.max_uses) throw new TRPCError({ code: "BAD_REQUEST", message: "This invite has reached its usage limit" });
+      if (!invite_is_open(invite)) throw new TRPCError({ code: "NOT_FOUND", message: INVITATION_NOT_OPENED });
       const account = await db_helpers.redeemInvite(invite.id, ctx.user.id, invite.target_role, invite.target_plan);
       return { success: true, target_role: invite.target_role, target_plan: invite.target_plan, ...account };
     }),

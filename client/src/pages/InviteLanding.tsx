@@ -3,6 +3,7 @@ import { trpc } from "@/lib/trpc";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
+import { INVITATION_NOT_OPENED } from "@shared/shared-link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -55,7 +56,7 @@ export default function InviteLanding() {
   const [redeemAttempted, setRedeemAttempted] = useState(false);
   const [redeemError, setRedeemError] = useState<string | null>(null);
 
-  const { data: validation, isLoading } = trpc.invites.validate.useQuery(
+  const { data: validation, isLoading, isError: is_our_fault } = trpc.invites.validate.useQuery(
     { token: token || "" },
     { enabled: !!token }
   );
@@ -139,7 +140,7 @@ export default function InviteLanding() {
               <div className="mx-auto h-12 w-12 rounded-full bg-destructive/10 flex items-center justify-center">
                 <XCircle className="h-6 w-6 text-destructive" />
               </div>
-              <p className="text-muted-foreground">{validation?.reason || "This invite link is not valid."}</p>
+              <p className="text-muted-foreground">{is_our_fault ? "Something went wrong on our side. Your invitation may still be good, so please try again in a few minutes." : INVITATION_NOT_OPENED}</p>
               <Button variant="outline" onClick={() => setLocation("/welcome")}>Go to Luminari</Button>
             </div>
           ) : redeemed ? (

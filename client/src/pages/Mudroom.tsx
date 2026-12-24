@@ -147,7 +147,7 @@ export default function Mudroom() {
     // The next page opens with these words already in its box.
     const next_page = isAuthenticated ? "resolve" : "intake";
     hand_over_words(next_page, conversationText.trim());
-    navigate(`/${next_page}`);
+    navigate(isAuthenticated ? "/resolve" : "/intake");
   };
 
   return (
