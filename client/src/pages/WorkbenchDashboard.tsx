@@ -25,6 +25,7 @@ import {
   ArrowUpRight, Landmark, ListChecks, Brain, Workflow, GitBranch,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { WhenOpen } from "@/components/WhenOpen";
 
 /* ═══════════════════════════════════════════════════════════════════════
    WORKBENCH DASHBOARD — Unified Case Workspace
@@ -3603,7 +3604,7 @@ function WorkbenchContent({ caseId }: { caseId: number }) {
         {activeTab === "memory" && <MemoryPanel caseId={caseId} />}
 
         {/* REFORM ENGINE TAB */}
-        {activeTab === "reform" && <ReformPanel />}
+        {activeTab === "reform" && <WhenOpen part="workbench_reform"><ReformPanel /></WhenOpen>}
 
         {/* POLICY CHANGE ENGINE TAB */}
         {activeTab === "policy" && <PolicyChangePanel />}
