@@ -1,5 +1,5 @@
-import { useState, useMemo, useEffect } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useState, useMemo, useEffect, useRef } from "react";
+import { keepPreviousData, useQueryClient } from "@tanstack/react-query";
 import { getQueryKey } from "@trpc/react-query";
 import { useLocation, useSearch, Link } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -39,6 +39,8 @@ import { NextStepBar } from "@/components/NextStepBar";
 import { StationNav } from "@/components/station-nav";
 import { Benefits_directory_categories, Benefits_resource_sections } from "@/components/benefits/BenefitsResourceSections";
 import Benefits_registry_programs from "@/components/benefits/BenefitsRegistryPrograms";
+import { Crisis_line, Crisis_numbers } from "@/components/benefits/CrisisNumbers";
+import { CRISIS_NUMBERS } from "@shared/crisis-numbers";
 import { format_date } from "./FindHelp";
 
 /* ─── Category Icons & Colors ─── */
@@ -68,6 +70,12 @@ const URGENCY_META: Record<string, { label: string; color: string; bgColor: stri
   when_ready: { label: "When Ready", color: "text-blue-300", bgColor: "bg-blue-500/15 border-blue-500/30" },
 };
 
+/** The program registry says critical, high and medium for the same three steps. */
+const REGISTRY_URGENCY: Record<string, string> = { critical: "immediate", high: "soon", medium: "when_ready" };
+const urgency_of = (program: { urgency: string }) => REGISTRY_URGENCY[program.urgency] ?? program.urgency;
+
+const CRISIS_CATEGORY = "crisis_hotline";
+
 /* ─── Program Card Component ─── */
 
 function ProgramCard({
@@ -92,7 +100,7 @@ function ProgramCard({
   isTracked?: boolean;
 }) {
   const catMeta = CATEGORY_META[program.category] || { icon: HelpCircle, label: program.category, color: "text-muted-foreground" };
-  const urgMeta = URGENCY_META[program.urgency] || URGENCY_META.when_ready;
+  const urgMeta = URGENCY_META[urgency_of(program)] || URGENCY_META.when_ready;
   const CatIcon = catMeta.icon;
 
   return (
@@ -250,7 +258,10 @@ function ProgramCard({
 
             {/* Contact info */}
             <div className="flex flex-wrap gap-2">
-              {program.phone && (
+              {program.phone && !/\d/.test(program.phone) && (
+                <p className="text-sm text-muted-foreground">{program.phone}</p>
+              )}
+              {program.phone && /\d/.test(program.phone) && (
                 <a
                   href={`tel:${program.phone.replace(/[^0-9+]/g, "")}`}
                   className="inline-flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-lg bg-green-500/15 text-green-300 hover:bg-green-500/25 transition-colors border border-green-500/20"
@@ -543,9 +554,15 @@ export default function BenefitsNavigator() {
   const [detectedState, setDetectedState] = useState<string | null>(null);
   const [browseCategoryKeyword, setBrowseCategoryKeyword] = useState<string | null>(null);
 
-  // Queries
-  const { data: categories } = trpc.benefits.categories.useQuery();
+  // The category a tile opened. Its programs arrive with its count, so opening it searches for nothing.
+  const [opened_category, set_opened_category] = useState<string | null>(params.get("open"));
+  const opened_heading = useRef<HTMLHeadingElement>(null);
 
+  // Queries
+  const { data: categories, isError: categories_failed, refetch: refetch_categories } = trpc.benefits.categories.useQuery(
+    selectedState ? { state_code: selectedState } : undefined,
+    { placeholderData: keepPreviousData },
+  );
 
   const { data: matchResults, isLoading: isMatching, refetch: refetchMatches } = trpc.benefits.match.useQuery(
     {
@@ -625,6 +642,26 @@ export default function BenefitsNavigator() {
     return results;
   }, [matchResults, selectedCategories, searchQuery]);
 
+  // The filter counts what the search found, not what the registry holds.
+  const found_categories = useMemo(() => (categories ?? [])
+    .map(cat => ({ ...cat, count: (matchResults ?? []).filter((m: any) => m.program.category === cat.category).length }))
+    .filter(cat => cat.count > 0 || selectedCategories.has(cat.category)), [categories, matchResults, selectedCategories]);
+
+  // The crisis tile counts and opens the numbers kept in the page, so it is there before, and without, the server.
+  const tiles = [
+    { category: CRISIS_CATEGORY, label: CATEGORY_META[CRISIS_CATEGORY].label, count: CRISIS_NUMBERS.length },
+    ...(categories ?? []).filter(cat => cat.category !== CRISIS_CATEGORY),
+  ];
+  const opened_tile = tiles.find(tile => tile.category === opened_category);
+  const opened_programs = categories?.find(cat => cat.category === opened_category)?.programs ?? [];
+
+  const open_category = (category: string) => {
+    set_opened_category(category);
+    // Already open: go back to it.
+    opened_heading.current?.focus();
+  };
+  useEffect(() => { if (opened_category) opened_heading.current?.focus(); }, [opened_category]);
+
   const matchedProgramIds = useMemo(() => {
     if (!filteredResults) return [];
     return filteredResults.map((m: any) => m.program.id);
@@ -653,6 +690,7 @@ export default function BenefitsNavigator() {
       toast.error("Please describe your situation first");
       return;
     }
+    set_opened_category(null);
     setHasSearched(true);
     refetchMatches();
   };
@@ -680,7 +718,7 @@ export default function BenefitsNavigator() {
     window.print();
   };
 
-  const immediateCount = filteredResults.filter((m: any) => m.program.urgency === "immediate").length;
+  const immediateCount = filteredResults.filter((m: any) => urgency_of(m.program) === "immediate").length;
   const localizedCount = filteredResults.filter((m: any) => m.is_localized).length;
 
   return (
@@ -736,10 +774,40 @@ export default function BenefitsNavigator() {
 
       <div className="max-w-4xl mx-auto px-4 py-6 space-y-6">
         <StationNav />
+        <Crisis_line on_show_all={() => open_category(CRISIS_CATEGORY)} />
+        {opened_tile && (
+          <section aria-labelledby="opened-category" className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 id="opened-category" ref={opened_heading} tabIndex={-1} className="scroll-mt-20 text-base font-semibold text-foreground outline-none">
+                {opened_tile.label}
+              </h2>
+              <Button variant="outline" size="sm" onClick={() => set_opened_category(null)}>
+                <X className="mr-1 h-3.5 w-3.5" />
+                Close this list
+              </Button>
+            </div>
+            {opened_category === CRISIS_CATEGORY ? <Crisis_numbers /> : opened_programs.map((program: any) => (
+              <ProgramCard
+                key={program.id}
+                program={program}
+                isExpanded={expandedCards.has(program.id)}
+                onToggle={() => toggleCard(program.id)}
+                onTrackApplication={user ? () => handleTrackApplication(program) : undefined}
+                isTracked={tracked_program_ids.has(program.id)}
+              />
+            ))}
+            {opened_category !== CRISIS_CATEGORY && opened_programs.length === 0 && (
+              <p className="text-sm text-muted-foreground">
+                We don't have a guided program for this yet{selectedState ? ` in ${selectedState}` : ""}. Look through the registry references below, or <a href="tel:211" className="underline underline-offset-2">call 2-1-1</a> and ask what's near you.
+              </p>
+            )}
+          </section>
+        )}
         <Benefits_case_actions case_id={case_id} state_code={selectedState} />
         <Benefits_cascade_navigator case_id={case_id} state_code={selectedState} initial_scenario_id={params.get("cascade")} on_benefit_search={(query, resource_query) => {
           setSituationText(query);
           setSearchQuery("");
+          set_opened_category(null);
           setBrowseCategoryKeyword(resource_query);
           setSelectedCategories(new Set());
           setHasSearched(true);
@@ -832,7 +900,7 @@ export default function BenefitsNavigator() {
 
         <Benefits_registry_programs
           search_query={searchQuery}
-          browse_category_keyword={browseCategoryKeyword}
+          browse_category_keyword={opened_tile?.label ?? browseCategoryKeyword}
           state_code={selectedState}
         />
 
@@ -893,14 +961,14 @@ export default function BenefitsNavigator() {
             </div>
 
             {/* Category Filters */}
-            {categories && categories.length > 0 && (
+            {found_categories.length > 0 && (
               <div>
                 <h3 className="text-xs font-medium text-muted-foreground mb-2 flex items-center gap-1.5">
                   <Filter className="w-3 h-3" />
                   Filter by category
                 </h3>
                 <CategoryFilters
-                  categories={categories}
+                  categories={found_categories}
                   selected={selectedCategories}
                   onToggle={toggleCategory}
                 />
@@ -977,25 +1045,20 @@ export default function BenefitsNavigator() {
         )}
 
         {/* Browse All Categories (when no search) */}
-        {!hasSearched && categories && (
+        {!hasSearched && (
           <div>
             <h2 className="text-sm font-semibold text-foreground mb-1">
               Guided benefit starting points
             </h2>
             <p className="text-xs text-muted-foreground mb-3">These are the navigator's curated guidance programs. Source-directory records and their reviewed categories are shown separately below.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {categories.map((cat: any) => {
+              {tiles.map(cat => {
                 const meta = CATEGORY_META[cat.category];
                 const CatIcon = meta?.icon || HelpCircle;
                 return (
                   <button
                     key={cat.category}
-                    onClick={() => {
-                      setSelectedCategories(new Set([cat.category]));
-                      setSituationText(`I need help with ${cat.label.toLowerCase()}`);
-                      setBrowseCategoryKeyword(cat.label);
-                      setHasSearched(true);
-                    }}
+                    onClick={() => open_category(cat.category)}
                     className="p-4 rounded-lg bg-card/50 border border-border/50 hover:border-border hover:bg-card/70 transition-all text-left group"
                   >
                     <div className="flex items-center gap-3">
@@ -1004,13 +1067,19 @@ export default function BenefitsNavigator() {
                       </div>
                       <div>
                         <h3 className="text-sm font-medium text-foreground">{cat.label}</h3>
-                        <p className="text-xs text-muted-foreground">{cat.count} program{cat.count !== 1 ? "s" : ""}</p>
+                        <p className="text-xs text-muted-foreground">{cat.count} {cat.category === CRISIS_CATEGORY ? "number" : "program"}{cat.count !== 1 ? "s" : ""}</p>
                       </div>
                     </div>
                   </button>
                 );
               })}
             </div>
+            {categories_failed && !categories && (
+              <p className="mt-3 text-sm text-muted-foreground">
+                The other categories didn't load.{" "}
+                <button type="button" onClick={() => refetch_categories()} className="min-h-11 underline underline-offset-2">Try again</button>
+              </p>
+            )}
           </div>
         )}
         <Benefits_directory_categories state_code={selectedState} />

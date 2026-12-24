@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { Crisis_numbers } from "@/components/benefits/CrisisNumbers";
+import { NAMI_HELPLINE, crisis_number } from "@shared/crisis-numbers";
 
 /* ─── Types ─── */
 
@@ -311,16 +313,6 @@ const HOLD_LAWS: HoldLaw[] = [
   { state: "OR", name: "Emergency Hold", statute: "ORS § 426.232", duration: "48 hours", standard: "Danger to self/others" },
   { state: "MN", name: "72-Hour Hold", statute: "Minn. Stat. § 253B.05", duration: "72 hours", standard: "Danger to self/others or gravely disabled" },
   { state: "AZ", name: "Emergency Admission", statute: "A.R.S. § 36-524", duration: "72 hours", standard: "Danger to self/others" },
-];
-
-/* ─── Crisis Resources ─── */
-
-const CRISIS_RESOURCES = [
-  { name: "988 Suicide & Crisis Lifeline", contact: "Call or text 988", description: "24/7 free, confidential crisis support", url: "https://988lifeline.org" },
-  { name: "Crisis Text Line", contact: "Text HOME to 741741", description: "24/7 text-based crisis support", url: "https://www.crisistextline.org" },
-  { name: "NAMI HelpLine", contact: "1-800-950-NAMI (6264)", description: "Peer support, education, and advocacy", url: "https://nami.org" },
-  { name: "SAMHSA National Helpline", contact: "1-800-662-HELP (4357)", description: "Treatment referrals and information", url: "https://findtreatment.gov" },
-  { name: "National Domestic Violence Hotline", contact: "1-800-799-7233", description: "For those experiencing abuse in care settings", url: "https://www.thehotline.org" },
 ];
 
 /* ─── Pipeline Detail Card ─── */
@@ -761,7 +753,7 @@ export default function MentalHealth() {
             <div>
               <h2 className="text-xl font-semibold text-foreground">Crisis Resources</h2>
               <p className="text-sm text-muted-foreground mt-1">
-                If you or someone you know is in crisis right now, these resources are available 24/7.
+                If you or someone you know is in crisis right now, reach out now. Each service lists its own hours.
               </p>
             </div>
 
@@ -772,31 +764,30 @@ export default function MentalHealth() {
                   <Phone className="h-8 w-8 text-red-400 mx-auto" />
                   <div>
                     <p className="text-2xl font-bold text-foreground">988</p>
-                    <p className="text-sm text-muted-foreground">Suicide & Crisis Lifeline — Call or Text</p>
+                    <p className="text-sm text-muted-foreground">
+                      Suicide & Crisis Lifeline:{" "}
+                      <a href={crisis_number("lifeline_988").call!.href} className="underline underline-offset-2">call</a> or{" "}
+                      <a href={crisis_number("lifeline_988").text!.href} className="underline underline-offset-2">text</a>
+                    </p>
                     <p className="text-xs text-muted-foreground mt-1">Free. Confidential. 24/7.</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              {CRISIS_RESOURCES.map((resource) => (
-                <Card key={resource.name} className="border-border/50 hover:border-border transition-colors">
-                  <CardContent className="py-4">
-                    <h3 className="font-medium text-sm text-foreground">{resource.name}</h3>
-                    <p className="text-primary font-mono text-sm mt-1">{resource.contact}</p>
-                    <p className="text-xs text-muted-foreground mt-2">{resource.description}</p>
-                    <a
-                      href={resource.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs text-primary hover:underline flex items-center gap-1 mt-2"
-                    >
-                      Visit website <ExternalLink className="h-3 w-3" />
-                    </a>
-                  </CardContent>
-                </Card>
-              ))}
+            <Crisis_numbers />
+
+            <div>
+              <h2 className="mb-3 text-lg font-semibold text-foreground">Support when it isn't an emergency</h2>
+              <Crisis_numbers services={[NAMI_HELPLINE]} />
+              <a
+                href="https://findtreatment.gov"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-1 text-sm text-primary hover:underline"
+              >
+                Look for treatment near you at FindTreatment.gov <ExternalLink className="h-3.5 w-3.5" />
+              </a>
             </div>
 
             {/* P&A Organizations */}

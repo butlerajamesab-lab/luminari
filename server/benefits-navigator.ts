@@ -377,9 +377,12 @@ export function getBenefitById(id: string): BenefitProgram | undefined {
 }
 
 /**
- * Get all available benefit categories with counts.
+ * Every benefit category, with the programs in it.
+ *
+ * The count is the length of the list it comes with, so a tile can never promise
+ * more than it opens. With a state, the programs are that state's own.
  */
-export function getBenefitCategories(): { category: BenefitCategory; label: string; count: number }[] {
+export function getBenefitCategories(state_code?: string): { category: BenefitCategory; label: string; count: number; programs: BenefitProgram[] }[] {
   const categoryLabels: Record<BenefitCategory, string> = {
     food: "Food Assistance",
     healthcare: "Healthcare",
@@ -400,16 +403,14 @@ export function getBenefitCategories(): { category: BenefitCategory; label: stri
     crisis_hotline: "Crisis Hotlines",
   };
 
-  const counts: Record<string, number> = {};
-  for (const program of BENEFIT_PROGRAMS) {
-    counts[program.category] = (counts[program.category] || 0) + 1;
-  }
+  const available = state_code
+    ? getStateBenefits(BENEFIT_PROGRAMS, state_code as StateCode)
+    : BENEFIT_PROGRAMS;
 
-  return Object.entries(categoryLabels).map(([cat, label]) => ({
-    category: cat as BenefitCategory,
-    label,
-    count: counts[cat] || 0,
-  }));
+  return Object.entries(categoryLabels).map(([cat, label]) => {
+    const programs = available.filter(program => program.category === cat);
+    return { category: cat as BenefitCategory, label, count: programs.length, programs };
+  });
 }
 
 /**

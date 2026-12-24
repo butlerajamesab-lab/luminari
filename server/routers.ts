@@ -385,9 +385,10 @@ const benefitsRouter = router({
     }),
 
   categories: publicProcedure
-    .query(async () => {
+    .input(z.object({ state_code: z.string().max(2).optional() }).optional())
+    .query(async ({ input }) => {
       const { getBenefitCategories } = await import("./benefits-navigator");
-      return getBenefitCategories();
+      return getBenefitCategories(input?.state_code);
     }),
 
   byCategory: publicProcedure
