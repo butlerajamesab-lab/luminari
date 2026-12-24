@@ -58,6 +58,9 @@ const STORED: StoredEntry[] = [
   { name: "VT Attorney General — Civil Rights Unit (Private Employment Discrimination)    ★", category: "resource", state_code: "VERMONT", phone: "802-828-3171 (general) │ 888-745-9195 (VT toll-free)", website: "https://ago.vermont.gov/divisions/civil-rights" },
   { name: "VT Human Rights Commission (VHRC) — Housing, Public Accommodations, State Employment    ★", category: "resource", state_code: "VERMONT", website: "https://hrc.vermont.gov/" },
   { name: "National Disability Rights Network (NDRN)", category: "federal_agency", state_code: "US", phone: "202-408-9514; TTY 202-408-9521; Fax 202-408-9520", website: "https://www.ndrn.org" },
+  { name: "ADA National Network", category: "disability_rights_resource_network", state_code: "national", phone: "800-949-4232", website: "https://adata.org/" },
+  { name: "Autistic Self Advocacy Network", category: "disability_advocacy_organization", state_code: "national", phone: "202-596-1056", website: "https://autisticadvocacy.org/" },
+  { name: "Bazelon Center for Mental Health Law", category: "mental_disability_rights_organization", state_code: "national", phone: "202-467-5730", website: "https://www.bazelon.org/" },
   { name: "Low Income Home Energy Assistance Program", category: "utility_assistance_program", state_code: "federal_state", phone: "866-674-6327", website: "https://www.acf.hhs.gov/ocs/programs/liheap" },
   { name: "Disability Law Center of Alaska", category: "resource", state_code: "ALASKA", phone: "Toll-free statewide: 800-478-1234 | Anchorage: 907-565-1002", website: "https://www.dlcak.org" },
   { name: "AZ Center for Disability Law (azdisabilitylaw.org / 602-274-6287)", category: "general_resource", state_code: "AZ", phone: "602-274-6287", website: "azdisabilitylaw.org" },
@@ -71,6 +74,9 @@ const STORED: StoredEntry[] = [
   { name: "Disability Rights Vermont (DRVT) — P&A Organization    ★", category: "resource", state_code: "VERMONT", phone: "800-834-7890 (VT toll-free) | 802-229-1355", website: "https://www.disabilityrightsvt.org/" },
   { name: "Disability Rights Advocates (DRA) — NYC    ★", category: "resource", state_code: "NEW YORK", phone: "212-644-8644", website: "https://dralegal.org/" },
   // These must never show.
+  { source_table: "registry_programs", source_id: "lmn_df4e1161f86c8af90348b662", name: "Disabilities Law Program — Community Legal Aid Society (CLASI)", category: "resource", state_code: "DELAWARE", phone: "302-575-0660 | Toll-free 800-222-9590", website: "https://www.clasi.org/disabilities-law-program/" },
+  { source_table: "normalized_civic_resource", source_id: "e613927e-c957-4c9b-b214-f90a560fc697", name: "Wisconsin WHEAP (Home Energy Assistance Program)", category: "service", state_code: "WI", phone: "608-266-7601" },
+  { source_table: "normalized_civic_resource", source_id: "c72f7801-c90d-432e-90f7-26bde493ff2b", name: "Wisconsin WHEAP (Home Energy Assistance Program)", category: "community_resource", state_code: "WI", phone: "608-266-7601" },
   { source_table: "registry_programs", source_id: "lmn_ab33101e719386496165e612", name: "Proyecto DILOU -- Disability Rights Puerto Rico    ★", category: "resource", state_code: "PUERTO RICO", phone: "787-727-2977 | 800-981-7777 (toll-free)" },
   { source_table: "registry_programs", source_id: "lmn_dcf459fc8ac4630560370e1b", name: "VI Disability Rights Center (VIDRC) -- P&A Organization    ★", category: "resource", state_code: "US VIRGIN ISLANDS", phone: "340-774-0953 (VI DD Council -- for referral) (verify)" },
   { source_table: "normalized_civic_resource", source_id: "e805570c-db98-4700-9bfb-c63eeb87fb87", name: "Alabama LIHEAP (DHR)", category: "service", state_code: "AL", phone: "334-242-1773" },
@@ -347,7 +353,8 @@ const WORK = ["Workers' rights complaints", "Washington Department of Labor and 
 const WAGE_AND_HOUR = ["Workers' rights complaints", "Wage and Hour Division"];
 const COVERAGE = ["Health coverage complaints and appeals", "Washington Insurance Consumer Complaint System"];
 const DISABILITY = ["Disability rights", "Disability Rights Washington"];
-const NDRN = ["Disability rights", "National Disability Rights Network (NDRN)"];
+// The network leads, because its page lists every state's own group and the box shows only the first three.
+const NDRN = ["Disability rights", "National Disability Rights Network (NDRN)", "ADA National Network", "Autistic Self Advocacy Network", "Bazelon Center for Mental Health Law"];
 const CONSUMER = ["Consumer complaints", "Washington State Office of the Attorney General Consumer Protection Division"];
 const CFPB = ["Consumer complaints", "Consumer Financial Protection Bureau"];
 const AARP = ["Help for older adults", "AARP"];
@@ -434,22 +441,22 @@ describe("the same topics outside Washington", () => {
   ])("%s: a person who was restrained sees the state's own disability rights group first", async (code, group) => {
     const help = await find_support("restraint_seclusion", place(code));
     expect(names(help.state_help)[0]).toEqual(["Disability rights", group]);
-    expect(names(help.federal_help)[0]).toEqual(["Disability rights", "National Disability Rights Network (NDRN)"]);
+    expect(names(help.federal_help)[0]).toEqual(NDRN);
     expect(help.nothing_for).not.toContain("Disability rights");
   });
 
   it("a state whose group isn't on file, or isn't confirmed, still gets the network that lists them all", async () => {
-    for (const [code, nothing, unconfirmed] of [["NY", ["Disability rights"], []], ["PR", [], ["Disability rights"]], ["VI", [], ["Disability rights"]]] as const) {
+    for (const [code, nothing, unconfirmed] of [["NY", ["Disability rights"], []], ["DE", [], ["Disability rights"]], ["PR", [], ["Disability rights"]], ["VI", [], ["Disability rights"]]] as const) {
       const help = await find_support("involuntary_hold", place(code));
       expect(labels(help.state_help), code).not.toContain("Disability rights");
-      expect(names(help.federal_help)[0], code).toEqual(["Disability rights", "National Disability Rights Network (NDRN)"]);
+      expect(names(help.federal_help)[0], code).toEqual(NDRN);
       expect(help.nothing_for.filter(label => label === "Disability rights"), code).toEqual(nothing);
       expect(help.unconfirmed_for.filter(label => label === "Disability rights"), code).toEqual(unconfirmed);
     }
   });
 
   it("a shutoff leads to the national energy help everywhere, and an unchecked state number is called unconfirmed", async () => {
-    for (const code of ["AL", "CO", "CT", "KY", "MI", "MN", "NC", "SC", "VA"]) {
+    for (const code of ["AL", "CO", "CT", "KY", "MI", "MN", "NC", "SC", "VA", "WI"]) {
       const help = await find_support("utility_shutoff_abuse", place(code));
       expect(names(help.federal_help)[0], code).toEqual(["Help with utility bills", "Low Income Home Energy Assistance Program"]);
       expect(labels(help.state_help), code).not.toContain("Help with utility bills");

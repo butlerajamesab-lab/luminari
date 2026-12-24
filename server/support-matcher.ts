@@ -126,6 +126,8 @@ interface HelpKind {
   starts_the_list?: boolean;
   /** Another spelling of nationwide that this kind's entries use. Other kinds use it for something else, so it counts here only. */
   also_nationwide?: string;
+  /** The office that leads to everyone's own, by the start of its name. The box folds a long group, so it goes on top. */
+  leads_the_group?: string;
 }
 
 export const HELP_KINDS = {
@@ -156,6 +158,7 @@ export const HELP_KINDS = {
     label: "Disability rights", category: "disability_(rights|advocacy)_|institutional_rights", one_per_phone: true,
     // Each state's own disability rights group, and the network whose page lists all of them.
     also_named: "^(disability law center (of alaska|\\(dlc\\))|az center for disability law|disability rights (connecticut|florida|new jersey|vermont)|disabilities rights center of nh|ri disability law center|national disability rights network \\(ndrn\\))",
+    leads_the_group: "^national disability rights network",
   },
   consumer: { label: "Consumer complaints", category: "consumer|credit reporting", one_per_phone: true },
 } as const satisfies Record<string, HelpKind>;
@@ -298,6 +301,7 @@ export const HELD_BACK: ReadonlyArray<{
   { source_table: "registry_programs", source_ids: ["lmn_f6379b55f429c1541d779728"], name: "Puerto Rico Anti-Discrimination Unit", reason: "Its phone field also says the number isn't published, and it has no website.", unconfirmed: { state: "PR", kind: "discrimination" } },
   { source_table: "registry_programs", source_ids: ["lmn_ab33101e719386496165e612"], name: "Proyecto DILOU -- Disability Rights Puerto Rico", reason: "It has no website, and nothing confirms that it is the territory's disability rights group.", unconfirmed: { state: "PR", kind: "care_rights" } },
   { source_table: "registry_programs", source_ids: ["lmn_dcf459fc8ac4630560370e1b"], name: "VI Disability Rights Center (VIDRC)", reason: "Its phone is another office's, and is marked to verify.", unconfirmed: { state: "VI", kind: "care_rights" } },
+  { source_table: "registry_programs", source_ids: ["lmn_df4e1161f86c8af90348b662"], name: "Disabilities Law Program — Community Legal Aid Society (CLASI)", reason: "The society's stored phones disagree, and its own page hasn't confirmed one.", unconfirmed: { state: "DE", kind: "care_rights" } },
   // State energy help. Some of these phones look like an agency's general line, and none is confirmed on the state's own page.
   ...([
     ["AL", "Alabama LIHEAP (DHR)", "normalized_civic_resource", ["e805570c-db98-4700-9bfb-c63eeb87fb87", "338835be-5b03-4a56-a3a6-538bd100ec02"]],
@@ -309,6 +313,7 @@ export const HELD_BACK: ReadonlyArray<{
     ["NC", "NC LIEAP / Energy Assistance (DHHS)", "normalized_civic_resource", ["8fe72484-ab43-4225-b920-fa4d29d81df7", "efc9b875-4a55-42f1-a37a-ac21240a5317"]],
     ["SC", "SC LIEAP / Energy Assistance (DSS)", "normalized_civic_resource", ["a79e291b-7df4-44f2-9a7b-60d1838e50ad", "6435e246-3459-4dcb-82a3-a9d89a04a9a8"]],
     ["VA", "Virginia LIHEAP / Fuel Assistance (DSS)", "normalized_civic_resource", ["91a3e83a-d149-42c4-b183-c6468ded21ca", "ddb8512c-cf25-4377-8106-e83914066384"]],
+    ["WI", "Wisconsin WHEAP (Home Energy Assistance Program)", "normalized_civic_resource", ["e613927e-c957-4c9b-b214-f90a560fc697", "c72f7801-c90d-432e-90f7-26bde493ff2b"]],
   ] as const).map(([state, name, source_table, source_ids]) => ({
     source_table, source_ids, name, reason: "Its phone isn't confirmed as the state's energy help line.", unconfirmed: { state, kind: "utilities" as const },
   })),
@@ -434,12 +439,14 @@ function candidates_for(kind: HelpKindKey, kinds: readonly HelpKindKey[], rows: 
 function group_entries(kinds: readonly HelpKindKey[], rows: ResourceRow[]): SupportGroup[] {
   const shown = new Set<string>();
   return kinds.flatMap(kind => {
-    const { label, one_per_phone } = HELP_KINDS[kind];
+    const { label, one_per_phone, leads_the_group } = help_kind(kind);
+    const leads = (entry: SupportEntry) => Number(!!leads_the_group && new RegExp(leads_the_group, "i").test(entry.name));
     const main_problem = kind === "legal" ? LEGAL_SPECIALTIES.find(({ needs }) => needs === kinds[0]) : undefined;
     const for_main_problem = (entry: SupportEntry) => Number(!!main_problem && takes_one_problem(entry, main_problem.says));
     const candidates = candidates_for(kind, kinds, rows)
       .sort((a, b) => Number(a.place !== null) - Number(b.place !== null)
         || for_main_problem(b) - for_main_problem(a)
+        || leads(b) - leads(a)
         || in_order(a, b));
     const names_on_page = new Map<string, Set<string>>();
     for (const { name, phone, website } of candidates) {
