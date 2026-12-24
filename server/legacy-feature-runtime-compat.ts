@@ -276,6 +276,8 @@ function mapFeedback(row: any) {
     pipelineType: row.pipeline_type,
     status: row.status || "new",
     createdAt: asNumber(row.created_at),
+    sender_name: (row.sender_name ?? null) as string | null,
+    sender_email: (row.sender_email ?? null) as string | null,
   };
 }
 
@@ -295,12 +297,16 @@ export async function createFeedback(
      values ($1,$2,$3,$4,$5,$6,'new',$7) returning id`,
     [userId, data.caseId ?? null, data.feedbackType, data.message, data.currentPage ?? null, data.pipelineType ?? null, Date.now()],
   );
-  return { id: asNumber(result.rows[0]?.id) };
+  if (!result.rows[0]) throw new Error("The feedback message was not saved.");
+  return { id: asNumber(result.rows[0].id) };
 }
 
+/** The newest messages, each with the name and email of the account that sent it. For an admin only. */
 export async function listFeedback(limit = 50) {
   const result = await getPool().query(
-    `select * from public.user_feedback order by created_at desc nulls last,id desc limit $1`,
+    `select f.*, u.name as sender_name, u.email as sender_email
+     from public.user_feedback f left join public.users u on u.id = f.user_id
+     order by f.created_at desc nulls last, f.id desc limit $1`,
     [limit],
   );
   return result.rows.map(mapFeedback);
@@ -310,6 +316,7 @@ export async function updateFeedbackStatus(
   feedbackId: number,
   status: "new" | "reviewed" | "resolved",
 ) {
-  await getPool().query(`update public.user_feedback set status=$2 where id=$1`, [feedbackId, status]);
-  return { success: true };
+  const result = await getPool().query<{ user_id: number }>(
+    `update public.user_feedback set status=$2 where id=$1 returning user_id`, [feedbackId, status]);
+  return result.rows[0] ? { user_id: asNumber(result.rows[0].user_id) } : null;
 }

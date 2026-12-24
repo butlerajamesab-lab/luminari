@@ -3,6 +3,7 @@ import { z } from "zod";
 import { signalExtractionRouter } from "./routers/signal-extraction-router";
 import { router, publicProcedure, protectedProcedure, authenticatedProcedure, adminProcedure } from "./_core/trpc";
 import { case_access, only_open_cases, require_case_delete } from "./_core/case-access";
+import { FEEDBACK_NOT_SAVED } from "../shared/feedback";
 import { INVITATION_NOT_OPENED, SHARED_LINK_NOT_OPENED } from "../shared/shared-link";
 import { invite_is_open } from "./invite-access";
 import { systemRouter } from "./_core/systemRouter";
@@ -1953,46 +1954,40 @@ const checklistRouter = router({
 
 // ─── Feedback Router (Clippy-style help assistant) ───
 const feedbackRouter = router({
+  /** Saves the message in Lighthouse. Nothing is sent anywhere else. */
   submit: protectedProcedure
     .input(z.object({
       feedbackType: z.enum(["suggestion", "question", "bug_report", "praise", "other"]),
-      message: z.string().min(1).max(5000),
-      currentPage: z.string().optional(),
+      message: z.string().trim().min(1).max(5000),
+      currentPage: z.string().max(256).optional(),
       caseId: z.number().optional(),
-      pipelineType: z.string().optional(),
+      pipelineType: z.string().max(64).optional(),
     }))
     .mutation(async ({ ctx, input }) => {
-      const result = await db_helpers.createFeedback(ctx.user.id, input);
-      // Notify owner about new feedback
       try {
-        const { notifyOwner } = await import("./_core/notification");
-        await notifyOwner({
-          title: `New ${input.feedbackType}: ${input.message.slice(0, 60)}...`,
-          content: `From user ${ctx.user.name || ctx.user.id}\nType: ${input.feedbackType}\nPage: ${input.currentPage || "unknown"}\n\n${input.message}`,
-        });
-      } catch { /* notification is best-effort */ }
-      return { id: result.id, success: true };
+        const saved = await db_helpers.createFeedback(ctx.user.id, input);
+        return { id: saved.id, success: true };
+      } catch (error) {
+        // The code alone: a database error can repeat what it was given.
+        console.error("[Feedback] a message was not saved. Database code:", (error as { code?: string } | null)?.code ?? "none");
+        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: FEEDBACK_NOT_SAVED });
+      }
     }),
   list: adminProcedure
-    .input(z.object({ limit: z.number().optional() }))
-    .query(async ({ input }) => {
-      return db_helpers.listFeedback(input.limit ?? 50);
-    }),
+    .input(z.object({ limit: z.number().int().min(1).max(500).optional() }))
+    .query(({ input }) => db_helpers.listFeedback(input.limit ?? 50)),
   updateStatus: adminProcedure
     .input(z.object({ feedbackId: z.number(), status: z.enum(["new", "reviewed", "resolved"]) }))
     .mutation(async ({ input }) => {
-      const result = await db_helpers.updateFeedbackStatus(input.feedbackId, input.status);
+      const updated = await db_helpers.updateFeedbackStatus(input.feedbackId, input.status);
+      if (!updated) throw new TRPCError({ code: "NOT_FOUND", message: "That message couldn't be found." });
       // Notify the user who submitted the feedback
-      if (input.status === "reviewed" || input.status === "resolved") {
+      if (input.status !== "new") {
         try {
-          const allFeedback = await db_helpers.listFeedback(100);
-          const item = allFeedback.find((f: any) => f.id === input.feedbackId);
-          if (item?.userId) {
-            await db_helpers.notifyFeedbackResponse(item.userId, input.feedbackId, input.status);
-          }
+          await db_helpers.notifyFeedbackResponse(updated.user_id, input.feedbackId, input.status);
         } catch (e) { console.warn("[Notify] feedback response notification failed:", e); }
       }
-      return result;
+      return { success: true };
     }),
 });
 
