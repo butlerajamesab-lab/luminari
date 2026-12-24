@@ -1,3 +1,5 @@
+import { NO_PHONE_NUMBER } from "@/components/PhoneNumbers";
+import { main_phone_number } from "@shared/contact-details";
 import { trpc } from "@/lib/trpc";
 import {
   BookOpen,
@@ -96,11 +98,6 @@ const PIPELINE_FILTERS: Record<string, DirectoryFilter> = {
     query: "nonprofit",
   },
 };
-
-function phoneHref(value: string): string | null {
-  const digits = (value.split(/[·|]/)[0] || value).replace(/\D/g, "");
-  return digits.length >= 3 ? `tel:${digits}` : null;
-}
 
 function websiteHref(value: string): string | null {
   const match = value.match(
@@ -201,7 +198,7 @@ export function ResourceDirectory({
                 contact.contact_type.toLowerCase(),
               ),
             );
-            const callHref = phone ? phoneHref(phone.contact_value) : null;
+            const call_href = main_phone_number(phone?.contact_value)?.href;
             const visitHref = website
               ? websiteHref(website.contact_value)
               : null;
@@ -229,9 +226,10 @@ export function ResourceDirectory({
                   )}
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {callHref && phone && (
+                  {!call_href && <span className="text-xs text-muted-foreground">{NO_PHONE_NUMBER}</span>}
+                  {call_href && (
                     <a
-                      href={callHref}
+                      href={call_href}
                       className="inline-flex items-center gap-1 rounded-full border border-emerald-400/20 px-2.5 py-1 text-[10px] font-semibold text-emerald-300"
                     >
                       <Phone className="h-3 w-3" />

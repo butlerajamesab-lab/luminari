@@ -1,3 +1,4 @@
+import { PhoneNumbers } from "@/components/PhoneNumbers";
 import { useState, useMemo } from "react";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -266,7 +267,7 @@ export default function AgencyMetrics() {
                         </p>
                       )}
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 8, fontFamily: fontMono, fontSize: 10 }}>
-                        {agency.phone && <a href={`tel:${String(agency.phone).replace(/[^0-9+]/g, "")}`} style={{ color: c.teal }}>Call</a>}
+                        {agency.phone && <PhoneNumbers value={String(agency.phone)} style={{ color: c.teal }} />}
                         {agency.email && <a href={`mailto:${agency.email}`} style={{ color: c.teal }}>Email</a>}
                         {agency.website_url && <a href={agency.website_url} target="_blank" rel="noreferrer" style={{ color: c.teal }}>Official website</a>}
                       </div>

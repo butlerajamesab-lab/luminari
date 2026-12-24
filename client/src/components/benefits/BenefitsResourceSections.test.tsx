@@ -21,7 +21,7 @@ describe("resource cards and source uncertainty", () => {
     } }} />);
     expect(html).toContain("Showing 1 of 1 source records.");
     expect(html).toContain("Community Food");
-    expect(html).toContain('href="tel:2065550100"');
+    expect(html).toContain('href="tel:+12065550100"');
     expect(html).toContain("abc123");
     expect(html).not.toContain("javascript:");
     expect(html).not.toContain(">Verified<");

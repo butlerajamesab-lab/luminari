@@ -1,4 +1,5 @@
 import { getPool } from "../db";
+import { street_address } from "@shared/contact-details";
 import { sanitize_office_families } from "@shared/office-families";
 import {
   sanitize_contacts,
@@ -387,7 +388,7 @@ export function assemble_office_results(
       family: String(row.family),
       name: String(row.resource_name),
       address:
-        [row.address_line1, row.address_line2]
+        [street_address(row.address_line1), row.address_line2]
           .map((part) => (part ?? "").trim())
           .filter(Boolean)
           .join(", ") || null,

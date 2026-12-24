@@ -1,3 +1,4 @@
+import { NO_PHONE_NUMBER, PhoneNumbers } from "@/components/PhoneNumbers";
 import {
   ArrowLeft,
   ExternalLink,
@@ -135,25 +136,18 @@ export function format_address(location: ResourceLocation | undefined): string |
 function ContactRow({ contact }: { contact: Contact }) {
   const type = contact.contact_type.toLowerCase();
   if (type === "phone" || type === "hotline") {
-    const digits = (contact.contact_value.split(/[·|]/)[0] ?? "").replace(
-      /\D/g,
-      "",
-    );
     return (
-      <a
-        href={digits.length >= 3 ? `tel:${digits}` : undefined}
+      <PhoneNumbers
+        value={contact.contact_value}
         className="flex items-center gap-3 rounded-xl border border-emerald-400/20 bg-emerald-400/5 px-4 py-3 text-sm text-emerald-100 transition hover:border-emerald-300/50"
+        icon={<Phone className="h-4 w-4 shrink-0 text-emerald-300" />}
       >
-        <Phone className="h-4 w-4 shrink-0 text-emerald-300" />
-        <span className="min-w-0 flex-1 break-words">
-          {contact.contact_value}
-        </span>
         {contact.label && (
-          <span className="shrink-0 text-[10px] uppercase tracking-widest text-slate-500">
+          <span className="ml-auto shrink-0 text-[10px] uppercase tracking-widest text-slate-500">
             {contact.label}
           </span>
         )}
-      </a>
+      </PhoneNumbers>
     );
   }
   if (type === "email") {
@@ -332,6 +326,9 @@ export default function ResourceRecord() {
                   Contact
                 </h2>
                 <div className="mt-3 grid gap-2">
+                  {!contacts.some(({ contact_type }) => ["phone", "hotline"].includes(contact_type.toLowerCase())) && (
+                    <p className="text-sm">{NO_PHONE_NUMBER}</p>
+                  )}
                   {contacts.map((contact, index) => (
                     <ContactRow
                       key={contact.contact_point_id ?? index}

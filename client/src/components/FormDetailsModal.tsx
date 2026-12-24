@@ -3,6 +3,7 @@
  * Displays detailed form information in a modal with action buttons
  */
 
+import { PhoneNumbers } from "@/components/PhoneNumbers";
 import React, { useState } from "react";
 import { X, ExternalLink, Copy, Check, Calendar, FileText, Phone, Globe } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogClose } from "@/components/ui/dialog";
@@ -128,13 +129,11 @@ export function FormDetailsModal({ formId, isOpen, onClose }: FormDetailsModalPr
                 <h3 className="font-semibold mb-3">Contact the Agency</h3>
                 <div className="space-y-2">
                   {agency.contactMethods.phone && (
-                    <a
-                      href={`tel:${agency.contactMethods.phone}`}
+                    <PhoneNumbers
+                      value={agency.contactMethods.phone}
                       className="flex items-center gap-3 p-3 rounded-lg border hover:bg-gray-50 transition-colors"
-                    >
-                      <Phone className="w-4 h-4 text-blue-600" />
-                      <span>{agency.contactMethods.phone}</span>
-                    </a>
+                      icon={<Phone className="w-4 h-4 text-blue-600" />}
+                    />
                   )}
                   {agency.contactMethods.web && (
                     <a

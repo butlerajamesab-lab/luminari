@@ -10,6 +10,7 @@
  * 3. Nearest programs and oversight bodies
  * 4. Action to initialize a full intake session
  */
+import { main_phone_number } from "@shared/contact-details";
 import { useState, useMemo } from "react";
 import { useAuth } from "@/core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
@@ -283,8 +284,8 @@ export default function MapIntakePanel({
                         {r.stateCode} · {r.category || r.type}
                       </div>
                     </div>
-                    {r.phone && (
-                      <a href={`tel:${r.phone}`} style={{ color: lh.muted, flexShrink: 0 }} title={r.phone}>
+                    {main_phone_number(r.phone) && (
+                      <a href={main_phone_number(r.phone)?.href} style={{ color: lh.muted, flexShrink: 0 }} title={r.phone}>
                         <Phone size={10} />
                       </a>
                     )}

@@ -1,3 +1,4 @@
+import { PhoneNumbers } from "@/components/PhoneNumbers";
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -126,13 +127,11 @@ function AgencyCard({ path }: { path: ActionPath }) {
       </div>
       <div className="flex flex-wrap gap-2 mt-2">
         {path.agencyPhone && (
-          <a
-            href={`tel:${path.agencyPhone.replace(/[^0-9+]/g, "")}`}
+          <PhoneNumbers
+            value={path.agencyPhone}
             className="flex items-center gap-1 text-[10px] text-primary hover:underline"
-          >
-            <Phone className="h-3 w-3" />
-            {path.agencyPhone}
-          </a>
+            icon={<Phone className="h-3 w-3" />}
+          />
         )}
         {path.agencyWebsite && (
           <a

@@ -1,3 +1,4 @@
+import { PhoneNumbers } from "@/components/PhoneNumbers";
 import { useState, useMemo, useEffect, useRef } from "react";
 import { keepPreviousData, useQueryClient } from "@tanstack/react-query";
 import { getQueryKey } from "@trpc/react-query";
@@ -263,13 +264,11 @@ function ProgramCard({
                 <p className="text-sm text-muted-foreground">{program.phone}</p>
               )}
               {program.phone && /\d/.test(program.phone) && (
-                <a
-                  href={`tel:${program.phone.replace(/[^0-9+]/g, "")}`}
+                <PhoneNumbers
+                  value={program.phone}
                   className="inline-flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-lg bg-green-500/15 text-green-300 hover:bg-green-500/25 transition-colors border border-green-500/20"
-                >
-                  <Phone className="w-3.5 h-3.5" />
-                  {program.phone}
-                </a>
+                  icon={<Phone className="w-3.5 h-3.5" />}
+                />
               )}
               {program.website && (
                 <a

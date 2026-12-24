@@ -3,6 +3,7 @@
  * Displays detailed agency information with contact methods and available forms
  */
 
+import { PhoneNumbers } from "@/components/PhoneNumbers";
 import React from "react";
 import { X, Phone, Globe, Mail, MapPin, FileText } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogClose } from "@/components/ui/dialog";
@@ -88,16 +89,11 @@ export function AgencyDetailsModal({ agencyId, isOpen, onClose }: AgencyDetailsM
               </h3>
               <div className="space-y-2">
                 {agency.contactMethods.phone && (
-                  <a
-                    href={`tel:${agency.contactMethods.phone}`}
-                    className="flex items-center gap-3 p-3 rounded-lg border hover:bg-gray-50 transition-colors"
-                  >
-                    <Phone className="w-4 h-4 text-blue-600" />
-                    <div>
-                      <p className="text-xs text-gray-600">Phone</p>
-                      <p className="font-mono text-sm">{agency.contactMethods.phone}</p>
-                    </div>
-                  </a>
+                  <PhoneNumbers
+                    value={agency.contactMethods.phone}
+                    className="flex items-center gap-3 p-3 rounded-lg border font-mono text-sm hover:bg-gray-50 transition-colors"
+                    icon={<Phone className="w-4 h-4 text-blue-600" />}
+                  />
                 )}
 
                 {agency.contactMethods.web && (

@@ -1,4 +1,5 @@
 // @ts-nocheck — pre-existing type drift, to be resolved in UI type alignment pass
+import { PhoneNumbers } from "@/components/PhoneNumbers";
 import { useEffect, useState } from "react";
 import { useCase } from "@/contexts/CaseContext";
 import { trpc } from "@/lib/trpc";
@@ -1633,7 +1634,7 @@ function KnowledgeExplorerPanel() {
                               {r.phone && (
                                 <div className="flex items-center gap-2">
                                   <span className="text-[10px] font-mono text-muted-foreground w-14">Phone</span>
-                                  <a href={`tel:${r.phone}`} className="text-xs text-emerald-400 hover:underline">{r.phone}</a>
+                                  <PhoneNumbers value={r.phone} className="text-xs text-emerald-400 hover:underline" />
                                 </div>
                               )}
                               {r.email && (
@@ -1687,7 +1688,7 @@ function KnowledgeExplorerPanel() {
                               {r.phone && (
                                 <div className="flex items-center gap-2">
                                   <span className="text-[10px] font-mono text-muted-foreground w-14">Phone</span>
-                                  <a href={`tel:${r.phone}`} className="text-xs text-emerald-400 hover:underline">{r.phone}</a>
+                                  <PhoneNumbers value={r.phone} className="text-xs text-emerald-400 hover:underline" />
                                 </div>
                               )}
                               {r.address && (
@@ -1749,7 +1750,7 @@ function KnowledgeExplorerPanel() {
                               {r.phone && (
                                 <div className="flex items-center gap-2">
                                   <span className="text-[10px] font-mono text-muted-foreground w-14">Phone</span>
-                                  <a href={`tel:${r.phone}`} className="text-xs text-emerald-400 hover:underline">{r.phone}</a>
+                                  <PhoneNumbers value={r.phone} className="text-xs text-emerald-400 hover:underline" />
                                 </div>
                               )}
                               {r.office_address && (

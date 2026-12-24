@@ -1,4 +1,5 @@
 import { getPool } from "../db";
+import { find_phone_numbers, main_phone_number, street_address } from "@shared/contact-details";
 
 // ============================================================================
 // Unified Resource Directory catalog (U3 cutover, 2026-11-10).
@@ -164,7 +165,7 @@ export function is_url_shaped(value: unknown): boolean {
 }
 
 export function is_phone_shaped(value: unknown): boolean {
-  return String(value ?? "").replace(/\D/g, "").length >= 3;
+  return find_phone_numbers(String(value ?? "")).length > 0;
 }
 
 export type catalog_contact = {
@@ -176,18 +177,20 @@ export type catalog_contact = {
   contact_quality: string;
   manually_reviewed: boolean;
   manual_source_reference: string | null;
+  /** For a phone: the number a "Call" button dials. The map page can't run the shared check itself. */
+  main_phone?: { text: string; href: string };
 };
 
 /**
  * Type-fidelity guard for person-facing contacts: a value is shown as an
  * email only if it is email-shaped, as a website only if URL-shaped, as a
- * phone only if it carries dialable digits. Unguarded legacy values are
+ * phone only if it holds a number a person can dial or text. Unguarded legacy values are
  * dropped here rather than mislabeled in front of a person.
  */
 export function sanitize_contacts(
   contacts: catalog_contact[],
 ): catalog_contact[] {
-  return contacts.filter((contact) => {
+  const shown = contacts.filter((contact) => {
     const type = contact.contact_type.toLowerCase();
     if (type === "email") return is_email_shaped(contact.contact_value);
     if (
@@ -202,6 +205,11 @@ export function sanitize_contacts(
       return is_phone_shaped(contact.contact_value);
     }
     return true;
+  });
+  return shown.map((contact) => {
+    if (!["phone", "hotline"].includes(contact.contact_type.toLowerCase())) return contact;
+    const main = main_phone_number(contact.contact_value);
+    return main ? { ...contact, main_phone: { text: main.text, href: main.href } } : contact;
   });
 }
 
@@ -625,7 +633,7 @@ async function load_locations_for(
     const list = by_entity.get(row.resource_entity_id) ?? [];
     list.push({
       location_id: String(row.location_id),
-      address_line1: row.address_line1 ?? null,
+      address_line1: street_address(row.address_line1),
       address_line2: row.address_line2 ?? null,
       city: row.city ?? null,
       county: row.county ?? null,
