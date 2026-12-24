@@ -127,7 +127,10 @@ const registered_client_route_patterns = new Set<string>(
 function normalizeClientRoutePath(path: string): string {
   const pathname = path.split(/[?#]/, 1)[0] || "/";
   if (!pathname.startsWith("/")) return pathname;
-  return pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (pathname.length === 1) return pathname;
+  let end = pathname.length;
+  while (end > 0 && pathname[end - 1] === "/") end -= 1;
+  return pathname.slice(0, end);
 }
 
 function matchesRegisteredPattern(pathname: string, pattern: string): boolean {

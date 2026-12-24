@@ -12,7 +12,7 @@ vi.mock("./pg-config", async original => ({
 }));
 
 import { readFileSync } from "node:fs";
-import { REGISTERED_CLIENT_ROUTE_PATTERNS } from "../shared/client-route-registry";
+import { find_registered_client_route, REGISTERED_CLIENT_ROUTE_PATTERNS } from "../shared/client-route-registry";
 import { FEEDBACK_NOT_SAVED } from "../shared/feedback";
 import { appRouter } from "./routers";
 
@@ -85,6 +85,14 @@ describe("a message from the helper button", () => {
     expect(JSON.stringify(rows)).not.toContain("made-up-part");
     // The browser doesn't send the rest either.
     expect(readFileSync("client/src/components/LuminariHelper.tsx", "utf8")).toContain("currentPage: find_registered_client_route(window.location.pathname)");
+  });
+
+  it("answers quickly however long the address is", async () => {
+    const started = performance.now();
+    await feedback(person).submit({ feedbackType: "other", message: "hello", currentPage: `${"/".repeat(200_000)}x` });
+    expect(find_registered_client_route(`${"/".repeat(200_000)}x`)).toBeNull();
+    expect(performance.now() - started).toBeLessThan(1_000);
+    expect((await database.query("select current_page from user_feedback")).rows).toEqual([{ current_page: null }]);
   });
 
   it("is read by an admin only, newest first, with who sent it", async () => {

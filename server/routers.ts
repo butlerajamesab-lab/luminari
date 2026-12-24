@@ -1960,8 +1960,8 @@ const feedbackRouter = router({
     .input(z.object({
       feedbackType: z.enum(["suggestion", "question", "bug_report", "praise", "other"]),
       message: z.string().trim().min(1).max(5000),
-      // The kind of page, such as "/cases/:id", never the address itself. Anything else is dropped.
-      currentPage: z.string().optional().transform(page => (page && find_registered_client_route(page)) || undefined),
+      // The kind of page, such as "/cases/:id", never the address itself. Anything else is dropped, and so is an address too long to be one of ours.
+      currentPage: z.string().optional().transform(page => (page && page.length <= 2_000 && find_registered_client_route(page)) || undefined),
       caseId: z.number().optional(),
       pipelineType: z.string().max(64).optional(),
     }))
