@@ -1,3 +1,5 @@
+import { AccountNeededNotice } from "@/components/AccountNeededNotice";
+import { forget_sign_in_refusal, note_api_refusal } from "@/lib/api-refusal";
 import { should_forward_session } from "@/lib/session-forwarding";
 import { trpc } from "@/lib/trpc";
 import { supabase } from "@/lib/supabase";
@@ -167,6 +169,10 @@ async function getFreshSessionToken(): Promise<string | null> {
  */
 const nativeFetch = globalThis.fetch.bind(globalThis);
 
+supabase.auth.onAuthStateChange(event => {
+  if (event === "SIGNED_IN") forget_sign_in_refusal();
+});
+
 function shouldForwardSupabaseSession(input: RequestInfo | URL): boolean {
   return should_forward_session(input, window.location.origin);
 }
@@ -176,6 +182,8 @@ globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit): Promise
     return nativeFetch(input, init);
   }
 
+  // The visitor can move to another page while this is pending.
+  const requesting_pathname = window.location.pathname;
   // A Request input carries its own headers; keep them unless init overrides.
   const headers = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined));
   if (!headers.has("x-lighthouse-supabase-session")) {
@@ -183,11 +191,13 @@ globalThis.fetch = async (input: RequestInfo | URL, init?: RequestInit): Promise
     if (sessionToken) headers.set("x-lighthouse-supabase-session", sessionToken);
   }
 
-  return nativeFetch(input, {
+  const response = await nativeFetch(input, {
     ...(init ?? {}),
     headers,
     credentials: "include",
   });
+  void note_api_refusal(response, requesting_pathname);
+  return response;
 };
 
 /**
@@ -278,6 +288,7 @@ function AppWithProviders({ RuntimeApp }: { RuntimeApp: ComponentType }) {
     <QueryClientProvider client={queryClient}>
       <trpc.Provider client={trpcClient} queryClient={queryClient}>
         <ClickToReadProvider>
+          <AccountNeededNotice />
           <RuntimeApp />
           <CivicGenomeExportDock />
         </ClickToReadProvider>
