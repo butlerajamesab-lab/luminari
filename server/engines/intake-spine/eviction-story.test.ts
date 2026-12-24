@@ -22,7 +22,10 @@ import { connectSourceWorkflows, type SourceWorkflowRow } from './source-workflo
 const papers = path.join(__dirname, '__fixtures__/made-up-tenant');
 const typed_story = readFileSync(path.join(papers, 'typed-story.txt'), 'utf8').trim().split('\n\n');
 const checked_washington = CHECKED_STEP_LISTS.housing_violation!.find(record => record.state === 'WA')!;
-const checked = new Map<string, unknown>([[checked_washington.id!, checked_washington.steps]]);
+const checked = new Map([[checked_washington.id!, {
+  steps: checked_washington.steps, date_checked: checked_washington.date_checked,
+  official_sources: checked_washington.official_sources, not_confirmed: checked_washington.not_verified ?? [],
+}]]);
 
 function parse_story(statements: string[]): Promise<ParsedArtifact> {
   const context = build_declared_intake_context({
@@ -49,11 +52,11 @@ function washington_row(steps: unknown): SourceWorkflowRow {
   };
 }
 
-function run(artifacts: ParsedArtifact[], stored_steps: unknown = checked_washington.steps) {
+function run(artifacts: ParsedArtifact[], stored_steps: unknown = checked_washington.steps, checked_lists = checked) {
   const entities = processLayer6({ artifacts }).data;
   const relationships = processLayer7({ entities, artifacts }).data;
   const transitions = processLayer9({ entities, artifacts }).data;
-  const connected = connectSourceWorkflows([washington_row(stored_steps)], checked);
+  const connected = connectSourceWorkflows([washington_row(stored_steps)], checked_lists);
   const governed_registry: GovernedLegalRegistryManifest = {
     contract_version: 'luminari.intake.governed-legal-registry.v2', source_tables: [],
     claims: [{ registry_id: 1, claim_type_id: 'eviction_unlawful', canonical_name: 'Eviction', description: null, jurisdiction_layer: null, domain: 'housing',
@@ -105,9 +108,22 @@ describe("the made-up tenant's typed story", () => {
     })).toEqual([]);
   });
 
-  it('holds a stored housing list whose steps are not the checked ones', async () => {
+  it('gives the checked steps in place of a wrong stored list, and names what is not confirmed', async () => {
     const old_steps = [{ ...(checked_washington.steps as any[])[0], deadline: 'SAME DAY' }, ...(checked_washington.steps as any[]).slice(1)];
     const result = run([await parse_story(typed_story)], old_steps);
+    expect(result.holds).toEqual([]);
+    const [action_path] = result.paths;
+    expect(action_path.next_steps.map(step => step.action)).toEqual(checked_washington.steps.map(step => step.action_required));
+    expect(JSON.stringify(action_path)).not.toContain('SAME DAY');
+    expect(action_path.workflow_source_binding?.checked_steps).toEqual({
+      date_checked: checked_washington.date_checked, official_sources: checked_washington.official_sources,
+      not_confirmed: checked_washington.not_verified,
+    });
+    expect(action_path.foothold_complete).toBe(false);
+  });
+
+  it('holds a stored housing list that has no checked steps', async () => {
+    const result = run([await parse_story(typed_story)], undefined, new Map());
     expect(result.holds).toMatchObject([{ reason: 'steps_not_checked' }]);
     expect(result.paths.every(item => item.workflow_registry_id === null)).toBe(true);
   });

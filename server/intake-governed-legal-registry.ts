@@ -221,7 +221,10 @@ export async function load_governed_legal_registry(
 
   const source_workflows = connectSourceWorkflows(
     source_workflows_result.rows,
-    new Map((CHECKED_STEP_LISTS.housing_violation ?? []).flatMap(record => record.id ? [[record.id, record.steps] as const] : [])),
+    new Map((CHECKED_STEP_LISTS.housing_violation ?? []).flatMap(record => record.id ? [[record.id, {
+      steps: record.steps, date_checked: record.date_checked, official_sources: record.official_sources,
+      not_confirmed: record.not_verified ?? [],
+    }] as const] : [])),
   );
   const manifest = normalizeGovernedLegalRegistry({
     contract_version: GOVERNED_LEGAL_REGISTRY_CONTRACT_VERSION,

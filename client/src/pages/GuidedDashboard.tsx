@@ -126,6 +126,8 @@ function GuidedUploadSection({ caseId, onUploadComplete }: { caseId: number; onU
 function NarrativeFindings({ caseId }: { caseId: number }) {
   const [, setLocation] = useLocation();
   const { data: findings, isLoading } = trpc.findings.listEnriched.useQuery({ caseId });
+  const { data: intakeStatus } = trpc.analyze.getIntakeSpineStatus.useQuery({ caseId });
+  const review_finished = intakeStatus?.some(session => session.execution_complete) ?? false;
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [expandedId, setExpandedId] = useState<number | null>(null);
 
@@ -147,6 +149,21 @@ function NarrativeFindings({ caseId }: { caseId: number }) {
       <Card>
         <CardContent className="p-5">
           <Skeleton className="h-32 w-full" />
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if ((!findings || findings.length === 0) && review_finished) {
+    return (
+      <Card>
+        <CardContent className="p-5 space-y-3">
+          <p className="text-sm">The review is finished. What it read is on these pages:</p>
+          <div className="flex flex-wrap gap-2">
+            <Button size="sm" variant="outline" onClick={() => setLocation("/claim-elements")}>See what kind of problem it found</Button>
+            <Button size="sm" variant="outline" onClick={() => setLocation("/enforcement-pathway")}>See the next steps</Button>
+            <Button size="sm" variant="outline" onClick={() => setLocation("/findings")}>See the facts it read</Button>
+          </div>
         </CardContent>
       </Card>
     );
@@ -355,7 +372,7 @@ function ActionPath({ caseId }: { caseId: number }) {
                 <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0" />
                 <div>
                   <p className="text-xs font-medium text-foreground">
-                    {findingCount} finding{findingCount !== 1 ? "s" : ""} identified
+                    {findingCount === 0 ? "Review finished" : `${findingCount} finding${findingCount !== 1 ? "s" : ""} identified`}
                   </p>
                   <p className="text-[10px] text-muted-foreground">
                     {isSealed
