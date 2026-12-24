@@ -56,22 +56,43 @@ describe("what people say, on Benefits", () => {
     ["my mom needs a nursing home", ["medicaid"]],
     ["I lost my job", ["snap", "medicaid", "tanf"]],
     ["I am disabled and can't work", ["medicaid"]],
+    ["SNAP", ["snap"]], ["I need SNAP", ["snap"]], ["I was denied SNAP", ["snap"]], ["LIHEAP", ["liheap"]],
+    ["ICE took my husband and we have no income", ["snap", "tanf"]],
+    ["there is no food in the house", ["snap"]],
+    ["we have no power in our apartment", ["liheap"]],
+    ["I am having trouble paying rent", ["section8", "211"]],
+    ["I got my tooth pulled and can't pay the dentist", ["medicaid"]],
+    ["I can't make rent", ["section8", "211"]],
+    ["I got pregnant", ["medicaid"]],
+    ["I am not suicidal, I just need help with rent", ["section8", "211"]],
   ])("%s", (words, programs) => {
     const found = benefits(words);
     for (const program of programs) expect(found).toContain(program);
   });
 
-  it.each(["I was denied unemployment", "my husband died", "My landlord kept my security deposit", "my car broke down", "I had a bad meal at a restaurant"])(
+  it.each([
+    "I was denied unemployment", "my husband died", "My landlord kept my security deposit", "my car broke down", "I had a bad meal at a restaurant",
+    "I had trouble with my doctor", "I can't stand my doctor", "I can't make my doctor listen", "I can't pay attention at the hospital", "no power over my own life", "My power of attorney was cut off", "we have no food allergies", "not enough food at the jail",
+    "My school kicked me out", "the bouncer kicked me out", "the store kicked us out because we are black", "The babysitter hurt my kid, need help",
+  ])(
     "finds nothing rather than the nearest wrong program: %s", words => { expect(benefits(words)).toEqual([]); });
 
-  it.each([["I want to die", "988_lifeline"], ["panic attacks", "988_lifeline"], ["my husband hits me", "national_dv_hotline"]])(
-    "finds the line for it, and doesn't tell the person how they feel: %s", (words, line) => {
-      const found = matchBenefits({ situation_text: words }).find(match => match.program.id === line);
-      expect(found?.match_reasons).toEqual(["Someone to talk to, free, at any hour"]);
-      for (const match of matchBenefits({ situation_text: words })) {
-        if (match.program.id !== line) expect(match.match_reasons, match.program.id).toEqual(["May help with a place to live or with money"]);
-      }
-    });
+  it.each([
+    "I want to die", "I'm suicidal", "panic attacks", "my husband hits me", "my ex threatened me", "my husband never hits me", "he hit me with his car at a crosswalk",
+    "I hurt myself at work", "I can't go on with this lawsuit",
+  ])("doesn't react to how a person feels or what was done to them: %s", words => {
+    expect(benefits(words)).toEqual([]);
+    expect(read_everyday_needs(words)).toEqual([]);
+  });
+
+  // Measured on the version before this list. Changing it is a decision about help, not about words.
+  const RELEVANT = "Relevant to domestic violence";
+  it.each([
+    ["domestic violence", [["section8", RELEVANT], ["tanf", RELEVANT], ["national_dv_hotline", RELEVANT]]],
+    ["abuse", [["national_dv_hotline", 'Matches your situation: "abuse"', RELEVANT], ["section8", RELEVANT], ["tanf", RELEVANT]]],
+  ])("still shows what it always has for: %s", (words, shown) => {
+    expect(matchBenefits({ situation_text: words }).map(match => [match.program.id, ...match.match_reasons])).toEqual(shown);
+  });
 });
 
 describe("what people say, on What to File and Where", () => {
@@ -83,28 +104,66 @@ describe("what people say, on What to File and Where", () => {
     ["I was fired because of my race", "discrimination_employment"],
     ["SSI denied me", "ben_003_social_security_disability_ssdi_ssi_denial"],
     ["the landlord refused to rent to me because I have kids", "housing_denial"],
+    ["The emergency room refused to treat me", "hlt_002_emtala_emergency_medical_treatment"],
+    ["The hospital is refusing to treat me because I am uninsured", "hlt_002_emtala_emergency_medical_treatment"],
+    ["Landlord won't take my section 8 voucher", "hou_003_source_of_income_discrimination_housing_voucher_section_8"],
+    ["My disabled son isn't getting special education services", "edu_001_idea_special_education_rights"],
+    ["school won't follow my son's IEP", "edu_001_idea_special_education_rights"],
+    ["Insurance denied mental health treatment", "hlt_003_mental_health_parity_violation_mhpaea"],
+    ["I was denied SNAP", "ben_002_snap_food_stamps_wrongful_denial_or_termination"],
+    ["My landlord shut off my water", "hou_005_illegal_eviction_lockout"],
+    ["my landlord kicked me out", "eviction_unlawful"],
   ])("%s", (words, topic) => { expect(topics(words)[0]).toBe(topic); });
 
-  it.each(["My landlord kept my security deposit", "I was denied unemployment", "my hours were cut", "my heat is shut off", "I have mental health problems"])(
+  it.each(["My landlord kept my security deposit", "I was denied unemployment", "my hours were cut", "my heat is shut off", "I have mental health problems", "I can't get my medical records", "My school kicked me out", "the bouncer kicked me out", "the store kicked us out because we are black", "ICE took my husband and we have no income"])(
     "one shared word isn't a match: %s", words => { expect(topics(words)).toEqual([]); });
+
+  it("keeps a topic about being turned down for a person who was", () => {
+    const voucher = "hou_003_source_of_income_discrimination_housing_voucher_section_8";
+    expect(topics("I have a section 8 voucher and my landlord is nice")).not.toContain(voucher);
+    expect(topics("my landlord refused my section 8 voucher")).toContain(voucher);
+  });
+
+  it("needs both halves of a phrase that has two", () => {
+    expect(topics("there is mold in my car")).toEqual([]);
+    expect(topics("there is mold in my apartment")).toEqual(["habitability_violation"]);
+    expect(topics("my son has an IEP")).toEqual([]);
+  });
 
   it.each(["housing discrimination refused rent disability", "fired from job wrongful termination discrimination", "disability benefits denied SSDI appeal", "civil rights violation discrimination equal protection"])(
     "the page's own starting button still finds topics: %s", words => { expect(topics(words).length).toBeGreaterThan(0); });
 });
 
 describe("what people say, in the intake", () => {
+  const suggested = (words: string) => autoDetect({ combined_text: words }).suggestions.map(topic => topic.pipeline_id);
+
   it.each([
     ["my heat is shut off", "housing"],
     ["I can't afford my medicine", "medicaid"],
     ["I lost my job", "unemployment"],
-    ["we ran out of food money", "snap"],
-    ["my husband hits me", "vulnerable"],
+    ["my husband hits me", "other"],
+    ["I want to die", "other"],
   ])("%s", (words, topic) => { expect(first_topic(words)).toBe(topic); });
 
+  it.each([
+    ["ICE took my husband and we have no income", "immigration", "benefits"],
+    ["14 days to pay or move out", "workplace", "housing"],
+    ["The hospital is refusing to treat me because I am uninsured", "medmalpractice", "medicaid"],
+    ["I was arrested for sleeping in my car", "policemisconduct", "housing"],
+    ["we ran out of food money", "consumer", "snap"],
+  ])("keeps its own topic first, and shows the other beside it: %s", (words, own, beside) => {
+    expect(first_topic(words)).toBe(own);
+    expect(suggested(words)).toContain(beside);
+  });
+
+  it("doesn't take a power of attorney for electricity", () => {
+    expect(first_topic("My power of attorney was cut off")).toBe("guardianship");
+    expect(suggested("My power of attorney was cut off")).not.toContain("housing");
+  });
+
   it("doesn't read needing a nursing home as harm in one", () => {
-    const suggested = autoDetect({ combined_text: "my mom needs a nursing home" }).suggestions.map(topic => topic.pipeline_id);
-    expect(suggested).not.toContain("nursing");
-    expect(suggested).not.toContain("elderabuse");
+    expect(suggested("my mom needs a nursing home")).not.toContain("nursing");
+    expect(suggested("my mom needs a nursing home")).not.toContain("elderabuse");
     expect(match_story_to_find_help(["my mom needs a nursing home"]).problem).toBeNull();
     for (const harm of ["Mom has bedsores at her nursing home and nobody helps.", "my mom needs a new nursing home because they hit her"]) {
       expect(match_story_to_find_help([harm]).problem, harm).toBe("elder_abuse");
@@ -125,6 +184,10 @@ describe("what people say, in the intake", () => {
     const moved = [...phrases].filter(phrase => ids(before, phrase)[0] !== ids(autoDetect, phrase)[0]);
     expect(phrases.size).toBeGreaterThan(500);
     expect(moved).toEqual([]);
+    // The same holds when an everyday need is said in the same breath.
+    const beside_a_need = [...phrases].flatMap(phrase => ["we have no income", "my heat is shut off", "I lost my job"].map(need => `${phrase} and ${need}`))
+      .filter(words => ids(before, words)[0] !== "other" && ids(before, words)[0] !== ids(autoDetect, words)[0]);
+    expect(beside_a_need).toEqual([]);
   });
 });
 

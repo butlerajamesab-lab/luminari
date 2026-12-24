@@ -5,42 +5,38 @@
  * entry is a whole phrase and never a single shared word, so "security deposit"
  * is not Social Security and a bad meal is not hunger. When nothing here fits,
  * the answer is nothing, and the page says so.
+ *
+ * Words about danger or despair are left out on purpose. The crisis line on each
+ * page is always there, and nothing here reacts to how a person feels.
  */
 
 /** Said when an office turned the person down, or took something away. */
 export const REFUSED = /\b(?:den(?:y|ies|ied|ying|ial)|refus\w+|reject\w+|turned (?:me|us|it|him|her|them) down|said no|won'?t (?:cover|pay|approve)|not covered|cut(?: off)?|stopped|reduced|terminated|ended|overpa\w+)\b/;
 export const TREATED_UNFAIRLY = /\b(?:discriminat\w*|racis\w*|sexis\w*|harass\w*|pregnan\w*|because (?:of my|i'?m|i am) (?:\w+ )?(?:race|age|sex|gender|religion|disability|disabled|black|asian|latin[oax]|hispanic|native|muslim|jewish|gay|lesbian|trans\w*|a woman|too old|older|accent|national origin|skin colou?r|faith))\b/;
-export const PARTNER_DANGER = /\b(?:domestic violence|partner violence|abusive (?:partner|husband|wife|boyfriend|girlfriend|ex)|(?:partner|husband|wife|boyfriend|girlfriend|spouse|ex)(?:,? \w+){0,4} (?:(?:hits?|hitting|beats?|beating|punch\w*|slap\w*|chok\w+|strangl\w+|hurts?|hurting|kill|abus\w+|raped?|rapes)|threaten\w*(?: \w+){0,3}) (?:me|us|my (?:kids?|son|daughter|children))|(?:afraid|scared|terrified) of my (?:partner|husband|wife|boyfriend|girlfriend|spouse|ex)|(?:he|she) (?:hits?|beats?|chok\w+|strangl\w+) me)\b/;
 
-const CANT_PAY = "(?:can't|cannot|can not|cant|couldn't|could not|unable to|not able to|struggl\\w+ to|trouble|hard to|no money (?:for|to)|(?:don't|do not) have (?:the |enough |any )?money (?:for|to))(?: (?:even|really|always))?(?: (?:afford|pay(?:ing)?(?: for)?|cover(?:ing)?|make|making|buy(?:ing)?|get(?:ting)?|keep up with))?(?: to (?:pay(?: for)?|buy|get|fill|see))?";
+const PAY = "(?:afford|pay(?! attention)(?: for)?|cover|buy|keep up with)(?: to (?:pay(?: for)?|buy|get|fill|see|go to))?";
+const PAYING = "(?:affording|paying(?! attention)(?: for)?|covering|buying|keeping up with)";
+const CANT_PAY = `(?:(?:can't|cannot|can not|cant|couldn't|could not|unable to|not able to|struggl\\w+ to|hard to)(?: (?:even|really|always))? ${PAY}|(?:trouble|struggling with|hard time) ${PAYING}|(?:no|(?:don't|do not) have (?:the |enough |any )?) ?money (?:for|to (?:${PAY}|get|fill|see|go to)))`;
 const ANY_FEW = "(?: [\\w'-]+){0,3}?";
 const OFF = "(?:shut|turned|cut|being shut|getting shut)";
-const POWER = "(?:heat|heating|power|electric|electricity|gas|lights?|furnace|utilit(?:y|ies))";
+const POWER = "(?:heat|heating|power(?! of attorney)|electric|electricity|gas|lights?|furnace|utilit(?:y|ies))";
 const ENERGY_BILL = "(?:electric(?:ity)?|power|gas|heating|heat|energy|utility|light|oil|propane) bills?|utilities";
 /** Where the trouble is, when the story says so. */
 const AT_WORK = /\b(?:employer|boss|manager|supervisor|coworkers?|jobs?|(?:at|from) work|hired|fired|laid off|promot\w+)\b/;
 const AT_HOME = /\b(?:landlord|property manager|tenant|lease|rent\w*|apartment|evict\w*)\b/;
 const HOME = "(?:landlord|property manager|tenant|lease|rental|apartment)";
-const FOOD = "(?:food|groceries)";
+const FOOD = "(?:food(?! (?:allerg\\w*|poison\\w*|truck|service|handler|court|(?:at|in|from) (?:the |this |that |our |my )?(?:jail|prison|school|cafeteria|restaurant|detention|facility|hospital|nursing home)))|groceries)";
 const MEDICINE = "(?:medicines?|medications?|meds|prescriptions?|insulin|inhalers?|doctors?|dentist|hospital|surgery|medical (?:bills?|care)|treatment)";
 
 const words = (...patterns: string[]) => new RegExp(`(?<![\\w'])(?:${patterns.join("|")})(?![\\w'])`);
 
-const SELF_HARM = words(
-  "suicid(?:e|al)", "want to die", "wanna die", "kill(?:ing)? (?:myself|himself|herself|themselves)", "end (?:my life|it all)", "hurt(?:ing)? myself", "self[ -]harm(?:ing)?",
-  "(?:don't|do not) want to (?:live|be alive|be here|go on)(?: anymore)?", "no reason to live", "(?:can't|cannot) (?:cope|go on)", "mental health crisis", "panic attacks?", "(?:i'm|i am|feel|feeling)(?: \\w+)? (?:hopeless|depressed)",
-);
 /** Said when someone in care is being hurt or left without help. Needing a care home isn't that. */
 export const HURT = /\b(?:abus\w*|neglect\w*|hit|hits|hitting|hurt\w*|bruis\w*|bed ?sores?|steal\w*|stole|stolen|scam\w*|exploit\w*|understaffed|not being cared for|left (?:her|him|them|alone)|money (?:is )?missing|fell|falls)\b/;
 
 
-const ANY_HOUR = { line: "Someone to talk to, free, at any hour", other: "May help with a place to live or with money" } as const;
-
 type Need = {
   /** Finishes "You wrote about ...". */
   about: string;
-  /** Shown in place of that sentence, where naming what the person wrote would tell them how they feel: one for the phone line, one for the other programs. */
-  reason?: { line: string; other: string };
   said: RegExp;
   /** Also has to be somewhere in the same story. */
   and?: RegExp;
@@ -60,7 +56,7 @@ export const NEEDS: Readonly<Record<string, Need>> = {
   food: {
     about: "food",
     said: words(
-      "food stamps?", "ebt", "calfresh", "basic food", "wic", "snap (?:benefits?|application|card|case|office)", "(?:on|for|get|getting|my|lost) snap",
+      "food stamps?", "ebt", "calfresh", "basic food", "wic", "snap (?:benefits?|application|card|case|office|was|were|got|denied|stopped)", "^snap$", "(?:on|for|get|getting|my|lost|need|want|(?:denied|refused|cut off)(?: me| my| from)?) snap(?! (?:decision|judg\\w+|out|at))",
       "food (?:bank|pantry|assistance|help|money)", "hungry(?! for)", "starving", "nothing to eat", "feed (?:my|the|our) (?:kids|children|family|baby|son|daughter)",
       `${CANT_PAY}${ANY_FEW} ${FOOD}`, `(?:out of|low on|no|not enough|without|need|help with|money for)(?: any| more| some)? ${FOOD}`, "(?:out of|no|enough) money(?: left)? for food",
     ),
@@ -89,14 +85,14 @@ export const NEEDS: Readonly<Record<string, Need>> = {
   },
   pregnancy: {
     about: "a pregnancy",
-    said: words("(?:i'm|i am|she's|she is|(?:wife|girlfriend|daughter|sister|partner) is|months|weeks) pregnant", "prenatal", "expecting a baby", "baby on the way"),
+    said: words("(?:i'm|i am|i got|i was|she's|she is|(?:wife|girlfriend|daughter|sister|partner) is|months|weeks) pregnant", "prenatal", "expecting a baby", "baby on the way"),
     programs: ["medicaid"],
     life_events: ["pregnancy"],
   },
   rent: {
     about: "rent",
     said: words(
-      `(?:help (?:with|paying|to pay)|behind on|late on|owe|short on)${ANY_FEW} rent`, `${CANT_PAY}${ANY_FEW} rent`, "rent (?:help|assistance)", "section 8", "housing voucher", "rent (?:is|got) too high",
+      `(?:help (?:with|paying|to pay)|behind on|late on|owe|short on)${ANY_FEW} rent`, `${CANT_PAY}${ANY_FEW} rent`, "(?:can't|cannot|couldn't|won't|trouble) mak(?:e|ing) (?:my |our |the )?rent", "rent (?:help|assistance)", "section 8", "housing voucher", "rent (?:is|got) too high",
     ),
     programs: ["section8", "211"],
     intake_list: "housing:tenant_rights",
@@ -105,7 +101,7 @@ export const NEEDS: Readonly<Record<string, Need>> = {
     about: "having to leave your home",
     said: words(
       "evict(?:ed|ion|ing)?", "notice to (?:quit|vacate|leave|move)(?: out)?", "pay(?: rent)? or (?:quit|vacate|leave|move|get out)(?: out)?", "days to (?:move|leave|get out|vacate)(?: out)?",
-      "kick(?:ed|ing) (?:me|us|her|him|them) out(?: of (?:my|our|the) (?:home|house|apartment|place))?",
+      "kick(?:ed|ing) (?:me|us|her|him|them) out of (?:my|our|the|their|his|her) (?:home|house|apartment|place|room|trailer)", `${HOME}(?: [\\w']+){0,5} kick(?:ed|ing|s)? (?:me|us|her|him|them) out`,
     ),
     programs: ["section8", "211"],
     life_events: ["eviction_notice", "eviction"],
@@ -129,7 +125,7 @@ export const NEEDS: Readonly<Record<string, Need>> = {
   energy: {
     about: "heat, power or an energy bill",
     said: words(
-      `${POWER}(?: \\w+){0,3} ${OFF} off`, `${OFF} (?:off )?(?:my|our|the) ${POWER}(?: off)?`, `(?:no|without) (?:heat|power|electricity)`, `shut-?off notice`,
+      `${POWER}(?: \\w+){0,3} ${OFF} off`, `${OFF} (?:off )?(?:my|our|the) ${POWER}(?: off)?`, "(?:no|without) (?:heat|power|electricity)(?! (?:over|to|of|in|at) (?!(?:my|our|the) (?:house|home|apartment|place|building)))", "shut-?off notice", "liheap", "(?:energy|heating|utility) assistance",
       `${CANT_PAY}${ANY_FEW} (?:${ENERGY_BILL})`, `(?:help (?:with|paying|to pay)|behind on|late on|owe)${ANY_FEW} (?:${ENERGY_BILL})`,
     ),
     programs: ["liheap", "tx_ceap"],
@@ -141,6 +137,11 @@ export const NEEDS: Readonly<Record<string, Need>> = {
     said: words(`water(?: \\w+){0,3} ${OFF} off`, `${OFF} (?:off )?(?:my|our|the) water(?: off)?`, `${CANT_PAY}${ANY_FEW} water bill`),
     programs: ["211"],
     intake_list: "housing:utility_shutoff_abuse",
+  },
+  utility_cut_by_landlord: {
+    about: "a landlord cutting off a utility",
+    said: words(`${HOME}(?: [\\w']+){0,4} ${OFF} (?:off )?(?:my|our|the) (?:water|${POWER})(?: off)?`),
+    claims: ["hou_005_illegal_eviction_lockout"],
   },
   repairs: {
     about: "repairs to a rented home",
@@ -159,6 +160,12 @@ export const NEEDS: Readonly<Record<string, Need>> = {
     ),
     claims: ["housing_denial"],
   },
+  voucher_refused: {
+    about: "a refused housing voucher",
+    said: words("(?:won't|will not|wouldn't|doesn't|does not|don't|didn't|refus\\w+(?: to)?|reject\\w+|den(?:ied|ies)|not)(?: [\\w']+){0,6} (?:section 8|vouchers?)", "no section 8"),
+    and: words(HOME, "rent", "apartments?"),
+    claims: ["hou_003_source_of_income_discrimination_housing_voucher_section_8"],
+  },
   rent_raised: {
     about: "a rent increase",
     said: words("rais(?:ed|es|ing)(?: \\w+){0,2} rent", "rent (?:increase|went up|is going up|hike)"),
@@ -167,7 +174,7 @@ export const NEEDS: Readonly<Record<string, Need>> = {
   },
   job_loss: {
     about: "losing work",
-    said: words("(?:lost|losing|lose) (?:my|his|her|our|their) jobs?", "laid off", "out of work", "unemployed", "no income"),
+    said: words("(?:lost|losing|lose) (?:my|his|her|our|their) jobs?", "laid off", "out of work", "unemployed"),
     life_events: ["job_loss"],
     intake_list: "unemployment:unemployment_benefits",
   },
@@ -201,8 +208,8 @@ export const NEEDS: Readonly<Record<string, Need>> = {
   },
   cash: {
     about: "money to live on",
-    said: words("cash (?:assistance|aid)", "tanf", "welfare benefits", "on welfare", "no money", `${CANT_PAY}${ANY_FEW} (?:my |the |our )?bills`),
-    programs: ["tanf"],
+    said: words("cash (?:assistance|aid)", "tanf", "welfare benefits", "on welfare", "no money", "no income", `${CANT_PAY}${ANY_FEW} (?:my |the |our )?bills`),
+    programs: ["tanf", "snap"],
     intake_list: "benefits:public_assistance_dispute",
   },
   disability: {
@@ -224,26 +231,29 @@ export const NEEDS: Readonly<Record<string, Need>> = {
   },
   childcare: {
     about: "childcare",
-    said: words("child ?care", "day ?care", "baby ?sitter"),
-    and: words("need", "find", "looking for", "afford", "pay", "paying", "help", "no", "cost"),
+    said: words(`(?:need|find|finding|looking for|afford|pay for|paying for|help with|cost of|no)${ANY_FEW} (?:child ?care|day ?care|baby ?sitter)`),
     programs: ["211"],
+  },
+  emergency_care: {
+    about: "emergency care",
+    said: words("emergency (?:room|department)", "the er", "emergency care", "hospital"),
+    and: /\b(?:refus\w+ (?:to )?(?:\w+ ){0,2}(?:treat|see|help|admit|examine|care|treatment)|turn(?:ed|ing) (?:me|us|him|her|them) away|sen[dt] (?:me|us|him|her|them) (?:home|away)|(?:won't|wouldn't|didn't|will not|would not) (?:\w+ )?(?:treat|see|help|admit|examine))\b/,
+    claims: ["hlt_002_emtala_emergency_medical_treatment"],
+  },
+  mental_health_coverage: {
+    about: "coverage for mental health care",
+    said: words("mental health", "therapy", "therapist", "psychiatr\\w+", "substance use", "addiction treatment", "rehab"),
+    and: /\b(?:insurance|insurer|health plan)\b/,
+    claims_if_refused: ["hlt_003_mental_health_parity_violation_mhpaea"],
+  },
+  special_education: {
+    about: "special education",
+    said: words("iep", "special ed(?:ucation)?"),
+    and: /\b(?:not|never|no|without|\w+n't|refus\w+|den(?:y|ies|ied|ying)|ignor\w+|stopp\w+|cut|took|delay\w*)\b/,
+    claims: ["edu_001_idea_special_education_rights"],
   },
   new_baby: { about: "a new baby", said: words("new baby", "newborn", "just had (?:a|our|my) baby"), life_events: ["new_baby"] },
   divorce: { about: "a divorce", said: words("divorc(?:e|ed|ing)", "separated from my (?:husband|wife|spouse|partner)"), life_events: ["divorce"] },
-  partner_danger: {
-    about: "someone hurting or threatening you",
-    reason: ANY_HOUR,
-    said: PARTNER_DANGER,
-    programs: ["national_dv_hotline"],
-    life_events: ["domestic_violence"],
-    intake_list: "vulnerable:domestic_violence",
-  },
-  self_harm: {
-    about: "a hard time",
-    reason: ANY_HOUR,
-    said: SELF_HARM,
-    programs: ["988_lifeline"],
-  },
 };
 
 export type NeedKey = keyof typeof NEEDS;

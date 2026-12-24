@@ -3,7 +3,7 @@
  * topic; a topic covers more than one kind of trouble, so the story must also
  * say the thing that problem's steps are about. Otherwise the person is asked.
  */
-import { HURT, PARTNER_DANGER, read_everyday_needs, REFUSED, TREATED_UNFAIRLY } from "./everyday-words";
+import { HURT, read_everyday_needs, REFUSED, TREATED_UNFAIRLY } from "./everyday-words";
 import { autoDetect } from "./intake-autodetect";
 import { FIND_HELP_BY_SITUATION, type FindHelpProblemKey, type StoryFindHelp } from "../shared/find-help";
 import { find_state_in_text } from "../shared/state-in-text";
@@ -13,6 +13,7 @@ const HEALTH_CARE = /\b(?:health|medical|medicine|medication|prescription|doctor
 const HOME_TROUBLE = /\b(?:landlord|evict\w*|tenant|lease|rent|rental|renting|apartment|lock(?:ed)? (?:me|us) out|lockout)\b/;
 const OTHER_HOUSING = /\b(?:foreclos\w*|mortgage|refused to rent|wouldn'?t rent|won'?t rent to|fair housing|housing discrimination|short.term rental|airbnb|security deposit|(?:car|truck|vehicle|equipment) (?:lease|rental)|repossess\w*)\b/;
 const UNPAID = /\b(?:wage theft|unpaid (?:wages|overtime|hours|work)|owes? me|off the clock|(?:stole|stealing|withh(?:e|o)ld\w*|kept|keeps|keeping) my (?:wages|pay|tips|paycheck|last check)|(?:never|not|didn'?t|doesn'?t|hasn'?t|haven'?t|won'?t|refus\w+ to|without|wasn'?t|isn'?t)(?: \w+){0,2} (?:pay|paid|paying|overtime|wages|paycheck|minimum wage)|less than minimum wage)\b/;
+const PARTNER_DANGER = /\b(?:domestic violence|partner violence|abusive (?:partner|husband|wife|boyfriend|girlfriend|ex)|(?:partner|husband|wife|boyfriend|girlfriend|spouse|ex)(?:,? \w+){0,4} (?:(?:hits?|hitting|beats?|beating|punch\w*|slap\w*|chok\w+|strangl\w+|hurts?|hurting|kill|abus\w+|raped?|rapes)|threaten\w*(?: \w+){0,3}) (?:me|us|my (?:kids?|son|daughter|children))|(?:afraid|scared|terrified) of my (?:partner|husband|wife|boyfriend|girlfriend|spouse|ex)|(?:he|she) (?:hits?|beats?|chok\w+|strangl\w+) me)\b/;
 
 const SOCIAL_SECURITY = /\b(?:ssi|ssdi|social security|disability (?:benefits?|check|payments?))\b/;
 

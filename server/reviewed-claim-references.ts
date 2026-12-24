@@ -24,7 +24,7 @@ export function get_reviewed_claim_reference(claim_type: string) {
 /** Words so common in these topics that they say nothing about which one fits. */
 const COMMON_WORDS = new Set([
   "landlord", "tenant", "housing", "rent", "rental", "employer", "employee", "worker", "work", "employment", "agency", "state", "local", "government", "public", "federal",
-  "denied", "denial", "benefit", "benefits", "security", "social", "hours", "health", "healthcare", "insurance", "hospital", "school", "leave", "fired", "complained", "reported",
+  "denied", "denial", "benefit", "benefits", "security", "social", "hours", "health", "healthcare", "medical", "insurance", "hospital", "school", "leave", "fired", "complained", "reported",
   "legal", "law", "laws", "proper", "without", "fails", "failure", "treats", "based", "pay", "paid", "conditions", "notice", "application", "takes", "action", "required", "including",
   "wrongful", "illegal", "unlawful", "violation", "violations", "other", "with", "from", "that", "service", "services", "business", "provider", "because", "refused", "refuses", "applicant", "attempts", "terms", "language", "english", "color", "utilities",
 ]);

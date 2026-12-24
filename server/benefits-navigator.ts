@@ -247,6 +247,7 @@ export function matchBenefits(input: BenefitMatchInput): BenefitMatch[] {
   const story = input.situation_text ?? "";
   const needs = read_everyday_needs(story);
   const story_text = story.toLowerCase().replace(/[\u2018\u2019]/g, "'");
+  const names_violence = detectLifeEvents(story).includes("domestic_violence");
 
   // Detect state from text or use explicitly provided state
   const detectedStateCode = input.state_code || _detectState(story);
@@ -267,18 +268,32 @@ export function matchBenefits(input: BenefitMatchInput): BenefitMatch[] {
       const named = need.programs?.includes(program.id);
       if (named || need.life_events?.some(event => program.life_events.includes(event))) {
         score += named ? 5 : 4;
-        reasons.push(need.reason ? need.reason[named ? "line" : "other"] : `You wrote about ${need.about}`);
+        reasons.push(`You wrote about ${need.about}`);
       }
     }
 
-    // 2. A state program's own phrases
-    const phrase = program.situation_signals.find(signal => signal.includes(" ") && as_phrase(signal).test(story_text));
+    // 2. "Domestic violence" and "abuse" show what they always have. What help appears for them isn't decided here.
+    if (names_violence && program.life_events.includes("domestic_violence")) {
+      if (program.id === "national_dv_hotline") {
+        for (const signal of program.situation_signals) {
+          if (story_text.includes(signal.toLowerCase())) {
+            score += 3;
+            reasons.push(`Matches your situation: "${signal}"`);
+          }
+        }
+      }
+      score += 4;
+      reasons.push("Relevant to domestic violence");
+    }
+
+    // 3. A state program's own phrases
+    const phrase = program.id !== "national_dv_hotline" && program.situation_signals.find(signal => signal.includes(" ") && as_phrase(signal).test(story_text));
     if (phrase) {
       score += 3;
       reasons.push(`You wrote "${phrase}"`);
     }
 
-    // 3. Pipeline category matching
+    // 4. Pipeline category matching
     if (input.pipeline_category) {
       const normalizedCat = input.pipeline_category.toLowerCase().replace(/[\s&]+/g, "_");
       for (const cat of program.pipeline_categories) {
@@ -290,13 +305,13 @@ export function matchBenefits(input: BenefitMatchInput): BenefitMatch[] {
       }
     }
 
-    // 4. Pipeline ID matching
+    // 5. Pipeline ID matching
     if (input.pipeline_id && program.pipeline_ids.includes(input.pipeline_id)) {
       score += 7;
       reasons.push(`Directly related to your case type`);
     }
 
-    // 5. Life events the caller named
+    // 6. Life events the caller named
     for (const event of input.life_events ?? []) {
       if (program.life_events.includes(event)) {
         score += 4;
@@ -304,7 +319,7 @@ export function matchBenefits(input: BenefitMatchInput): BenefitMatch[] {
       }
     }
 
-    // 6. Facts the caller gave about the person
+    // 7. Facts the caller gave about the person
     for (const [fact, category, ids, points, reason] of ABOUT_THE_PERSON) {
       if (input.demographics?.[fact] && (program.category === category || ids.includes(program.id))) {
         score += points;

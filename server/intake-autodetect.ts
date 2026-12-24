@@ -1425,19 +1425,24 @@ export function autoDetect(
   if (needs.some(need => need.key === "long_term_care") && !HURT.test(combinedText.toLowerCase())) {
     for (const topic of ["nursing", "elderabuse"]) best_by_pipeline.delete(topic);
   }
-  // Everyday phrases fill in only where the intake's own words find nothing strong.
+  // Everyday phrases stand in when the intake's own words find nothing. When they
+  // find something weak, the phrase's topic is shown beside it and never ahead of it.
+  const own_scores = [...best_by_pipeline.values()].map(({ score }) => score);
+  const best_own_score = Math.max(...own_scores);
+  const own_topics = new Set(best_by_pipeline.keys());
   if (![...best_by_pipeline.values()].some(({ matchedSignals }) => matchedSignals.some(signal => signal.startsWith("primary:")))) {
     for (const need of needs) {
       const profile = need.intake_list && profiles.get(need.intake_list);
-      if (!profile) continue;
+      if (!profile || own_topics.has(profile.pipeline_id)) continue;
       const current = best_by_pipeline.get(profile.pipeline_id);
       best_by_pipeline.set(profile.pipeline_id, {
         profile: current?.profile ?? profile,
-        score: (current?.score ?? 0) + EVERYDAY_PHRASE_WEIGHT,
+        score: own_scores.length ? Math.min(EVERYDAY_PHRASE_WEIGHT, best_own_score) : (current?.score ?? 0) + EVERYDAY_PHRASE_WEIGHT,
         matchedSignals: [...(current?.matchedSignals ?? []), `primary:${need.words}(${EVERYDAY_PHRASE_WEIGHT})`],
       });
     }
   }
+  // The intake's own topics come first in the map, and sorting keeps that order when two are equal.
   const scored = [...best_by_pipeline.values()];
 
   // Sort by score descending
