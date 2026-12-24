@@ -139,14 +139,15 @@ const LOCAL_PLACES: Readonly<Record<string, string>> = {
 /**
  * Stored entries kept off the list because what they say is wrong or not
  * confirmed. The rows themselves are untouched. Remove each one here once its
- * rows are repaired.
+ * rows are repaired. They are named by where they are stored: the live view
+ * numbers its rows by position, so an id moves whenever a row is added.
  */
-export const HELD_BACK: ReadonlyArray<{ ids: readonly number[]; name: string; reason: string }> = [
-  { ids: [39107, 41167], name: "Housing Justice Project", reason: "Its phone and website aren't confirmed. Other entries for it, with the county bar's own page, still show." },
-  { ids: [51542], name: "Section 184 Indian Home Loan (WA)", reason: "Its website is a county housing authority's, not the loan program's." },
-  { ids: [52621], name: "Working Families Tax Credit", reason: "Filed as food. The same credit is also stored under benefits, where it shows." },
+export const HELD_BACK: ReadonlyArray<{ source_table: string; source_ids: readonly string[]; name: string; reason: string }> = [
+  { source_table: "normalized_civic_resource", source_ids: ["cc1e93c8-ec71-4a11-a342-6cfc95db24b6", "d8aa7b5a-1928-4f3a-9073-e403734b71b3"], name: "Housing Justice Project", reason: "Its phone and website aren't confirmed. Other entries for it, with the county bar's own page, still show." },
+  { source_table: "registry_programs", source_ids: ["lmn_92cfd5ca4deca2e22decf2c4"], name: "Section 184 Indian Home Loan (WA)", reason: "Its website is a county housing authority's, not the loan program's." },
+  { source_table: "registry_programs", source_ids: ["lmn_cdee12933cf663a582ccabf6"], name: "Working Families Tax Credit", reason: "Filed as food. The same credit is also stored under benefits, where it shows." },
 ];
-const HELD_BACK_IDS = HELD_BACK.flatMap(({ ids }) => ids);
+const HELD_BACK_ROWS = HELD_BACK.flatMap(({ source_table, source_ids }) => source_ids.map(source_id => ({ source_table, source_id })));
 
 /** A web address with or without its https://. File names and sentences stored as websites don't match. */
 const WEB_ADDRESS = "^(https?://\\S+|([a-z0-9-]+\\.)+(gov|org|com|net|edu|us)(/\\S*)?)$";
@@ -193,9 +194,10 @@ export async function read_entries(kinds: readonly HelpKindKey[], state: case_st
         and category ~* $1
         and lower(btrim(state_code)) = any($2::text[])
         and (btrim(website) ~* $3 or phone ~ '[0-9]{3}')
-        and id <> all($4::int[])
+        and not exists (select 1 from unnest($4::text[], $5::text[]) as held(source_table, source_id)
+                         where held.source_table = unified_resources.source_table and held.source_id = unified_resources.source_id)
       order by name, id`,
-    [kinds.map(kind => HELP_KINDS[kind].category).join("|"), places, WEB_ADDRESS, HELD_BACK_IDS],
+    [kinds.map(kind => HELP_KINDS[kind].category).join("|"), places, WEB_ADDRESS, HELD_BACK_ROWS.map(row => row.source_table), HELD_BACK_ROWS.map(row => row.source_id)],
   );
   return rows;
 }
