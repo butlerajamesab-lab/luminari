@@ -1,3 +1,4 @@
+import { AfterSignIn } from "@/components/SignInNotice";
 import { useState, useMemo } from "react";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -91,7 +92,7 @@ export default function CategoryExplorer() {
             Where is the obstacle showing up in your life right now?
           </h1>
           <p className="text-muted-foreground leading-relaxed max-w-2xl">
-            You can explore more than one area if your situation overlaps. Browse all {categories?.length || 0} categories
+            You can explore more than one area if your situation overlaps. Browse {categories?.length ? `all ${categories.length} categories` : "the categories"}
             to find the right pipeline — or use{" "}
             <button
               onClick={() => setLocation("/guided-intake")}

@@ -1,4 +1,5 @@
 // @ts-nocheck — pre-existing type drift, to be resolved in UI type alignment pass
+import { AfterSignIn } from "@/components/SignInNotice";
 import { useState, useMemo } from "react";
 import { useLocation, useParams } from "wouter";
 import { useCase } from "@/contexts/CaseContext";
@@ -2995,12 +2996,14 @@ function AuthenticatedWorkbenchDashboard() {
             </div>
           ) : (
             <div>
-              <p style={{ fontFamily: fontSans, fontSize: 13, color: wb.muted, marginBottom: 16 }}>
-                No cases yet. Start your first case to open the workbench.
-              </p>
-              <Button onClick={() => navigate("/welcome")}>
-                Start a Case
-              </Button>
+              <AfterSignIn to_see="your cases">
+                <p style={{ fontFamily: fontSans, fontSize: 13, color: wb.muted, marginBottom: 16 }}>
+                  No cases yet. Start your first case to open the workbench.
+                </p>
+                <Button onClick={() => navigate("/welcome")}>
+                  Start a Case
+                </Button>
+              </AfterSignIn>
             </div>
           )}
         </div>

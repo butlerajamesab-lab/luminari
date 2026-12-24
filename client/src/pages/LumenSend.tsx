@@ -4,6 +4,7 @@
  * Generates pre-filled letters, complaints, appeals, and applications
  * from Luminari's registry data. Surfaces eligibility warnings before sending.
  */
+import { AfterSignIn } from "@/components/SignInNotice";
 import { useState, useMemo, useEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import { useWorldIndex } from "@/hooks/useWorldIndex";
@@ -715,11 +716,13 @@ function DraftsList({ onSelectDraft, onCompose }: { onSelectDraft: (id: number) 
         <Card className="bg-card border-border">
           <CardContent className="p-8 text-center">
             <Send className="w-10 h-10 mx-auto text-muted-foreground mb-3" />
-            <p className="text-foreground font-medium">No drafts yet</p>
-            <p className="text-sm text-muted-foreground mt-1">Create your first letter to get started.</p>
-            <Button onClick={onCompose} className="mt-4">
-              <Send className="w-4 h-4 mr-1" /> Compose a Letter
-            </Button>
+            <AfterSignIn to_see="your letters">
+              <p className="text-foreground font-medium">No drafts yet</p>
+              <p className="text-sm text-muted-foreground mt-1">Create your first letter to get started.</p>
+              <Button onClick={onCompose} className="mt-4">
+                <Send className="w-4 h-4 mr-1" /> Compose a Letter
+              </Button>
+            </AfterSignIn>
           </CardContent>
         </Card>
       ) : (

@@ -1,3 +1,4 @@
+import { AfterSignIn } from "@/components/SignInNotice";
 import { CaseActionContextPanel } from "@/components/CaseActionContextPanel";
 import { CaseLegalReferences } from "@/components/CaseLegalReferences";
 import { useCase } from "@/contexts/CaseContext";
@@ -1101,7 +1102,7 @@ function AuthenticatedControlRoom() {
       <div className="flex items-center justify-center h-full">
         <div className="text-center">
           <BarChart3 className="h-12 w-12 mx-auto mb-3 text-muted-foreground/40" />
-          <p className="text-sm text-muted-foreground">Select a case to open the Control Room.</p>
+          <AfterSignIn to_see="your cases"><p className="text-sm text-muted-foreground">Select a case to open the Control Room.</p></AfterSignIn>
           <Button
             variant="outline"
             size="sm"

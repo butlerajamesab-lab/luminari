@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
+vi.mock("@/core/hooks/useAuth", () => ({ useAuth: () => ({ isAuthenticated: true, loading: false }) }));
 vi.mock("@/lib/trpc", () => ({ trpc: {} }));
 vi.mock("@/contexts/CaseContext", () => ({ useCase: vi.fn() }));
 

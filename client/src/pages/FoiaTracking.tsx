@@ -1,3 +1,4 @@
+import { AfterSignIn } from "@/components/SignInNotice";
 import { useState, useMemo, useEffect } from "react";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -622,10 +623,12 @@ export default function FoiaTracking() {
         <Card>
           <CardContent className="p-8 text-center space-y-2">
             <FileText className="h-8 w-8 text-muted-foreground mx-auto" />
-            <p className="text-sm text-muted-foreground">No FOIA requests found.</p>
-            <p className="text-xs text-muted-foreground/60">
-              Generate requests from the Missing Records section in your case's Findings page.
-            </p>
+            <AfterSignIn to_see="your records requests">
+              <p className="text-sm text-muted-foreground">No FOIA requests found.</p>
+              <p className="text-xs text-muted-foreground/60">
+                Generate requests from the Missing Records section in your case's Findings page.
+              </p>
+            </AfterSignIn>
           </CardContent>
         </Card>
       )}

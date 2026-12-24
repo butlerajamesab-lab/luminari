@@ -1,8 +1,8 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { Route, Switch } from "wouter";
+import { Link, Route, Switch } from "wouter";
 import { useEffect } from "react";
-import { Volume2, VolumeX } from "lucide-react";
+import { Briefcase, Volume2, VolumeX } from "lucide-react";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { CaseProvider } from "./contexts/CaseContext";
@@ -10,26 +10,32 @@ import { useClickToRead } from "./contexts/ClickToReadContext";
 import DocketRoom from "./pages/DocketRoom";
 import MobileBottomNav from "./components/MobileBottomNav";
 import { PageTitle } from "./lib/page-title";
+import { use_ways_back } from "./lib/way-back";
 
 /**
- * Read-aloud toggle for the direct-Docket shell. This shell never mounts
- * the Luminari Helper — where the toggle lives in the full application —
- * so the shell carries its own, at the same corner coordinates the helper
- * button uses there. Without it, read-aloud could never be switched on
- * during a direct Docket visit.
+ * The way back and read-aloud for the direct-Docket shell. This shell never
+ * mounts the Luminari Helper, where both live in the full application, so it
+ * carries its own at the same corner. Without them, read-aloud could never be
+ * switched on during a direct Docket visit, and nothing led to the person's cases.
  */
-function DocketReadAloudToggle() {
+function DocketCornerControls() {
   const { enabled, toggle } = useClickToRead();
+  const [own] = use_ways_back();
   return (
-    <button
-      onClick={toggle}
-      aria-pressed={enabled}
-      aria-label={enabled ? "Turn off read aloud" : "Turn on read aloud"}
-      className="fixed bottom-20 right-4 z-50 flex items-center gap-2 rounded-full border border-border/60 bg-card/90 px-3 py-1.5 text-xs text-foreground shadow-lg backdrop-blur transition hover:bg-card md:bottom-6 md:right-6"
-    >
-      {enabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
-      Read aloud: {enabled ? "On" : "Off"}
-    </button>
+    <div className="fixed bottom-20 right-4 z-50 flex items-center overflow-hidden rounded-full border border-border/60 bg-card/90 text-xs text-foreground shadow-lg backdrop-blur md:bottom-6 md:right-6">
+      <Link href={own.href} className="flex min-h-11 items-center gap-2 border-r border-border/60 px-4 transition hover:bg-card">
+        <Briefcase className="h-3.5 w-3.5" /> {own.label}
+      </Link>
+      <button
+        onClick={toggle}
+        aria-pressed={enabled}
+        aria-label={enabled ? "Turn off read aloud" : "Turn on read aloud"}
+        className="flex min-h-11 items-center gap-2 px-4 transition hover:bg-card"
+      >
+        {enabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+        Read aloud: {enabled ? "On" : "Off"}
+      </button>
+    </div>
   );
 }
 
@@ -69,7 +75,7 @@ export default function DocketPublicApp() {
             </main>
             <PageTitle />
             <MobileBottomNav />
-            <DocketReadAloudToggle />
+            <DocketCornerControls />
           </CaseProvider>
         </TooltipProvider>
       </ThemeProvider>

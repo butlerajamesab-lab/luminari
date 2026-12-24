@@ -5,6 +5,7 @@ const state = vi.hoisted(() => ({
   search: '', entities: {} as any, relationships: {} as any, projected: true,
   documents: {} as any, documentRoles: vi.fn(), entityRoles: vi.fn(), graph: vi.fn(),
 }));
+vi.mock("@/core/hooks/useAuth", () => ({ useAuth: () => ({ isAuthenticated: true, loading: false }) }));
 vi.mock('wouter', () => ({ useSearch: () => state.search, useLocation: () => ['/network', vi.fn()] }));
 vi.mock('@/contexts/CaseContext', () => ({ useCase: () => ({ currentCaseId: 44 }) }));
 vi.mock('@/components/ReadAloud', () => ({ default: () => null }));

@@ -1,3 +1,4 @@
+import { AfterSignIn } from "@/components/SignInNotice";
 import { useState, useMemo } from "react";
 import { trpc } from "@/lib/trpc";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -325,7 +326,7 @@ export default function FilingGenerator() {
           <Card className="border-white/10">
             <CardContent className="p-8 text-center">
               <FileText className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
-              <p className="text-muted-foreground">No filing templates found for the selected filters.</p>
+              <AfterSignIn to_see="the filing templates"><p className="text-muted-foreground">No filing templates found for the selected filters.</p></AfterSignIn>
             </CardContent>
           </Card>
         )}

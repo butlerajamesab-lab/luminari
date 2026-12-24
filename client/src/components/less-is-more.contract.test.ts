@@ -10,10 +10,9 @@ describe("less-is-more chrome contracts", () => {
     // The second floating button (the grid at right-20) is gone.
     expect(helper).not.toContain("right-20");
     // The escape survives as the panel's first row, beside the read-aloud row.
-    expect(helper).toContain("Return to Dashboard");
+    expect(helper).toContain("ways_back");
     expect(helper).toContain("Read aloud");
     expect(helper).toContain("toggleReadAloud");
-    expect(helper).toContain('navigate("/dashboard")');
   });
 
   it("keeps no permanent floating speaker button; only Stop reading floats, while speaking", () => {

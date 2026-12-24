@@ -1,3 +1,4 @@
+import { AfterSignIn } from "@/components/SignInNotice";
 import { useCase } from "@/contexts/CaseContext";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -496,8 +497,10 @@ export default function Upload() {
   if (!currentCaseId) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
-        <p className="text-muted-foreground">Select a case first</p>
-        <Button variant="outline" onClick={() => setLocation("/cases")}>Manage Cases</Button>
+        <AfterSignIn to_see="your cases">
+          <p className="text-muted-foreground">Select a case first</p>
+          <Button variant="outline" onClick={() => setLocation("/cases")}>Manage Cases</Button>
+        </AfterSignIn>
       </div>
     );
   }

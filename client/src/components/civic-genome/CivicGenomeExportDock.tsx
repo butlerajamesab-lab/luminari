@@ -35,14 +35,15 @@ export function CivicGenomeExportDock() {
     aria-label="Civic Genome reports and technical data"
     style={{
       position: "fixed",
-      right: "max(1rem, env(safe-area-inset-right))",
+      // Beside the corner helper, so neither covers the other.
+      right: "calc(5.5rem + env(safe-area-inset-right))",
       bottom: "max(1rem, env(safe-area-inset-bottom))",
       zIndex: 120,
       display: "flex",
       flexWrap: "wrap",
       justifyContent: "flex-end",
       gap: ".5rem",
-      maxWidth: "calc(100vw - 2rem)",
+      maxWidth: "calc(100vw - 6.5rem)",
     }}
   >
     {source_bill_id ? <>
