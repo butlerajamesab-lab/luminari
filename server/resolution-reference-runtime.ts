@@ -43,5 +43,6 @@ async function read_references<T extends Record<string, unknown>>(key: keyof typ
 export const read_resolution_deadlines = () => read_references<deadline_reference>("deadlines");
 export const read_resolution_workflows = () => read_references<workflow_reference>("workflows");
 export const read_resolution_agencies = () => read_references<stored_agency>("agencies");
+/** Not shown to a person until a page asks for their county and the court's fee and address are checked. */
 export const read_resolution_courts = () => read_references<court_reference>("courts");
 export const read_resolution_escalations = () => read_references<escalation_reference>("escalations");

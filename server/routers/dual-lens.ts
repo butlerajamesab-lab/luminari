@@ -16,9 +16,9 @@ import { barrier_reference_scope, reference_matches_domain, reference_strings } 
 import { read_diagnostic_signals, read_diagnostic_signal_summary } from "../diagnostic-signal-runtime";
 import { get_reviewed_claim_reference, match_catalog_claims, reviewed_barrier_references, reviewed_claim_catalog, reviewed_source_context, reviewed_proof_reference_issue, type claim_catalog_row } from "../reviewed-claim-references";
 import { deadline_jurisdiction_code } from "../resolution-deadline-contract";
-import { claim_find_help_path, claim_problem, deadline_not_checked, national_offices, offices_for_state } from "../resolution-office-scope";
+import { checked_offices, claim_find_help_path, claim_problem, deadline_not_checked, national_offices, offices_for_state } from "../resolution-office-scope";
 import { read_resolution_workflows, read_resolution_agencies,
-  read_resolution_courts, read_resolution_escalations } from "../resolution-reference-runtime";
+  read_resolution_escalations } from "../resolution-reference-runtime";
 
 // Normalize legacy request keys once, at the transport boundary.
 const resolution_action_input = z.preprocess((value) => {
@@ -191,21 +191,19 @@ export const dualLensRouter = router({
 
   /**
    * Step 4: Find the right agency and forum for a claim.
-   * Returns agencies, courts, and filing information.
+   * Names no court: the page doesn't ask for the person's county, and no stored court's fee is checked.
    */
   find_agency_and_forum: publicProcedure
     .input(resolution_action_input)
     .query(async ({ input }) => {
       const jurisdiction_code = deadline_jurisdiction_code(input.jurisdiction);
       const problem = claim_problem(input.claim_type, input.domain);
-      const [agencies, courts, workflows, escalations] = await Promise.all([
-        read_resolution_agencies(), read_resolution_courts(), read_resolution_workflows(),
+      const [agencies, workflows, escalations] = await Promise.all([
+        read_resolution_agencies(), read_resolution_workflows(),
         read_resolution_escalations(),
       ]);
       const domain_keywords = (input.domain || input.claim_type).toLowerCase().split(/[\s_-]+/).filter(word => word.length > 2);
-      const relevant_courts = jurisdiction_code ? courts.filter(reference =>
-        deadline_jurisdiction_code(reference.jurisdiction) === jurisdiction_code,
-      ) : [];
+      const checked = checked_offices(input.claim_type, input.domain, jurisdiction_code);
       const relevant_workflows = jurisdiction_code ? workflows.filter(reference => {
         const text = [reference.domain, reference.primary_agency, reference.title].join(" ").toLowerCase();
         return deadline_jurisdiction_code(reference.jurisdiction) === jurisdiction_code &&
@@ -217,10 +215,12 @@ export const dualLensRouter = router({
       );
       return {
         reference_status: "applicability_not_established" as const,
-        agencies: offices_for_state(agencies, jurisdiction_code, input.domain || input.claim_type),
+        checked_offices: checked,
+        // The stored offices are unchecked, so a checked one that handles the claim replaces them.
+        agencies: checked?.has_deciding_office ? []
+          : offices_for_state(agencies, jurisdiction_code, input.domain || input.claim_type),
         national_offices: national_offices(problem),
         find_help_path: claim_find_help_path(problem, jurisdiction_code),
-        courts: relevant_courts.slice(0, 5),
         workflows: relevant_workflows.slice(0, 3),
         deadline_assessment: deadline_not_checked(input.jurisdiction),
         escalations: relevant_escalations.slice(0, 3),

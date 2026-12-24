@@ -1,10 +1,11 @@
 import { Link } from "wouter";
 import { ExternalLink } from "lucide-react";
-import { ACTION_CLASS, ContactCard, SELECT_CLASS } from "@/pages/FindHelp";
-import type { FindHelpContact } from "@shared/find-help";
+import { ACTION_CLASS, ContactCard, format_date, OfficeLine, SELECT_CLASS } from "@/pages/FindHelp";
+import type { CheckedOffices, FindHelpContact } from "@shared/find-help";
 import { ALL_PLACES } from "@shared/jurisdiction-substrate";
 
 export interface WhereToFileAnswer {
+  checked_offices: CheckedOffices | null;
   agencies: Array<{ id: number; name: string; handles: string | null; site: string | null }>;
   national_offices: FindHelpContact[];
   find_help_path: string;
@@ -16,6 +17,7 @@ export function WhereToFile({ answer, on_jurisdiction_change }: {
   answer: WhereToFileAnswer;
   on_jurisdiction_change: (value: string) => void;
 }) {
+  const checked = answer.checked_offices;
   const code = answer.deadline_assessment.jurisdiction_code;
   const place_name = ALL_PLACES.find(place => place.code === code)?.name;
   return (
@@ -38,11 +40,25 @@ export function WhereToFile({ answer, on_jurisdiction_change }: {
         </label>
         {!place_name ? (
           <p>Choose your state to see its offices.</p>
-        ) : answer.agencies.length === 0 ? (
+        ) : !checked && answer.agencies.length === 0 ? (
           <p>We don't have {place_name}'s offices for this on this page yet. The offices below take people from every state.</p>
         ) : (
           <>
-            <p className="text-sm text-muted-foreground">We haven't checked these yet. Confirm with the office before you file.</p>
+            {checked && (
+              <>
+                <p className="text-sm text-muted-foreground">We read these at their own sources on {format_date(checked.checked_on)}. Numbers can change. If one doesn't work, call 211.</p>
+                <ul className="space-y-3">
+                  {checked.offices.map(office => (
+                    <li key={`${office.name} ${office.phone}`} className="rounded-lg border border-border p-4">
+                      <OfficeLine office={office} />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {answer.agencies.length > 0 && (
+              <p className="text-sm text-muted-foreground">We haven't checked these yet. Confirm with the office before you file.</p>
+            )}
             <ul className="space-y-3">
               {answer.agencies.map(office => (
                 <li key={office.id} className="space-y-3 rounded-lg border border-border p-4">

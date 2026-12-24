@@ -54,7 +54,7 @@ const STEP_META: Record<PipelineStep, { label: string; icon: React.ElementType; 
   claims: { label: "Claims", icon: Target, description: "Legal claims that match your situation" },
   proof: { label: "Proof", icon: Scale, description: "Evidence you'll need to build your case" },
   barriers: { label: "Barriers", icon: AlertTriangle, description: "Obstacles that could block your path" },
-  agency: { label: "Where to File", icon: Building2, description: "Agencies and courts for your case" },
+  agency: { label: "Where to File", icon: Building2, description: "Offices to contact about your problem" },
   action: { label: "Next Action", icon: ArrowRight, description: "Your recommended next step" },
 };
 
@@ -938,37 +938,6 @@ export default function CaseResolutionLens() {
                     answer={agency_query.data}
                     on_jurisdiction_change={update_jurisdiction}
                   />
-                )}
-
-                {/* Courts */}
-                {agency_query.data?.courts && agency_query.data.courts.length > 0 && (
-                  <div className="space-y-3">
-                    <h3 className="text-sm font-semibold flex items-center gap-2">
-                      <Gavel className="w-4 h-4 text-primary" /> Courts
-                    </h3>
-                    {agency_query.data.courts.map((c: any) => (
-                      <Card key={c.id} className="border-border/50">
-                        <CardContent className="py-4">
-                          <h4 className="font-semibold text-sm">{c.court_name}</h4>
-                          <p className="text-xs text-muted-foreground">{c.court_type} — {c.jurisdiction}</p>
-                          <div className="flex flex-wrap gap-3 mt-2">
-                            {c.filing_portal && (
-                              <a href={c.filing_portal} target="_blank" rel="noopener noreferrer"
-                                className="text-xs text-primary hover:underline inline-flex items-center gap-1">
-                                Filing Portal <ArrowUpRight className="w-3 h-3" />
-                              </a>
-                            )}
-                            {c.clerk_phone && <span className="text-xs text-muted-foreground">Clerk: {c.clerk_phone}</span>}
-                            {c.filing_fee && <span className="text-xs text-muted-foreground">Fee: {c.filing_fee}</span>}
-                          </div>
-                          {c.address && <p className="text-xs text-muted-foreground mt-1">{c.address}</p>}
-                          {c.pro_se_resources && (
-                            <p className="text-xs text-emerald-400/80 mt-1">Pro se resources available</p>
-                          )}
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
                 )}
 
                 {/* Workflows */}
