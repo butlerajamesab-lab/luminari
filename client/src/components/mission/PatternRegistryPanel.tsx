@@ -52,6 +52,14 @@ export function PatternRegistryPanel() {
   const runs = aggregationRuns.data ?? [];
   const lastRun = runs[0];
 
+  // These lists join several people's cases, so a member is told why they're
+  // closed instead of being shown an empty one.
+  if (entityClusters.error?.data?.code === "FORBIDDEN") {
+    return (
+      <p className="text-center py-12 text-slate-300 text-sm">These patterns are open to admins only for now.</p>
+    );
+  }
+
   return (
     <div className="space-y-6">
       {/* Header */}

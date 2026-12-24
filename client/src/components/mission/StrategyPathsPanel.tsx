@@ -59,7 +59,7 @@ export function StrategyPathsPanel() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         <MetricCard label="Outcome Records" value={String(outcomes.length)} icon={<Target className="h-3.5 w-3.5" />} color="blue" />
         <MetricCard label="Temporal Trends" value={String(trends.length)} icon={<TrendingUp className="h-3.5 w-3.5" />} color="violet" />
-        <MetricCard label="Geo Hotspots" value={String(hotspots.length)} icon={<MapPin className="h-3.5 w-3.5" />} color="amber" />
+        <MetricCard label="Geo Hotspots" value={geoHotspots.error?.data?.code === "FORBIDDEN" ? "Admins only" : String(hotspots.length)} icon={<MapPin className="h-3.5 w-3.5" />} color="amber" />
         <MetricCard label="Industry Profiles" value={String(industries.length)} icon={<Shield className="h-3.5 w-3.5" />} color="emerald" />
       </div>
 
