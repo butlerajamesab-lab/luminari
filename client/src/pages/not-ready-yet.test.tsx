@@ -1,0 +1,65 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Router } from "wouter";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const shown = vi.hoisted(() => ({ info: vi.fn(), clicks: [] as { label: string; press: (event: unknown) => void }[] }));
+vi.mock("@/lib/supabase", () => ({ supabase: {} }));
+vi.mock("sonner", () => ({ toast: { info: shown.info, error: vi.fn(), success: vi.fn() } }));
+vi.mock("@/core/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: 1 }, isAuthenticated: true }) }));
+vi.mock("@/components/ui/button", () => ({
+  Button: ({ children, onClick, title, disabled }: { children: React.ReactNode; onClick?: (event: unknown) => void; title?: string; disabled?: boolean }) => {
+    const words = title ?? renderToStaticMarkup(<>{children}</>).replace(/<[^>]+>/g, "").trim();
+    if (onClick) shown.clicks.push({ label: words, press: onClick });
+    return <button title={title} disabled={disabled}>{children}</button>;
+  },
+}));
+vi.mock("@/lib/trpc", () => {
+  const run = { id: 5, status: "complete", startedAt: 0, completedAt: 0, specVersion: "1", activeFailureFlags: [] };
+  const answers: Record<string, unknown> = { listRuns: [run], getRunBundle: { run, artifacts: [], flags: [] } };
+  return { trpc: { cda: new Proxy({}, { get: (_, name: string) => ({ useQuery: () => ({ data: answers[name], isLoading: false }) }) }) } };
+});
+
+import { DOWNLOAD_NOT_READY, IMPORT_NOT_READY, OFFLINE_BUNDLE_NOT_AVAILABLE } from "@/lib/not-ready-yet";
+import CdaRunDetail from "./CdaRunDetail";
+import CdaRunList from "./CdaRunList";
+import ImportBundle from "./ImportBundle";
+
+const open = vi.fn();
+const page_at = (path: string, page: React.ReactNode) => renderToStaticMarkup(<Router ssrPath={path}>{page}</Router>);
+const press = (label: string) => shown.clicks.find(click => click.label === label)!.press({ stopPropagation: () => undefined });
+
+beforeEach(() => {
+  shown.info.mockReset(); shown.clicks.length = 0; open.mockReset();
+  vi.stubGlobal("window", { open });
+});
+
+describe("a button whose address isn't connected says so", () => {
+  it.each([
+    ["the list of analyses", "/cda", <CdaRunList />, "Download (not ready yet)"],
+    ["one analysis", "/cda/5", <CdaRunDetail />, "Export Bundle (not ready yet)"],
+  ])("on %s", (_name, path, page, label) => {
+    page_at(path, page);
+    press(label);
+    expect(shown.info).toHaveBeenCalledWith(DOWNLOAD_NOT_READY);
+    expect(open).not.toHaveBeenCalled();
+  });
+
+  it("on the Import page, before a person picks a file", () => {
+    const html = page_at("/import-bundle", <ImportBundle />).replace(/&#x27;/g, "'");
+    expect(html).toContain(IMPORT_NOT_READY);
+    expect(html).toContain(OFFLINE_BUNDLE_NOT_AVAILABLE);
+    expect(html).not.toContain("drag and drop");
+  });
+});
+
+it("no page opens an address the live server doesn't have, or says a timer runs", () => {
+  const pages = readdirSync("client/src", { recursive: true, encoding: "utf8" })
+    .filter(file => /\.tsx?$/.test(file) && !file.includes(".test."))
+    .map(file => [file, readFileSync(join("client/src", file), "utf8")] as const);
+  expect(pages.length).toBeGreaterThan(100);
+  const using = (text: RegExp) => pages.filter(([, source]) => text.test(source)).map(([file]) => file);
+  expect(using(/\/api\/cda\/export|\/api\/bundle\/download/)).toEqual([]);
+  expect(using(/every 6 hours/)).toEqual([]);
+});

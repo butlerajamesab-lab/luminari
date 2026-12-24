@@ -28,6 +28,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
+import { DOWNLOAD_NOT_READY } from "@/lib/not-ready-yet";
 import { useMemo, useState } from "react";
 import ReactMarkdown from "react-markdown";
 
@@ -182,10 +183,7 @@ export default function CdaRunDetail() {
 
   const [activeTab, setActiveTab] = useState("o1");
 
-  const handleDownload = () => {
-    window.open(`/api/cda/export/${runId}`, "_blank");
-    toast.info(`Downloading CDA run #${runId} bundle.`);
-  };
+  const handleDownload = () => toast.info(DOWNLOAD_NOT_READY);
 
   if (isLoading) {
     return (
@@ -246,7 +244,7 @@ export default function CdaRunDetail() {
           {isTerminal && (
             <>
               <Button variant="outline" size="sm" onClick={handleDownload}>
-                <Download className="h-4 w-4 mr-2" /> Export Bundle
+                <Download className="h-4 w-4 mr-2" /> Export Bundle (not ready yet)
               </Button>
               <Button
                 size="sm"

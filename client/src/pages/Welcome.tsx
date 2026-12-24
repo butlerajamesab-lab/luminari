@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
+import { OFFLINE_BUNDLE_NOT_AVAILABLE } from "@/lib/not-ready-yet";
 import {
   Heart, Shield, FileText, Scale, ArrowRight,
   Headphones, MessageCircle, Sparkles, ChevronRight,
@@ -2709,13 +2710,10 @@ export default function Welcome() {
               variant="outline"
               size="sm"
               className="text-xs"
-              onClick={() => {
-                window.open("/api/bundle/download", "_blank");
-                toast.info("Downloading offline intake bundle...");
-              }}
+              onClick={() => toast.info(OFFLINE_BUNDLE_NOT_AVAILABLE)}
             >
               <FileDown className="h-3.5 w-3.5 mr-1.5" />
-              Offline Intake Bundle
+              Offline Bundle (not available right now)
             </Button>
             <Button
               variant="outline"
