@@ -39,6 +39,7 @@ import { NextStepBar } from "@/components/NextStepBar";
 import { StationNav } from "@/components/station-nav";
 import { Benefits_directory_categories, Benefits_resource_sections } from "@/components/benefits/BenefitsResourceSections";
 import Benefits_registry_programs from "@/components/benefits/BenefitsRegistryPrograms";
+import { format_date } from "./FindHelp";
 
 /* ─── Category Icons & Colors ─── */
 
@@ -191,6 +192,17 @@ function ProgramCard({
                 </h4>
                 <p className="text-sm text-muted-foreground">{program.max_benefit}</p>
               </div>
+            )}
+
+            {/* Where the rule and amount come from */}
+            {program.rule_sources?.length > 0 && (
+              <ul className="text-xs text-muted-foreground space-y-1">
+                {program.rule_sources.map((source: { label: string; url: string; read_on: string }) => (
+                  <li key={source.url}>
+                    Source: <a href={source.url} target="_blank" rel="noopener noreferrer" className="underline">{source.label}</a>, read {format_date(source.read_on)}
+                  </li>
+                ))}
+              </ul>
             )}
 
             {/* How to apply */}

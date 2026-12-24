@@ -29,6 +29,7 @@ import {
   getStatesWithOverlays as _getStatesWithOverlays,
   type StateCode,
 } from "./benefits-state-overlays";
+import type { RuleSource } from "./benefits-snap-rules";
 
 // Re-export state functions for convenience
 export { _detectState as detectState, _getStateInfo as getStateInfo, _getAllStates as getAllStates, _getStatesWithOverlays as getStatesWithOverlays };
@@ -100,6 +101,8 @@ export interface BenefitProgram {
   availability: "nationwide" | "state_varies" | "tribal_only";
   /** Plain-language note about the program. */
   note?: string;
+  /** Where the eligibility rule and amounts were read, and when. */
+  rule_sources?: RuleSource[];
   /** Government layer (federal, state, tribal, nonprofit, etc.). */
   layer?: string;
   /** Administering agency. */
