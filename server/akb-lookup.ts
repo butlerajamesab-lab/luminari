@@ -19,6 +19,7 @@
  * Read-only. All queries use getPool() with bound parameters.
  */
 
+import { find_checked_records_law } from "./config/checked-records-laws";
 import { getPool } from "./db-legacy";
 
 export type AkbConfidence = "high" | "medium" | "low";
@@ -277,19 +278,46 @@ export async function hasAKBCoverage(pipelineType: string): Promise<boolean> {
 
 export const AKBMissingRecords: any[] = [];
 
+/** One office as the Missing Records list shows it. */
+export interface record_office {
+  agency_name: string;
+  agency_component: string | null;
+  portal_url: string | null;
+  email: string | null;
+  mailing_address: string | null;
+  /** Only a law read at its source; null when it hasn't been. */
+  law: { law_name: string; citation: string; response_days: number; response_days_unit: string } | null;
+}
+
 /**
- * Attach agency/statute matches to each missing record for the case router
- * (foia.agenciesForCase). Input records: { recordType, description, severity }.
+ * The named offices for each missing record, for the case router
+ * (missingRecords.agenciesForCase). Records with no named office get an empty list.
  */
 export async function resolveAgenciesForMissingRecords(
   pipelineType: string,
-  records: Array<{ recordType: string; description?: string; severity?: string }>,
+  records: Array<{ recordType: string }>,
   stateCode: string,
-): Promise<Array<{ recordType: string; description?: string; severity?: string; agencies: AgencyRecordMatch[] }>> {
+): Promise<Array<{ record_type: string; offices: record_office[] }>> {
   const out = [];
-  for (const rec of records) {
-    const agencies = await getAgenciesForRecord(pipelineType, rec.recordType, stateCode);
-    out.push({ ...rec, agencies });
+  for (const { recordType } of records) {
+    const matches = await getAgenciesForRecord(pipelineType, recordType, stateCode);
+    out.push({
+      record_type: recordType,
+      offices: matches.flatMap(({ agency, statute }) => {
+        if (!agency) return [];
+        const law = find_checked_records_law(statute?.stateCode);
+        return [{
+          agency_name: agency.agencyName,
+          agency_component: agency.agencyComponent,
+          portal_url: agency.portalUrl,
+          email: agency.email,
+          mailing_address: agency.mailingAddress,
+          law: law && {
+            law_name: law.law_name, citation: law.citation, response_days: law.response_days, response_days_unit: law.response_days_unit,
+          },
+        }];
+      }),
+    });
   }
   return out;
 }

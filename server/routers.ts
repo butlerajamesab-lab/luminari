@@ -2240,7 +2240,7 @@ const missingRecordsRouter = router({
       const missing = await getMissingRecordsForCase(input.caseId, ["detected", "acknowledged"]);
       const withAgencies = await resolveAgenciesForMissingRecords(
         pipelineType,
-        missing.map((m: any) => ({ recordType: m.recordType, description: m.description, severity: m.severity })),
+        missing.map((m: any) => ({ recordType: m.recordType })),
         case_state.code,
       );
       return { has_coverage: true, records: withAgencies };
@@ -2508,6 +2508,7 @@ const foiaRequestsRouter = router({
         address: z.string().optional(),
         phone: z.string().optional(),
       }).optional(),
+      ask_fee_waiver: z.boolean().default(false),
     }))
     .mutation(async ({ ctx, input }) => {
       await db_helpers.verifyCaseOwnership(input.caseId, ctx.user.id);
@@ -2516,7 +2517,8 @@ const foiaRequestsRouter = router({
         input.caseId,
         input.missingRecordId,
         ctx.user.id,
-        input.requesterInfo
+        input.requesterInfo,
+        input.ask_fee_waiver,
       );
     }),
 
@@ -2530,6 +2532,7 @@ const foiaRequestsRouter = router({
         address: z.string().optional(),
         phone: z.string().optional(),
       }).optional(),
+      ask_fee_waiver: z.boolean().default(false),
     }))
     .mutation(async ({ ctx, input }) => {
       await db_helpers.verifyCaseOwnership(input.caseId, ctx.user.id);
@@ -2537,7 +2540,8 @@ const foiaRequestsRouter = router({
       return generateAllEligibleRequests(
         input.caseId,
         ctx.user.id,
-        input.requesterInfo
+        input.requesterInfo,
+        input.ask_fee_waiver,
       );
     }),
 

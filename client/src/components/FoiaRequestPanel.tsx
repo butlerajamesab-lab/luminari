@@ -84,6 +84,7 @@ function ReadinessPanel({
 }) {
   const { data: readiness, isLoading } = trpc.foiaRequests.evaluate.useQuery({ caseId });
   const [showRequesterForm, setShowRequesterForm] = useState(false);
+  const [ask_fee_waiver, set_ask_fee_waiver] = useState(false);
   const [requesterInfo, setRequesterInfo] = useState({
     name: "",
     email: "",
@@ -124,7 +125,7 @@ function ReadinessPanel({
 
   if (!readiness) return null;
 
-  const { ready, criteria, warmHandoff, warmHandoffReasons, eligibleRecords, blocked_records } = readiness;
+  const { ready, criteria, warmHandoff, warmHandoffReasons, eligibleRecords, blocked_records, can_ask_fee_waiver } = readiness;
 
   if (!ready) {
     return (
@@ -249,6 +250,21 @@ function ReadinessPanel({
           </div>
         )}
 
+        {can_ask_fee_waiver && (
+          <label className="flex items-start gap-2 text-xs text-foreground">
+            <input
+              type="checkbox"
+              className="mt-0.5"
+              checked={ask_fee_waiver}
+              onChange={event => set_ask_fee_waiver(event.target.checked)}
+            />
+            <span>
+              Ask federal agencies to waive their fees. Leave this off if the records are about you. The agency decides, and it
+              looks for records that help the public understand how the government works.
+            </span>
+          </label>
+        )}
+
         <Button
           size="sm"
           className="w-full text-xs"
@@ -259,6 +275,7 @@ function ReadinessPanel({
             generateAll.mutate({
               caseId,
               requesterInfo: Object.keys(info).length > 0 ? info : undefined,
+              ask_fee_waiver: can_ask_fee_waiver && ask_fee_waiver,
             });
           }}
           disabled={generateAll.isPending}
@@ -293,6 +310,14 @@ export function BlockedRecords({ records }: { records: { id: number; label: stri
         </div>
       ))}
     </div>
+  );
+}
+
+export function OfficeNameNeeded() {
+  return (
+    <p role="status" className="rounded-md border border-amber-500/30 p-2.5 text-xs text-foreground">
+      This letter names a kind of office, not a real one. Before you send it, press Edit and add the office's own name and address.
+    </p>
   );
 }
 
@@ -432,6 +457,8 @@ function FoiaRequestCard({
                 </div>
               </div>
             )}
+
+            {request.agencyId == null && <OfficeNameNeeded />}
 
             {/* Letter content */}
             {editing ? (

@@ -60,6 +60,8 @@ export interface CaseReadiness {
   eligibleRecords: MissingRecord[];
   /** Records a letter can't be written for yet, each with a plain reason. */
   blocked_records: Array<{ id: number; label: string; reason: string }>;
+  /** True when at least one letter would go out under a law with a fee waiver test. */
+  can_ask_fee_waiver: boolean;
 }
 
 export interface FoiaGenerationResult {
@@ -133,6 +135,7 @@ export async function evaluateCaseReadiness(caseId: number): Promise<CaseReadine
       warmHandoffReasons: [],
       eligibleRecords: [],
       blocked_records: [],
+      can_ask_fee_waiver: false,
     };
   }
 
@@ -176,6 +179,7 @@ export async function evaluateCaseReadiness(caseId: number): Promise<CaseReadine
   const state = await read_case_state(caseId);
   const eligibleRecords: MissingRecord[] = [];
   const blocked_records: CaseReadiness["blocked_records"] = [];
+  let can_ask_fee_waiver = false;
   for (const record of foiaEligibleGaps) {
     if (record.severity !== "critical" && record.severity !== "important") continue;
     const basis = await resolve_letter_basis(record, state);
@@ -183,6 +187,7 @@ export async function evaluateCaseReadiness(caseId: number): Promise<CaseReadine
       blocked_records.push({ id: record.id, label: record.label, reason: basis.blocked });
     } else if (!existingFingerprints.has(basis.fingerprint)) {
       eligibleRecords.push(record);
+      can_ask_fee_waiver ||= basis.law.waiver_paragraph !== null;
     }
   }
 
@@ -212,6 +217,7 @@ export async function evaluateCaseReadiness(caseId: number): Promise<CaseReadine
     warmHandoffReasons,
     eligibleRecords,
     blocked_records,
+    can_ask_fee_waiver,
   };
 }
 
@@ -340,7 +346,8 @@ async function generateFoiaLetter(params: {
   statuteReference: string;
   responseDeadlineDays: number | null;
   responseDeadlineUnit: string | null;
-  feeWaiverAvailable: boolean;
+  feeParagraph: string;
+  officer: string;
   requesterName: string | null;
   requesterEmail: string | null;
   caseDescription: string | null;
@@ -359,20 +366,16 @@ async function generateFoiaLetter(params: {
     ? `\nPursuant to ${params.statuteName}, I expect a response within ${params.responseDeadlineDays} ${deadlineUnitLabel(params.responseDeadlineUnit)}. If you anticipate a delay, please notify me in writing of the reason for the delay and the expected date of response.\n`
     : `\nPlease respond to this request at your earliest convenience. If you anticipate a delay, please notify me in writing of the reason for the delay and the expected date of response.\n`;
 
-  const feeWaiverParagraph = params.feeWaiverAvailable
-    ? `\nI request a waiver of all fees associated with this request. Disclosure of the requested information is in the public interest because it is likely to contribute significantly to public understanding of the operations or activities of the government and is not primarily in my commercial interest.\n\nIf a fee waiver is not granted, please notify me of the estimated cost before processing this request. I am willing to pay reasonable fees up to $25.00. If estimated fees exceed this amount, please contact me for authorization.\n`
-    : `\nIf there are any fees associated with processing this request, please notify me of the estimated cost before proceeding. I am willing to pay reasonable fees up to $25.00. If estimated fees exceed this amount, please contact me for authorization.\n`;
-
   const letter = `${today}
 
-FOIA Officer / Public Records Officer
+${params.officer}
 ${params.agencyName}
 ${agencyAddress}
 ${params.agencyEmail ? `Email: ${params.agencyEmail}` : ""}
 
 RE: Public Records Request Pursuant to ${params.statuteName}
 
-Dear FOIA Officer:
+Dear ${params.officer}:
 
 Pursuant to ${params.statuteName} (${params.statuteReference}), I hereby request copies of the following records:
 
@@ -381,7 +384,9 @@ ${params.recordDescription}
 Record Type: ${params.recordType}
 ${params.caseDescription ? `\nContext for record identification: ${params.caseDescription}\n` : ""}
 I request that responsive records be provided in electronic format where available. If any portion of this request is denied, please cite the specific exemption(s) that justify the withholding and release any reasonably segregable non-exempt portions.
-${feeWaiverParagraph}${deadlineParagraph}
+
+${params.feeParagraph}
+${deadlineParagraph}
 If you have any questions regarding this request, or if I can provide clarification to assist in the identification of responsive records, please contact me at the information below.
 
 Thank you for your prompt attention to this matter.
@@ -420,7 +425,8 @@ export async function generateFoiaRequest(
     email?: string;
     address?: string;
     phone?: string;
-  }
+  },
+  ask_fee_waiver = false,
 ): Promise<FoiaGenerationResult> {
   // 1. Fetch the missing record
   const [missingRecord] = await db
@@ -497,7 +503,8 @@ export async function generateFoiaRequest(
       statuteReference: law.citation,
       responseDeadlineDays: law.response_days,
       responseDeadlineUnit: law.response_days_unit,
-      feeWaiverAvailable: match.statute?.feeWaiverAvailable ?? false,
+      feeParagraph: (ask_fee_waiver && law.waiver_paragraph) || law.fee_paragraph,
+      officer: law.officer,
       requesterName: requesterInfo?.name ?? null,
       requesterEmail: requesterInfo?.email ?? null,
       caseDescription: caseRow.description,
@@ -619,7 +626,8 @@ export async function generateAllEligibleRequests(
     email?: string;
     address?: string;
     phone?: string;
-  }
+  },
+  ask_fee_waiver = false,
 ): Promise<BatchGenerationResult> {
   const readiness = await evaluateCaseReadiness(caseId);
 
@@ -639,7 +647,7 @@ export async function generateAllEligibleRequests(
   const skipped: Array<{ recordType: string; reason: string }> = [];
 
   for (const record of readiness.eligibleRecords) {
-    const result = await generateFoiaRequest(caseId, record.id, userId, requesterInfo);
+    const result = await generateFoiaRequest(caseId, record.id, userId, requesterInfo, ask_fee_waiver);
     if (result.success) {
       generated.push(result);
     } else {

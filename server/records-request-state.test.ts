@@ -7,7 +7,7 @@ vi.mock("./db", () => ({ get db() { return state.db; } }));
 vi.mock("./db-legacy", () => ({ getPool: () => ({ query: state.query }) }));
 vi.mock("./pattern-detection", () => ({ runPatternDetection: state.patterns }));
 
-import { getAgenciesForRecord } from "./akb-lookup";
+import { getAgenciesForRecord, resolveAgenciesForMissingRecords } from "./akb-lookup";
 import { read_case_state } from "./case-state";
 import { CHECKED_RECORDS_LAWS } from "./config/checked-records-laws";
 import { evaluateCaseReadiness, generateAllEligibleRequests, generateFoiaRequest } from "./foia-generator";
@@ -73,6 +73,8 @@ describe("a records request uses the case's own state", () => {
     expect(result).toMatchObject({ success: true, requestId: 1 });
     expect(result.letterContent).toContain("Washington Public Records Act (chapter 42.56 RCW)");
     expect(result.letterContent).toContain("within 5 business days");
+    expect(result.letterContent).toContain("Dear Public Records Officer:");
+    expect(result.letterContent).toContain("Under RCW 42.56.120(2)(f), please send me a summary of any charges before you make copies");
     expect(await requests()).toMatchObject([{ state_code: "WA", statute_id: 1, request_fingerprint: result.fingerprint }]);
     const record = await database.query<any>("select missing_record_status from missing_records where id = 1");
     expect(record.rows[0].missing_record_status).toBe("requested");
@@ -110,6 +112,30 @@ describe("a records request uses the case's own state", () => {
     expect(oregon.letterContent).not.toContain("Washington");
     expect(oregon.fingerprint).not.toBe(washington.fingerprint);
     expect((await requests()).map(row => row.state_code)).toEqual(["OR", "WA"]);
+  });
+
+  it("never puts the federal fee waiver in a Washington letter, even when one is asked for", async () => {
+    await add_case(8, picked("WA"));
+    expect((await evaluateCaseReadiness(8)).can_ask_fee_waiver).toBe(false);
+    const { letterContent } = await generateFoiaRequest(8, 8, 7, undefined, true);
+    expect(letterContent).not.toMatch(/waive|public interest|FOIA/i);
+  });
+
+  it("asks a federal agency for a fee waiver only when the person chose to", async () => {
+    await add_case(9, picked("WA"), "elderabuse", "staffing_records");
+    await add_case(10, picked("WA"), "elderabuse", "staffing_records");
+    expect((await evaluateCaseReadiness(9)).can_ask_fee_waiver).toBe(true);
+    expect((await generateFoiaRequest(9, 9, 7)).letterContent).not.toMatch(/waive/i);
+    expect((await generateAllEligibleRequests(10, 7, undefined, true)).generated[0].letterContent).toContain("I ask that you waive the fees for this request.");
+  });
+
+  it("lists named offices for the missing records page, with a law only where it was checked", async () => {
+    expect(await resolveAgenciesForMissingRecords("elderabuse", [{ recordType: "staffing_records" }, { recordType: "aps_investigation" }], "WA")).toMatchObject([
+      { record_type: "staffing_records", offices: [{ agency_name: "A federal agency", law: { citation: "5 U.S.C. § 552", response_days: 20 } }] },
+      { record_type: "aps_investigation", offices: [] },
+    ]);
+    const oregon_agency = await resolveAgenciesForMissingRecords("elderabuse", [{ recordType: "state_only" }], "OR");
+    expect(oregon_agency[0].offices).toEqual([]);
   });
 
   it("never sends one state's case to another state's agency", async () => {
