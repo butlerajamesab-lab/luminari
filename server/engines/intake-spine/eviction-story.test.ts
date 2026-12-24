@@ -158,3 +158,58 @@ describe('ways people write the same thing', () => {
     expect(result.transitions).toEqual([]);
   });
 });
+
+describe('a landlord or manager the story names some other way', () => {
+  const live_story = [
+    'My landlord gave me a 14-day notice to pay rent or move out. I live in Tacoma, Washington.',
+    'This is a made-up test. The notice was taped to my door on December 15, 2026. My name is Dana Whitfield. The property manager is Martin Reyes and the company is Example Harbor Property Management.',
+    'I have the notice and my lease. I want to stay in my home and find out who can help me.',
+  ];
+
+  it.each([['alone', false], ['with the papers', true]])('reads the manager and the company, and leads to the checked steps, %s', async (_label, with_papers) => {
+    const result = run([await parse_story(live_story), ...(with_papers ? await parse_papers() : [])]);
+    const found = result.entities.map(entity => `${entity.type}:${entity.canonical_name}`);
+    expect(found).toContain('person:dana whitfield');
+    expect(found).toContain('unknown:martin reyes');
+    expect(found).toContain('organization:example harbor property management');
+    expect(result.relationships.map(item => [
+      item.type, result.name(item.entity_a_id), item.role_a, result.name(item.entity_b_id), item.role_b,
+    ])).toEqual([['landlord_tenant', 'dana whitfield', 'tenant', 'landlord', 'landlord']]);
+    expect(result.transitions.filter(item => result.name(item.entity_id) === 'landlord')).toEqual([]);
+    expect(result.candidates.map(item => item.claim_type_id)).toEqual(['eviction_unlawful']);
+    expect(result.paths.map(item => item.workflow_registry_id)).toEqual([checked_washington.id]);
+  });
+
+  it('does not make a company the landlord when the story never says so', async () => {
+    const result = run([await parse_story(['My name is Dana Whitfield. The company is Example Harbor Foods and the manager is Martin Reyes. I was fired on December 1, 2026.'])]);
+    expect(result.entities.some(entity => entity.canonical_name === 'example harbor foods')).toBe(true);
+    expect(result.relationships).toEqual([]);
+    expect(result.candidates).toEqual([]);
+  });
+
+  it.each([
+    'My landlord was evicted last year.',
+    'My landlord got an eviction notice from the bank.',
+    'My landlord has not given me an eviction notice.',
+    'My landlord might have me evicted.',
+    'My landlord will not fix the heat.',
+    'My sister said "my landlord evicted me" last year.',
+  ])('is not an eviction: %s', async sentence => {
+    expect(run([await parse_story([`My name is Dana Whitfield. ${sentence}`])]).candidates).toEqual([]);
+  });
+
+  it.each([
+    'My landlord evicted me.',
+    'I was evicted by my landlord.',
+    'My landlord says I was evicted.',
+    'I got an eviction notice from my landlord.',
+  ])('is an eviction: %s', async sentence => {
+    expect(run([await parse_story([`My name is Dana Whitfield. ${sentence}`])]).candidates.map(item => item.claim_type_id)).toEqual(['eviction_unlawful']);
+  });
+
+  it('keeps one landlord when a name is typed', async () => {
+    const result = run([await parse_story(['My name is Dana Whitfield. My landlord is Example Harbor Property Management. My landlord gave me a 14-day notice to move out.'])]);
+    expect(result.entities.some(entity => entity.canonical_name === 'landlord')).toBe(false);
+    expect(result.candidates.map(item => item.claim_type_id)).toEqual(['eviction_unlawful']);
+  });
+});

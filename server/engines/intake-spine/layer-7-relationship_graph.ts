@@ -51,8 +51,8 @@ export interface Layer7Input {
   artifacts: ParsedArtifact[];
 }
 
-export const LAYER_VERSION = '2.7.0';
-export const RULE_VERSION = '2.7.0';
+export const LAYER_VERSION = '2.8.0';
+export const RULE_VERSION = '2.8.0';
 
 type MarkerDirection = 'a_to_b' | 'b_to_a' | 'bidirectional';
 type MarkerScope = 'between_mentions' | 'post_coordinated_endpoints' | 'post_second_endpoint';
@@ -65,6 +65,8 @@ type MarkerManifestRow = {
   between_prefix?: { source: string; flags: string };
   /** What the first mention itself must say, such as the word "my". */
   first_mention?: { source: string; flags: string };
+  /** What the second mention itself must say, such as the word "landlord". */
+  second_mention?: { source: string; flags: string };
   /** After "I" or "my", the words between must match this, so "my landlord X" never makes the writer the landlord. */
   first_person_between?: { source: string; flags: string };
 };
@@ -88,6 +90,7 @@ export const RULE_MANIFEST: {
     { regex: { source: 'employer', flags: 'i' }, type: 'employer_employee', direction: 'a_to_b' },
     { regex: { source: 'terminated from', flags: 'i' }, type: 'employer_employee', direction: 'b_to_a' },
     { regex: { source: "^\\s+landlord(?: is|['’]s name is|,)?\\s+$", flags: 'i' }, type: 'landlord_tenant', direction: 'b_to_a', first_mention: { source: '^my$', flags: 'i' } },
+    { regex: { source: '^\\s+$', flags: '' }, type: 'landlord_tenant', direction: 'b_to_a', first_mention: { source: '^my$', flags: 'i' }, second_mention: { source: '^landlord$', flags: 'i' } },
     { regex: { source: 'landlord', flags: 'i' }, type: 'landlord_tenant', direction: 'a_to_b', first_person_between: { source: '^\\s+(?:am|was)\\b', flags: 'i' } },
     { regex: { source: 'tenant of', flags: 'i' }, type: 'landlord_tenant', direction: 'b_to_a' },
     { regex: { source: 'rents from', flags: 'i' }, type: 'landlord_tenant', direction: 'b_to_a' },
@@ -155,6 +158,7 @@ const RELATIONSHIP_MARKERS = RULE_MANIFEST.markers.map(row => ({
   scope: row.scope ?? 'between_mentions',
   betweenPrefix: row.between_prefix ? regexFromManifest(row.between_prefix) : null,
   firstMention: row.first_mention ? regexFromManifest(row.first_mention) : null,
+  second_mention_pattern: row.second_mention ? regexFromManifest(row.second_mention) : null,
   firstPersonBetween: row.first_person_between ? regexFromManifest(row.first_person_between) : null,
 }));
 
@@ -253,6 +257,7 @@ export function processLayer7(input: Layer7Input): EngineResult<Relationship[]> 
               if (!marker.betweenPrefix.test(betweenMentions)) continue;
             }
             if (marker.firstMention && !marker.firstMention.test(first.mention_text)) continue;
+            if (marker.second_mention_pattern && !marker.second_mention_pattern.test(second.mention_text)) continue;
             if (
               marker.firstPersonBetween
               && FIRST_PERSON.test(first.mention_text)
