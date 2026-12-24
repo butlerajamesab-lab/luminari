@@ -6,7 +6,8 @@ import { error_kind, is_outside_error } from "./error-words";
  * message, and those can be what a person typed. This keeps the query and the reason
  * in our logs and leaves the values out, wherever the error was caught.
  */
-const VALUES = /(Failed query: [\s\S]*?\nparams: )[\s\S]*?(?=\n\s+at |$)/g;
+/** A value can hold new lines of its own, even one that looks like a line of the stack. So everything after "params:" goes. */
+const VALUES = /(Failed query: [\s\S]*?\nparams: )[\s\S]*/;
 const without_values = (text: string) => text.replace(VALUES, "$1(left out)");
 
 function clean(value: unknown, depth = 0): unknown {

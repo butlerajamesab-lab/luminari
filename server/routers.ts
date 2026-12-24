@@ -213,7 +213,7 @@ const intakeRouter = router({
       ]);
       for (const result of post_commit_results) {
         if (result.status === "rejected") {
-          console.error("[intake.createCase] post-commit side effect failed", result.reason);
+          console.error("[intake.createCase] post-commit side effect failed", error_kind(result.reason));
         }
       }
       return {

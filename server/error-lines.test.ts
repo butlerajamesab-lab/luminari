@@ -21,6 +21,7 @@ vi.mock("./pg-config", async (importOriginal) => ({
 }));
 vi.mock("./_core/pg-pool", () => ({ pool: { query: (...args: unknown[]) => connection.query(...args) } }));
 
+import { COOKIE_NAME } from "@shared/const";
 import * as schema from "../drizzle/schema";
 import { error_kind, is_outside_error, sentence_for_person, SOMETHING_WENT_WRONG } from "./_core/error-words";
 import { files_a_request_reaches, unsafe_log_lines } from "./_core/log-lines";
@@ -160,6 +161,68 @@ it("a line that does print a whole database error still loses its sentence", () 
   expect(written.map(inspect).join("\n")).not.toContain(SECRET);
 });
 
+describe("a made-up note with a line that looks like the stack", () => {
+  const NOTE = `They came on Friday.\n    at ${SECRET} house (12 Made-up Street:4:2)\nand took the ${SECRET} jar.`;
+  const failure = new DrizzleQueryError("insert into notes values ($1, $2)", [NOTE, 4], database_error());
+
+  it.each([
+    ["the error itself", failure],
+    ["its sentence", failure.message],
+    ["its stack", failure.stack],
+    ["an error of ours around it", new Error("Not saved", { cause: failure })],
+    ["an error of ours that repeats it", new Error(`Not saved: ${failure.message}`)],
+    ["a record that holds it", { failure }],
+  ])("is left out of the log when the line prints %s", (_name, printed_value) => {
+    const written: unknown[] = [];
+    const write = (...args: unknown[]) => { written.push(...args); };
+    const target = { log: write, info: write, warn: write, error: write };
+    keep_query_values_out_of_logs(target as any);
+    target.error("[Save]", printed_value);
+    const log = written.map(inspect).join("\n");
+    expect(log).not.toContain(SECRET);
+    expect(log).not.toContain("Friday");
+    if (_name !== "an error of ours around it") expect(log).toContain("insert into notes");
+  });
+});
+
+describe("a made-up person signs in", () => {
+  it("logs neither their name nor their sign-in id", async () => {
+    const { sdk } = await import("./_core/sdk");
+    const { sessionMiddleware } = await import("./_core/session-middleware");
+    vi.spyOn(sdk, "verifySession").mockResolvedValue({ openId: `id-${SECRET}`, appId: "app", name: `Mx ${SECRET}` } as any);
+    const written: unknown[] = [];
+    for (const printer of PRINTERS) vi.spyOn(console, printer).mockImplementation((...args: unknown[]) => { written.push(...args); });
+    const req = { headers: { cookie: `${COOKIE_NAME}=made-up` } } as any;
+    await new Promise<void>(done => { sessionMiddleware(req, {} as any, () => done()); });
+    vi.restoreAllMocks();
+    expect(req.session.name).toBe(`Mx ${SECRET}`);
+    expect(written.map(inspect).join("\n")).not.toContain(SECRET);
+  });
+});
+
+describe("a made-up denial letter with one very long reason", () => {
+  it("logs how long it is, and none of it", async () => {
+    const written: unknown[] = [];
+    for (const printer of PRINTERS) vi.spyOn(console, printer).mockImplementation((...args: unknown[]) => { written.push(...args); });
+    const letters = await import("./cda-db");
+    const { executeT4 } = await import("./cda-pipeline");
+    const long_reason = `Your claim is denied under Exclusion 4(b) because of ${`the ${SECRET} jar and `.repeat(700)}nothing else`;
+    vi.spyOn(letters, "getQuotes").mockResolvedValue([{ id: "q1", docId: "d1", categoryTag: "denial_reason", quoteText: long_reason }] as any);
+    vi.spyOn(letters, "getDocuments").mockResolvedValue([{ id: "d1", docType: "denial" }] as any);
+    vi.spyOn(letters, "getClaimLedger").mockResolvedValue(null as any);
+    const saved: any[] = [];
+    vi.spyOn(letters, "insertDenialReason").mockImplementation(async (row: any) => { saved.push(row); return "r1" as any; });
+    vi.spyOn(letters, "insertEvidenceGap").mockResolvedValue("g1" as any);
+    await executeT4("run-1");
+    vi.restoreAllMocks();
+    expect(saved[0].reasonTextVerbatim).toContain(SECRET);
+    expect(saved[0].reasonTextVerbatim).toContain("[TRUNCATED]");
+    const log = written.map(inspect).join("\n");
+    expect(log).toMatch(/run run-1 is \d{5} characters long/);
+    expect(log).not.toContain(SECRET);
+  });
+});
+
 describe("every log line a request can reach", () => {
   const server_folder = resolve(process.cwd(), "server");
 
@@ -198,6 +261,10 @@ describe("every log line a request can reach", () => {
     ["a file row as text", "const row = await read(); console.log(JSON.stringify(row));"],
     ["a file row spread out", "const row = await read(); console.log({ ...row });"],
     ["a file's name", "const row = await read(); console.log(`saved ${row.filename}`);"],
+    ["a piece cut from a letter", "for (const reason of reasons) { let letter = reason.text; console.warn(`too long: ${letter.slice(0, 200)}`); }"],
+    ["the name in a session", "const session = await read(); console.log('ok', { name: session.name });"],
+    ["the sign-in id in a session", "const session = await read(); console.log('ok', { id: session.openId });"],
+    ["why a settled save failed", "for (const result of await Promise.allSettled(saves)) console.error('x', result.reason);"],
   ])("is caught when it prints %s", (_name, code) => {
     const read = (file: string) => ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true);
     expect(unsafe_log_lines("/made-up", ["/made-up/a.ts"], read)).toHaveLength(1);
@@ -206,6 +273,8 @@ describe("every log line a request can reach", () => {
   it.each([
     ["the kind of error", "try {} catch (err) { console.error('x', error_kind(err)); }"],
     ["an error's code", "try {} catch (err: any) { console.error('x', err.code); }"],
+    ["how long a letter is", "for (const reason of reasons) { let letter = reason.text; console.warn(`too long: ${letter.length}`); }"],
+    ["the kind of a settled failure", "for (const result of settled) console.error('x', error_kind(result.reason));"],
     ["a number and a count", "const rows = await read(); console.log(`case ${case_id}`, rows.length, { id: rows.length });"],
   ])("is left alone when it prints %s", (_name, code) => {
     const read = (file: string) => ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true);

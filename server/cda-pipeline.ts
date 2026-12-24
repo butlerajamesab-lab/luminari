@@ -1124,8 +1124,7 @@ export async function executeT4(runId: string): Promise<string[]> {
     let reasonText = reason.text;
     if (reasonText.length > MAX_REASON_LENGTH) {
       console.warn(
-        `[T4] reasonTextVerbatim exceeds ${MAX_REASON_LENGTH} chars (${reasonText.length}). ` +
-        `Truncating. First 200: "${reasonText.slice(0, 200)}" Last 200: "${reasonText.slice(-200)}"`
+        `[T4] a denial reason in run ${runId} is ${reasonText.length} characters long, so it is cut at ${MAX_REASON_LENGTH}`
       );
       reasonText = reasonText.slice(0, MAX_REASON_LENGTH) + " [TRUNCATED]";
     }

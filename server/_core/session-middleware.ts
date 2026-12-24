@@ -45,11 +45,6 @@ export function sessionMiddleware(
         },
       };
 
-      console.log("[SessionMiddleware] Session verified:", {
-        openId: session.openId,
-        name: session.name,
-      });
-
       next();
     })
     .catch((error) => {

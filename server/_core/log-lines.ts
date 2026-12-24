@@ -21,8 +21,10 @@ const SAFE_PARTS = new Set(["name", "code", "status", "failure_class"]);
 /** Fields that hold what a person wrote, sent or is called. */
 const PERSONAL_FIELDS = new Set([
   "filename", "fileName", "file_name", "originalname", "s3Key", "s3_key", "s3Url", "storage_key", "storageKey",
-  "title", "description", "content", "textContent", "text_content", "text", "body", "message", "email", "phone", "address", "query", "params",
+  "title", "description", "content", "textContent", "text_content", "text", "body", "message", "email", "phone", "address", "query", "params", "openId", "open_id",
 ]);
+/** "name" is a person's only when it's read from one of these. */
+const PEOPLE = /(?:^|\.)(?:session|user|profile|person|owner|account)$/i;
 
 const parse = (file: string) => ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true);
 
@@ -82,6 +84,8 @@ function carries_error(node: ts.Node, depth = 0): boolean {
   if (ts.isCallExpression(node) && node.expression.getText() === "error_kind") return false;
   if (ts.isTypeOfExpression(node)) return false;
   if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.InstanceOfKeyword) return false;
+  // A settled promise keeps its error under "reason".
+  if (ts.isPropertyAccessExpression(node) && node.name.text === "reason" && /(?:result|outcome|settled)s?$/i.test(node.expression.getText())) return true;
   if (ts.isPropertyAccessExpression(node)) return !SAFE_PARTS.has(node.name.text) && carries_error(node.expression, depth);
   if (ts.isFunctionLike(node)) return false;
   if (ts.isPropertyAssignment(node)) return carries_error(node.initializer, depth);
@@ -101,13 +105,31 @@ const is_whole_value = (node: ts.Expression): boolean => {
   return !(made !== null && made !== "caught" && (ts.isStringLiteralLike(made) || ts.isTemplateExpression(made) || ts.isNumericLiteral(made)));
 };
 
-function personal_field(node: ts.Node): string | null {
+/** A field, a piece cut from it, or a sentence built around it. Not a count, a check or the answer of another function. */
+function gives_text(node: ts.Expression): boolean {
+  if (ts.isAsExpression(node) || ts.isParenthesizedExpression(node) || ts.isNonNullExpression(node)) return gives_text(node.expression);
+  if (ts.isBinaryExpression(node)) return /^(?:\+|\?\?|\|\|)$/.test(node.operatorToken.getText());
+  if (ts.isCallExpression(node)) return ts.isPropertyAccessExpression(node.expression)
+    && /^(?:slice|substring|substr|trim|toLowerCase|toUpperCase|replace|normalize)$/.test(node.expression.name.text);
+  return ts.isPropertyAccessExpression(node) || ts.isTemplateExpression(node) || ts.isIdentifier(node);
+}
+
+/** A field that holds a person's words, by its own name or by way of a name it was given. A piece cut from one counts too. */
+function personal_field(node: ts.Node, depth = 0): string | null {
   if (ts.isCallExpression(node) && node.expression.getText() === "error_kind") return null;
   if (ts.isPropertyAccessExpression(node) && node.name.text === "length") return null;
   if (ts.isPropertyAccessExpression(node) && PERSONAL_FIELDS.has(node.name.text)) return node.getText();
+  // By way of a name, only the field itself counts: case_id from req.body.case_id is a number, not the body.
+  if (depth > 0 && ts.isPropertyAccessExpression(node) && !(node.name.text === "name" && PEOPLE.test(node.expression.getText()))) return null;
+  if (ts.isPropertyAccessExpression(node) && node.name.text === "name" && PEOPLE.test(node.expression.getText())) return node.getText();
   if (ts.isIdentifier(node) && PERSONAL_FIELDS.has(node.text) && !(ts.isPropertyAssignment(node.parent) && node.parent.name === node)
     && !(ts.isPropertyAccessExpression(node.parent))) return node.text;
-  return ts.forEachChild(node, child => personal_field(child) ?? undefined) ?? null;
+  if (ts.isIdentifier(node) && depth < 3 && !(ts.isPropertyAccessExpression(node.parent) && node.parent.name === node)
+    && !(ts.isPropertyAssignment(node.parent) && node.parent.name === node)) {
+    const made = origin(node);
+    if (made !== null && made !== "caught" && gives_text(made)) return personal_field(made, depth + 1);
+  }
+  return ts.forEachChild(node, child => personal_field(child, depth) ?? undefined) ?? null;
 }
 
 /** Log lines that print an error's own sentence, a whole value, or a field that holds a person's words. */
