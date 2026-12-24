@@ -75,8 +75,30 @@ describe("deadline consumers share the applicability boundary", () => {
     const washington = await caller.find_agency_and_forum({ ...input, jurisdiction: "WA" });
     expect(washington.agencies).toEqual([]);
     expect(washington.national_offices[0].name).toBe("U.S. Department of Labor, Wage and Hour Division");
+    // Connecticut's checked labor office replaces the stored, unchecked one.
     const connecticut = await caller.find_agency_and_forum({ ...input, jurisdiction: "CT" });
-    expect(connecticut.agencies.map(agency => agency.name)).toEqual(["CT DOL — Wage Enforcement"]);
+    expect(connecticut.checked_offices?.has_deciding_office).toBe(true);
+    expect(connecticut.agencies).toEqual([]);
+    // Find Help has no checked office for this claim, so the stored one still shows.
+    const fired = await caller.find_agency_and_forum({ claim_type: "wrongful_termination", domain: "employment", jurisdiction: "CT" });
+    expect(fired.checked_offices).toBeNull();
+    expect(fired.agencies.map(agency => agency.name)).toEqual(["CT DOL — Wage Enforcement"]);
+  });
+
+  it("Where to File names no court and no fee, for any state or for federal", async () => {
+    state.query.mockImplementation(async (_query, _params, options) => ({
+      rows: options.label !== "resolution_courts_references" ? [] : [
+        { id: 1, court_name: "U.S. District Court, Western District of Washington", jurisdiction: "federal", filing_fee: "405" },
+        { id: 6, court_name: "King County Superior Court", jurisdiction: "WA", filing_fee: "200" },
+      ],
+    }));
+    const caller = dualLensRouter.createCaller(authenticated);
+    for (const jurisdiction of ["WA", "Washington", "federal", "CA"]) {
+      for (const [claim_type, domain] of [["ben_003_social_security_disability_ssdi_ssi_denial", "Benefits"], ["eviction_unlawful", "housing"]]) {
+        const answer = JSON.stringify(await caller.find_agency_and_forum({ claim_type, domain, jurisdiction }));
+        expect(answer).not.toMatch(/Superior Court|District Court|filing_fee/);
+      }
+    }
   });
 
   it("missing jurisdiction remains unresolved rather than matching every workflow", async () => {

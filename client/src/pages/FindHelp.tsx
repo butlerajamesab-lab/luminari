@@ -96,7 +96,7 @@ function SiteLinks({ urls }: { urls: string[] }) {
   ));
 }
 
-function OfficeLine({ office }: { office: StepListOffice }) {
+export function OfficeLine({ office }: { office: StepListOffice }) {
   return (
     <>
       {office.name}{office.phone && <>, <LinkedText text={office.phone} /></>}

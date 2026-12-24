@@ -1,4 +1,4 @@
-import type { FindHelpProblemKey, FindHelpStepListResult, StepListOffice } from "../shared/find-help";
+import type { CheckedOffices, FindHelpProblemKey, FindHelpStepListResult, StepListOffice } from "../shared/find-help";
 import { CHECKED_STEP_LISTS, type StepListRecord } from "./config/checked-step-lists";
 
 type StepListContact = StepListRecord["contacts"][number];
@@ -21,12 +21,13 @@ function long_date(date: string): string {
   });
 }
 
-/** The first office to call, saying so while it is closed. */
-function main_office(record: StepListRecord, today: string): StepListOffice {
-  const [main_contact] = record.contacts;
-  const office = to_office(main_contact);
-  const closure = record.contacts.find(contact =>
-    contact.role === "legal_aid_closed" && contact.office === main_contact.office && contact.expires && today < contact.expires);
+const today_pacific = () => new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+
+/** An office to call, saying so while it is closed. */
+function open_or_closed(record: StepListRecord, contact: StepListContact, today: string): StepListOffice {
+  const office = to_office(contact);
+  const closure = record.contacts.find(({ role, office: closed_office, expires }) =>
+    role === "legal_aid_closed" && closed_office === contact.office && expires && today < expires);
   return closure?.expires ? { ...office, name: `${office.name} (closed until ${long_date(closure.expires)})` } : office;
 }
 
@@ -59,11 +60,36 @@ function not_confirmed_facts(record: StepListRecord): string[] {
   ];
 }
 
+/** Offices that decide or investigate a claim, as opposed to those that give advice. */
+const DECIDING_ROLES = new Set([
+  "adult_protective_services", "discrimination_state", "insurance_department", "medicaid_office", "snap_office",
+  "social_security", "state_agency", "state_fair_housing", "state_labor_office",
+]);
+
+/** The offices Find Help has checked for one problem in one place, from the same record its steps use. */
+export function find_checked_offices(
+  problem: FindHelpProblemKey,
+  state_code: string,
+  fits_claim: (role: string) => boolean,
+  today = today_pacific(),
+): CheckedOffices | null {
+  const record = CHECKED_STEP_LISTS[problem]?.find(item => item.state === state_code);
+  const contacts = record?.contacts.filter(({ role, status }) =>
+    status === "VERIFIED" && !FACT_ROLES.has(role) && fits_claim(role)
+    && (role === "social_security" || !NATIONAL_ROLES.has(role))) ?? [];
+  if (!record || contacts.length === 0) return null;
+  return {
+    checked_on: record.date_checked,
+    offices: contacts.map(contact => open_or_closed(record, contact, today)),
+    has_deciding_office: contacts.some(({ role }) => DECIDING_ROLES.has(role)),
+  };
+}
+
 /** The checked step list for one problem in one place, or a plain "not checked". */
 export function find_checked_step_list(
   problem: FindHelpProblemKey,
   state_code: string,
-  today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" }),
+  today = today_pacific(),
 ): FindHelpStepListResult {
   const record = CHECKED_STEP_LISTS[problem]?.find(item => item.state === state_code);
   if (!record) return { status: "not_checked" };
@@ -74,7 +100,7 @@ export function find_checked_step_list(
     status: "checked",
     list: {
       // Which benefits office to call depends on the benefit, so step 3 says it instead.
-      office: problem === "benefits_denial" || main_contact.status !== "VERIFIED" ? null : main_office(record, today),
+      office: problem === "benefits_denial" || main_contact.status !== "VERIFIED" ? null : open_or_closed(record, main_contact, today),
       confirmed: {
         offices: record.contacts
           .filter(({ role, status }) => status === "VERIFIED" && !NATIONAL_ROLES.has(role) && !FACT_ROLES.has(role))

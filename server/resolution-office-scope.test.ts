@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { find_checked_step_list } from "./find-help";
+import { ALL_PLACES } from "../shared/jurisdiction-substrate";
 import {
-  claim_find_help_path, claim_problem, handles_line, national_offices, office_state, offices_for_state,
+  checked_offices, claim_find_help_path, claim_problem, handles_line, national_offices, office_state, offices_for_state,
   type stored_agency,
 } from "./resolution-office-scope";
 
@@ -63,6 +65,43 @@ describe("offices for one state", () => {
       id: 52, name: "EEOC — Charlotte District Office", handles: "Federal employment discrimination", site: "https://eeoc.gov",
     });
     expect(offices_for_state(rows, "AL", "employment")[0].site).toBe("https://dol.gov/whd");
+  });
+});
+
+describe("offices Find Help has checked", () => {
+  const names = (claim: string, domain: string, state = "WA") =>
+    checked_offices(claim, domain, state)?.offices.map(office => office.name);
+
+  it("gives Washington's own office for each kind of claim", () => {
+    expect(names("wage_theft", "employment")).toEqual(["Washington Department of Labor and Industries"]);
+    expect(names("discrimination_employment", "employment")).toContain("Washington State Human Rights Commission");
+    expect(names("eviction_unlawful", "housing")?.[0]).toBe("Eviction Defense Screening Line, Northwest Justice Project");
+  });
+
+  it("sends a benefits claim only to the office that handles that benefit", () => {
+    const legal_aid = "CLEAR legal aid line (outside King County)";
+    expect(names("ben_001_medicaid_denial_wrongful_termination_or_reduction", "Benefits")).toEqual(["Health Care Authority", legal_aid]);
+    expect(names("ben_002_snap_food_stamps_wrongful_denial_or_termination", "Benefits")).toEqual(["Washington SNAP information", legal_aid]);
+    expect(names("ben_003_social_security_disability_ssdi_ssi_denial", "Benefits")).toEqual(["Social Security Administration", legal_aid]);
+  });
+
+  it("keeps the eviction line for eviction, not for discrimination", () => {
+    expect(names("hou_001_housing_discrimination_race_national_origin_fha", "Housing")).not.toContain("Eviction Defense Screening Line, Northwest Justice Project");
+    expect(names("hou_001_housing_discrimination_race_national_origin_fha", "Housing")).toContain("Washington State Human Rights Commission");
+  });
+
+  it("matches what Find Help shows, in every place", () => {
+    for (const { code } of ALL_PLACES) {
+      const list = find_checked_step_list("wage_theft", code);
+      const shown = checked_offices("wage_theft", "employment", code)?.offices ?? [];
+      expect(shown, code).toEqual(list.status === "checked" ? list.list.confirmed.offices : []);
+    }
+  });
+
+  it("gives none without a state, or for a claim Find Help has no problem for", () => {
+    expect(checked_offices("wage_theft", "employment", null)).toBeNull();
+    expect(checked_offices("wage_theft", "employment", "federal")).toBeNull();
+    expect(checked_offices("wrongful_termination", "employment", "WA")).toBeNull();
   });
 });
 

@@ -264,6 +264,13 @@ export interface StepListOffice {
   url: string | null;
 }
 
+export interface CheckedOffices {
+  offices: StepListOffice[];
+  checked_on: string;
+  /** One of them decides or investigates the claim; the others give advice. */
+  has_deciding_office: boolean;
+}
+
 export interface CheckedStepList {
   steps: Array<{ step_number: number; action: string; deadline: string; contact: string | null; documents: string }>;
   /** The one office to start with; null when it depends on the person's own case or its phone is not confirmed. */
