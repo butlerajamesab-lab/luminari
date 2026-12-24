@@ -124,7 +124,7 @@ function ReadinessPanel({
 
   if (!readiness) return null;
 
-  const { ready, criteria, warmHandoff, warmHandoffReasons, eligibleRecords } = readiness;
+  const { ready, criteria, warmHandoff, warmHandoffReasons, eligibleRecords, blocked_records } = readiness;
 
   if (!ready) {
     return (
@@ -151,6 +151,7 @@ function ReadinessPanel({
               label={`FOIA-eligible gaps found (${criteria.foiaEligibleGapCount} eligible)`}
             />
           </div>
+          <BlockedRecords records={blocked_records} />
         </CardContent>
       </Card>
     );
@@ -195,6 +196,8 @@ function ReadinessPanel({
             </p>
           )}
         </div>
+
+        <BlockedRecords records={blocked_records} />
 
         {/* Requester info toggle */}
         <button
@@ -272,6 +275,24 @@ function ReadinessPanel({
         </p>
       </CardContent>
     </Card>
+  );
+}
+
+/** Says which records have no letter yet, and why, in the server's own words. */
+export function BlockedRecords({ records }: { records: { id: number; label: string; reason: string }[] }) {
+  const reasons = [...new Set(records.map(record => record.reason))];
+  if (reasons.length === 0) return null;
+  return (
+    <div role="status" className="space-y-2 rounded-md border border-amber-500/30 p-3 text-xs text-foreground">
+      {reasons.map(reason => (
+        <div key={reason}>
+          <p>{reason}</p>
+          <p className="text-muted-foreground">
+            {records.filter(record => record.reason === reason).map(record => record.label).join(", ")}
+          </p>
+        </div>
+      ))}
+    </div>
   );
 }
 

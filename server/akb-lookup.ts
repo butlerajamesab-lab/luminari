@@ -188,10 +188,12 @@ export async function getRecordTypesForDomain(domain: string): Promise<AkbRecord
  * Resolve candidate agencies + statute for a missing record.
  *
  * 1. Routing table (foia_agency_records) — curated, confidence-scored matches.
+ *    Only agencies and laws of the state asked for, or federal ones.
  * 2. Fallback: statute-only match (agency = null) so generated letters still cite
  *    the correct statute and deadline even when no agency is mapped yet.
  *
- * Returns [] only when no statute exists for the state at all.
+ * Returns [] when the state has no law of its own on file. Another state's law,
+ * or the federal act, is never put in its place.
  */
 export async function getAgenciesForRecord(
   domain: string,
@@ -211,8 +213,9 @@ export async function getAgenciesForRecord(
        join public.foia_agency_records ar on ar.record_type_id = rt.id
        join public.foia_agencies a on a.id = ar.agency_id
        join public.foia_statutes s on s.id = ar.statute_id
-      where rt.domain = $1 and rt.record_type = $2`,
-    [normalizeDomainKey(domain), recordType],
+      where rt.domain = $1 and rt.record_type = $2
+        and a.state_code in ($3, 'US') and s.state_code = a.state_code`,
+    [normalizeDomainKey(domain), recordType, (stateCode ?? "").toUpperCase().trim()],
   );
 
   if (rows.length > 0) {
@@ -254,9 +257,9 @@ export async function getAgenciesForRecord(
   // Statute-only fallback — letter cites the right law; agency resolution
   // stays with the caller (e.g. missing_record.agency_type or manual choice).
   const statutes = await getStatutesForState(stateCode);
-  if (statutes.length === 0) return [];
   const code = (stateCode ?? "").toUpperCase().trim();
-  const preferred = statutes.find(s => s.stateCode === code) ?? statutes[0];
+  const preferred = statutes.find(s => s.stateCode === code);
+  if (!preferred) return [];
   return [{ confidence: "low", agency: null, statute: preferred, routingNotes: null }];
 }
 
@@ -278,7 +281,7 @@ export const AKBMissingRecords: any[] = [];
 export async function resolveAgenciesForMissingRecords(
   pipelineType: string,
   records: Array<{ recordType: string; description?: string; severity?: string }>,
-  stateCode = "WA",
+  stateCode: string,
 ): Promise<Array<{ recordType: string; description?: string; severity?: string; agencies: AgencyRecordMatch[] }>> {
   const out = [];
   for (const rec of records) {
