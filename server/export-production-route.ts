@@ -11,6 +11,7 @@ import {
   streamJsonExport,
   type CaseReportType,
 } from "./export-current";
+import { register_whole_case_download } from "./whole-case/route";
 
 const REPORT_TYPES = new Set<CaseReportType>([
   "case-brief",
@@ -35,6 +36,7 @@ function isReportType(value: string): value is CaseReportType {
 }
 
 export function registerExportRoute(app: Express): void {
+  register_whole_case_download(app);
   app.get("/api/export/:type", async (req: Request, res: Response) => {
     try {
       let user: Awaited<ReturnType<typeof sdk.authenticateRequest>>;
