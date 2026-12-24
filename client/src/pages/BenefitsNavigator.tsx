@@ -1107,7 +1107,7 @@ export default function BenefitsNavigator() {
         steps={[
           { label: "Control Room", href: "/control-room", icon: "map", variant: "primary", description: "Review your full committed case state" },
           { label: "Procedural Paths", href: "/enforcement-pathway", icon: "scale", description: "Choose your enforcement route" },
-          { label: "FOIA Tracker", href: "/foia-tracking", icon: "file", description: "Track information requests" },
+          { label: "Records Requests", href: "/foia", icon: "file", description: "Track information requests" },
         ]}
       />
     </div>

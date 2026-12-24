@@ -4,9 +4,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { Router } from "wouter";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const shown = vi.hoisted(() => ({ info: vi.fn(), clicks: [] as { label: string; press: (event: unknown) => void }[] }));
+const shown = vi.hoisted(() => ({ info: vi.fn(), cases: [] as object[], clicks: [] as { label: string; press: (event: unknown) => void }[] }));
 vi.mock("@/lib/supabase", () => ({ supabase: {} }));
 vi.mock("sonner", () => ({ toast: { info: shown.info, error: vi.fn(), success: vi.fn() } }));
+vi.mock("@/contexts/CaseContext", () => ({ useCase: () => ({ cases: shown.cases, currentCaseId: 7, setCurrentCaseId: vi.fn() }) }));
 vi.mock("@/core/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: 1 }, isAuthenticated: true }) }));
 vi.mock("@/components/ui/button", () => ({
   Button: ({ children, onClick, title, disabled }: { children: React.ReactNode; onClick?: (event: unknown) => void; title?: string; disabled?: boolean }) => {
@@ -19,11 +20,13 @@ vi.mock("@/lib/trpc", () => {
   const run = { id: 5, status: "complete", startedAt: 0, completedAt: 0, specVersion: "1", activeFailureFlags: [] };
   const answers: Record<string, unknown> = { listRuns: [run], getRunBundle: { run, artifacts: [], flags: [] } };
   const useMutation = () => ({ mutate: vi.fn(), isPending: false });
-  const cases = { list: { useQuery: () => ({ data: [] }) }, create: { useMutation } };
-  return { trpc: { cases, analytics: { logEvent: { useMutation } }, cda: new Proxy({}, { get: (_, name: string) => ({ useQuery: () => ({ data: answers[name], isLoading: false }) }) }) } };
+  const cases = { list: { useQuery: () => ({ data: [] }) }, create: { useMutation }, delete: { useMutation: () => { throw new Error("the page must not ask the server to delete"); } } };
+  const useUtils = () => ({ cases: { list: { invalidate: vi.fn() } } });
+  return { trpc: { cases, useUtils, analytics: { logEvent: { useMutation } }, cda: new Proxy({}, { get: (_, name: string) => ({ useQuery: () => ({ data: answers[name], isLoading: false }) }) }) } };
 });
 
-import { DOWNLOAD_NOT_READY, IMPORT_IS_CONNECTED, IMPORT_NOT_READY, OFFLINE_BUNDLE_NOT_AVAILABLE } from "@/lib/not-ready-yet";
+import { CASE_DELETE_NOT_READY, DOWNLOAD_NOT_READY, IMPORT_IS_CONNECTED, IMPORT_NOT_READY, OFFLINE_BUNDLE_NOT_AVAILABLE } from "@/lib/not-ready-yet";
+import Cases from "./Cases";
 import CdaRunDetail from "./CdaRunDetail";
 import CdaRunList from "./CdaRunList";
 import ImportBundle from "./ImportBundle";
@@ -43,7 +46,9 @@ describe("a button whose address isn't connected says so", () => {
     ["the list of analyses", "/cda", <CdaRunList />, "Download (not ready yet)"],
     ["one analysis", "/cda/5", <CdaRunDetail />, "Export Bundle (not ready yet)"],
     ["Welcome", "/welcome", <Welcome />, "Offline Bundle (not available right now)", OFFLINE_BUNDLE_NOT_AVAILABLE],
+    ["My Cases", "/cases", <Cases />, "Delete case (not working yet)", CASE_DELETE_NOT_READY],
   ])("on %s", (_name, path, page, label, message = DOWNLOAD_NOT_READY) => {
+    shown.cases = path === "/cases" ? [{ id: 7, name: "Made-up case", status: "active", createdAt: 0 }] : [];
     page_at(path, page);
     press(label);
     expect(shown.info).toHaveBeenCalledWith(message);

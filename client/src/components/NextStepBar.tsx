@@ -4,8 +4,8 @@
  * Usage:
  *   <NextStepBar
  *     steps={[
- *       { label: "Validate Your Claim", href: "/claim-validation", icon: "shield" },
- *       { label: "Find a Remedy", href: "/remedy-feasibility", icon: "scale" },
+ *       { label: "Claim Elements", href: "/claim-elements", icon: "shield" },
+ *       { label: "What to File and Where", href: "/resolve", icon: "scale" },
  *     ]}
  *     context="You've reviewed your litigation barriers."
  *   />

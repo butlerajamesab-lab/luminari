@@ -2417,7 +2417,7 @@ export default function Welcome() {
   const createCase = trpc.cases.create.useMutation({
     onSuccess: (result) => {
       setCreatingPipeline(null);
-      setLocation(`/${result.id}`);
+      setLocation(`/guide/${result.id}`);
     },
     onError: () => {
       setCreatingPipeline(null);
