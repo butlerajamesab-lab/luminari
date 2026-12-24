@@ -1,5 +1,6 @@
 import { useCase } from "@/contexts/CaseContext";
 import { trpc } from "@/lib/trpc";
+import { CASE_DELETE_NOT_READY } from "@/lib/not-ready-yet";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -31,13 +32,6 @@ export default function Cases() {
       setContainer("");
       utils.cases.list.invalidate();
       setLocation("/");
-    },
-  });
-
-  const deleteCase = trpc.cases.delete.useMutation({
-    onSuccess: () => {
-      toast.success("Case deleted");
-      utils.cases.list.invalidate();
     },
   });
 
@@ -187,12 +181,12 @@ export default function Cases() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                    className="h-8 w-8 text-muted-foreground"
+                    title="Delete case (not working yet)"
+                    aria-label="Delete case (not working yet)"
                     onClick={(e) => {
                       e.stopPropagation();
-                      if (confirm("Delete this case and all its data?")) {
-                        deleteCase.mutate({ id: c.id });
-                      }
+                      toast.info(CASE_DELETE_NOT_READY);
                     }}
                   >
                     <Trash2 className="h-3.5 w-3.5" />

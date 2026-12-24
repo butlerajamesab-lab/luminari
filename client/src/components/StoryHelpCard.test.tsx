@@ -35,4 +35,11 @@ describe("StoryHelpCard", () => {
     expect(markup.indexOf("tel:+18007997233")).toBeLessThan(markup.indexOf("Which is closest?"));
     expect(markup).toContain("tel:+18007997233");
   });
+
+  it("outside the intake, asks what they need without reacting to what they wrote, and promises nothing about their words", () => {
+    const markup = render_markup(<Router ssrPath="/benefits"><StoryHelpCard match={{ problem: "wage_theft", state_code: "WA", partner_danger: true }} in_intake={false} /></Router>);
+    expect(markup).not.toContain("tel:");
+    expect(markup).not.toContain("still here");
+    expect(markup).toContain('href="/find-help?problem=wage_theft&amp;state=WA"');
+  });
 });

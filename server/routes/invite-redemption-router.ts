@@ -1,7 +1,8 @@
 import { Router } from "express";
 import { createContext } from "../_core/context";
 import { getPool } from "../db";
-import { access_after_invite } from "../invite-access";
+import { INVITATION_NOT_OPENED } from "../../shared/shared-link";
+import { access_after_invite, invite_is_open } from "../invite-access";
 
 export const invite_redemption_router = Router();
 
@@ -9,8 +10,8 @@ type InviteRow = {
   id: number;
   target_role: string;
   target_plan: string;
-  max_uses: number;
-  use_count: number;
+  max_uses: number | null;
+  use_count: number | null;
   expires_at: number | null;
   invite_status: string;
 };
@@ -43,17 +44,17 @@ invite_redemption_router.post("/redeem", async (req, res) => {
        for update`,
       [token],
     );
-    const invite = invite_result.rows[0];
+    const stored = invite_result.rows[0];
+    // An invitation stored with no end date doesn't run out, and one with no use limit can be used once.
+    const invite = stored && {
+      ...stored,
+      expires_at: stored.expires_at ?? Infinity,
+      max_uses: Number(stored.max_uses || 1),
+      use_count: Number(stored.use_count || 0),
+    };
 
-    if (!invite) throw client_error(404, "Invite not found.");
-    if (invite.invite_status !== "active") throw client_error(409, "Invite is not active.");
-    if (invite.expires_at != null && Number(invite.expires_at) <= Date.now()) {
-      throw client_error(409, "Invite has expired.");
-    }
-
-    const max_uses = Number(invite.max_uses || 1);
-    const use_count = Number(invite.use_count || 0);
-    if (use_count >= max_uses) throw client_error(409, "Invite has already been fully used.");
+    if (!invite_is_open(invite)) throw client_error(404, INVITATION_NOT_OPENED);
+    const { max_uses, use_count } = invite;
 
     const existing_redemption = await client.query(
       `select 1
