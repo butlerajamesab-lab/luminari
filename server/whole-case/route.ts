@@ -5,7 +5,7 @@ import { sdk } from "../_core/sdk";
 import * as db_helpers from "../db";
 import { storageGet } from "../storage";
 import { DATA_FILE, FILES_FOLDER, FIRST_PAGE, LIST_FILE, notes_in_words, problems_in_words, render_first_page, render_list, type FileResult } from "./first-page";
-import { gather_case, holds_code, type CaseFile, type GatheredCase } from "./gather";
+import { gather_case, holds_any_code, holds_code, type CaseFile, type GatheredCase } from "./gather";
 import { LEFT_OUT_IN_WORDS } from "./tables";
 
 export const WHOLE_CASE_CONTRACT = "lighthouse.whole-case.v1";
@@ -54,18 +54,23 @@ function plain_text(bytes: Buffer): string | null {
   try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes); } catch { return null; }
 }
 
-function look_for_code(file: CaseFile, bytes: Buffer, codes: readonly string[]): FileResult["link_code"] {
-  if (codes.length === 0) return "none";
-  if (holds_code(file.original_name, codes)) return "found";
+type Codes = Pick<GatheredCase, "working_codes" | "others_codes">;
+
+function look_for_codes(file: CaseFile, bytes: Buffer, { working_codes, others_codes }: Codes): Pick<FileResult, "link_code" | "others_link_code"> {
+  if (working_codes.length === 0 && others_codes.size === 0) return { link_code: "none", others_link_code: false };
   const words = plain_text(bytes);
-  if (words === null || words.startsWith("%PDF")) return "not_searched";
-  return holds_code(words, codes) ? "found" : "none";
+  const searched = words !== null && !words.startsWith("%PDF");
+  const text = searched ? `${file.original_name}\n${words}` : file.original_name;
+  return {
+    link_code: holds_code(text, working_codes) ? "found" : searched || working_codes.length === 0 ? "none" : "not_searched",
+    others_link_code: holds_any_code(text, others_codes),
+  };
 }
 
-function check(file: CaseFile, name: string, bytes: Buffer, codes: readonly string[]): FileResult {
+function check(file: CaseFile, name: string, bytes: Buffer, codes: Codes): FileResult {
   const sha256 = createHash("sha256").update(bytes).digest("hex");
   const state = file.sha256 === null ? "not_checked" : file.sha256 === sha256 ? "same_as_uploaded" : "changed";
-  return { original_name: file.original_name, name, size: bytes.length, sha256, state, text: state === "changed" ? file.text : null, link_code: look_for_code(file, bytes, codes) };
+  return { original_name: file.original_name, name, size: bytes.length, sha256, state, text: state === "changed" ? file.text : null, ...look_for_codes(file, bytes, codes) };
 }
 
 export function render_data(gathered: GatheredCase, files: readonly FileResult[], made_at: Date): string {
@@ -79,7 +84,7 @@ export function render_data(gathered: GatheredCase, files: readonly FileResult[]
       notes: notes_in_words(files, gathered),
     },
     left_out: LEFT_OUT_IN_WORDS,
-    files: files.map(({ text: _text, link_code: _link_code, ...file }) => file),
+    files: files.map(({ text: _text, link_code: _link_code, others_link_code: _others_link_code, ...file }) => file),
     records: Object.fromEntries([
       ...gathered.tables.map(({ source, rows }) => [source.table, rows]),
       ["documents", gathered.file_rows],
@@ -142,11 +147,11 @@ async function send_whole_case(res: Response, gathered: GatheredCase): Promise<F
     await sent_so_far();
     const bytes = await read_original(file);
     if (bytes === null) {
-      files.push({ original_name: file.original_name, name: null, size: file.size, sha256: file.sha256, state: "missing", text: file.text, link_code: "none" });
+      files.push({ original_name: file.original_name, name: null, size: file.size, sha256: file.sha256, state: "missing", text: file.text, link_code: "none", others_link_code: false });
       continue;
     }
     const name = name_in_folder(file.original_name, names);
-    files.push(check(file, name, bytes, gathered.working_codes));
+    files.push(check(file, name, bytes, gathered));
     await add(bytes, `${FILES_FOLDER}/${name}`, true);
   }
   await add(render_data(gathered, files, made_at), DATA_FILE);

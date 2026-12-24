@@ -29,6 +29,10 @@ export type GatheredCase = {
   working_codes: string[];
   /** Whether one of those codes is in the person's own words, which are never changed. */
   code_in_own_words: boolean;
+  /** The codes of links other people shared that still open. They never leave the server. */
+  others_codes: ReadonlySet<string>;
+  /** Whether one of those is in the person's own words. */
+  others_code_in_own_words: boolean;
 };
 
 const WORKED_OUT_PARTS = [
@@ -79,6 +83,20 @@ export function without_codes<T>(value: T, codes: readonly string[]): T {
   return clean(value) as T;
 }
 export const holds_code = (text: string, codes: readonly string[]) => codes.some(code => code_pattern(code).test(text));
+
+const CODE_LENGTH = 64;
+/** The same search for many codes at once: every run of 64 letters and digits a code is made of is looked up. */
+export function holds_any_code(text: string, codes: ReadonlySet<string>): boolean {
+  if (codes.size === 0) return false;
+  const plain = text.replace(/%(?:3\d|[46][1-6])/g, mark => String.fromCharCode(parseInt(mark.slice(1), 16))).toLowerCase();
+  let run = 0;
+  for (let at = 0; at < plain.length; at += 1) {
+    const mark = plain.charCodeAt(at);
+    run = (mark >= 48 && mark <= 57) || (mark >= 97 && mark <= 102) ? run + 1 : 0;
+    if (run >= CODE_LENGTH && codes.has(plain.slice(at + 1 - CODE_LENGTH, at + 1))) return true;
+  }
+  return false;
+}
 
 const MATCH: Readonly<Record<CaseKey, (column: string) => string>> = {
   number: column => `${column} = $1::int`,
@@ -146,6 +164,12 @@ export async function gather_case(case_row: { id: number; userId: number } & Row
          from public.share_links s join public.cases c on c.id = s.case_id where c.user_id = $1 and s.token <> ''`, [owner_id, Date.now()])
       : { rows: [] };
     const codes = shared.map(({ token }) => token);
+    const { rows: from_others } = present.has("share_links")
+      ? await client.query<{ token: string }>(
+        `select lower(s.token) as token from public.share_links s left join public.cases c on c.id = s.case_id
+         where c.user_id is distinct from $1::int and s.revoked_at is null and s.expires_at::bigint > $2::bigint`, [owner_id, Date.now()])
+      : { rows: [] };
+    const others_codes = new Set(from_others.map(({ token }) => token));
 
     const read = async (table: string, condition: string, order: string) => {
       const { rows: [{ count }] } = await client.query<{ count: number }>(`select count(*)::int as count from public.${table} t where ${condition}`, keys);
@@ -225,6 +249,7 @@ export async function gather_case(case_row: { id: number; userId: number } & Row
     ];
     const file_rows = documents.map(row => without_addresses(row) as Row);
     const working_codes = shared.filter(({ still_opens }) => still_opens).map(({ token }) => token);
+    const every_word = JSON.stringify([tables.map(({ rows }) => rows), file_rows, worked_out]);
     const in_another_case = new Set(links.filter(link => link.another_case).map(link => link.intake_session_id));
     return {
       case_row: tables.find(({ source }) => source.table === "cases")?.rows[0] ?? {},
@@ -237,7 +262,9 @@ export async function gather_case(case_row: { id: number; userId: number } & Row
       intakes_in_another_case: (tables.find(({ source }) => source.table === "intake_sessions")?.rows ?? [])
         .filter(row => in_another_case.has(String(row.intake_session_id))).map(row => String(row.created_at)),
       working_codes,
-      code_in_own_words: holds_code(JSON.stringify([tables.map(({ rows }) => rows), file_rows, worked_out]), working_codes),
+      code_in_own_words: holds_code(every_word, working_codes),
+      others_codes,
+      others_code_in_own_words: holds_any_code(every_word, others_codes),
     };
   } catch (error) {
     await client.query("rollback").catch(() => undefined);
