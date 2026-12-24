@@ -31,6 +31,9 @@ import { StoryHelpCard } from "@/components/StoryHelpCard";
 import type { StoryFindHelp } from "@shared/find-help";
 import { ALL_PLACES } from "@shared/jurisdiction-substrate";
 import { use_handed_words } from "@/lib/typed-words";
+import { server_refusal, type NoAnswerReason } from "@/lib/server-refusal";
+import { INTAKE_STATEMENT_LIMIT } from "@shared/declared-intake-context";
+import { WordsKeptNotice } from "@/components/WordsKeptNotice";
 
 type IntakeMessage = {
   role: "assistant" | "user";
@@ -105,6 +108,7 @@ export default function Intake() {
   const handed_story = use_handed_words("intake", is_topic_code ? undefined : "");
   const [input, setInput] = useState(handed_story || (restoredDraft?.input ?? ""));
   const [isThinking, setIsThinking] = useState(false);
+  const [refusal, set_refusal] = useState<NoAnswerReason | null>(null);
   const [plan, setPlan] = useState<IntakePlan | null>(restoredDraft?.plan ?? null);
   const [story_help, set_story_help] = useState(restoredDraft?.story_help ?? null);
   const [caseName, setCaseName] = useState(
@@ -204,15 +208,22 @@ export default function Intake() {
     if (!text || isThinking) return;
 
     const userMsg: IntakeMessage = { role: "user", content: text };
+    // Only the person's own messages are read, so only those are sent, and only those count.
+    const said = [...messages, userMsg].filter(message => message.role === "user");
+    if (said.length > INTAKE_STATEMENT_LIMIT) {
+      set_refusal("conversation_full");
+      return;
+    }
     setMessages((prev) => [...prev, userMsg]);
     setInput("");
+    set_refusal(null);
     setIsThinking(true);
 
     try {
       const result = await intakeConverse.mutateAsync({
         situationType: situationId,
         conversationalWording,
-        messages: [...messages, userMsg].map((m) => ({
+        messages: said.map((m) => ({
           role: m.role,
           content: m.content,
         })),
@@ -229,7 +240,10 @@ export default function Intake() {
         }
       }
     } catch (err) {
-      toast.error("Something went wrong. Please try again.");
+      // Nothing was answered, so the words go back in the box instead of standing in the conversation as sent.
+      setMessages(messages);
+      setInput(text);
+      set_refusal(server_refusal(err) ?? "own_error");
     } finally {
       setIsThinking(false);
     }
@@ -264,6 +278,7 @@ export default function Intake() {
       );
       return;
     }
+    set_refusal(null);
     setIsCreating(true);
     try {
       // Map situation to category
@@ -308,7 +323,9 @@ export default function Intake() {
       toast.success("Your case has been created. Let's look at your options.");
       setLocation(caseWorkspacePath(result.id));
     } catch (err: any) {
-      toast.error(err.message || "Could not create the case. Please try again.");
+      const reason = server_refusal(err);
+      if (reason) set_refusal(reason);
+      else toast.error(err.message || "Could not create the case. Please try again.");
       setIsCreating(false);
     }
   };
@@ -331,6 +348,7 @@ export default function Intake() {
       return;
     }
 
+    set_refusal(null);
     setIsSavingContext(true);
     try {
       await addContext.mutateAsync({
@@ -357,7 +375,9 @@ export default function Intake() {
       toast.success("Context preserved with this case.");
       setLocation(originContext.from_route || caseWorkspacePath(existingCaseId));
     } catch (error: any) {
-      toast.error(error?.message || "Could not preserve the context. Please try again.");
+      const reason = server_refusal(error);
+      if (reason) set_refusal(reason);
+      else toast.error(error?.message || "Could not preserve the context. Please try again.");
       setIsSavingContext(false);
     }
   };
@@ -674,6 +694,11 @@ export default function Intake() {
 
       {/* Input area */}
       <div className="border-t border-border/50 px-4 sm:px-6 py-3 bg-background shrink-0">
+        {refusal && (
+          <div className="max-w-2xl mx-auto mb-3">
+            <WordsKeptNotice key={refusal} reason={refusal} />
+          </div>
+        )}
         <div className="max-w-2xl mx-auto mb-2 flex items-start justify-between gap-3 rounded-md border border-border/40 bg-card/30 px-3 py-2">
           <div>
             <p className="text-xs font-medium text-foreground">Conversational wording</p>

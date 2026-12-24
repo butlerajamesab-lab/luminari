@@ -22,6 +22,9 @@ export const declared_intake_selection_basis_schema = z.enum([
   "existing_case_context",
 ]);
 
+/** The most messages of their own a person can send in one conversation, and the most a case keeps from it. */
+export const INTAKE_STATEMENT_LIMIT = 24;
+
 export const declared_intake_statement_schema = z.object({
   prompt_id: z.string().trim().min(1).max(80),
   text: z.string().trim().min(1).max(20_000),
@@ -31,7 +34,7 @@ export const declared_intake_submission_schema = z.object({
   entry_surface: declared_intake_entry_surface_schema,
   selection_basis: declared_intake_selection_basis_schema,
   selected_pipeline: z.string().trim().min(1).max(120),
-  statements: z.array(declared_intake_statement_schema).min(1).max(24),
+  statements: z.array(declared_intake_statement_schema).min(1).max(INTAKE_STATEMENT_LIMIT),
   urgent_situation: z.string().trim().min(1).max(2_000).optional(),
   /** Dates the person gave themselves, never a legal deadline worked out for them. */
   deadlines: z.array(z.object({
@@ -56,7 +59,7 @@ export const declared_intake_context_schema = z.object({
     basis: declared_intake_selection_basis_schema,
     selected_pipeline: z.string().trim().min(1).max(120),
   }),
-  declarations: z.array(declared_intake_statement_schema).min(1).max(24),
+  declarations: z.array(declared_intake_statement_schema).min(1).max(INTAKE_STATEMENT_LIMIT),
   origin_context: case_intake_continuity_origin_context_schema.optional(),
   language_assistance: z.object({
     requested: z.boolean(),
