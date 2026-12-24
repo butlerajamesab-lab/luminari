@@ -12,6 +12,7 @@ import {
   save_pending_access_level,
   type access_level_choice,
 } from "@/lib/access-level-choice";
+import { PASSWORD_RESET_PATH } from "@/lib/password-reset";
 
 const DEFAULT_MEMBER_PATH = "/welcome";
 const DEFAULT_ADMIN_PATH = "/sovereign-control";
@@ -261,6 +262,14 @@ export default function Login() {
         >
           {busy ? "Please wait..." : mode === "signup" ? "Create Account" : "Sign In"}
         </button>
+        {mode === "signin" && (
+          <a
+            href={`${PASSWORD_RESET_PATH}${window.location.search}`}
+            className="block text-sm text-teal-300 hover:text-teal-200 text-center"
+          >
+            Forgot your password?
+          </a>
+        )}
         <button
           type="button"
           disabled={busy}

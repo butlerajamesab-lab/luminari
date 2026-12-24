@@ -107,6 +107,7 @@ import CaseResolutionLens from "./pages/CaseResolutionLens";
 import StructuralDiagnosticsLens from "./pages/StructuralDiagnosticsLens";
 import Mudroom from "./pages/Mudroom";
 import Login from "./pages/Login";
+import PasswordReset from "./pages/PasswordReset";
 import two_step_sign_in_page from "./pages/TwoStepSignIn";
 import { RECOGNITION_ATLAS_GATE_PATH } from "./lib/recognition-atlas-gate";
 import { TWO_STEP_SIGN_IN_PATH, two_step_sign_in_enabled } from "./lib/two-step-sign-in";
@@ -259,6 +260,7 @@ function App() {
                 <Route path="/diagnostics" component={StructuralDiagnosticsLens} />
                 <Route path="/mudroom" component={Mudroom} />
                 <Route path="/login" component={Login} />
+                <Route path="/login/reset" component={PasswordReset} />
                 {two_step_sign_in_enabled(import.meta.env) && <Route path={TWO_STEP_SIGN_IN_PATH} component={two_step_sign_in_page} />}
                 <Route path="/workshop" component={WorkshopFloor} />
                 <Route path="/workbench/:caseId" component={WorkbenchDashboard} />
