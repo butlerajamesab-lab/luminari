@@ -19,8 +19,11 @@ const WORD_CODE = '555-0100</w:t></w:r></w:p></w:tc><w:tc><w:tcPr><w:tcW w:w="23
 /** Ordinary words that only look a little like an address or a tag. */
 const ORDINARY = [
   "WORK@Main Job Center", "Clinic @ School", "Info: help@office.example.org", "Rent < $900 & utilities", "Ages <18", "a:b </b>",
-  "Office <w>", "The [object Object] program", "", "   ",
+  "Office <w>", "", "   ",
 ];
+/** Names that say nothing, and real ones close to them. */
+const NO_NAMES = ["GU — [object Object]", "The [object Object] program", "📞 undefined", "undefined", " Undefined ", "—", "📞", "☎️ undefined."];
+const SHORT_NAMES = ["211", "A+", "📞 211", "Undefined Studio", "한국 상담소", "Élan", "中心", "ʻOhana", "Центр"];
 const HIDDEN = [WORD_CODE, "<w:p>", "</w14:x>", "[object Object]", "  [object Object] "];
 
 let database: PGlite;
@@ -32,15 +35,19 @@ afterAll(() => database.close());
 
 describe("what an entry may show", () => {
   it("keeps ordinary names and words exactly", () => {
-    for (const value of ORDINARY) expect([shown_name(value), shown_text(value)]).toEqual([value, value]);
+    for (const value of [...ORDINARY, ...SHORT_NAMES]) expect([shown_name(value), shown_text(value)]).toEqual([value, value]);
   });
 
   it("never gives an email address or raw code as a name", () => {
-    for (const value of [ADDRESS, ` ${ADDRESS} `, ...HIDDEN]) expect(shown_name(value)).toBe(NAME_NOT_LISTED);
+    for (const value of [ADDRESS, ` ${ADDRESS} `, ...HIDDEN, ...NO_NAMES]) expect(shown_name(value)).toBe(NAME_NOT_LISTED);
     expect(shown_name(ADDRESS, { agency_key: "american_job_center", office_type: "american_job_center", city: " Springfield " })).toBe("American Job Center, Springfield");
     expect(shown_name(ADDRESS, { office_type: "field_office", city: "Springfield" })).toBe("field office, Springfield");
     // A city alone doesn't say what the place is, and a code is not a kind of office.
     expect(shown_name(ADDRESS, { office_type: "hq", city: "Springfield" })).toBe(NAME_NOT_LISTED);
+  });
+
+  it("keeps other words where the value isn't a name", () => {
+    for (const value of ["—", "Hours: [object Object]"]) expect(shown_text(value)).toBe(value);
   });
 
   it("leaves raw code out, and an address where an address belongs", () => {
@@ -62,7 +69,7 @@ describe("what an entry may show", () => {
       { agency_key: "american_job_center", office_type: "affiliate", city: "" }, { agency_key: "not_a_family", office_type: "field_office", city: "Springfield" },
       { agency_key: null, office_type: "va_vamc", city: "Springfield" }, { agency_key: null, office_type: null, city: null },
     ];
-    for (const value of [...ORDINARY, ...HIDDEN, ADDRESS, ` ${ADDRESS} `]) for (const office of offices) {
+    for (const value of [...ORDINARY, ...SHORT_NAMES, ...HIDDEN, ...NO_NAMES, ADDRESS, ` ${ADDRESS} `]) for (const office of offices) {
       const { rows } = await database.query<any>(
         `select ${shown_name_sql("v", { agency_key: "k", office_type: "t", city: "c" })} as in_place, ${shown_name_sql("v")} as alone, ${shown_text_sql("v")} as words
            from (select $1::text v, $2::text k, $3::text t, $4::text c) x`, [value, office.agency_key, office.office_type, office.city]);
@@ -101,7 +108,8 @@ describe("the directory, the map and places", () => {
     await add(4, "desk@line.example.org", { resource_category: "housing" });
     await database.exec(`
       insert into v_luminari_resource_contact_points_current_v3_13 (resource_entity_id, contact_point_id, contact_type, contact_value, is_primary) values
-        ('${id(2)}', 'a', 'phone', '${WORD_CODE}', true), ('${id(2)}', 'b', 'website', 'https://line.example.org', false), ('${id(2)}', 'c', 'email', 'help@line.example.org', false);
+        ('${id(2)}', 'a', 'phone', '${WORD_CODE}', true), ('${id(2)}', 'b', 'website', 'https://line.example.org', false), ('${id(2)}', 'c', 'email', 'help@line.example.org', false),
+        ('${id(2)}', 'd', 'fax', '${WORD_CODE}', false);
       insert into luminari_resource_locations (location_id, resource_entity_id, city, state, latitude, longitude) values ('l1', '${id(1)}', 'Springfield', 'WA', 47, -122);`);
   });
 

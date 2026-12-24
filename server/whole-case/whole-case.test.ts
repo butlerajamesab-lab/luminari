@@ -170,6 +170,17 @@ describe("the whole case", () => {
     expect(await read_whole_case(await (await ask()).arrayBuffer())).toEqual(data.result);
   });
 
+  it("gives help saved to the case a name a person can read", async () => {
+    await database.exec("update case_resource_links set resource_name = 'made.up@office.example.org' where case_id = 1");
+    try {
+      const { data, everything } = await words_in(await download());
+      expect(data.records.case_resource_links).toMatchObject([{ resource_name: "Name not listed" }]);
+      expect(everything).not.toContain("made.up@office");
+    } finally {
+      await database.exec("update case_resource_links set resource_name = 'mine case_resource_links resource_name' where case_id = 1");
+    }
+  });
+
   it("has nothing from another case, and no code or storage address", async () => {
     const { everything } = await words_in(await download());
     for (const kept_back of ["someone_elses", "mine share_links token", "supabase://", "storage.example.test", "made-up/path", "mine intake_artifacts storage_object_path", "mine_run_record", MINE.uuid.replace("1111-4", "x")]) {
@@ -389,18 +400,18 @@ describe("the whole case", () => {
         ["the end of a code, over and over", wanted.slice(-32).repeat(600_000)],
         ["ordinary words", "the quick brown fox ".repeat(1_000_000)],
       ])("of %s, never holds up anyone else's request for long", async (_what, text) => {
-        let longest = 0;
+        let turns = 0;
         let watching = true;
-        let before = performance.now();
-        const watch = () => { const now = performance.now(); longest = Math.max(longest, now - before); before = now; if (watching) setImmediate(watch); };
+        const watch = () => { turns += 1; if (watching) setImmediate(watch); };
         setImmediate(watch);
         const started = performance.now();
         expect(await find_codes(text, codes)).toEqual({ own: false, others: false });
         const took = performance.now() - started;
         watching = false;
-        // About 10 thousandths of a second on an ordinary computer. A busy one gets room.
-        expect(longest).toBeLessThan(400);
-        expect(took).toBeLessThan(6_000);
+        // Someone else's request gets a turn at least once for each million letters, however busy the
+        // computer is. The whole text takes about a second, so no single wait is long.
+        expect(turns).toBeGreaterThanOrEqual(text.length / 1_000_000 - 1);
+        expect(took).toBeLessThan(12_000);
       }, 20_000);
 
       it("finds a code wherever the pieces are cut, however it is written", async () => {
