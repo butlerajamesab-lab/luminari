@@ -124,13 +124,15 @@ interface HelpKind {
   also_named?: string;
   /** The nationwide office and the state's own take the same complaint, so both are shown together, first. */
   starts_the_list?: boolean;
+  /** Another spelling of nationwide that this kind's entries use. Other kinds use it for something else, so it counts here only. */
+  also_nationwide?: string;
 }
 
 export const HELP_KINDS = {
   legal: { label: "Free legal help", category: "legal[ _]aid(_organization|_hotline|_system)?$|legal_self_help|legal_resource_directory|pro_bono", one_per_phone: true },
   housing_rights: { label: "Renters' rights and housing complaints", category: "tenant|landlord|fair[ _]housing|housing_discrimination|housing_and_|_and_housing|housing_legal", one_per_phone: true },
   housing: { label: "Housing and help with rent", category: "^housing$|^housing_(rent|provider|resource|assistance_program|counseling_network)$|supportive_housing", one_per_phone: false },
-  utilities: { label: "Help with utility bills", category: "^(regional_)?utilit(y|ies)(_assistance(_program)?)?$", one_per_phone: false },
+  utilities: { label: "Help with utility bills", category: "^(regional_)?utilit(y|ies)(_assistance(_program)?)?$", one_per_phone: false, also_nationwide: "federal_state" },
   appeals: { label: "Benefits appeals", category: "benefits_appeals|fair hearings|administrative hearings", one_per_phone: true },
   benefits: { label: "Benefits programs and offices", category: "^benefits_office$|^cash_assistance$|^government_benefit$", one_per_phone: false },
   food: { label: "Food", category: "^food_(nutrition|resource|support|bank|security_network)$|food_security_organization", one_per_phone: true },
@@ -150,11 +152,16 @@ export const HELP_KINDS = {
   elder: { label: "Help for older adults", category: "elder|senior|nursing", one_per_phone: true },
   disability: { label: "Disability rights", category: "disability|^ada_", one_per_phone: true },
   // For care and facilities. The wider kind above also holds offices for jobs and public places.
-  care_rights: { label: "Disability rights", category: "disability_(rights|advocacy)_|institutional_rights", one_per_phone: true },
+  care_rights: {
+    label: "Disability rights", category: "disability_(rights|advocacy)_|institutional_rights", one_per_phone: true,
+    // Each state's own disability rights group, and the network whose page lists all of them.
+    also_named: "^(disability law center (of alaska|\\(dlc\\))|az center for disability law|disability rights (connecticut|florida|new jersey|vermont)|disabilities rights center of nh|ri disability law center|national disability rights network \\(ndrn\\))",
+  },
   consumer: { label: "Consumer complaints", category: "consumer|credit reporting", one_per_phone: true },
 } as const satisfies Record<string, HelpKind>;
 
 export type HelpKindKey = keyof typeof HELP_KINDS;
+const HELP_KIND_KEYS = Object.keys(HELP_KINDS) as HelpKindKey[];
 const help_kind = (kind: HelpKindKey): HelpKind => HELP_KINDS[kind];
 
 /** Which kinds of help each area of life needs, in the order they are shown. */
@@ -199,7 +206,8 @@ const KINDS_BY_TOPIC: Readonly<Record<string, readonly HelpKindKey[]>> = {
   labor_violation: ["work_rights", "legal"],
   workplace_harassment: ["discrimination", "legal", "work_rights"],
   gig_worker_misclassification: ["work_rights", "legal"],
-  non_compete_dispute: ["work_rights", "legal"],
+  // A contract, which wage and labor offices don't handle.
+  non_compete_dispute: ["legal"],
   workplace_surveillance: ["work_rights", "legal"],
   wage_garnishment_error: ["legal", "consumer"],
   // A bill or a refusal, so who takes a complaint and not hospitals and clinics.
@@ -207,7 +215,6 @@ const KINDS_BY_TOPIC: Readonly<Record<string, readonly HelpKindKey[]>> = {
   surprise_billing: ["coverage", "legal"],
   prior_authorization_abuse: ["coverage", "legal"],
   pharmacy_benefit_manager_dispute: ["coverage", "legal"],
-  medicare_elder_fraud: ["coverage", "elder", "legal"],
   medical_record_access: ["legal"],
   medical_device_injury: ["legal"],
   // The words that lead here are about SSDI and SSI. Social Security hears those appeals, not a state office.
@@ -289,6 +296,22 @@ export const HELD_BACK: ReadonlyArray<{
   { source_table: "legal_enforcement_records", source_ids: ["345"], name: "Hawaii Civil Rights Commission", reason: "Its website is the labor department's front page. Another entry has the commission's own page, and shows." },
   { source_table: "registry_programs", source_ids: ["lmn_582942820df056b10d23115b"], name: "Tennessee Human Rights Commission", reason: "Which Tennessee office takes these complaints now isn't confirmed on the state's own page.", unconfirmed: { state: "TN", kind: "discrimination" } },
   { source_table: "registry_programs", source_ids: ["lmn_f6379b55f429c1541d779728"], name: "Puerto Rico Anti-Discrimination Unit", reason: "Its phone field also says the number isn't published, and it has no website.", unconfirmed: { state: "PR", kind: "discrimination" } },
+  { source_table: "registry_programs", source_ids: ["lmn_ab33101e719386496165e612"], name: "Proyecto DILOU -- Disability Rights Puerto Rico", reason: "It has no website, and nothing confirms that it is the territory's disability rights group.", unconfirmed: { state: "PR", kind: "care_rights" } },
+  { source_table: "registry_programs", source_ids: ["lmn_dcf459fc8ac4630560370e1b"], name: "VI Disability Rights Center (VIDRC)", reason: "Its phone is another office's, and is marked to verify.", unconfirmed: { state: "VI", kind: "care_rights" } },
+  // State energy help. Some of these phones look like an agency's general line, and none is confirmed on the state's own page.
+  ...([
+    ["AL", "Alabama LIHEAP (DHR)", "normalized_civic_resource", ["e805570c-db98-4700-9bfb-c63eeb87fb87", "338835be-5b03-4a56-a3a6-538bd100ec02"]],
+    ["CO", "Colorado LEAP (Energy Assistance)", "registry_programs", ["v313_f04cb43c9fce33337c4179e0"]],
+    ["CT", "LIHEAP / Energy Assistance", "registry_programs", ["v313_25ec0dee8f621c61f362dac7"]],
+    ["KY", "Kentucky LIHEAP / Low-Income Energy Assistance", "normalized_civic_resource", ["fd2f3de4-0b28-4e19-9980-f17ae9b59a0b", "55a0034e-9d8b-4212-91a7-dc383421472d"]],
+    ["MI", "Michigan LIHEAP / MEAP (Energy Assistance)", "normalized_civic_resource", ["63484e89-7a84-4c44-87d1-f90ddac8ab23", "814906f4-1a0c-4c9a-8ed5-11e11ef189dc"]],
+    ["MN", "Minnesota LIHEAP / Energy Assistance Program (EAP)", "normalized_civic_resource", ["448f173a-8c5a-4ddc-97c7-084bf7a2d2f8", "4818480c-36f0-448f-a759-f0948c053215"]],
+    ["NC", "NC LIEAP / Energy Assistance (DHHS)", "normalized_civic_resource", ["8fe72484-ab43-4225-b920-fa4d29d81df7", "efc9b875-4a55-42f1-a37a-ac21240a5317"]],
+    ["SC", "SC LIEAP / Energy Assistance (DSS)", "normalized_civic_resource", ["a79e291b-7df4-44f2-9a7b-60d1838e50ad", "6435e246-3459-4dcb-82a3-a9d89a04a9a8"]],
+    ["VA", "Virginia LIHEAP / Fuel Assistance (DSS)", "normalized_civic_resource", ["91a3e83a-d149-42c4-b183-c6468ded21ca", "ddb8512c-cf25-4377-8106-e83914066384"]],
+  ] as const).map(([state, name, source_table, source_ids]) => ({
+    source_table, source_ids, name, reason: "Its phone isn't confirmed as the state's energy help line.", unconfirmed: { state, kind: "utilities" as const },
+  })),
   ...[
     { source_table: "legal_aid_organizations", source_ids: ["30011"] },
     { source_table: "normalized_civic_resource", source_ids: ["58275d45-ef3d-4a2a-9eb5-7517dfa62dd7", "b502c139-92f7-4d23-aae4-f1de1b013b7f"] },
@@ -342,7 +365,7 @@ interface ResourceRow {
  */
 export async function read_entries(kinds: readonly HelpKindKey[], state: case_state | null): Promise<ResourceRow[]> {
   const local = state ? Object.keys(LOCAL_PLACES).filter(place => place.startsWith(`${state.code.toLowerCase()}-`)) : [];
-  const places = [...(state ? state_spellings(state) : []), ...local, ...FEDERAL_SPELLINGS];
+  const places = [...(state ? state_spellings(state) : []), ...local, ...FEDERAL_SPELLINGS, ...kinds.flatMap(kind => help_kind(kind).also_nationwide ?? [])];
   const { rows }: { rows: ResourceRow[] } = await pool.query(
     `select id, name, description, category, state_code, phone, website, email, eligibility_notes, apply_notes
        from public.unified_resources
@@ -393,11 +416,15 @@ function in_order(a: SupportEntry, b: SupportEntry): number {
     || a.id - b.id;
 }
 
+const place_of = (row: ResourceRow) => row.state_code?.trim().toLowerCase() ?? "";
+const ALSO_NATIONWIDE = HELP_KIND_KEYS.flatMap(kind => help_kind(kind).also_nationwide ?? []);
+
 /** The stored entries of one kind that a person could use for this topic, before duplicates and the limit. */
 function candidates_for(kind: HelpKindKey, kinds: readonly HelpKindKey[], rows: ResourceRow[]): SupportEntry[] {
-  const { category, also_named, starts_the_list } = help_kind(kind);
+  const { category, also_named, starts_the_list, also_nationwide } = help_kind(kind);
   const is_kind = (row: ResourceRow) => new RegExp(category, "i").test(row.category) || (!!also_named && new RegExp(also_named, "i").test(row.name));
-  return rows.filter(is_kind).flatMap(row => to_entry(row) ?? [])
+  const is_for_kind = (row: ResourceRow) => !ALSO_NATIONWIDE.includes(place_of(row)) || place_of(row) === also_nationwide;
+  return rows.filter(row => is_kind(row) && is_for_kind(row)).flatMap(row => to_entry(row) ?? [])
     // The heading says what these offices take. The stored words name only some of it, and some give a time limit nobody checked.
     .map(entry => starts_the_list ? { ...entry, about: null, who_for: null, how_to_apply: null } : entry)
     .filter(entry => kind !== "legal" || LEGAL_SPECIALTIES.every(({ says, needs }) =>
@@ -465,7 +492,7 @@ export function kinds_for(topic: string | null | undefined): readonly HelpKindKe
 
 /** Puts read entries into groups by kind, the state's own apart from nationwide ones. */
 export function arrange_help(kinds: readonly HelpKindKey[], rows: ResourceRow[], state: case_state | null = null): Pick<SupportHelp, "start_with" | "state_help" | "federal_help" | "nothing_for" | "unconfirmed_for"> {
-  const is_federal = (row: ResourceRow) => FEDERAL_SPELLINGS.includes(row.state_code?.trim().toLowerCase() ?? "");
+  const is_federal = (row: ResourceRow) => [...FEDERAL_SPELLINGS, ...ALSO_NATIONWIDE].includes(place_of(row));
   const state_rows = rows.filter(row => !is_federal(row));
   const missing = kinds.filter(kind => candidates_for(kind, kinds, state_rows).length === 0);
   const is_unconfirmed = (kind: HelpKindKey) => HELD_BACK.some(({ unconfirmed }) => unconfirmed?.kind === kind && unconfirmed.state === state?.code);
