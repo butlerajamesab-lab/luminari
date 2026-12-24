@@ -14,6 +14,7 @@ const t = initTRPC.context<TrpcContext>().create({
 });
 
 export const router = t.router;
+export const middleware = t.middleware;
 
 /**
  * Outermost step of every procedure: estimate scores go only to a real

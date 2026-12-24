@@ -7,12 +7,14 @@ const Report = async (..._args: any[]) => ({ success: true, data: null });
  */
 import { z } from "zod";
 import { router, protectedProcedure, adminProcedure } from "../_core/trpc";
+import { case_access } from "../_core/case-access";
 import { runRead, runAction } from "../lib/constitutional-enforce";
 
 export const operationalWorkflowRouter = router({
   // ─── Strategy Review ────────────────────────────────────────────────────
   strategyReview: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return await runRead(input.caseId);
     }),
@@ -37,6 +39,7 @@ export const operationalWorkflowRouter = router({
 
   exportStrategyPlan: protectedProcedure
     .input(z.object({ pathId: z.string(), caseId: z.number() }))
+    .use(case_access("read"))
     .mutation(async ({ input }) => {
       return await Report(input.caseId, input);
     }),
@@ -53,6 +56,7 @@ export const operationalWorkflowRouter = router({
       evidenceAvailable: z.array(z.string()).optional(),
       description: z.string().optional(),
     }))
+    .use(case_access("write"))
     .mutation(async ({ input }) => {
       return await runAction(input.caseId, "claimIntake", input);
     }),
@@ -78,6 +82,7 @@ export const operationalWorkflowRouter = router({
 
   claimsForCase: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return await runRead(input.caseId);
     }),
@@ -92,12 +97,14 @@ export const operationalWorkflowRouter = router({
       damages: z.number().optional(),
       location: z.string().optional(),
     }))
+    .use(case_access("write"))
     .mutation(async ({ input }) => {
       return await runAction(input.caseId, "runCaseToPattern", input);
     }),
 
   systemImpact: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return await runRead(input.caseId);
     }),
@@ -129,24 +136,28 @@ export const operationalWorkflowRouter = router({
   // ─── System Hardening ───────────────────────────────────────────────────
   evidenceConfidence: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return await runRead(input.caseId);
     }),
 
   workflowState: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return await runRead(input.caseId);
     }),
 
   primaryAction: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return await runRead(input.caseId);
     }),
 
   handoffLog: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return await runRead(input.caseId);
     }),

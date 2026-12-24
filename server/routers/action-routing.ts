@@ -1,4 +1,5 @@
-import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
+import { adminProcedure, router, publicProcedure, protectedProcedure } from "../_core/trpc";
+import { case_access } from "../_core/case-access";
 import { z } from "zod";
 import { runRead, runAction } from "../lib/constitutional-enforce";
 
@@ -28,6 +29,7 @@ export const actionRoutingRouter = router({
         }),
       })
     )
+    .use(case_access("write"))
     .mutation(async ({ input }) => {
       return await runAction(input.caseId, "routeActionsFromLenses", input);
     }),
@@ -37,14 +39,17 @@ export const actionRoutingRouter = router({
    */
   getPendingActions: protectedProcedure
     .input(z.object({ caseId: z.string() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return await runRead(input.caseId);
     }),
 
   /**
-   * Update action status (pending → in_progress → completed/failed)
+   * Update action status (pending → in_progress → completed/failed).
+   * An action id does not say which case it is from, so this stays with an
+   * administrator until the action can be traced to its case.
    */
-  updateActionStatus: protectedProcedure
+  updateActionStatus: adminProcedure
     .input(
       z.object({
         actionId: z.string(),

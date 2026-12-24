@@ -1,10 +1,12 @@
 import { z } from "zod";
 import { router, protectedProcedure } from "../_core/trpc";
+import { case_access } from "../_core/case-access";
 import { runAction, runRead } from "../lib/constitutional-enforce";
 
 export const settlementCalculatorRouter = router({
   dashboard: protectedProcedure
     .input(z.object({ caseId: z.number().optional() }))
+    .use(case_access("read", { without_case: "allow" }))
     .query(async ({ input }) => {
       if (input?.caseId) {
         return await runRead(input.caseId);
@@ -21,6 +23,7 @@ export const settlementCalculatorRouter = router({
       caseId: z.number().optional(),
       patternId: z.string().optional(),
     }))
+    .use(case_access("write"))
     .mutation(async ({ input }) => {
       const caseId = input.caseId || 0;
       return await runAction(caseId, "calculateSettlement", input);
@@ -41,6 +44,7 @@ export const settlementCalculatorRouter = router({
       patternId: z.string().optional(),
       limit: z.number().optional(),
     }).optional())
+    .use(case_access("read", { without_case: "allow" }))
     .query(async ({ input }) => {
       if (input?.caseId) {
         return await runRead(input.caseId);
@@ -50,6 +54,7 @@ export const settlementCalculatorRouter = router({
 
   jurisdictionRules: protectedProcedure
     .input(z.object({ jurisdiction: z.string(), caseId: z.number().optional() }))
+    .use(case_access("read", { without_case: "allow" }))
     .query(async ({ input }) => {
       if (input.caseId) {
         return await runRead(input.caseId);
@@ -59,24 +64,28 @@ export const settlementCalculatorRouter = router({
 
   compareFormulas: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return await runRead(input.caseId);
     }),
 
   estimateDamages: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return await runRead(input.caseId);
     }),
 
   compareSettlements: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return await runRead(input.caseId);
     }),
 
   getSettlementHistory: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return await runRead(input.caseId);
     }),

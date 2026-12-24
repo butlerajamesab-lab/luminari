@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { protectedProcedure, router } from "../_core/trpc";
+import { case_access } from "../_core/case-access";
 import { db } from "../db";
 import { eq, and, desc } from "drizzle-orm";
 import {
@@ -28,6 +29,7 @@ export const strategyEngineRouter = router({
   // ─── S1: Build Matter Profile ───────────────────────────────────────
   buildMatterProfile: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("write"))
     .mutation(async ({ input }) => {
       const now = Date.now();
       const [caseRow] = await db.select().from(cases).where(eq(cases.id, input.caseId));
@@ -105,6 +107,7 @@ export const strategyEngineRouter = router({
   // ─── S2: Build Fact Matrix ──────────────────────────────────────────
   buildFactMatrix: protectedProcedure
     .input(z.object({ caseId: z.number(), matterProfileId: z.number() }))
+    .use(case_access("write", { records: { matterProfileId: "matter_profile" } }))
     .mutation(async ({ input }) => {
       const now = Date.now();
       const caseQuotes = await db.select().from(quotes).where(eq(quotes.caseId, String(input.caseId)));
@@ -166,6 +169,7 @@ export const strategyEngineRouter = router({
   // ─── S3: Generate Claim Candidates ──────────────────────────────────
   generateClaimCandidates: protectedProcedure
     .input(z.object({ caseId: z.number(), matterProfileId: z.number() }))
+    .use(case_access("write", { records: { matterProfileId: "matter_profile" } }))
     .mutation(async ({ input }) => {
       const now = Date.now();
       const [profile] = await db.select().from(strategyMatterProfile)
@@ -256,6 +260,7 @@ export const strategyEngineRouter = router({
   // ─── S4: Evaluate Viability ─────────────────────────────────────────
   evaluateViability: protectedProcedure
     .input(z.object({ caseId: z.number(), matterProfileId: z.number() }))
+    .use(case_access("write", { records: { matterProfileId: "matter_profile" } }))
     .mutation(async ({ input }) => {
       const now = Date.now();
       const candidates = await db.select().from(strategyClaimCandidates)
@@ -326,6 +331,7 @@ export const strategyEngineRouter = router({
   // ─── S5: Compute Deadlines ──────────────────────────────────────────
   computeDeadlines: protectedProcedure
     .input(z.object({ caseId: z.number(), matterProfileId: z.number() }))
+    .use(case_access("write", { records: { matterProfileId: "matter_profile" } }))
     .mutation(async ({ input }) => {
       const now = Date.now();
       const [profile] = await db.select().from(strategyMatterProfile)
@@ -382,6 +388,7 @@ export const strategyEngineRouter = router({
   // ─── S6: Link Elements to Facts ─────────────────────────────────────
   linkElementsToFacts: protectedProcedure
     .input(z.object({ caseId: z.number(), matterProfileId: z.number() }))
+    .use(case_access("write", { records: { matterProfileId: "matter_profile" } }))
     .mutation(async ({ input }) => {
       const now = Date.now();
       const candidates = await db.select().from(strategyClaimCandidates)
@@ -430,6 +437,7 @@ export const strategyEngineRouter = router({
   // ─── S7: Identify Missing Evidence ──────────────────────────────────
   identifyMissingEvidence: protectedProcedure
     .input(z.object({ caseId: z.number(), matterProfileId: z.number() }))
+    .use(case_access("write", { records: { matterProfileId: "matter_profile" } }))
     .mutation(async ({ input }) => {
       const now = Date.now();
       const links = await db.select().from(strategyElementFactLinks)
@@ -471,6 +479,7 @@ export const strategyEngineRouter = router({
   // ─── S8: Generate Strategy Paths ────────────────────────────────────
   generateStrategyPaths: protectedProcedure
     .input(z.object({ caseId: z.number(), matterProfileId: z.number() }))
+    .use(case_access("write", { records: { matterProfileId: "matter_profile" } }))
     .mutation(async ({ input }) => {
       const now = Date.now();
       const [profile] = await db.select().from(strategyMatterProfile)
@@ -567,6 +576,7 @@ export const strategyEngineRouter = router({
   // ─── Full Pipeline Init ─────────────────────────────────────────────
   runFullPipeline: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("write"))
     .mutation(async ({ ctx, input }) => {
       return withEngineTracking({
         engineId: ENGINE_IDS.STRATEGY,
@@ -603,6 +613,7 @@ export const strategyEngineRouter = router({
   // ─── Read Endpoints ─────────────────────────────────────────────────
   getMatterProfile: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return db.select().from(strategyMatterProfile)
         .where(eq(strategyMatterProfile.caseId, input.caseId))
@@ -611,6 +622,7 @@ export const strategyEngineRouter = router({
 
   getFactMatrix: protectedProcedure
     .input(z.object({ caseId: z.number(), matterProfileId: z.number() }))
+    .use(case_access("read", { records: { matterProfileId: "matter_profile" } }))
     .query(async ({ input }) => {
       return db.select().from(strategyFactMatrix)
         .where(and(
@@ -621,6 +633,7 @@ export const strategyEngineRouter = router({
 
   getClaimCandidates: protectedProcedure
     .input(z.object({ caseId: z.number(), matterProfileId: z.number() }))
+    .use(case_access("read", { records: { matterProfileId: "matter_profile" } }))
     .query(async ({ input }) => {
       return db.select().from(strategyClaimCandidates)
         .where(and(
@@ -631,6 +644,7 @@ export const strategyEngineRouter = router({
 
   getViabilityAssessments: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return db.select().from(strategyViabilityAssessment)
         .where(eq(strategyViabilityAssessment.caseId, input.caseId));
@@ -638,6 +652,7 @@ export const strategyEngineRouter = router({
 
   getDeadlines: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return db.select().from(strategyDeadlineEngine)
         .where(eq(strategyDeadlineEngine.caseId, input.caseId));
@@ -645,6 +660,7 @@ export const strategyEngineRouter = router({
 
   getStrategyPaths: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return db.select().from(strategyPaths)
         .where(eq(strategyPaths.caseId, String(input.caseId)))
@@ -653,6 +669,7 @@ export const strategyEngineRouter = router({
 
   getElementFactLinks: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return db.select().from(strategyElementFactLinks)
         .where(eq(strategyElementFactLinks.caseId, input.caseId));
@@ -660,6 +677,7 @@ export const strategyEngineRouter = router({
 
   getMissingEvidenceTasks: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return db.select().from(strategyMissingEvidenceTasks)
         .where(eq(strategyMissingEvidenceTasks.caseId, input.caseId));
@@ -681,6 +699,7 @@ export const strategyEngineRouter = router({
       status: z.enum(["draft", "recommended", "selected", "rejected"]),
       rationale: z.string().min(10).optional(),
     }))
+    .use(case_access("write", { records: { pathId: "strategy_path" } }))
     .mutation(async ({ ctx, input }) => {
       const { governedStrategyPathUpdate } = await import("../governance-hooks");
       // GOVERNED: Strategy path status change
@@ -700,6 +719,7 @@ export const strategyEngineRouter = router({
       status: z.enum(["open", "in_progress", "obtained", "unavailable"]),
       notes: z.string().optional(),
     }))
+    .use(case_access("write", { records: { taskId: "evidence_task" } }))
     .mutation(async ({ input }) => {
       await db.update(strategyMissingEvidenceTasks)
         .set({

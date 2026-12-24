@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { protectedProcedure, router } from "../_core/trpc";
+import { case_access } from "../_core/case-access";
 import { db } from "../db";
 import { eq, and, sql, like, count } from "drizzle-orm";
 import {
@@ -65,6 +66,7 @@ export const viabilityEngineRouter = router({
   // Output: Rows inserted into fact_claims table
   extractFactClaims: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("write"))
     .mutation(async ({ input }) => {
       return withEngineTracking({ engineId: ENGINE_IDS.VIABILITY, caseId: input.caseId, runType: "viability_only" }, async () => {
       const now = Date.now();
@@ -162,6 +164,7 @@ export const viabilityEngineRouter = router({
   // Output: Rows inserted into claim_detection_results
   detectClaims: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("write"))
     .mutation(async ({ input }) => {
       const now = Date.now();
       // Get fact patterns for this case
@@ -228,6 +231,7 @@ export const viabilityEngineRouter = router({
   // T3: Review source references. A generic incident date is not a bound trigger.
   evaluate_deadlines: protectedProcedure
     .input(case_deadline_input)
+    .use(case_access("read"))
     .query(async ({ input }) => {
       const detected: detected_deadline_claim[] = (await db.select().from(claimDetectionResults)
         .where(eq(claimDetectionResults.caseId, input.case_id)))
@@ -259,6 +263,7 @@ export const viabilityEngineRouter = router({
   // Output: Rows inserted into element_strength table
   evaluateElements: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("write"))
     .mutation(async ({ input }) => {
       const now = Date.now();
       // Get detected claims
@@ -356,6 +361,7 @@ export const viabilityEngineRouter = router({
   // Output: Rows inserted into contradiction_scores table
   detectContradictions: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("write"))
     .mutation(async ({ input }) => {
       const now = Date.now();
       const facts = await db.select().from(factClaims)
@@ -489,6 +495,7 @@ export const viabilityEngineRouter = router({
   // Output: Rows inserted into weak_joint_hits table
   checkWeakJoints: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("write"))
     .mutation(async ({ input }) => {
       const now = Date.now();
       const facts = await db.select().from(factClaims)
@@ -570,6 +577,7 @@ export const viabilityEngineRouter = router({
   // Output: Rows inserted into claim_viability table
   compute_viability: protectedProcedure
     .input(case_deadline_input)
+    .use(case_access("write"))
     .mutation(async ({ input }) => {
       const now = Date.now();
 
@@ -711,6 +719,7 @@ export const viabilityEngineRouter = router({
       incidentDate: z.number(),
       jurisdiction: z.string().default("federal"),
     }))
+    .use(case_access("write"))
     .mutation(async ({ input }): Promise<{
       success: boolean;
       stages: string[];
@@ -736,6 +745,7 @@ export const viabilityEngineRouter = router({
   // Check what pipeline stages have been run for a case
   getPipelineStatus: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       const [factCount] = await db.select({ c: count() }).from(factClaims)
         .where(eq(factClaims.caseId, input.caseId));

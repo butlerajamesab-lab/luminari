@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { protectedProcedure, router, adminProcedure } from "../_core/trpc";
+import { case_access } from "../_core/case-access";
 import { db } from "../db";
 import { eq, and, desc, sql } from "drizzle-orm";
 import { governedPatternStrategyBoost } from "../governance-hooks";
@@ -618,6 +619,7 @@ export const patternEngineRouter = router({
 
   getCaseLinks: protectedProcedure
     .input(z.object({ caseId: z.number().optional() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       if (input.caseId) {
         return db.select().from(patternCaseLinks)

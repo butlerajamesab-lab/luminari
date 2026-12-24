@@ -7,6 +7,7 @@
  */
 import { z } from "zod";
 import { publicProcedure, protectedProcedure, router, adminProcedure } from "../_core/trpc";
+import { case_access } from "../_core/case-access";
 import { withEngineTracking, ENGINE_IDS } from "../engine-entrypoint-wrapper";
 
 // Engine imports
@@ -59,6 +60,7 @@ export const enginesRouter = router({
       }),
     getSession: protectedProcedure
       .input(z.object({ sessionId: z.number() }))
+      .use(case_access("read", { records: { sessionId: "intake_story" } }))
       .query(async ({ input }) => {
         return await getIntakeSession(input.sessionId);
       }),
@@ -92,6 +94,7 @@ export const enginesRouter = router({
           allowPatternLinks: z.boolean().default(true),
         }).optional(),
       }))
+      .use(case_access("owner"))
       .mutation(async ({ ctx, input }) => {
         return withEngineTracking({ engineId: ENGINE_IDS.CASE_LINK, caseId: input.caseId, userId: ctx.user?.id }, async () => {
           return await generateShareableLink(
@@ -108,11 +111,13 @@ export const enginesRouter = router({
       }),
     getCaseLinks: protectedProcedure
       .input(z.object({ caseId: z.number() }))
+      .use(case_access("owner"))
       .query(async ({ input }) => {
         return await getCaseShareLinks(input.caseId);
       }),
     revoke: protectedProcedure
       .input(z.object({ linkId: z.number() }))
+      .use(case_access("owner", { records: { linkId: "share_link" } }))
       .mutation(async ({ input }) => {
         return withEngineTracking({ engineId: ENGINE_IDS.CASE_LINK, caseId: 0 }, async () => {
           return await revokeShareableLink(input.linkId);
@@ -120,6 +125,7 @@ export const enginesRouter = router({
       }),
     getAnalytics: protectedProcedure
       .input(z.object({ caseId: z.number() }))
+      .use(case_access("owner"))
       .query(async ({ input }) => {
         return await getShareAnalytics(input.caseId);
       }),
@@ -136,6 +142,7 @@ export const enginesRouter = router({
         needsContingency: z.boolean().optional(),
         needsProBono: z.boolean().optional(),
       }))
+      .use(case_access("read"))
       .mutation(async ({ input }) => {
         return withEngineTracking({ engineId: ENGINE_IDS.ATTORNEY_MATCH, caseId: input.caseId }, async () => {
           return await findMatchingAttorneys(input);
@@ -180,6 +187,7 @@ export const enginesRouter = router({
         caseResult: z.string().optional(),
         settlementAmount: z.number().optional(),
       }))
+      .use(case_access("write"))
       .mutation(async ({ input }) => {
         return withEngineTracking({ engineId: ENGINE_IDS.ATTORNEY_MATCH, caseId: input.caseId }, async () => {
           await recordOutcome(input.caseId, input.attorneyId, input);

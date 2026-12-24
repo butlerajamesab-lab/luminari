@@ -3447,11 +3447,11 @@ export type ProvenanceAlertEvent = typeof provenanceAlertEvents.$inferSelect;
 
 export const caseCollaborators = pgTable("case_collaborators", {
   id: serial("id").primaryKey(),
-  caseId: integer("caseId").notNull(),
-  userId: integer("userId").notNull(),
-  accessLevel: pgEnum("case_collaborators_access_level_enum", ["READ_ONLY", "WRITE"])("accessLevel").default("READ_ONLY").notNull(),
-  grantedBy: integer("grantedBy").notNull(),
-  grantedAt: bigint("grantedAt", { mode: "number" }).notNull(),
+  caseId: integer("case_id").notNull(),
+  userId: integer("user_id").notNull(),
+  accessLevel: varchar("case_collaborators_access_level_enum", { length: 64, enum: ["READ_ONLY", "WRITE"] }).default("READ_ONLY").notNull(),
+  grantedBy: integer("granted_by").notNull(),
+  grantedAt: bigint("granted_at", { mode: "number" }),
 }, (table) => [
   uniqueIndex("idx_collab_case_user").on(table.caseId, table.userId),
   index("idx_collab_user").on(table.userId),

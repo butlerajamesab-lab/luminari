@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { router, protectedProcedure, adminProcedure } from "../_core/trpc";
+import { case_access } from "../_core/case-access";
 import {
   listTemplates,
   getTemplate,
@@ -68,6 +69,7 @@ export const remedyTemplateRouter = router({
       patternId: z.string().optional(),
       strategyPathId: z.string().optional(),
     }))
+    .use(case_access("write", { without_case: "allow" }))
     .mutation(async ({ input, ctx }) => {
       return generateDocument(input.templateId, input.placeholderValues, {
         caseId: input.caseId,
@@ -86,6 +88,7 @@ export const remedyTemplateRouter = router({
       status: z.string().optional(),
       limit: z.number().optional(),
     }).optional())
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return listGeneratedDocs(input || undefined);
     }),
@@ -96,6 +99,7 @@ export const remedyTemplateRouter = router({
       docId: z.string(),
       status: z.string(),
     }))
+    .use(case_access("write", { records: { docId: "remedy_document" } }))
     .mutation(async ({ input }) => {
       await updateDocStatus(input.docId, input.status);
       return { success: true };
@@ -110,6 +114,7 @@ export const remedyTemplateRouter = router({
       strategyPathId: z.string().optional(),
       priority: z.number().optional(),
     }))
+    .use(case_access("write", { without_case: "allow" }))
     .mutation(async ({ input, ctx }) => {
       const queueId = await enqueueGeneration({ ...input, userId: ctx.user.id });
       return { queueId };
@@ -133,6 +138,7 @@ export const remedyTemplateRouter = router({
       caseId: z.number(),
       claimType: z.string(),
     }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return scanCaseEvidence(input.caseId, input.claimType);
     }),
@@ -140,6 +146,7 @@ export const remedyTemplateRouter = router({
   // Export document as PDF
   exportPDF: protectedProcedure
     .input(z.object({ docId: z.string() }))
+    .use(case_access("write", { records: { docId: "remedy_document" } }))
     .mutation(async ({ input }) => {
       return exportDocumentPDF(input.docId);
     }),
@@ -147,6 +154,7 @@ export const remedyTemplateRouter = router({
   // Export document as TXT
   exportTXT: protectedProcedure
     .input(z.object({ docId: z.string() }))
+    .use(case_access("write", { records: { docId: "remedy_document" } }))
     .mutation(async ({ input }) => {
       return exportDocumentTXT(input.docId);
     }),
@@ -164,6 +172,7 @@ export const remedyTemplateRouter = router({
       effectivenessScore: z.number().optional(),
       notes: z.string().optional(),
     }))
+    .use(case_access("write", { records: { docId: "remedy_document" } }))
     .mutation(async ({ input }) => {
       const trackingId = await recordDocOutcome(input);
       return { trackingId };

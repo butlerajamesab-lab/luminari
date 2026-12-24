@@ -7,6 +7,9 @@ const state = vi.hoisted(() => ({
   references: [] as any[],
 }));
 vi.mock("./db", () => ({
+  // The caller owns the case; who may open one is covered in case-access.test.ts.
+  verifyCaseOwnership: vi.fn(),
+  verifyCaseWriteAccess: vi.fn(),
   db: {
     select: () => ({ from: (table: unknown) => {
       const query: any = {

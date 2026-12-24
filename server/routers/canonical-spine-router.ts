@@ -14,7 +14,8 @@
  */
 
 import { z } from "zod";
-import { router, publicProcedure, adminProcedure } from "../_core/trpc";
+import { router, publicProcedure, protectedProcedure, adminProcedure } from "../_core/trpc";
+import { only_open_cases } from "../_core/case-access";
 import { pool } from "../db";
 
 import {
@@ -330,14 +331,14 @@ export const canonicalSpineRouter = router({
         return { id: result[0].id, status, integrity_check: integrityCheck.passed };
       }),
 
-    bySignal: publicProcedure
+    bySignal: protectedProcedure
       .input(z.object({ signalId: z.string() }))
-      .query(async ({ input }) => {
+      .query(async ({ ctx, input }) => {
         const { rows: rows } = await pool.query(
           `SELECT * FROM remedy_paths WHERE signal_id = $1 ORDER BY created_at DESC`,
           [input.signalId]
         );
-        return rows as any[];
+        return only_open_cases(ctx.user, rows as any[], row => row.case_id);
       }),
   }),
 

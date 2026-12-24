@@ -1,10 +1,12 @@
 import { z } from "zod";
 import {
+  adminProcedure,
   assertGateContentAccess,
   protectedProcedure,
   publicProcedure,
   router,
 } from "../_core/trpc";
+import { only_open_cases } from "../_core/case-access";
 import { getPool } from "../db";
 import {
   get_canonical_live_signal_summary,
@@ -74,7 +76,7 @@ export const adminDashboardRouter = router({
     };
   }),
 
-  caseActivity: publicProcedure.query(async () => {
+  caseActivity: publicProcedure.query(async ({ ctx }) => {
     const oneDayAgo = oneDayAgoMillis();
     const oneWeekAgo = oneWeekAgoMillis();
     const oneDayAgoTimestamp = oneDayAgoIso();
@@ -104,7 +106,9 @@ export const adminDashboardRouter = router({
        LIMIT 10`
     );
 
-    const recentCases = recentCasesRows.rows.map((row: any) => ({
+    // The counts are for everyone; a case's name is only for people who may open it.
+    const open_rows = ctx.user ? await only_open_cases(ctx.user, recentCasesRows.rows, (row: any) => row.id) : [];
+    const recentCases = open_rows.map((row: any) => ({
       id: row.id,
       name: row.name,
       created_at: toMillis(row.created_at) ?? Date.now(),
@@ -176,7 +180,7 @@ export const adminDashboardRouter = router({
     };
   }),
 
-  workQueue: publicProcedure.query(async () => {
+  workQueue: adminProcedure.query(async () => {
     const runningRows = await getPool().query(
       `SELECT id::text, case_id::text, COALESCE(ruleset_version, 'pipeline_run') AS run_type,
               status::text AS run_status, started_at

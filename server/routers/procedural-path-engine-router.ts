@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { protectedProcedure, router } from "../_core/trpc";
+import { case_access } from "../_core/case-access";
 import { runAction } from "../lib/constitutional-enforce";
 import { withEngineTracking, ENGINE_IDS } from "../engine-entrypoint-wrapper";
 import { db } from "../db";
@@ -111,6 +112,7 @@ export const proceduralPathEngineRouter = router({
       jurisdiction: z.string(),
       caseId: z.number().optional(),
     }))
+    .use(case_access("read", { without_case: "allow" }))
     .query(async ({ input }) => {
       return resolveProceduralPath(input.claimType, input.jurisdiction);
     }),
@@ -123,6 +125,7 @@ export const proceduralPathEngineRouter = router({
       completedStepNumbers: z.array(z.number()),
       caseId: z.number().optional(),
     }))
+    .use(case_access("read", { without_case: "allow" }))
     .query(async ({ input }) => {
       const pathData = await resolveProceduralPath(input.claimType, input.jurisdiction);
       if (!pathData) return null;
@@ -146,6 +149,7 @@ export const proceduralPathEngineRouter = router({
       claimType: z.string(),
       jurisdiction: z.string(),
     }))
+    .use(case_access("write"))
     .mutation(async ({ input }) => {
       return withEngineTracking({ engineId: ENGINE_IDS.PROCEDURAL_PATH, caseId: input.caseId }, async () => {
         return await runAction(input.caseId, "saveProceduralResult", input);
@@ -155,6 +159,7 @@ export const proceduralPathEngineRouter = router({
   // Dashboard — aggregate stats, no caseId required
   dashboard: protectedProcedure
     .input(z.object({ caseId: z.number() }).optional())
+    .use(case_access("read", { without_case: "allow" }))
     .query(async () => {
       return getProceduralDashboard();
     }),

@@ -30,10 +30,10 @@ beforeAll(async () => {
       container text, pipeline_type text, manual_lens_overrides text
     );
     CREATE TABLE case_collaborators (
-      id serial PRIMARY KEY, "caseId" integer NOT NULL, "userId" integer NOT NULL,
-      "accessLevel" text NOT NULL CHECK ("accessLevel" IN ('READ_ONLY', 'WRITE')),
-      "grantedBy" integer NOT NULL, "grantedAt" bigint NOT NULL,
-      UNIQUE ("caseId", "userId")
+      id serial PRIMARY KEY, case_id integer NOT NULL, user_id integer NOT NULL,
+      case_collaborators_access_level_enum text NOT NULL CHECK (case_collaborators_access_level_enum IN ('READ_ONLY', 'WRITE')),
+      granted_by integer NOT NULL, granted_at bigint,
+      UNIQUE (case_id, user_id)
     );
     CREATE TABLE audit_trail (
       id serial PRIMARY KEY, case_id integer, user_id integer, action text NOT NULL,
@@ -62,7 +62,7 @@ beforeEach(async () => {
     TRUNCATE cases, case_collaborators, audit_trail, documents, corpus_snapshots, quotes RESTART IDENTITY;
     INSERT INTO cases VALUES (1, 10, 'Original workspace', 'Original summary',
       'active', 100, 100, 'housing', NULL, 'source-pipeline', 'source-lens');
-    INSERT INTO case_collaborators ("caseId", "userId", "accessLevel", "grantedBy", "grantedAt")
+    INSERT INTO case_collaborators (case_id, user_id, case_collaborators_access_level_enum, granted_by, granted_at)
       VALUES (1, 20, 'WRITE', 10, 100), (1, 30, 'READ_ONLY', 10, 100),
              (2, 40, 'WRITE', 10, 100);
     INSERT INTO documents VALUES (91, 1, repeat('a', 64), 'Unchanged source text', 'evidence/original.pdf', 7);
@@ -123,7 +123,7 @@ describe("case metadata transactional authorization", () => {
     // the permission change; only correction entries are counted below.
     await db.transaction(async () => undefined);
     if (change === "revoke") await removeCollaborator(1, 20);
-    else await database.exec(`UPDATE case_collaborators SET "accessLevel" = 'READ_ONLY' WHERE "caseId" = 1 AND "userId" = 20`);
+    else await database.exec(`UPDATE case_collaborators SET case_collaborators_access_level_enum = 'READ_ONLY' WHERE case_id = 1 AND user_id = 20`);
 
     const before = await stored_case();
     await expect(correctCaseMetadata(1, preliminary.userId!, 20, { name: "Denied" })).rejects.toMatchObject({ code: "FORBIDDEN" });

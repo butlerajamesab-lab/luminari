@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { protectedProcedure, router } from "../_core/trpc";
+import { case_access } from "../_core/case-access";
 import { db } from "../db";
 import { eq, and, desc } from "drizzle-orm";
 import {
@@ -41,6 +42,7 @@ export const assemblyEngineRouter = router({
       packetType: z.string().default("complaint"),
       packetName: z.string().optional(),
     }))
+    .use(case_access("write", { records: { strategyPathId: "strategy_path" } }))
     .mutation(async ({ input }) => {
       return withEngineTracking({ engineId: ENGINE_IDS.ASSEMBLY, caseId: input.caseId, runType: "assembly_only" }, async () => {
       const now = Date.now();
@@ -74,6 +76,7 @@ export const assemblyEngineRouter = router({
   // ─── A2: Designate Parties ──────────────────────────────────────────
   designateParties: protectedProcedure
     .input(z.object({ caseId: z.number(), packetId: z.number() }))
+    .use(case_access("write", { records: { packetId: "filing_packet" } }))
     .mutation(async ({ input }) => {
       const now = Date.now();
       const caseEntities = await db.select().from(entities).where(eq(entities.caseId, String(input.caseId)));
@@ -160,6 +163,7 @@ export const assemblyEngineRouter = router({
   // ─── A3: Build Exhibit Index ────────────────────────────────────────
   buildExhibitIndex: protectedProcedure
     .input(z.object({ caseId: z.number(), packetId: z.number() }))
+    .use(case_access("write", { records: { packetId: "filing_packet" } }))
     .mutation(async ({ input }) => {
       const now = Date.now();
       const caseDocs = await db.select().from(documents).where(eq(documents.caseId, input.caseId));
@@ -212,6 +216,7 @@ export const assemblyEngineRouter = router({
   // ─── A4: Generate Fact Narrative Blocks ─────────────────────────────
   generateFactNarrative: protectedProcedure
     .input(z.object({ caseId: z.number(), packetId: z.number(), matterProfileId: z.number() }))
+    .use(case_access("write", { records: { packetId: "filing_packet", matterProfileId: "matter_profile" } }))
     .mutation(async ({ input }) => {
       const now = Date.now();
       const facts = await db.select().from(strategyFactMatrix)
@@ -317,6 +322,7 @@ export const assemblyEngineRouter = router({
   // ─── A5: Generate Legal Argument Blocks ─────────────────────────────
   generateLegalArguments: protectedProcedure
     .input(z.object({ caseId: z.number(), packetId: z.number(), matterProfileId: z.number() }))
+    .use(case_access("write", { records: { packetId: "filing_packet", matterProfileId: "matter_profile" } }))
     .mutation(async ({ input }) => {
       const now = Date.now();
       const candidates = await db.select().from(strategyClaimCandidates)
@@ -383,6 +389,7 @@ export const assemblyEngineRouter = router({
   // ─── A6: Build Citation Index ───────────────────────────────────────
   buildCitationIndex: protectedProcedure
     .input(z.object({ caseId: z.number(), packetId: z.number() }))
+    .use(case_access("write", { records: { packetId: "filing_packet" } }))
     .mutation(async ({ input }) => {
       const now = Date.now();
       const args = await db.select().from(assemblyLegalArgumentBlocks)
@@ -422,6 +429,7 @@ export const assemblyEngineRouter = router({
   // ─── A7: Generate Relief Requests ───────────────────────────────────
   generateReliefRequests: protectedProcedure
     .input(z.object({ caseId: z.number(), packetId: z.number(), matterProfileId: z.number() }))
+    .use(case_access("write", { records: { packetId: "filing_packet", matterProfileId: "matter_profile" } }))
     .mutation(async ({ input }) => {
       const now = Date.now();
       const candidates = await db.select().from(strategyClaimCandidates)
@@ -478,6 +486,7 @@ export const assemblyEngineRouter = router({
   // ─── A8: Generate Document Sections ─────────────────────────────────
   generateSections: protectedProcedure
     .input(z.object({ caseId: z.number(), packetId: z.number() }))
+    .use(case_access("write", { records: { packetId: "filing_packet" } }))
     .mutation(async ({ input }) => {
       const now = Date.now();
       const [packet] = await db.select().from(assemblyFilingPackets)
@@ -541,6 +550,7 @@ export const assemblyEngineRouter = router({
   // ─── A9: Run Compliance Checklist ───────────────────────────────────
   runComplianceCheck: protectedProcedure
     .input(z.object({ caseId: z.number(), packetId: z.number() }))
+    .use(case_access("write", { records: { packetId: "filing_packet" } }))
     .mutation(async ({ input }) => {
       const now = Date.now();
       const sections = await db.select().from(assemblyGeneratedSections)
@@ -590,6 +600,7 @@ export const assemblyEngineRouter = router({
   // ─── Read Endpoints ─────────────────────────────────────────────────
   getPackets: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return db.select().from(assemblyFilingPackets)
         .where(eq(assemblyFilingPackets.caseId, input.caseId))
@@ -598,6 +609,7 @@ export const assemblyEngineRouter = router({
 
   getPacketDetail: protectedProcedure
     .input(z.object({ packetId: z.number() }))
+    .use(case_access("read", { records: { packetId: "filing_packet" } }))
     .query(async ({ input }) => {
       const [packet] = await db.select().from(assemblyFilingPackets)
         .where(eq(assemblyFilingPackets.id, input.packetId));
@@ -640,6 +652,7 @@ export const assemblyEngineRouter = router({
 
   getVersionHistory: protectedProcedure
     .input(z.object({ packetId: z.number() }))
+    .use(case_access("read", { records: { packetId: "filing_packet" } }))
     .query(async ({ input }) => {
       return db.select().from(assemblyVersionHistory)
         .where(eq(assemblyVersionHistory.packetId, input.packetId))
@@ -648,6 +661,7 @@ export const assemblyEngineRouter = router({
 
   getOutputs: protectedProcedure
     .input(z.object({ packetId: z.number() }))
+    .use(case_access("read", { records: { packetId: "filing_packet" } }))
     .query(async ({ input }) => {
       return db.select().from(assemblyOutputRegistry)
         .where(eq(assemblyOutputRegistry.packetId, input.packetId));
@@ -660,6 +674,7 @@ export const assemblyEngineRouter = router({
       content: z.string(),
       status: z.enum(["generated", "reviewed", "approved", "needs_revision"]).optional(),
     }))
+    .use(case_access("write", { records: { sectionId: "filing_section" } }))
     .mutation(async ({ input }) => {
       await db.update(assemblyGeneratedSections).set({
         generatedContent: input.content,
@@ -674,6 +689,7 @@ export const assemblyEngineRouter = router({
       packetId: z.number(),
       status: z.enum(["draft", "in_progress", "review", "finalized", "filed"]),
     }))
+    .use(case_access("write", { records: { packetId: "filing_packet" } }))
     .mutation(async ({ input }) => {
       await db.update(assemblyFilingPackets).set({
         packetStatus: input.status,
@@ -687,6 +703,7 @@ export const assemblyEngineRouter = router({
       exhibitId: z.number(),
       status: z.enum(["draft", "included", "excluded", "pending_review"]),
     }))
+    .use(case_access("write", { records: { exhibitId: "filing_exhibit" } }))
     .mutation(async ({ input }) => {
       await db.update(assemblyExhibitIndex).set({
         exhibitStatus: input.status,

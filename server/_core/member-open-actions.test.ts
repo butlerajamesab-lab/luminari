@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { appRouter } from "../routers";
+import { CASE_ACCESS_STEPS } from "./case-access";
 import { MEMBER_OPEN_ACTIONS } from "./member-open-actions";
 import { adminProcedure } from "./trpc";
 import { isAdminOnlyTrpcProcedure } from "./trpc-service-admin-middleware";
@@ -10,7 +11,8 @@ import { isAdminOnlyTrpcProcedure } from "./trpc-service-admin-middleware";
  * Each action keeps its own real access checks. Only its last step (the work
  * itself) and its form validation are taken off, so nothing here reads or
  * writes a database and an answer of "reached" means the caller got past
- * every access check.
+ * every access check. The question of whose case it is needs a database, so
+ * case-access.test.ts asks that one.
  */
 
 type Middleware = ((opts: any) => Promise<unknown>) & { _type?: string };
@@ -72,7 +74,8 @@ const all = (paths: readonly string[], expected: string) =>
 
 beforeAll(() => {
   for (const [, action] of mutations) {
-    const checks = action._def.middlewares.slice(0, -1).filter((step) => step._type !== "input");
+    const checks = action._def.middlewares.slice(0, -1)
+      .filter((step) => step._type !== "input" && !CASE_ACCESS_STEPS.has(step));
     action._def.middlewares = [
       ...checks,
       async ({ ctx }) => ({ ok: true, data: REACHED, marker: "middlewareMarker", ctx }),
@@ -131,7 +134,6 @@ describe("actions open to an ordinary account are a written decision", () => {
     const own = [
       ...MEMBER_OPEN_ACTIONS.own_record.actions,
       ...MEMBER_OPEN_ACTIONS.own_case.actions,
-      ...MEMBER_OPEN_ACTIONS.case_tools.actions,
     ];
     expect(await answers(own, "member")).toEqual(all(own, REACHED));
   });
