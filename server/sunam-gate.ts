@@ -19,6 +19,7 @@
 import { db } from "./db";
 import { sql } from "drizzle-orm";
 import { storeGovernedSignal, type DetectedSignalInput } from "./signal-governance";
+import { error_kind } from "./_core/error-words";
 
 // ─── Types ──────────────────────────────────────────────────────
 
@@ -498,7 +499,7 @@ export async function processGateBatch(liveSignalIds: number[]): Promise<{
         stats.rejected++;
       }
     } catch (err) {
-      console.error(`[SunamGate] Error processing signal ${id}:`, err);
+      console.error(`[SunamGate] Error processing signal ${id}:`, error_kind(err));
       stats.errors++;
     }
   }

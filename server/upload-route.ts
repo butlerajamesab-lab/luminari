@@ -13,6 +13,7 @@ import {
   case_intake_continuity_origin_context_schema,
   type case_intake_continuity_origin_context,
 } from "@shared/case-intake-continuity";
+import { error_kind, sentence_for_person } from "./_core/error-words";
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -266,8 +267,8 @@ export function registerUploadRoute(app: Express) {
       }
       res.redirect(302, url);
     } catch (err: any) {
-      console.error("[Upload] Document download bridge error:", err);
-      res.status(500).json({ error: err.message || "Document download failed" });
+      console.error("[Upload] Document download bridge error:", error_kind(err));
+      res.status(500).json({ error: sentence_for_person(err, "Document download failed") });
     }
   });
 
@@ -454,11 +455,11 @@ export function registerUploadRoute(app: Express) {
             status: "uploaded",
           });
         } catch (err: any) {
-          console.error(`[Upload] Failed to process ${file.originalname}:`, err);
+          console.error(`[Upload] A file was not saved (case ${caseId}, upload ${sessionId}):`, error_kind(err));
           await dbHelpers.incrementUploadSessionCounter(sessionId, "failedFiles").catch(() => {});
           results.push({
             filename: file.originalname,
-            error: err.message || "Upload failed",
+            error: sentence_for_person(err, "Upload failed"),
           });
         }
       }
@@ -491,8 +492,8 @@ export function registerUploadRoute(app: Express) {
         },
       });
     } catch (err: any) {
-      console.error("[Upload] Route error:", err);
-      res.status(500).json({ error: err.message || "Upload failed" });
+      console.error("[Upload] Route error:", error_kind(err));
+      res.status(500).json({ error: sentence_for_person(err, "Upload failed") });
     }
   });
 
@@ -603,8 +604,8 @@ export function registerUploadRoute(app: Express) {
           );
         } catch (reconciliationError) {
           console.error(
-            `[Upload] Replacement commit status is ambiguous for key=${s3Key}; retaining bytes:`,
-            reconciliationError,
+            `[Upload] Replacement commit status is ambiguous for document ${documentId}; retaining bytes:`,
+            error_kind(reconciliationError),
           );
           const ambiguousCommitError = new Error(
             "Replacement commit status could not be verified; uploaded evidence was retained",
@@ -617,7 +618,7 @@ export function registerUploadRoute(app: Express) {
           newDocumentId = committedReplacementId;
         } else if (!persistenceWasRolledBack) {
           console.error(
-            `[Upload] Replacement COMMIT outcome remains ambiguous for key=${s3Key}; retaining bytes`,
+            `[Upload] Replacement COMMIT outcome remains ambiguous for document ${documentId}; retaining bytes`,
           );
           const ambiguousCommitError = new Error(
             "Replacement commit status could not be verified; uploaded evidence was retained",
@@ -629,8 +630,8 @@ export function registerUploadRoute(app: Express) {
             await storageDelete(s3Key);
           } catch (cleanupError) {
             console.error(
-              `[Upload] Replacement persistence and storage compensation both failed for key=${s3Key}:`,
-              cleanupError,
+              `[Upload] Replacement persistence and storage compensation both failed for document ${documentId}:`,
+              error_kind(cleanupError),
             );
             const compensationError = new Error(
               "Replacement persistence failed and uploaded object cleanup also failed",
@@ -651,8 +652,8 @@ export function registerUploadRoute(app: Express) {
         message: `Replaced document #${documentId} ("${originalDoc.filename}") — source registered for explicit Intake Spine execution`,
       });
     } catch (err: any) {
-      console.error("[Upload] Replace route error:", err);
-      res.status(500).json({ error: err.message || "Replacement upload failed" });
+      console.error("[Upload] Replace route error:", error_kind(err));
+      res.status(500).json({ error: sentence_for_person(err, "Replacement upload failed") });
     }
   });
 }

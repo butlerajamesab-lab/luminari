@@ -213,7 +213,7 @@ const intakeRouter = router({
       ]);
       for (const result of post_commit_results) {
         if (result.status === "rejected") {
-          console.error("[intake.createCase] post-commit side effect failed", result.reason);
+          console.error("[intake.createCase] post-commit side effect failed", error_kind(result.reason));
         }
       }
       return {
@@ -1749,7 +1749,7 @@ const provenanceRouter = router({
       } catch (err) {
         throw new TRPCError({
           code: "BAD_REQUEST",
-          message: err instanceof Error ? err.message : "Failed to start batch re-run",
+          message: sentence_for_person(err, "Failed to start batch re-run"),
         });
       }
     }),
@@ -1775,7 +1775,7 @@ const provenanceRouter = router({
       } catch (err) {
         throw new TRPCError({
           code: "BAD_REQUEST",
-          message: err instanceof Error ? err.message : "Failed to resume batch re-run",
+          message: sentence_for_person(err, "Failed to resume batch re-run"),
         });
       }
     }),
@@ -1971,7 +1971,7 @@ const feedbackRouter = router({
       if (input.status !== "new") {
         try {
           await db_helpers.notifyFeedbackResponse(updated.user_id, input.feedbackId, input.status);
-        } catch (e) { console.warn("[Notify] feedback response notification failed:", e); }
+        } catch (e) { console.warn("[Notify] feedback response notification failed:", error_kind(e)); }
       }
       return { success: true };
     }),
@@ -2054,7 +2054,7 @@ const shareRouter = router({
         const data = await db_helpers.getSharedCaseData(link.caseId);
         if (!data) throw new Error("The case has no data to show");
         await db_helpers.recordShareLinkAccess(link.id);
-        try { await db_helpers.notifyShareAccessed(link.id); } catch (e) { console.warn("[Notify] share access notification failed:", e); }
+        try { await db_helpers.notifyShareAccessed(link.id); } catch (e) { console.warn("[Notify] share access notification failed:", error_kind(e)); }
         return {
           ...data,
           permissions: link.permissions,
@@ -2062,7 +2062,7 @@ const shareRouter = router({
           label: link.label,
         };
       } catch (error) {
-        if (link_id !== undefined) console.error(`[Share] link ${link_id} could not be opened:`, error);
+        if (link_id !== undefined) console.error(`[Share] link ${link_id} could not be opened:`, error_kind(error));
         // A failed lookup carries the link's code in its message, so only the fact is logged.
         else if (!(error instanceof TRPCError)) console.error("[Share] a link lookup failed");
         throw not_opened();
@@ -2401,7 +2401,7 @@ const testScenariosRouter = router({
       console.log(`[TestLoader] Loading ${bundle.documents.length} documents for bundle ${bundle.bundleId}`);
       for (const doc of bundle.documents) {
         try {
-          console.log(`[TestLoader] Fetching ${doc.filename} from ${doc.url}`);
+          console.log(`[TestLoader] Fetching a test document for case ${caseId}`);
           let buffer: Buffer;
           try {
             const response = await fetch(doc.url);
@@ -2410,7 +2410,7 @@ const testScenariosRouter = router({
             }
             buffer = Buffer.from(await response.arrayBuffer());
           } catch (fetchErr) {
-            console.warn(`[TestLoader] CDN fetch failed for ${doc.filename}. Creating fallback document.`);
+            console.warn(`[TestLoader] A test document for case ${caseId} could not be fetched. Creating fallback document.`);
             const placeholderContent = `[TEST SCENARIO DOCUMENT - FALLBACK]\n\nFilename: ${doc.filename}\nDescription: ${doc.description}\nType: ${doc.type}\n\nThis is a placeholder document created because the original CDN URL was not accessible.\n\nFor testing purposes, this document contains:\n- Document type: ${doc.type}\n- Expected role: ${doc.description}\n- Scenario: ${bundle.scenarioName}\n\nPlease replace this with actual documents to test the full pipeline.`;
             buffer = Buffer.from(placeholderContent, 'utf-8');
           }
@@ -2444,7 +2444,7 @@ const testScenariosRouter = router({
           await db_helpers.incrementUploadSessionCounter(sessionId, "completedFiles");
           uploadedDocs.push({ id: docId, filename: doc.filename });
         } catch (err) {
-          console.error(`[TestLoader] Error processing ${doc.filename}:`, err instanceof Error ? err.message : String(err));
+          console.error(`[TestLoader] A test document for case ${caseId} was not saved:`, error_kind(err));
         }
       }
       console.log(`[TestLoader] Successfully uploaded ${uploadedDocs.length}/${bundle.documents.length} documents`);
@@ -3601,6 +3601,7 @@ const supportMatcherRouter = router({
 
 
 import { read_benefits_resource_proof } from "./benefits-resource-proof";
+import { error_kind, sentence_for_person } from "./_core/error-words";
 
 export const appRouter = router({
   benefitsDshsOfficeProof: publicProcedure.query(async () => read_benefits_resource_proof("benefits_office", "benefitsDshsOfficeProof")),

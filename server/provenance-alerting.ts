@@ -18,6 +18,7 @@ import type {
   ProvenanceAlertMetrics,
   ProvenanceAlertType,
 } from "./provenance-alert-runtime-compat";
+import { error_kind } from "./_core/error-words";
 
 // ─── Constants ───
 
@@ -101,7 +102,7 @@ export async function checkProvenanceThresholds(
           ].join("\n"),
         });
       } catch (err) {
-        console.error("[Alerting] Failed to send PROVENANCE_DRIFT notification:", err);
+        console.error("[Alerting] Failed to send PROVENANCE_DRIFT notification:", error_kind(err));
         sent = false;
       }
 
@@ -140,7 +141,7 @@ export async function checkProvenanceThresholds(
           ].join("\n"),
         });
       } catch (err) {
-        console.error("[Alerting] Failed to send PROVENANCE_COVERAGE_DROP notification:", err);
+        console.error("[Alerting] Failed to send PROVENANCE_COVERAGE_DROP notification:", error_kind(err));
         sent = false;
       }
 

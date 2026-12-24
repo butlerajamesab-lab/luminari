@@ -9,6 +9,7 @@ import { z } from "zod";
 import { router, publicProcedure } from "../_core/trpc";
 import { db } from "../db";
 import { sql } from "drizzle-orm";
+import { error_kind } from "../_core/error-words";
 
 export const publicAdminMaintenanceRouter = router({
   /**
@@ -77,7 +78,7 @@ export const publicAdminMaintenanceRouter = router({
           },
         };
       } catch (error) {
-        console.error('[Backfill] Error:', error);
+        console.error('[Backfill] Error:', error_kind(error));
         throw error;
       }
     }),

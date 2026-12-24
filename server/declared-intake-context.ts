@@ -12,6 +12,7 @@ import { person_deadlines, read_case_stabilization } from "./case-foothold";
 import * as db_helpers from "./db";
 import { getPool } from "./db-legacy";
 import { storageDelete, storagePut } from "./storage";
+import { error_kind } from "./_core/error-words";
 
 async function rollback_failed_declared_intake_document(args: {
   case_id: number;
@@ -230,7 +231,7 @@ export async function register_declared_intake_context(args: {
       },
     });
   } catch (audit_error) {
-    console.error("[declared-intake-context] post-registration audit failed", audit_error);
+    console.error("[declared-intake-context] post-registration audit failed", error_kind(audit_error));
   }
 
   return {

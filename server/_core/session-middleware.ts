@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import { COOKIE_NAME } from "@shared/const";
 import { sdk } from "./sdk";
+import { error_kind } from "./error-words";
 
 /**
  * Session Middleware
@@ -44,15 +45,10 @@ export function sessionMiddleware(
         },
       };
 
-      console.log("[SessionMiddleware] Session verified:", {
-        openId: session.openId,
-        name: session.name,
-      });
-
       next();
     })
     .catch((error) => {
-      console.error("[SessionMiddleware] Error:", error);
+      console.error("[SessionMiddleware] Error:", error_kind(error));
       (req as any).session = null;
       next();
     });

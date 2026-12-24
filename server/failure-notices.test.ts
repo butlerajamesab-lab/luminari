@@ -18,13 +18,15 @@ import { trigger_manual_quarterly_export } from "./quarterly-export-cron";
 afterEach(() => { stopChainVerificationCron(); outside.notices.length = 0; vi.restoreAllMocks(); });
 
 describe("a notice that something failed", () => {
-  it("says an export failed in plain words, and leaves the reason in Lighthouse", async () => {
+  /** The reason itself is saved with the export run, for the admin (execute_export_run's own catch). */
+  it("says an export failed in plain words, and gives the log only the kind of error", async () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
     await trigger_manual_quarterly_export().catch(() => undefined);
     await vi.waitFor(() => expect(outside.notices).toHaveLength(1));
     expect(outside.notices[0].content).toContain("The export failed. See Lighthouse.");
     expect(JSON.stringify(outside.notices)).not.toContain(REASON);
-    expect(log.mock.calls.flat().map(String).join(" ")).toContain(REASON);
+    expect(log.mock.calls.flat().map(String).join(" ")).toContain("export FAILED: Error at ");
+    expect(log.mock.calls.flat().map(String).join(" ")).not.toContain(REASON);
   });
 
   it("says the chain check didn't finish, and leaves the reason in the server's log", async () => {

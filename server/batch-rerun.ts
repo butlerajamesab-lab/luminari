@@ -7,6 +7,7 @@
  */
 import * as db from "./db";
 import { matchClaimsToFinding } from "./claim-backfill";
+import { error_kind } from "./_core/error-words";
 
 // ─── In-memory abort flag ───
 const abortFlags = new Map<number, boolean>();
@@ -64,11 +65,11 @@ export async function startBatchRerun(userId: number): Promise<{ batchId: number
 
   // Process in background (non-blocking)
   processBatch(batchId, userId, eligible.map((f) => f.id)).catch(async err => {
-    console.error(`[BatchRerun] Fatal error in batch ${batchId}:`, err);
+    console.error(`[BatchRerun] Fatal error in batch ${batchId}:`, error_kind(err));
     try {
       await db.failBatchRun(batchId);
     } catch (statusErr) {
-      console.error(`[BatchRerun] Failed to persist fatal state for batch ${batchId}:`, statusErr);
+      console.error(`[BatchRerun] Failed to persist fatal state for batch ${batchId}:`, error_kind(statusErr));
     }
     activeBatchId = null;
     clearAbortFlag(batchId);
@@ -117,11 +118,11 @@ export async function resumeBatchRerun(batchId: number, userId: number): Promise
     run.errorCount,
     run.fallbackUsageCount,
   ).catch(async err => {
-    console.error(`[BatchRerun] Fatal error resuming batch ${batchId}:`, err);
+    console.error(`[BatchRerun] Fatal error resuming batch ${batchId}:`, error_kind(err));
     try {
       await db.failBatchRun(batchId);
     } catch (statusErr) {
-      console.error(`[BatchRerun] Failed to persist fatal resume state for batch ${batchId}:`, statusErr);
+      console.error(`[BatchRerun] Failed to persist fatal resume state for batch ${batchId}:`, error_kind(statusErr));
     }
     activeBatchId = null;
     clearAbortFlag(batchId);
@@ -141,7 +142,7 @@ async function runCompletedBatchAlertCheck(batchId: number) {
   } catch (err) {
     // Alert persistence/notification failure must never rewrite an already
     // completed deterministic batch into an error or aborted state.
-    console.error(`[BatchRerun] Post-batch provenance threshold check failed for ${batchId}:`, err);
+    console.error(`[BatchRerun] Post-batch provenance threshold check failed for ${batchId}:`, error_kind(err));
   }
 }
 
@@ -294,7 +295,7 @@ async function processSingleFinding(
 
     return newStatus === "linked" ? "resolved" : "unsupported";
   } catch (err) {
-    console.error(`[BatchRerun] Error processing finding ${findingId}:`, err);
+    console.error(`[BatchRerun] Error processing finding ${findingId}:`, error_kind(err));
     const message = err instanceof Error ? err.message : String(err);
 
     try {
@@ -318,7 +319,7 @@ async function processSingleFinding(
         });
       }
     } catch (logErr) {
-      console.error(`[BatchRerun] Failed to persist/log error for finding ${findingId}:`, logErr);
+      console.error(`[BatchRerun] Failed to persist/log error for finding ${findingId}:`, error_kind(logErr));
     }
 
     return "error";

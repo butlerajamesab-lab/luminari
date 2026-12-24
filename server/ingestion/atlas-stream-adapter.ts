@@ -15,6 +15,7 @@ import {
   fail_atlas_ingest_run,
 } from "./atlas-ingest-run-store";
 import type { IngestionResult } from "./socrata-adapter";
+import { error_kind } from "../_core/error-words";
 
 const ATLAS_BRIDGE_CURSOR_NAME = "lighthouse-atlas-bridge-v1";
 const ATLAS_PAGE_SIZE = 1_000;
@@ -460,7 +461,7 @@ export async function ingest_atlas_stream(
     } catch (run_update_error) {
       console.error(
         `[Atlas Bridge] Failed to record run ${run_id} failure:`,
-        run_update_error,
+        error_kind(run_update_error),
       );
     }
 

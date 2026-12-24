@@ -13,6 +13,7 @@ import {
   normalize_city_key,
   normalize_state_code,
 } from "../services/office-place";
+import { error_kind } from "../_core/error-words";
 
 export const officesRouter = express.Router();
 
@@ -97,7 +98,7 @@ officesRouter.post("/nearest", async (req: Request, res: Response) => {
       },
     });
   } catch (error) {
-    console.error("[Offices] nearest-office request failed", error);
+    console.error("[Offices] nearest-office request failed", error_kind(error));
     return res
       .status(500)
       .json({ ok: false, error: "office_search_unavailable" });
@@ -122,7 +123,7 @@ officesRouter.get("/places", async (req: Request, res: Response) => {
     if (!state) return res.status(400).json({ ok: false, error: "invalid_state" });
     return res.json({ ok: true, state, cities: await list_place_cities(state) });
   } catch (error) {
-    console.error("[Offices] places request failed", error);
+    console.error("[Offices] places request failed", error_kind(error));
     return res.status(500).json({ ok: false, error: "office_places_unavailable" });
   }
 });
@@ -143,7 +144,7 @@ officesRouter.get("/place", async (req: Request, res: Response) => {
     res.setHeader("Cache-Control", "no-store");
     return res.json({ ok: true, ...outcome });
   } catch (error) {
-    console.error("[Offices] place browse failed", error);
+    console.error("[Offices] place browse failed", error_kind(error));
     return res.status(500).json({ ok: false, error: "office_place_unavailable" });
   }
 });

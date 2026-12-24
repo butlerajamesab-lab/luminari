@@ -69,6 +69,7 @@ import {
   computeLayer14ExecutionRuleManifestHash,
 } from './engines/intake-spine/layer-14-action_paths';
 import { assertDerivedSemanticQuality } from './engines/intake-spine/derived-semantic-quality';
+import { error_kind } from "./_core/error-words";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const SHA256_RE = /^[0-9a-f]{64}$/;
@@ -278,7 +279,7 @@ export async function acquire_intake_spine_execution_lease(
     } catch (error) {
       console.error('[IntakeSpine] execution lease heartbeat failed', {
         intake_session_id,
-        error: error instanceof Error ? error.message : String(error),
+        error: error_kind(error),
       });
     } finally {
       heartbeat_in_flight = false;
@@ -313,7 +314,7 @@ export async function acquire_intake_spine_execution_lease(
       } catch (error) {
         console.error('[IntakeSpine] execution lease release failed', {
           intake_session_id,
-          error: error instanceof Error ? error.message : String(error),
+          error: error_kind(error),
         });
       }
     },

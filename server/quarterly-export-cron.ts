@@ -43,6 +43,7 @@ import {
   format_expected_next_run,
   type ScheduledRunRecord,
 } from "./quarterly-export-schedule";
+import { error_kind } from "./_core/error-words";
 
 /**
  * Name of the transaction lock that serializes scheduled-run claims across
@@ -70,7 +71,7 @@ export function start_quarterly_export_timer() {
   cron_task = cron.schedule(QUARTERLY_EXPORT_CRON, () => {
     run_scheduled_quarterly_export()
       .then(result => console.log("[Quarterly Export] Timer run:", JSON.stringify(result)))
-      .catch(err => console.error("[Quarterly Export] Timer run failed:", err));
+      .catch(err => console.error("[Quarterly Export] Timer run failed:", error_kind(err)));
   }, {
     timezone: "UTC",
   });
@@ -262,8 +263,7 @@ async function run_export_and_notify(
     );
     return { run_id, bundle_name, bundle_size };
   } catch (error) {
-    const err_msg = error instanceof Error ? error.message : String(error);
-    console.error(`[Quarterly Export] ${kind} export FAILED:`, err_msg);
+    console.error(`[Quarterly Export] ${kind} export FAILED:`, error_kind(error));
     await notify_owner_best_effort(
       `Quarterly Spine Export failed (${kind.toLowerCase()})`,
       [
@@ -282,7 +282,7 @@ async function notify_owner_best_effort(title: string, content: string): Promise
   } catch (error) {
     console.warn(
       "[Quarterly Export] Owner notification not sent:",
-      error instanceof Error ? error.message : String(error),
+      error_kind(error),
     );
   }
 }

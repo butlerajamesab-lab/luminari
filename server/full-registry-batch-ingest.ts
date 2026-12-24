@@ -5,6 +5,7 @@
  */
 
 import type { } from "./db";
+import { error_kind } from "./_core/error-words";
 
 const BATCH_SIZE = 20;
 
@@ -220,7 +221,7 @@ export async function fullRegistryBatchIngest(db: any): Promise<{
       },
     };
   } catch (err) {
-    console.log(`\n✗ INGESTION FAILED: ${err}\n`);
+    console.log(`\n✗ INGESTION FAILED: ${error_kind(err)}\n`);
     throw err;
   }
 }

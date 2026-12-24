@@ -24,6 +24,7 @@ import {
   write_admin_change_log,
 } from "./admin-change-log-store";
 import { inspect_sovereign_table, list_sovereign_tables } from "./sovereign-schema-inspector";
+import { error_kind } from "../_core/error-words";
 
 // ─── Types ───
 export type AdminActionType =
@@ -418,7 +419,7 @@ export async function executeSql(
       });
     } catch (auditError: any) {
       audit_error = auditError?.message ?? String(auditError);
-      console.error("[Admin Sovereign Control] SQL audit log failed:", auditError);
+      console.error("[Admin Sovereign Control] SQL audit log failed:", error_kind(auditError));
     }
 
     return {

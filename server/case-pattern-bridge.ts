@@ -26,6 +26,7 @@ import {
 } from "../drizzle/schema";
 import { eq, and, sql, desc, gte, inArray } from "drizzle-orm";
 import { randomUUID } from "crypto";
+import { error_kind } from "./_core/error-words";
 
 // ─── Types ───
 
@@ -510,7 +511,7 @@ async function promoteCandidate(candidateDbId: number, candidateUuid: string): P
 
     return true;
   } catch (err) {
-    console.error("[CasePatternBridge] Failed to promote candidate:", err);
+    console.error("[CasePatternBridge] Failed to promote candidate:", error_kind(err));
     return false;
   }
 }

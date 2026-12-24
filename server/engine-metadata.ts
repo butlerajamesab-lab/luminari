@@ -28,6 +28,7 @@ import { persistEngineOutputs } from "./engine-output-persist";
 import type { OutputRefs } from "./output-refs";
 import { assertOutputRefsFormat } from "./output-refs";
 import { logConduitEvent } from "./metadata-conduit";
+import { error_kind } from "./_core/error-words";
 
 const VALID_STATUSES = ["pending", "running", "success", "failed", "unknown"] as const;
 type EngineRunStatus = (typeof VALID_STATUSES)[number];
@@ -147,7 +148,7 @@ export async function wrapEngineExecution<T>(
         // @ts-ignore — legacy persist result shape
         console.log(`[EngineMetadata] ${config.engineId} run ${runId} → backbone persist: ${persistResult.persisted} persisted, ${persistResult?.skipped ?? 0} skipped`);
       } catch (persistErr: any) {
-        console.error(`[EngineMetadata] ${config.engineId} run ${runId} → backbone persist error:`, persistErr?.message || persistErr);
+        console.error(`[EngineMetadata] ${config.engineId} run ${runId} → backbone persist error:`, error_kind(persistErr));
       }
     }
 
@@ -163,7 +164,7 @@ export async function wrapEngineExecution<T>(
       })
       .where(sql`run_id = ${runId}`);
 
-    console.error(`[EngineMetadata] ${config.engineId} run ${runId} → failed:`, errorMsg);
+    console.error(`[EngineMetadata] ${config.engineId} run ${runId} → failed:`, error_kind(err));
 
     await logConduitEvent({
       eventType: "ENGINE_RUN",

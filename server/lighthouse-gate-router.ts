@@ -2,6 +2,7 @@ import { z } from "zod";
 import { router, publicProcedure } from "./_core/trpc";
 import { db } from "./db";
 import { sql } from "drizzle-orm";
+import { sentence_for_person } from "./_core/error-words";
 
 const SUPABASE_PROJECT = "wepxlinwbjrkqdzkqpar";
 const DEFAULT_SUPABASE_URL = `https://${SUPABASE_PROJECT}.supabase.co`;
@@ -49,7 +50,7 @@ async function restSelect(table: string, options: { select?: string; filters?: R
     const items = await res.json();
     return { items, source: "supabase_rest", supabaseProject: SUPABASE_PROJECT, table, status: items.length ? "ok" : "empty" };
   } catch (e: any) {
-    return { items: [], source: "supabase_rest", supabaseProject: SUPABASE_PROJECT, table, status: "error", message: e.message };
+    return { items: [], source: "supabase_rest", supabaseProject: SUPABASE_PROJECT, table, status: "error", message: sentence_for_person(e, "The list could not be read.") };
   }
 }
 

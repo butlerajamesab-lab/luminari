@@ -22,6 +22,7 @@ import { db } from "../db";
 import { caseSignals, patternCandidates, casePatternLinks } from "../../drizzle/schema";
 import { eq, and, desc, sql } from "drizzle-orm";
 import { governedPatternCandidateStatus } from "../governance-hooks";
+import { error_kind } from "../_core/error-words";
 
 export const casePatternBridgeRouter = router({
   // Run the full bridge pipeline for a case
@@ -144,7 +145,7 @@ export const casePatternBridgeRouter = router({
           totalCandidates += result.candidatesCreated;
           totalPromoted += result.candidatesPromoted;
         } catch (err) {
-          console.error(`[CasePatternBridge] Error on case ${c.id}:`, err);
+          console.error(`[CasePatternBridge] Error on case ${c.id}:`, error_kind(err));
           errors++;
         }
       }

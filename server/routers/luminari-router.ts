@@ -19,12 +19,11 @@ import * as matchingService from "../services/matchingService";
 import * as registryService from "../services/registryService";
 import * as caseService from "../services/caseService";
 import * as luminari_context_service from "../services/luminariContextService";
+import { error_kind, sentence_for_person } from "../_core/error-words";
 
 function luminari_read_error(err: unknown, fallback_message: string) {
   if (err instanceof TRPCError) return err;
-  const message = err instanceof Error && err.message
-    ? err.message
-    : fallback_message;
+  const message = sentence_for_person(err, fallback_message);
   return new TRPCError({
     code: /(?:^case \d+ not found$)|(?:^jurisdiction \d+ not found in registry$)/i.test(message)
       ? "NOT_FOUND"
@@ -61,7 +60,7 @@ export const luminariRouter = router({
     try {
       return await registryService.getJurisdictions();
     } catch (err) {
-      console.error("Error fetching jurisdictions:", err);
+      console.error("Error fetching jurisdictions:", error_kind(err));
       throw new TRPCError({
         code: "INTERNAL_SERVER_ERROR",
         message: "Failed to fetch jurisdictions",
@@ -98,10 +97,10 @@ export const luminariRouter = router({
 
         return response;
       } catch (err: any) {
-        console.error("Error processing intake:", err);
+        console.error("Error processing intake:", error_kind(err));
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
-          message: err.message || "Failed to process intake",
+          message: sentence_for_person(err, "Failed to process intake"),
         });
       }
     }),
@@ -117,10 +116,10 @@ export const luminariRouter = router({
       try {
         return await matchingService.getCaseWithContext(input.case_id);
       } catch (err: any) {
-        console.error("Error getting case:", err);
+        console.error("Error getting case:", error_kind(err));
         throw new TRPCError({
           code: "NOT_FOUND",
-          message: err.message || "Case not found",
+          message: sentence_for_person(err, "Case not found"),
         });
       }
     }),
@@ -146,10 +145,10 @@ export const luminariRouter = router({
         );
         return { success: true };
       } catch (err: any) {
-        console.error("Error recording action:", err);
+        console.error("Error recording action:", error_kind(err));
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
-          message: err.message || "Failed to record action",
+          message: sentence_for_person(err, "Failed to record action"),
         });
       }
     }),
@@ -170,10 +169,10 @@ export const luminariRouter = router({
         await matchingService.addNote(input.case_id, input.note);
         return { success: true };
       } catch (err: any) {
-        console.error("Error adding note:", err);
+        console.error("Error adding note:", error_kind(err));
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
-          message: err.message || "Failed to add note",
+          message: sentence_for_person(err, "Failed to add note"),
         });
       }
     }),
@@ -189,10 +188,10 @@ export const luminariRouter = router({
         await matchingService.requestExpungement(input.case_id);
         return { success: true };
       } catch (err: any) {
-        console.error("Error requesting expungement:", err);
+        console.error("Error requesting expungement:", error_kind(err));
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
-          message: err.message || "Failed to request expungement",
+          message: sentence_for_person(err, "Failed to request expungement"),
         });
       }
     }),
@@ -208,7 +207,7 @@ export const luminariRouter = router({
           input.jurisdiction_id
         );
       } catch (err) {
-        console.error("Error fetching programs:", err);
+        console.error("Error fetching programs:", error_kind(err));
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
           message: "Failed to fetch programs",
@@ -227,7 +226,7 @@ export const luminariRouter = router({
           input.jurisdiction_id
         );
       } catch (err) {
-        console.error("Error fetching workflows:", err);
+        console.error("Error fetching workflows:", error_kind(err));
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
           message: "Failed to fetch workflows",
@@ -246,7 +245,7 @@ export const luminariRouter = router({
           input.jurisdiction_id
         );
       } catch (err) {
-        console.error("Error fetching entities:", err);
+        console.error("Error fetching entities:", error_kind(err));
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
           message: "Failed to fetch entities",
@@ -266,7 +265,7 @@ export const luminariRouter = router({
           input.jurisdiction_id
         );
       } catch (err) {
-        console.error("Error fetching signals:", err);
+        console.error("Error fetching signals:", error_kind(err));
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
           message: "Failed to fetch signals",
@@ -291,7 +290,7 @@ export const luminariRouter = router({
           input.jurisdiction_id
         );
       } catch (err) {
-        console.error("Error searching programs:", err);
+        console.error("Error searching programs:", error_kind(err));
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
           message: "Failed to search programs",
@@ -353,10 +352,10 @@ export const luminariRouter = router({
         });
         return { success: true, message: "Validation recorded" };
       } catch (err: any) {
-        console.error("Error recording validation:", err);
+        console.error("Error recording validation:", error_kind(err));
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
-          message: err.message || "Failed to record validation",
+          message: sentence_for_person(err, "Failed to record validation"),
         });
       }
     }),
@@ -389,10 +388,10 @@ export const luminariRouter = router({
         });
         return { success: true, message: "Reconciliation recorded" };
       } catch (err: any) {
-        console.error("Error recording reconciliation:", err);
+        console.error("Error recording reconciliation:", error_kind(err));
         throw new TRPCError({
           code: "INTERNAL_SERVER_ERROR",
-          message: err.message || "Failed to record reconciliation",
+          message: sentence_for_person(err, "Failed to record reconciliation"),
         });
       }
     }),

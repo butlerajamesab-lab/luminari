@@ -21,6 +21,7 @@ import { detectSignals } from "./signal-detector";
 import { runConvergenceAnalysis } from "../math/convergence-runner";
 import { emitSignal, resolveSignalsForTarget } from "../live-signal-emitter";
 import { background_feature_enabled } from "../runtime-role";
+import { error_kind } from "../_core/error-words";
 
 // ─── Constants ───
 
@@ -232,7 +233,7 @@ async function handleFailure(datasetId: string, errorMsg: string, errorClass: st
       });
     } catch { /* non-fatal — don't let signal emission break ingestion tracking */ }
   } catch (dbErr) {
-    console.error(`[Scheduler] Failed to update failure tracking for ${datasetId}:`, dbErr);
+    console.error(`[Scheduler] Failed to update failure tracking for ${datasetId}:`, error_kind(dbErr));
   }
 }
 
@@ -257,7 +258,7 @@ async function handleSuccess(datasetId: string, result: IngestionResult): Promis
       await resolveSignalsForTarget("data_stream_registry", 0, "STREAM_ANOMALY");
     } catch { /* non-fatal */ }
   } catch (dbErr) {
-    console.error(`[Scheduler] Failed to update success tracking for ${datasetId}:`, dbErr);
+    console.error(`[Scheduler] Failed to update success tracking for ${datasetId}:`, error_kind(dbErr));
   }
 }
 
@@ -443,7 +444,7 @@ export async function runIngestionPipeline(
       try {
         signalsGenerated = await detectSignals(datasetId, result.runId, (msg) => console.log(msg));
       } catch (signalErr) {
-        console.error(`[Scheduler] Signal detection failed for ${datasetId}:`, signalErr);
+        console.error(`[Scheduler] Signal detection failed for ${datasetId}:`, error_kind(signalErr));
         result.errors.push(`Signal detection: ${signalErr instanceof Error ? signalErr.message : String(signalErr)}`);
       }
     }
@@ -454,7 +455,7 @@ export async function runIngestionPipeline(
         const convergence = await runConvergenceAnalysis({ time_window_ms: 7 * 86_400_000 });
         console.log(`[Scheduler] Convergence: ${convergence.convergence_zones.length} zones, ${convergence.prioritized_actions.length} actions (engine v${convergence.engine_version})`);
       } catch (convErr) {
-        console.error(`[Scheduler] Convergence analysis failed (non-fatal):`, convErr);
+        console.error(`[Scheduler] Convergence analysis failed (non-fatal):`, error_kind(convErr));
       }
     }
 
@@ -500,7 +501,7 @@ export async function runIngestionPipeline(
       diagnostics: result.diagnostics,
     };
   } catch (err) {
-    console.error(`[Scheduler] Pipeline failed for ${datasetId}:`, err);
+    console.error(`[Scheduler] Pipeline failed for ${datasetId}:`, error_kind(err));
     const errorMsg = err instanceof Error ? err.message : String(err);
     const errorClass = classifyError(err);
 
@@ -520,7 +521,7 @@ export async function runIngestionPipeline(
       if (queue.length === 0) ingestionQueue.delete(datasetId);
       console.log(`[Scheduler] Processing queued run for ${datasetId}`);
       runIngestionPipeline(datasetId, next).catch((err) =>
-        console.error(`[Scheduler] Queued run failed for ${datasetId}:`, err)
+        console.error(`[Scheduler] Queued run failed for ${datasetId}:`, error_kind(err))
       );
     }
   }

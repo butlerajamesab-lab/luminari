@@ -28,7 +28,7 @@ import * as schema from "../../drizzle/schema";
 import * as cda_schema from "../../drizzle/cda-schema";
 import { read_whole_case, WHOLE_CASE_NOT_FINISHED } from "../../client/src/lib/whole-case";
 import { name_in_folder, register_whole_case_download } from "./route";
-import { without_addresses, without_codes } from "./gather";
+import { find_codes, without_addresses, without_codes } from "./gather";
 import { CASE_COLUMN, FILES_TABLE, IN_THE_DOWNLOAD, LEFT_OUT } from "./tables";
 
 const MINE = { id: 1, uuid: "11111111-1111-4111-8111-111111111111", intake: "aaaaaaaa-1111-4111-8111-111111111111", word: "mine" };
@@ -323,6 +323,102 @@ describe("the whole case", () => {
       await add_file("scan.pdf", FILES["supabase://made-up/scan"], "supabase://made-up/scan");
       const { data } = await download();
       expect(data.result.notes).toEqual(["You have a shared link that still works. Lighthouse couldn't search all of these files for it: photo.jpg, scan.pdf."]);
+    });
+  });
+
+  describe("the code of a link someone else shared", () => {
+    const WARNING = "A link someone shared with you appears in your own text. Anyone with this file could use it.";
+    const THEIRS = "beef".repeat(16);
+    const set_link = (expires_at: number, revoked_at: number | null = null) => database.query("update share_links set token = $1, expires_at = $2, revoked_at = $3 where case_id = 2", [THEIRS, String(expires_at), revoked_at && String(revoked_at)]);
+    const works = () => set_link(Date.now() + 60_000);
+    afterEach(async () => {
+      await database.query("update share_links set token = 'someone_elses share_links token', expires_at = '1', revoked_at = null where case_id = 2");
+      await database.query("update chat_messages set content = 'mine chat_messages content' where case_id = 1");
+    });
+
+    const encoded = Array.from(THEIRS, mark => `%${mark.charCodeAt(0).toString(16)}`).join("");
+    it.each([
+      ["their chat", THEIRS, async () => { await database.query("update chat_messages set content = $1 where case_id = 1", [`She sent me /shared/${THEIRS}.`]); }],
+      ["their chat, in capitals and touching other letters", THEIRS.toUpperCase(), async () => { await database.query("update chat_messages set content = $1 where case_id = 1", [`abc${THEIRS.toUpperCase()}de`]); }],
+      ["their chat, written as an address can write it", encoded, async () => { await database.query("update chat_messages set content = $1 where case_id = 1", [encoded]); }],
+      ["a file's name", THEIRS, async () => { await add_file(`from her ${THEIRS}.txt`, LETTER, "supabase://made-up/letter"); }],
+      ["a picture's name", THEIRS, async () => { await add_file(`from her ${THEIRS}.jpg`, PHOTO, "supabase://made-up/photo"); }],
+      ["a file's words", THEIRS, async () => { FILES["supabase://made-up/hers"] = Buffer.from(`open ${THEIRS} please`); await add_file("hers.txt", FILES["supabase://made-up/hers"], "supabase://made-up/hers"); }],
+    ])("stays in %s, with a warning while the link works", async (_where, kept, put) => {
+      await works();
+      await put();
+      const { everything, data, page } = await words_in(await download());
+      expect(everything).toContain(kept);
+      expect(data.result.notes).toEqual([WARNING]);
+      expect(page).toContain(WARNING);
+      expect(JSON.stringify(data.files)).not.toContain("link_code");
+      for (const [expires_at, revoked_at] of [[Date.now() + 60_000, 5], [Date.now() - 1, null]] as const) {
+        await set_link(expires_at, revoked_at);
+        expect((await download()).data.result.notes).toEqual([]);
+      }
+    });
+
+    it("is never mentioned when it isn't there, and never put there", async () => {
+      await works();
+      const { everything, data } = await words_in(await download());
+      expect(everything).not.toContain(THEIRS);
+      expect(data.result.notes).toEqual([]);
+    });
+
+    it("has its own line when the person's own link is there too", async () => {
+      await works();
+      await database.query("update share_links set token = $1, expires_at = $2 where case_id = 1", [CODE, String(Date.now() + 60_000)]);
+      await database.query("update chat_messages set content = $1 where case_id = 1", [`${CODE} ${THEIRS}`]);
+      try {
+        const { notes } = (await download()).data.result;
+        expect(notes.slice(0, 2)).toEqual([expect.stringMatching(/^A link you shared /), WARNING]);
+      } finally {
+        await database.query("update share_links set token = 'mine share_links token', expires_at = '1' where case_id = 1");
+      }
+    });
+
+    describe("in a very large file", () => {
+      const many = new Set(Array.from({ length: 5_000 }, (_, at) => createHash("sha256").update(String(at)).digest("hex")));
+      const [wanted] = many;
+      const codes = { working_codes: [CODE], others_codes: many };
+      const as_address = (code: string) => Array.from(code, mark => `%${mark.charCodeAt(0).toString(16)}`).join("");
+
+      it.each([
+        ["letters a to f and digits", "ab12".repeat(5_000_000)],
+        ["letters written as an address can write them", "%61".repeat(6_000_000)],
+        ["the end of a code, over and over", wanted.slice(-32).repeat(600_000)],
+        ["ordinary words", "the quick brown fox ".repeat(1_000_000)],
+      ])("of %s, never holds up anyone else's request for long", async (_what, text) => {
+        let longest = 0;
+        let watching = true;
+        let before = performance.now();
+        const watch = () => { const now = performance.now(); longest = Math.max(longest, now - before); before = now; if (watching) setImmediate(watch); };
+        setImmediate(watch);
+        const started = performance.now();
+        expect(await find_codes(text, codes)).toEqual({ own: false, others: false });
+        const took = performance.now() - started;
+        watching = false;
+        // About 10 thousandths of a second on an ordinary computer. A busy one gets room.
+        expect(longest).toBeLessThan(400);
+        expect(took).toBeLessThan(6_000);
+      }, 20_000);
+
+      it("finds a code wherever the pieces are cut, however it is written", async () => {
+        for (const written of [wanted, wanted.toUpperCase(), as_address(wanted), `%6${wanted}`]) {
+          for (let before_cut = 0; before_cut <= written.length + 1; before_cut += 1) {
+            const text = `${"-".repeat(999_900 - before_cut)}${"b".repeat(100)}${written}zz`;
+            expect((await find_codes(text, codes)).others, `${before_cut} before the cut`).toBe(true);
+          }
+        }
+        for (const before_cut of [0, 1, 63, 64, 65, 190, 191, 192]) {
+          expect(await find_codes(`${"-".repeat(1_000_000 - before_cut)}${as_address(CODE)}`, codes)).toEqual({ own: true, others: false });
+        }
+      }, 60_000);
+
+      it("doesn't take a code with one letter wrong, or a piece of one", async () => {
+        const wrong = `${wanted[0] === "a" ? "b" : "a"}${wanted.slice(1)}`;
+        expect(await find_codes(`x${wrong}x ${wanted.slice(0, 63)} ${wanted.slice(1)}`, codes)).toEqual({ own: false, others: false });
+      });
     });
   });
 

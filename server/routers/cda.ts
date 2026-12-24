@@ -14,6 +14,7 @@ import { buildRunBundle } from "../cda-bundle";
 import { runCdaPipeline, type CdaInputDocument } from "../cda-orchestrator";
 import { createHash } from "crypto";
 import { assertActionAllowed } from "../gate-helpers";
+import { SOMETHING_WENT_WRONG, sentence_for_person } from "../_core/error-words";
 
 export const cdaRouter = router({
   /** List all CDA runs for the authenticated user */
@@ -65,7 +66,7 @@ export const cdaRouter = router({
         return {
           run,
           artifacts: null,
-          error: error.message,
+          error: sentence_for_person(error, SOMETHING_WENT_WRONG),
         };
       }
     }),

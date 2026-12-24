@@ -4,6 +4,7 @@ import {
   get_cached_user,
   set_cached_user,
 } from "./user-cache";
+import { error_kind } from "./error-words";
 
 export type RuntimeUser = {
   id: number;
@@ -97,7 +98,7 @@ export async function get_user_by_email_snake(
     if (stale) {
       console.warn(
         "[CONTEXT] Using stale cached user after DB lookup failure",
-        error instanceof Error ? error.message : String(error),
+        error_kind(error),
       );
       return stale;
     }
@@ -127,7 +128,7 @@ export async function get_user_by_open_id_snake(
     if (stale) {
       console.warn(
         "[CONTEXT] Using stale cached user after DB lookup failure",
-        error instanceof Error ? error.message : String(error),
+        error_kind(error),
       );
       return stale;
     }

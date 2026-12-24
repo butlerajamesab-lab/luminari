@@ -31,6 +31,7 @@ import {
 } from "./benefits-state-overlays";
 import type { RuleSource } from "./benefits-snap-rules";
 import { read_everyday_needs } from "./everyday-words";
+import { error_kind } from "./_core/error-words";
 
 // Re-export state functions for convenience
 export { _detectState as detectState, _getStateInfo as getStateInfo, _getAllStates as getAllStates, _getStatesWithOverlays as getStatesWithOverlays };
@@ -157,7 +158,7 @@ function loadRegistry(): BenefitProgram[] {
     const data = JSON.parse(raw);
     return data.programs as BenefitProgram[];
   } catch (error: any) {
-    console.warn(`[Benefits] Registry unavailable at startup: ${error?.message ?? error}`);
+    console.warn(`[Benefits] Registry unavailable at startup: ${error_kind(error)}`);
     return [];
   }
 }

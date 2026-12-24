@@ -1,6 +1,7 @@
 import type { NextFunction, Request, RequestHandler, Response } from "express";
 import { timingSafeEqual } from "node:crypto";
 import { createContext, resolve_user_for_procedure } from "./context";
+import { error_kind } from "./error-words";
 
 const SYSTEM_READ_TOKEN_HEADER = "x-lighthouse-system-read-token";
 const SYSTEM_READ_PATHS = new Set([
@@ -43,11 +44,6 @@ export function has_valid_system_read_token(req: Request): boolean {
 
   const supplied = readSingleHeader(req, SYSTEM_READ_TOKEN_HEADER);
   return supplied !== null && constantTimeEqual(supplied, expected);
-}
-
-function classifyAuthGateError(error: unknown): string {
-  if (error instanceof Error && error.name) return error.name.slice(0, 80);
-  return typeof error;
 }
 
 function isDatabaseDiagnosticRequest(req: Request): boolean {
@@ -115,7 +111,7 @@ export const requireExpressAdmin: RequestHandler = async (
     console.warn("[SECURITY] express_admin_gate_failed", {
       method: req.method,
       path: req.path,
-      error_class: classifyAuthGateError(error),
+      error_class: error_kind(error),
     });
     if (isDatabaseDiagnosticRequest(req)) {
       return sendDatabaseDiagnosticAuthFailure(res, 503, "authentication_temporarily_unavailable");
