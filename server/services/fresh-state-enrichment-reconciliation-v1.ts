@@ -3,6 +3,7 @@ import JSZip from "jszip";
 import { getPool } from "../db";
 import { download_resolved_corpus_artifact } from "./corpus-source-resolution";
 import { background_feature_enabled } from "../runtime-role";
+import { import_waiting_for_check } from "./corpus-import-release";
 
 export const STATE_ENRICHMENT_ENGINE_VERSION = "fresh_state_enrichment_reconciliation_v1.0.0";
 export const STATE_ENRICHMENT_PARSER_VERSION = "state_enrichment_label_value_parser_v1.0.0";
@@ -316,8 +317,8 @@ async function finalizeRun(runId: string) {
   const candidateCount = rows.rows.reduce((sum,row) => sum + Number(row.candidate_count ?? 0), 0);
   const failed = rows.rows.filter(row => row.status==='failed').length;
   const receipt = sha256(stable({ engine_version:STATE_ENRICHMENT_ENGINE_VERSION,parser_version:STATE_ENRICHMENT_PARSER_VERSION,artifacts:rows.rows,candidate_count:candidateCount }));
-  await pool.query(`update public.luminari_corpus_rebuild_run_v1 set status=$2,artifact_count=$3,candidate_count=$4,identity_count=0,unresolved_count=$5,completed_at=now(),receipt_hash=$6,result_json=$7::jsonb where run_id=$1`,
-    [runId,failed?'completed_with_failures':'completed',rows.rows.length,candidateCount,failed,receipt,JSON.stringify({ failed_artifacts:failed,parser_version:STATE_ENRICHMENT_PARSER_VERSION,publication_mutated:false })]);
+  await pool.query(`update public.luminari_corpus_rebuild_run_v1 set status=$2,artifact_count=$3,candidate_count=$4,identity_count=0,unresolved_count=$5,completed_at=now(),receipt_hash=$6,result_json=$7::jsonb where run_id=$1 and status in ('queued','running')`,
+    [runId,failed?'completed_with_failures':import_waiting_for_check,rows.rows.length,candidateCount,failed,receipt,JSON.stringify({ failed_artifacts:failed,parser_version:STATE_ENRICHMENT_PARSER_VERSION,publication_mutated:false })]);
 }
 
 export async function runStateEnrichmentBatch(runId: string, limit=6) {
@@ -340,7 +341,7 @@ export async function resumeFreshStateEnrichmentFromDatabase(options:{batchSize?
   let processed=0;
   for(let batch=0;batch<maxBatches;batch+=1){
     const result=await runStateEnrichmentBatch(runId,batchSize); processed+=result.processed;
-    if(result.finalized) return {status:"completed",run_id:runId,processed};
+    if(result.finalized) return {status:"finished",run_id:runId,processed};
     await new Promise(resolve=>setTimeout(resolve,250));
   }
   return {status:"yielded",run_id:runId,processed};

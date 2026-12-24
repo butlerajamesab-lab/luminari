@@ -84,4 +84,27 @@ export const ingestionControlRouter = router({
         availability: (result as any)?.status === "not_started" ? "empty" : "available",
       });
     }),
+
+  /** A finished import reaches the live pages only through this step. */
+  release_checked_corpus_import: adminProcedure
+    .input(z.object({
+      run_id: z.string().uuid(),
+      note: z.string().trim().min(1).max(1000),
+    }))
+    .mutation(async ({ input, ctx }) => {
+      const { release_checked_corpus_import } = await import("../services/corpus-import-release");
+      const result = await release_checked_corpus_import({ ...input, changed_by: `user:${ctx.user.id}` });
+      return runtime_response(result, { data: result, availability: "available" });
+    }),
+
+  undo_corpus_import_release: adminProcedure
+    .input(z.object({
+      run_id: z.string().uuid(),
+      note: z.string().trim().min(1).max(1000),
+    }))
+    .mutation(async ({ input, ctx }) => {
+      const { undo_corpus_import_release } = await import("../services/corpus-import-release");
+      const result = await undo_corpus_import_release({ ...input, changed_by: `user:${ctx.user.id}` });
+      return runtime_response(result, { data: result, availability: "available" });
+    }),
 });

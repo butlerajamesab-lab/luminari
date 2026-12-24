@@ -25,6 +25,10 @@ corpus_footprint_router.get("/", async (_req, res) => {
                count(*) filter(where candidate_type='resource')::bigint as resource_candidates,
                count(distinct candidate_type)::int as candidate_types
           from public.luminari_corpus_candidate_v1
+         where run_id in (
+           select run_id from public.luminari_corpus_rebuild_run_v1
+            where status in ('completed','completed_with_failures')
+         )
       `),
       pool.query(`
         select snapshot_id::text,snapshot_version,status,resource_count,conflict_count,receipt_hash,activated_at,metadata
