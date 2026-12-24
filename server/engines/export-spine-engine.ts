@@ -22,6 +22,7 @@ import {
 } from "../../drizzle/schema";
 import { export_bundle_put } from "../storage";
 import crypto from "crypto";
+import { error_kind } from "../_core/error-words";
 
 // ─── Types ───
 export type ExportType = "full" | "schema" | "config" | "deployment";
@@ -195,7 +196,7 @@ export async function exportConfig(): Promise<ConfigExport> {
   try {
     patterns = await db.select().from(patternRegistry);
   } catch (e) {
-    console.warn("[Export] pattern_registry query failed (schema drift?), skipping:", (e as Error).message?.slice(0, 120));
+    console.warn("[Export] pattern_registry query failed (schema drift?), skipping:", error_kind(e));
   }
 
   return {

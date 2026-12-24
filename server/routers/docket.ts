@@ -25,6 +25,7 @@ import {
   list_live_docket_entries,
   update_live_docket_entry,
 } from "../docket-live-read-compat";
+import { sentence_for_person } from "../_core/error-words";
 
 // ─── Input Schemas ───
 
@@ -357,7 +358,7 @@ export const docketRouter = router({
         return {
           source: "Seattle Legistar",
           fetched_at: Date.now(),
-          error: err.message || "Failed to fetch Legistar data",
+          error: sentence_for_person(err, "Failed to fetch Legistar data"),
           matters: [],
         };
       }
@@ -394,7 +395,7 @@ export const docketRouter = router({
       } catch (err: any) {
         return {
           fetched_at: Date.now(),
-          error: err.message || "Failed to fetch Legistar events",
+          error: sentence_for_person(err, "Failed to fetch Legistar events"),
           events: [],
         };
       }

@@ -24,6 +24,7 @@ import {
   background_workers_allowed,
   resolve_lighthouse_runtime_role,
 } from "../runtime-role";
+import { error_kind } from "../_core/error-words";
 
 const cache_ttl_ms = 24 * 60 * 60 * 1000;
 const bill_detail_cache_ttl_ms = 24 * 60 * 60 * 1000;
@@ -237,7 +238,7 @@ group by event.state_code,event.source_bill_id) velocity
       return result.rows;
     });
   } catch (error) {
-    console.error("[DocketRadar] enrichment_unavailable", { error: serialize_error(error) });
+    console.error("[DocketRadar] enrichment_unavailable", { error: error_kind(error) });
     return bills.map(bill => ({ ...bill, radar: unavailable_radar() }));
   }
 
@@ -725,7 +726,7 @@ const get_or_start_state_refresh = (
         state,
         trigger,
         retry_after: retry_after_iso(state),
-        error: serialize_error(error),
+        error: error_kind(error),
       });
       throw error;
     })

@@ -38,6 +38,7 @@
 import { writeFileSync, existsSync, mkdirSync, readFileSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
+import { error_kind } from "./_core/error-words";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const statesDir = join(__dirname, "config", "states");
@@ -1524,7 +1525,7 @@ export async function compileRegistry(input: CompilerInput): Promise<CompilerRes
         errors: [`Generation failed: ${(err as Error).message}`],
         warnings: [],
       });
-      console.error(`[Registry Compiler] ✗ ${layer} failed: ${(err as Error).message}`);
+      console.error(`[Registry Compiler] ✗ ${layer} failed: ${error_kind(err)}`);
     }
   }
 

@@ -16,6 +16,7 @@ import { db } from "./db";
 import { documents, entities, events, quotes, missingRecords } from "../drizzle/schema";
 import { eq, and } from "drizzle-orm";
 import { getDomainRules, type ObligationRule, type DomainRuleSet } from "./domain-rules";
+import { error_kind } from "./_core/error-words";
 
 // ─── Types ───
 
@@ -254,7 +255,7 @@ export async function detectAndPersistGaps(caseId: number, pipelineType: string)
       }
     }
   } catch (patternErr) {
-    console.warn("[GapDetection] Pattern detection hook failed (non-blocking):", patternErr);
+    console.warn("[GapDetection] Pattern detection hook failed (non-blocking):", error_kind(patternErr));
   }
 
   return result;

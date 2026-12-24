@@ -15,6 +15,7 @@ import {
   PRISM_BASE_URL,
   PrismBoundaryError,
 } from "./prism-verification-client";
+import { error_kind } from "../_core/error-words";
 
 const DEFAULT_PRISM_REQUEST_TIMEOUT_MS = 15_000;
 const MIN_PRISM_REQUEST_TIMEOUT_MS = 1_000;
@@ -179,7 +180,7 @@ export function record_prism_rosetta_circuit_failure(
     console.error("[PrismRosettaCircuit] opened", {
       request_id,
       failure_class: error.failure_class,
-      error_code: error.message,
+      error_code: error_kind(error),
       consecutive_failures: prism_rosetta_circuit.consecutive_failures,
       failure_threshold: threshold,
       cooldown_ms,
@@ -189,7 +190,7 @@ export function record_prism_rosetta_circuit_failure(
     console.warn("[PrismRosettaCircuit] upstream_failure", {
       request_id,
       failure_class: error.failure_class,
-      error_code: error.message,
+      error_code: error_kind(error),
       consecutive_failures: prism_rosetta_circuit.consecutive_failures,
       failure_threshold: threshold,
     });

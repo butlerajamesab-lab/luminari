@@ -1,4 +1,5 @@
 import { query_with_diagnostics } from "./db";
+import { error_kind } from "./_core/error-words";
 
 /**
  * Docket Room actor layer, step 2. For one bill: project its roll calls from
@@ -136,7 +137,7 @@ export async function project_docket_bill_roll_calls(
   } catch (error) {
     console.error("[DocketRollCallProjection] failed", {
       source_bill_id,
-      error_code: error instanceof Error ? error.message.slice(0, 160) : "unknown",
+      error_code: error_kind(error),
     });
     return { roll_calls: 0, votes: 0 };
   }

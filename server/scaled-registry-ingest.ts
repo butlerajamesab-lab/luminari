@@ -5,6 +5,7 @@
  */
 
 import type { } from "./db";
+import { error_kind } from "./_core/error-words";
 
 const BATCH_SIZE = 20;
 const CHECKPOINT_INTERVAL = 5; // System check every 5 batches
@@ -271,7 +272,7 @@ export async function scaledRegistryIngest(db: any): Promise<{
       },
     };
   } catch (err) {
-    console.log(`\n✗ INGESTION FAILED: ${err}\n`);
+    console.log(`\n✗ INGESTION FAILED: ${error_kind(err)}\n`);
     throw err;
   }
 }

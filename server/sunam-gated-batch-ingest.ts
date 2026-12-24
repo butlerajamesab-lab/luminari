@@ -5,6 +5,7 @@
  */
 
 import { db as _dbRef } from "./db";
+import { error_kind } from "./_core/error-words";
 type Database = typeof _dbRef;
 
 const BATCH_SIZE = 20; // Process 20 documents per batch
@@ -211,7 +212,7 @@ export async function sunamGatedBatchIngest(db: Database): Promise<{
     };
   } catch (err) {
     const duration_ms = Date.now() - start_time;
-    console.log(`\n✗ INGESTION FAILED: ${err}\n`);
+    console.log(`\n✗ INGESTION FAILED: ${error_kind(err)}\n`);
 
     return {
       success: false,

@@ -47,6 +47,7 @@ import {
   type EntityType,
   type EntityRole,
 } from "./entity-classifier";
+import { error_kind } from "../_core/error-words";
 
 // ─── Thresholds (BROADENED for recall) ───
 
@@ -333,7 +334,7 @@ export async function detectSignals(
       const gateResult = await processGateBatch(newLiveSignalIds);
       log(`[SignalDetector] Sunam gate: ${gateResult.approved} approved → detected_signals, ${gateResult.rejected} rejected → extraction_staging, ${gateResult.errors} errors`);
     } catch (gateErr) {
-      log(`[SignalDetector] Sunam gate error (non-fatal, signals remain in live_signals): ${gateErr}`);
+      log(`[SignalDetector] Sunam gate error (non-fatal, signals remain in live_signals): ${error_kind(gateErr)}`);
     }
   }
 
@@ -347,7 +348,7 @@ export async function detectSignals(
         : 50,
     });
   } catch (provErr) {
-    log(`[SignalDetector] Provenance update error (non-fatal): ${provErr}`);
+    log(`[SignalDetector] Provenance update error (non-fatal): ${error_kind(provErr)}`);
   }
 
   return stored;

@@ -6,6 +6,7 @@ import { documents, entities, quotes, claims, findings, events, relationships, s
 import { eq } from "drizzle-orm";
 import { streamJsonExport, streamHtmlBundle } from "./export-streaming";
 import { ENGINE_VERSION, ENGINE_MODEL_IDENTIFIER, ENGINE_DETERMINISM_PARAMS } from "../shared/const";
+import { error_kind, sentence_for_person } from "./_core/error-words";
 
 function escapeHtml(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -113,8 +114,8 @@ export function registerExportRoute(app: Express) {
       res.setHeader("Content-Type", "text/html; charset=utf-8");
       res.send(html);
     } catch (err: any) {
-      console.error("[Export] Error:", err);
-      res.status(500).json({ error: err.message || "Export failed" });
+      console.error("[Export] Error:", error_kind(err));
+      res.status(500).json({ error: sentence_for_person(err, "Export failed") });
     }
   });
 }

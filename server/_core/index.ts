@@ -53,6 +53,7 @@ import { start_docket_state_cache_warmer } from "../docket-state-cache-warmer";
 import "../services/fresh-state-enrichment-reconciliation-v1";
 import "../services/fresh-corpus-atomic-startup";
 import "../services/fresh-corpus-atomic-sql-recovery-startup";
+import { error_kind } from "./error-words";
 
 keep_query_values_out_of_logs();
 
@@ -271,40 +272,40 @@ async function startServer() {
     console.log(`Luminari server running on http://localhost:${port}/`);
     console.log(`[Startup] Supabase project: ${SUPABASE_PROJECT}`);
     console.log("[Startup] Runtime fingerprint", runtime_fingerprint);
-    try { loadPipelineRegistry(); console.log("[Startup] Pipeline registry loaded"); } catch (e) { console.error("[Startup] Pipeline registry error:", e); }
-    try { loadLensRegistry(); console.log("[Startup] Lens registry loaded"); } catch (e) { console.error("[Startup] Lens registry error:", e); }
+    try { loadPipelineRegistry(); console.log("[Startup] Pipeline registry loaded"); } catch (e) { console.error("[Startup] Pipeline registry error:", error_kind(e)); }
+    try { loadLensRegistry(); console.log("[Startup] Lens registry loaded"); } catch (e) { console.error("[Startup] Lens registry error:", error_kind(e)); }
 
     if (background_workers_allowed()) {
       if (background_feature_enabled("UPLOAD_SESSION_EXPIRATION_ENABLED")) {
         void expireStaleUploadSessions().catch(error => {
-          console.error("[Upload Lifecycle] startup expiration failed", error);
+          console.error("[Upload Lifecycle] startup expiration failed", error_kind(error));
         });
       }
       void initializeScheduler()
         .then(() => console.log("[Startup] Ingestion scheduler initialized"))
         .catch(error => {
-          console.error("[Startup] Ingestion scheduler initialization failed:", error);
+          console.error("[Startup] Ingestion scheduler initialization failed:", error_kind(error));
         });
       start_docket_state_cache_warmer(port);
       void run_rosetta_control_repair_from_environment().catch(error => {
-        console.error("[RosettaControlRepair] failed", error);
+        console.error("[RosettaControlRepair] failed", error_kind(error));
       });
       void run_prism_rosetta_activation_from_environment().catch(error => {
         console.error("[PrismRosettaActivation] failed", {
           error_class: error instanceof Error ? error.name : "unknown",
-          error_message: error instanceof Error ? error.message : "unknown",
+          error_message: error_kind(error),
         });
       });
       void run_civic_genome_external_snapshot_proof_from_environment().catch(error => {
         console.error("[CivicGenomeExternalSnapshotProof] failed", {
           error_class: error instanceof Error ? error.name : "unknown",
-          error_message: error instanceof Error ? error.message : "unknown",
+          error_message: error_kind(error),
         });
       });
       void run_civic_genome_kaleidoscope_handoff_from_environment().catch(error => {
         console.error("[CivicGenomeKaleidoscopeHandoff] failed", {
           error_class: error instanceof Error ? error.name : "unknown",
-          error_message: error instanceof Error ? error.message : "unknown",
+          error_message: error_kind(error),
         });
       });
     } else {
@@ -324,6 +325,6 @@ async function startServer() {
 }
 
 startServer().catch(error => {
-  console.error("[Startup] Server failed:", error);
+  console.error("[Startup] Server failed:", error_kind(error));
   process.exit(1);
 });

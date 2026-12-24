@@ -13,6 +13,7 @@ import { db, pool } from "../db";
 import { dataStreamRegistry, ingestRuns } from "../../drizzle/schema";
 import { eq, sql } from "drizzle-orm";
 import crypto from "crypto";
+import { error_kind } from "../_core/error-words";
 
 // ─── Types ───
 
@@ -240,7 +241,7 @@ export async function safeFetchSocrataPage(
 
       if (attempt < MAX_RETRIES) {
         const backoff = BASE_BACKOFF_MS * Math.pow(2, attempt - 1);
-        console.warn(`[Socrata] Attempt ${attempt}/${MAX_RETRIES} failed (${lastError.message}). Retrying in ${backoff}ms...`);
+        console.warn(`[Socrata] Attempt ${attempt}/${MAX_RETRIES} failed (${error_kind(lastError)}). Retrying in ${backoff}ms...`);
         await sleep(backoff);
       }
     }
@@ -796,7 +797,7 @@ export async function ingestDataset(
         })
         .where(eq(ingestRuns.id, runId));
     } catch (dbErr) {
-      console.error(`[Ingest] CRITICAL: Failed to mark run ${runId} as failed in DB:`, dbErr);
+      console.error(`[Ingest] CRITICAL: Failed to mark run ${runId} as failed in DB:`, error_kind(dbErr));
     }
 
     // Update stream failure tracking

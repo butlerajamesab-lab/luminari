@@ -8,6 +8,7 @@ import {
   connect_with_pool_timeout,
   query_with_diagnostics as legacy_query_with_diagnostics,
 } from "./db-legacy";
+import { error_kind } from "./_core/error-words";
 
 type query_diagnostics_options = {
   label?: string;
@@ -177,7 +178,7 @@ export async function query_with_diagnostics<T = any>(
         query_timeout_ms,
         server_statement_timeout_ms: statement_timeout_ms,
         status: "failed",
-        error: normalize_error_message(error),
+        error: error_kind(error),
       });
     }
 
@@ -189,7 +190,7 @@ export async function query_with_diagnostics<T = any>(
         release_error = rollback_error instanceof Error ? rollback_error : true;
         console.error("[DB] queue_query_rollback_failed", {
           label,
-          error: normalize_error_message(rollback_error),
+          error: error_kind(rollback_error),
         });
       }
     }

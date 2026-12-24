@@ -16,6 +16,7 @@ import * as dbHelpers from "./db";
 import { db } from "./db";
 import { findings, claims } from "../drizzle/schema";
 import { eq, and, inArray, isNull, sql } from "drizzle-orm";
+import { error_kind } from "./_core/error-words";
 
 // ─── Types ───
 
@@ -281,7 +282,7 @@ export async function runClaimBackfill(caseId?: number): Promise<BackfillSummary
           summary.noMatch++;
         }
       } catch (err) {
-        console.error(`[Backfill] Finding ${finding.id} (${i+1}/${caseFindings.length}): error`, err);
+        console.error(`[Backfill] Finding ${finding.id} (${i+1}/${caseFindings.length}): error`, error_kind(err));
         summary.errors++;
       }
     }

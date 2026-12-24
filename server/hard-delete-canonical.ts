@@ -25,6 +25,7 @@ import {
 import { phase2Runs, phase2EvidenceRequirements, phase2StructuredNotes } from "../drizzle/schema";
 import { TRPCError } from "@trpc/server";
 import { storagePut } from "./storage";
+import { error_kind } from "./_core/error-words";
 
 // ─── Types ───
 
@@ -95,7 +96,7 @@ export async function getStorageRefCount(s3Key: string): Promise<number> {
  */
 export async function storageCleanupObject(
   s3Key: string,
-  opts: { archiveMode?: boolean } = {}
+  opts: { archiveMode?: boolean; document_id?: number } = {}
 ): Promise<"deleted" | "archived" | "skipped"> {
   if (!s3Key) return "skipped";
 
@@ -121,7 +122,7 @@ export async function storageCleanupObject(
     }
   } catch (err) {
     // Storage cleanup failure is non-fatal — log and continue
-    console.error(`[Gate 1] Storage cleanup failed for key=${s3Key}:`, err);
+    console.error(`[Gate 1] Storage cleanup failed for document ${opts.document_id ?? "unknown"}:`, error_kind(err));
     return "skipped";
   }
 }
@@ -239,7 +240,7 @@ export async function hardDeleteDocument(
 
   // T10. Storage cleanup
   if (opts.cleanupStorage && doc.s3Key) {
-    const result = await storageCleanupObject(doc.s3Key, { archiveMode: opts.archiveMode });
+    const result = await storageCleanupObject(doc.s3Key, { archiveMode: opts.archiveMode, document_id: Number(documentId) });
     if (result === "deleted") storageResult.deleted.push(doc.s3Key);
     else if (result === "archived") storageResult.archived.push(doc.s3Key);
     else storageResult.preserved.push(doc.s3Key);

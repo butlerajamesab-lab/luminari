@@ -10,6 +10,7 @@
 
 import { db, pool } from "../db";
 import { sql } from "drizzle-orm";
+import { error_kind } from "../_core/error-words";
 
 export type PipelineSource =
   | "canonical_registry_ingest"
@@ -79,7 +80,7 @@ export async function finalizePipelineRun(payload: CanonicalCommitPayload): Prom
     `);
     eventId = (result as any).insertId || null;
   } catch (err: any) {
-    console.error("[CanonicalCore] Failed to record pipeline_event:", err.message);
+    console.error("[CanonicalCore] Failed to record pipeline_event:", error_kind(err));
     errors.push(`pipeline_event write failed: ${err.message}`);
   }
 
@@ -98,7 +99,7 @@ export async function finalizePipelineRun(payload: CanonicalCommitPayload): Prom
                 ${now - 1000}, ${now}, ${now})
       `);
     } catch (err: any) {
-      console.error("[CanonicalCore] Failed to record engine_run:", err.message);
+      console.error("[CanonicalCore] Failed to record engine_run:", error_kind(err));
     }
   }
 
