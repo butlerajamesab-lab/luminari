@@ -40,10 +40,10 @@ describe("known errors in the registry source files", () => {
   it("keeps the original cells and records which law the correction rests on", () => {
     const { payload } = correct_row({ title: alert_title, source_document_id });
     expect(payload.cells).toEqual([{ value: alert_title }]);
-    expect(payload.source_correction).toMatchObject({
+    expect(payload.source_corrections).toEqual([{
       id: "new-jersey-unemployment-appeal-days",
       authority: expect.stringContaining("43:21-6(b)(1)"),
-    });
+    }]);
   });
 
   it("leaves other documents and other New Jersey rows exactly as they were", () => {
@@ -71,6 +71,39 @@ describe("known errors in the registry source files", () => {
     const seattle = "3 YEARS — same as WLAD; broader Seattle coverage";
     expect(correct_row({ deadline: seattle, source_document_id }).payload.row)
       .toMatchObject({ deadline: "1.5 YEARS from the last act (employment); broader Seattle coverage" });
+  });
+
+  it("gives Washington's wages for both years and the current unemployment maximum", () => {
+    const source_document_id = "luminari-washington-ENRICHED-PASS3-2026";
+    const profile = correct_row({
+      min__wage: "$16.66/hr statewide (2025) · Seattle: $20.17/hr · SeaTac: $20.17/hr",
+      state: "$1,019/week · 26 weeks (among highest in registry)",
+      source_document_id,
+    }).payload.row as Record<string, string>;
+    expect(profile.min__wage).toMatch(/^\$17\.13\/hr statewide \(2026\) · \$17\.73\/hr from Jan 1, 2027 · Seattle: \$21\.30/);
+    expect(profile.min__wage).toContain("SeaTac hospitality and transportation workers: $20.74/hr (2026), $21.47/hr from Jan 1, 2027");
+    expect(profile.state).toBe("$1,208/week for claims opened since July 5, 2026 · up to 26 weeks");
+  });
+
+  it("applies every correction a Washington sentence needs, and records each one", () => {
+    const source_document_id = "luminari-washington-ENRICHED-PASS3-2026";
+    const text = "Within WLAD 3-year SOL. WMWA minimum wage ($16.66)";
+    const eligibility_summary = "up to $1,019/week, 26 weeks.";
+    const result = apply_source_corrections(WORKBOOK, { eligibility_summary, payload: { row: { text, source_document_id } } });
+    expect((result.payload.row as Record<string, string>).text)
+      .toBe("WSHRC complaint: within 6 months · WLAD lawsuit in court: within 3 years. WMWA minimum wage ($17.13 in 2026, $17.73 from Jan 1, 2027)");
+    expect(result.eligibility_summary).toContain("up to $1,208/week for claims opened since July 5, 2026");
+    expect((result.payload.source_corrections as { id: string }[]).map(({ id }) => id).sort())
+      .toEqual(["washington-civil-rights-deadlines", "washington-wages-and-unemployment"]);
+  });
+
+  it("names the Human Rights Commission's site, with the date it was read", () => {
+    const value = "June 2026 — app.leg.wa.gov, washingtonconnection.org, lni.wa.gov, hr.wa.gov, esd.wa.gov, insurance.wa.gov, eeoc.gov, dol.gov";
+    const row = correct_row({ value, jurisdiction_code: "WA" }).payload.row as Record<string, string>;
+    expect(row.value).toContain("December 24, 2026 — hum.wa.gov");
+    expect(row.value).not.toMatch(/\bhr\.wa\.gov/);
+    const contact = { website_url: "hr.wa.gov", address: "Olympia 98504 · hr.wa.gov", payload: { row: { jurisdiction_code: "WA" } } };
+    expect(apply_source_corrections(WORKBOOK, contact)).toMatchObject({ website_url: "hum.wa.gov", address: "Olympia 98504 · hum.wa.gov" });
   });
 
   it("leaves Washington's court limit, wage limit and the DC file alone", () => {
