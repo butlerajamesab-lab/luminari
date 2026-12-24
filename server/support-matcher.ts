@@ -142,10 +142,27 @@ const LOCAL_PLACES: Readonly<Record<string, string>> = {
  * rows are repaired. They are named by where they are stored: the live view
  * numbers its rows by position, so an id moves whenever a row is added.
  */
-export const HELD_BACK: ReadonlyArray<{ source_table: string; source_ids: readonly string[]; name: string; reason: string }> = [
+export const HELD_BACK: ReadonlyArray<{
+  source_table: string;
+  source_ids: readonly string[];
+  name: string;
+  reason: string;
+  /** Set when a person in this state must be told that the kind is on file but not confirmed. */
+  unconfirmed?: { state: string; kind: HelpKindKey };
+}> = [
   { source_table: "normalized_civic_resource", source_ids: ["cc1e93c8-ec71-4a11-a342-6cfc95db24b6", "d8aa7b5a-1928-4f3a-9073-e403734b71b3"], name: "Housing Justice Project", reason: "Its phone and website aren't confirmed. Other entries for it, with the county bar's own page, still show." },
   { source_table: "registry_programs", source_ids: ["lmn_92cfd5ca4deca2e22decf2c4"], name: "Section 184 Indian Home Loan (WA)", reason: "Its website is a county housing authority's, not the loan program's." },
   { source_table: "registry_programs", source_ids: ["lmn_cdee12933cf663a582ccabf6"], name: "Working Families Tax Credit", reason: "Filed as food. The same credit is also stored under benefits, where it shows." },
+  ...[
+    { source_table: "legal_aid_organizations", source_ids: ["30011"] },
+    { source_table: "normalized_civic_resource", source_ids: ["58275d45-ef3d-4a2a-9eb5-7517dfa62dd7", "b502c139-92f7-4d23-aae4-f1de1b013b7f"] },
+    { source_table: "registry_programs", source_ids: ["lmn_2a01658fed7fead035684aac"] },
+  ].map(rows => ({
+    ...rows,
+    name: "Community Legal Aid Society (Delaware)",
+    reason: "Its rows disagree on the phone and the website. Show it once its statewide intake number is confirmed on its own page.",
+    unconfirmed: { state: "DE", kind: "legal" as const },
+  })),
 ];
 const HELD_BACK_ROWS = HELD_BACK.flatMap(({ source_table, source_ids }) => source_ids.map(source_id => ({ source_table, source_id })));
 
@@ -154,7 +171,7 @@ const WEB_ADDRESS = "^(https?://\\S+|([a-z0-9-]+\\.)+(gov|org|com|net|edu|us)(/\
 const IS_WEB_ADDRESS = new RegExp(WEB_ADDRESS, "i");
 
 /** An imported table that was stored under its file's name, such as "registry.docx table 10". It names no office. */
-const FILE_NAME = "\\.(docx?|pdf|xlsx?|csv|json|html?|md|txt)([^a-z0-9]|$)";
+const FILE_NAME = "\\.(docx?|pdf|xlsx?|csv|json)(\\s|$)";
 
 const ENTRIES_PER_KIND = 10;
 /** A page that this many entries without a phone share is a list of offices, not one office's page. */
@@ -307,14 +324,18 @@ export function kinds_for(topic: string | null | undefined): readonly HelpKindKe
 }
 
 /** Puts read entries into groups by kind, the state's own apart from nationwide ones. */
-export function arrange_help(kinds: readonly HelpKindKey[], rows: ResourceRow[]): Pick<SupportHelp, "state_help" | "federal_help" | "nothing_for"> {
+export function arrange_help(kinds: readonly HelpKindKey[], rows: ResourceRow[], state: case_state | null = null): Pick<SupportHelp, "state_help" | "federal_help" | "nothing_for" | "unconfirmed_for"> {
   const is_federal = (row: ResourceRow) => FEDERAL_SPELLINGS.includes(row.state_code?.trim().toLowerCase() ?? "");
   const state_rows = rows.filter(row => !is_federal(row));
+  const missing = kinds.filter(kind => candidates_for(kind, kinds, state_rows).length === 0);
+  const is_unconfirmed = (kind: HelpKindKey) => HELD_BACK.some(({ unconfirmed }) => unconfirmed?.kind === kind && unconfirmed.state === state?.code);
+  const labels = (some: HelpKindKey[]) => some.map(kind => HELP_KINDS[kind].label);
   return {
     state_help: group_entries(kinds, state_rows),
     federal_help: group_entries(kinds, rows.filter(is_federal)),
     // Counted before duplicates go, so an office shown under one kind isn't called missing under another.
-    nothing_for: kinds.filter(kind => candidates_for(kind, kinds, state_rows).length === 0).map(kind => HELP_KINDS[kind].label),
+    nothing_for: labels(missing.filter(kind => !is_unconfirmed(kind))),
+    unconfirmed_for: labels(missing.filter(is_unconfirmed)),
   };
 }
 
@@ -325,6 +346,6 @@ export function arrange_help(kinds: readonly HelpKindKey[], rows: ResourceRow[])
 export async function find_support(topic: string | null | undefined, state: case_state | null): Promise<SupportHelp> {
   const kinds = kinds_for(topic);
   const base = { topic: topic ?? null, state, find_help_path: find_help_for(topic ?? "", state) };
-  if (!kinds) return { ...base, topic_known: false, state_help: [], federal_help: [], nothing_for: [] };
-  return { ...base, topic_known: true, ...arrange_help(kinds, await read_entries(kinds, state)) };
+  if (!kinds) return { ...base, topic_known: false, state_help: [], federal_help: [], nothing_for: [], unconfirmed_for: [] };
+  return { ...base, topic_known: true, ...arrange_help(kinds, await read_entries(kinds, state), state) };
 }

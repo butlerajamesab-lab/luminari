@@ -18,6 +18,7 @@ const HELP: SupportHelp = {
   state_help: [{ label: "Free legal help", entries: [entry(1), entry(2, { place: "Seattle" }), entry(3), entry(4)] }],
   federal_help: [{ label: "Free legal help", entries: [entry(9)] }],
   nothing_for: ["Housing and help with rent"],
+  unconfirmed_for: [],
   find_help_path: "/find-help?problem=housing_violation&state=WA",
 };
 const show = (query: Record<string, unknown>) => {
@@ -63,6 +64,9 @@ describe("Support Resources For You", () => {
   it("says so when nothing was found, when it fails, and when the topic or state is unknown", () => {
     const empty = { ...HELP, state_help: [], federal_help: [] };
     expect(show({ data: { ...empty, nothing_for: ["Free legal help"] } })).toContain("nothing on file in Washington for: Free legal help");
+    const unconfirmed = show({ data: { ...empty, nothing_for: [], unconfirmed_for: ["Free legal help"] } });
+    expect(unconfirmed).toContain("have a confirmed number yet in Washington for: Free legal help");
+    expect(unconfirmed).not.toContain("nothing on file");
     expect(show({ data: { ...empty, topic_known: false, nothing_for: [] } })).toContain("We don't have a list for this kind of problem yet");
     expect(show({ data: { ...empty, state: null } })).toContain("This case has no state set");
     const failed = show({ isError: true });
