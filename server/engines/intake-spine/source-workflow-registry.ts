@@ -104,8 +104,18 @@ export const MISFILED_WORKFLOW_IDS: ReadonlySet<string> = new Set([
   'sdw_vi_wage_theft', // housing, health and other problems mixed in
 ]);
 
+/**
+ * Lists of this type were read against the law and found wrong (first deadline
+ * "SAME DAY" in Washington), so one connects only when its stored steps are the
+ * checked ones. Until the stored copies are corrected they are held.
+ */
+const CHECKED_STEPS_REQUIRED_TYPE = 'housing_violation';
+
 /** Source text is a procedural candidate, never a verified deadline or legal conclusion. */
-export function connectSourceWorkflows(rows: SourceWorkflowRow[]): {
+export function connectSourceWorkflows(
+  rows: SourceWorkflowRow[],
+  checkedSteps: ReadonlyMap<string, unknown> = new Map(),
+): {
   workflows: GovernedWorkflowRecord[];
   holds: WorkflowRegistryHold[];
 } {
@@ -142,6 +152,10 @@ export function connectSourceWorkflows(rows: SourceWorkflowRow[]): {
     const sourceSteps = stepsFromSource(row.preferred_source_steps, id);
     if (!steps || !registrySteps || !sourceSteps) { hold('invalid_or_missing_ordered_steps'); continue; }
     if (computeHash(steps) !== computeHash(registrySteps) || computeHash(steps) !== computeHash(sourceSteps)) { hold('source_steps_conflict'); continue; }
+    if (row.workflow_type === CHECKED_STEPS_REQUIRED_TYPE) {
+      const checked = stepsFromSource(checkedSteps.get(id), id);
+      if (!checked || computeHash(steps) !== computeHash(checked)) { hold('steps_not_checked'); continue; }
+    }
     workflows.push({
       registry_id: id,
       workflow_key: `workflow_registry:${id}`,

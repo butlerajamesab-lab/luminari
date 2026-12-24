@@ -58,8 +58,8 @@ export interface Layer14Input {
   governed_registry_hash: string;
 }
 
-export const LAYER_VERSION = '3.1.0';
-export const RULE_VERSION = '3.1.0';
+export const LAYER_VERSION = '3.2.0';
+export const RULE_VERSION = '3.2.0';
 
 /** Structural aliases only; these do not define legal applicability. */
 export const RULE_MANIFEST: {
@@ -72,7 +72,8 @@ export const RULE_MANIFEST: {
 } = {
   workflow_issue_aliases: {
     wrongful_termination: ['wrongful_termination'],
-    eviction_unlawful: ['eviction'],
+    // One stored list per state covers eviction, repairs and housing discrimination.
+    eviction_unlawful: ['eviction', 'housing_violation'],
     benefits_denial: ['benefits_denial'],
     retaliation_employment: ['retaliation'],
     discrimination_employment: ['workplace_discrimination', 'employment_discrimination'],

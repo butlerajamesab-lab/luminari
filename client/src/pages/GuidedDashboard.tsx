@@ -25,6 +25,7 @@ import { EnforcementSuggestions } from "@/components/EnforcementSuggestions";
 import { EnforcementNextSteps, CaseEnforcementNextSteps } from "@/components/EnforcementNextSteps";
 import { SupportRecommendations } from "@/components/SupportRecommendations";
 import { IntakeSpineControl } from "@/components/lighthouse/IntakeSpineControl";
+import { CaseFoothold } from "@/components/CaseFoothold";
 import { CaseIntakeContinuityPanel } from "@/components/CaseIntakeContinuityPanel";
 import { CaseMetadataEditor } from "@/components/CaseMetadataEditor";
 import { toast } from "sonner";
@@ -521,6 +522,8 @@ export default function GuidedDashboard() {
                 </Badge>
               )}
             </div>
+
+            <CaseFoothold case_id={caseId} />
 
             <CaseIntakeContinuityPanel
               caseId={caseId}

@@ -215,6 +215,14 @@ export function is_find_help_problem(value: string | null | undefined): value is
   return FIND_HELP_PROBLEM_KEYS.some(key => key === value);
 }
 
+/** What the intake could tell from a person's own words. Null means it has to ask. */
+export interface StoryFindHelp {
+  problem: FindHelpProblemKey | null;
+  state_code: string | null;
+  /** The story describes a partner hurting or threatening them. */
+  partner_danger: boolean;
+}
+
 /** Address of Find Help for one of the Welcome links, or null when it matches no problem. */
 export function find_help_path(situation: string): string | null {
   const problem = Object.hasOwn(FIND_HELP_BY_SITUATION, situation) ? FIND_HELP_BY_SITUATION[situation] : null;
@@ -248,3 +256,11 @@ export interface CheckedStepList {
 export type FindHelpStepListResult =
   | { status: "checked"; list: CheckedStepList }
   | { status: "not_checked" };
+
+/** The start of a case page: the dates the person gave and the way to their next step. */
+export interface CaseFootholdData {
+  dates: Array<{ description: string; date: string }>;
+  find_help_path: string;
+  /** Where the problem came from: the evidence review, the typed story, or nowhere yet. */
+  found_in: "eviction" | "story" | null;
+}
