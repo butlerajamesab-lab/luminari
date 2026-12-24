@@ -10,6 +10,7 @@ import {
   FileText, Users, Clock, StickyNote, Download, Loader2,
 } from "lucide-react";
 import { toast } from "sonner";
+import { IMPORT_IS_CONNECTED, IMPORT_NOT_READY, OFFLINE_BUNDLE_NOT_AVAILABLE } from "@/lib/not-ready-yet";
 
 interface BundleManifest {
   bundleVersion: string;
@@ -164,12 +165,23 @@ export default function ImportBundle() {
           <div>
             <h1 className="text-2xl font-bold">Import Offline Bundle</h1>
             <p className="text-muted-foreground text-sm">
-              Upload a .luminari backup file created with the offline intake tool
+              Open a .luminari backup file created with the offline intake tool
             </p>
           </div>
         </div>
 
-        {!isAuthenticated && (
+        {!IMPORT_IS_CONNECTED && (
+          <Card className="mb-6 border-amber-500/50">
+            <CardContent className="pt-6">
+              <div role="note" className="flex items-start gap-3">
+                <AlertCircle className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
+                <p className="text-sm">{IMPORT_NOT_READY}</p>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {IMPORT_IS_CONNECTED && !isAuthenticated && (
           <Card className="mb-6 border-destructive">
             <CardContent className="pt-6">
               <div className="flex items-start gap-3">
@@ -259,9 +271,6 @@ export default function ImportBundle() {
               >
                 <FileUp className="h-10 w-10 mx-auto mb-3 text-muted-foreground" />
                 <p className="font-medium">Click to select a .luminari file</p>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Or drag and drop the file here
-                </p>
               </div>
 
               {parseError && (
@@ -284,7 +293,7 @@ export default function ImportBundle() {
                   Bundle Contents
                 </CardTitle>
                 <CardDescription>
-                  Review the contents before importing
+                  {IMPORT_IS_CONNECTED ? "Review the contents before importing" : "What's in your file"}
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -392,7 +401,7 @@ export default function ImportBundle() {
                   className="w-full"
                   size="lg"
                   onClick={handleUpload}
-                  disabled={uploading || !isAuthenticated}
+                  disabled={uploading || !isAuthenticated || !IMPORT_IS_CONNECTED}
                 >
                   {uploading ? (
                     <>
@@ -402,15 +411,15 @@ export default function ImportBundle() {
                   ) : (
                     <>
                       <Upload className="h-4 w-4 mr-2" />
-                      Import Bundle to Luminari
+                      {IMPORT_IS_CONNECTED ? "Import Bundle to Luminari" : "Import (not working yet)"}
                     </>
                   )}
                 </Button>
 
-                <p className="text-xs text-muted-foreground text-center mt-3">
+                {IMPORT_IS_CONNECTED && <p className="text-xs text-muted-foreground text-center mt-3">
                   This will create a new case with all the data from the bundle.
                   Documents will be registered as source evidence; governed reconstruction remains an explicit action.
-                </p>
+                </p>}
               </CardContent>
             </Card>
           </>
@@ -423,23 +432,7 @@ export default function ImportBundle() {
               <div className="flex items-start gap-3">
                 <Download className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="font-medium">Need an offline intake form?</h3>
-                  <p className="text-sm text-muted-foreground mt-1">
-                    Download the offline intake bundle to collect case information without internet access.
-                    The bundle works on any device with a web browser.
-                  </p>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="mt-3"
-                    onClick={() => {
-                      window.open("/api/bundle/download", "_blank");
-                      toast.info("Downloading offline intake bundle...");
-                    }}
-                  >
-                    <Download className="h-4 w-4 mr-2" />
-                    Download Offline Intake Bundle
-                  </Button>
+                  <p className="text-sm text-muted-foreground">{OFFLINE_BUNDLE_NOT_AVAILABLE}</p>
                 </div>
               </div>
             </CardContent>
