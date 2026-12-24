@@ -3,6 +3,7 @@ import { useLocation, useRoute } from "wouter";
 import { category_find_help_path } from "@shared/find-help";
 import { useAuth } from "@/core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
+import { hand_over_words } from "@/lib/typed-words";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -225,7 +226,8 @@ export default function CategoryLanding() {
 
   const handleStartPipeline = (pipelineId: string) => {
     const label = pipelineId.replace(/_/g, " ");
-    setLocation(`/intake?situation=${encodeURIComponent(`I need help with ${label}`)}&pipeline=${encodeURIComponent(pipelineId)}`);
+    hand_over_words("intake", `I need help with ${label}.`);
+    setLocation(`/intake?situation=${encodeURIComponent(pipelineId)}`);
   };
 
   if (isLoading) {

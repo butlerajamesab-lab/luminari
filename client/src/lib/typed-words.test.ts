@@ -8,6 +8,8 @@ const WORD_FIELDS = "situation|description|query|q|search|text|words|story|narra
 const IN_A_LINK = new RegExp(`[?&](?:${WORD_FIELDS})=(?:\\$\\{|["'\`]\\s*\\+)`);
 const SET_ON_ONE = new RegExp(`\\.(?:set|append)\\(\\s*["'\`](?:${WORD_FIELDS})["'\`]`);
 const BUILT_AS_ONE = new RegExp(`URLSearchParams\\(\\{[^}]*\\b(?:${WORD_FIELDS})\\s*:`);
+/** A sentence spoken as the person, written out in a link: `=I%20was`, `=My+landlord`, or `=${...(`I need`. */
+const THEIR_SENTENCE_IN_A_LINK = /[?&]\w+=(?:\$\{[^}]*?["'`])?(?:I|My|We|Our)(?:%20|\+|\s)/i;
 const LOOKUP_IN_ADDRESS = /\/api\/trpc\/[^"'`\s]*\?/;
 
 /** Every place that still puts one of those fields in an address, and why it isn't a person's own words. */
@@ -17,8 +19,7 @@ const NOT_THEIR_WORDS: Record<string, { count: number; why: string }> = {
   "client/src/pages/HelpForLink.tsx": { count: 1, why: "the key of the situation picked on Welcome" },
   "client/src/pages/FindHelp.tsx": { count: 1, why: "the key of the situation picked on Welcome" },
   "client/src/pages/GuidedIntake.tsx": { count: 1, why: "the key of the pipeline picked" },
-  "client/src/pages/MentalHealth.tsx": { count: 1, why: "our own sentence for the card picked" },
-  "client/src/pages/CategoryLanding.tsx": { count: 1, why: "our own sentence for the category picked" },
+  "client/src/pages/CategoryLanding.tsx": { count: 1, why: "the key of the pipeline picked" },
   "client/src/pages/Lighthouse.tsx": { count: 1, why: "our own label for the letter picked" },
   "client/src/components/ResourceDirectory.tsx": { count: 1, why: "our own search for the case's pipeline" },
   "client/src/components/benefits/BenefitsResourceSections.tsx": { count: 1, why: "our own search for the section" },
@@ -43,6 +44,12 @@ describe("no page puts typed words in an address", () => {
       if (count) found[file] = count;
     }
     expect(found).toEqual(Object.fromEntries(Object.entries(NOT_THEIR_WORDS).map(([file, entry]) => [file, entry.count])));
+  });
+
+  it("has no sentence about the person written into a link", () => {
+    expect("/intake?situation=I%20was%20held").toMatch(THEIR_SENTENCE_IN_A_LINK);
+    expect("/intake?situation=${encodeURIComponent(`I need help with ${label}`)}").toMatch(THEIR_SENTENCE_IN_A_LINK);
+    expect(sources.filter(file => THEIR_SENTENCE_IN_A_LINK.test(readFileSync(file, "utf8")))).toEqual([]);
   });
 
   it("never writes a lookup's input into its address", () => {

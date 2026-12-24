@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
+import { hand_over_words } from "@/lib/typed-words";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -24,6 +25,8 @@ interface Pipeline {
   id: string;
   title: string;
   voice: string;
+  /** A first line in the person's own voice, to edit before they send it. */
+  first_words: string;
   description: string;
   icon: React.ElementType;
   color: string;
@@ -49,6 +52,7 @@ const PIPELINES: Pipeline[] = [
     id: "involuntary_hold",
     title: "Involuntary Hold",
     voice: "I believe you. You were there. Let's look at what they actually did — starting with whether the hold was legal.",
+    first_words: "I was placed on a psychiatric hold.",
     description: "For anyone who was placed on a psychiatric hold and never understood why, whether it was legal, or what their rights were during it.",
     icon: Lock,
     color: "text-sky-400",
@@ -90,6 +94,7 @@ const PIPELINES: Pipeline[] = [
     id: "polypharmacy_harm",
     title: "Polypharmacy Harm",
     voice: "I believe you. No one should have to track that many medications alone. Let's look at what was prescribed, when, and whether anyone checked the interactions.",
+    first_words: "I was prescribed many medications at once.",
     description: "For anyone who was prescribed so many medications simultaneously that no human being could track the interactions — and was harmed by it.",
     icon: AlertTriangle,
     color: "text-amber-400",
@@ -130,6 +135,7 @@ const PIPELINES: Pipeline[] = [
     id: "discharge_failure",
     title: "Discharge Without Plan",
     voice: "I believe you. Being discharged without a plan isn't just a gap in care — it may be a violation. Let's document what happened and what didn't.",
+    first_words: "I was discharged without a plan.",
     description: "For anyone who was released from a psychiatric facility with no plan, no follow-up, and no explanation of what comes next.",
     icon: XCircle,
     color: "text-red-400",
@@ -169,6 +175,7 @@ const PIPELINES: Pipeline[] = [
     id: "family_exclusion",
     title: "Family Shut Out",
     voice: "I believe you. Watching someone you love disappear into the system with no information is its own kind of harm. Let's look at what they were required to tell you.",
+    first_words: "My family member is in psychiatric care, and I was shut out.",
     description: "For families who watched someone they love disappear into psychosis and had no tools, no rights, and no roadmap.",
     icon: Users,
     color: "text-purple-400",
@@ -208,6 +215,7 @@ const PIPELINES: Pipeline[] = [
     id: "restraint_seclusion",
     title: "Restraint & Seclusion",
     voice: "I believe you. What happened to you has strict legal limits. Let's look at whether those limits were followed.",
+    first_words: "I was restrained or kept in seclusion.",
     description: "For anyone who experienced restraint, seclusion, or forced injection and has nowhere to put that story.",
     icon: Shield,
     color: "text-rose-400",
@@ -251,6 +259,7 @@ const PIPELINES: Pipeline[] = [
     id: "record_correction",
     title: "Record Correction",
     voice: "I believe you. Your records should reflect what actually happened, not what someone decided to write. Let's get them corrected.",
+    first_words: "My records say something that isn't right.",
     description: "For anyone who is now out — and needs their record corrected, their voice restored, and their experience documented before it disappears.",
     icon: FileText,
     color: "text-emerald-400",
@@ -424,7 +433,10 @@ function PipelineDetail({ pipeline, isExpanded, onToggle }: {
           {/* Start a Case */}
           <div className="flex gap-3 pt-2">
             <Button
-              onClick={() => setLocation(`/intake?situation=${encodeURIComponent(pipeline.voice)}&pipeline=${encodeURIComponent(pipeline.id)}`)}
+              onClick={() => {
+                hand_over_words("intake", pipeline.first_words);
+                setLocation("/intake?situation=other");
+              }}
               className="flex-1"
             >
               <Sparkles className="h-4 w-4 mr-2" />
@@ -632,7 +644,10 @@ export default function MentalHealth() {
               <Button
                 variant="outline"
                 className="h-auto py-4 justify-start"
-                onClick={() => setLocation("/intake?situation=I%20was%20held%20in%20a%20psychiatric%20facility")}
+                onClick={() => {
+                  hand_over_words("intake", "I was held in a psychiatric facility.");
+                  setLocation("/intake?situation=other");
+                }}
               >
                 <div className="flex items-center gap-3">
                   <Sparkles className="h-5 w-5 text-primary" />
