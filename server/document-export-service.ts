@@ -7,7 +7,6 @@ import { db } from "./db";
 import { sql } from "drizzle-orm";
 import { storagePut } from "./storage";
 import PDFDocument from "pdfkit";
-import { correct_number_in } from "./_core/corrected-number";
 
 interface ExportResult {
   docId: string;
@@ -38,7 +37,7 @@ async function getDocContent(docId: string): Promise<{
   const arr = rows as unknown as any[];
   if (arr.length === 0) throw new Error(`Document not found: ${docId}`);
   const r = arr[0];
-  return correct_number_in({
+  return {
     docId: r.doc_id,
     templateId: r.template_id,
     documentTitle: r.document_title || "Untitled Document",
@@ -47,7 +46,7 @@ async function getDocContent(docId: string): Promise<{
     jurisdiction: r.jurisdiction || "",
     caseId: r.case_id,
     createdAt: r.created_at,
-  });
+  };
 }
 
 /**

@@ -6,7 +6,6 @@ import net from "net";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
-import { correct_number_in_json } from "./corrected-number";
 import {
   requireExpressAdmin,
   requireExpressAdminOrSystemReadToken,
@@ -193,7 +192,6 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
 
   app.use(sessionMiddleware);
-  app.use("/api", correct_number_in_json);
   app.use(invite_only_gate);
   app.use("/api/invites", invite_redemption_router);
   app.use(

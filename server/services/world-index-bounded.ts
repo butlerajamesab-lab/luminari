@@ -1,3 +1,4 @@
+import { correct_reference_entry } from "./reference-entry-corrections";
 import { getPool } from "../db";
 
 const PER_CLASS_LIMIT = 150;
@@ -112,7 +113,7 @@ export async function getBoundedWorldIndex() {
     },
   }));
 
-  const nodes = rowsResult.rows.map((row) => {
+  const nodes = rowsResult.rows.map(correct_reference_entry).map((row) => {
     const worldType = mapWorldType(String(row.object_class));
     const jurisdiction = safeText(row.state_code ?? row.jurisdiction, "unknown");
     return {
