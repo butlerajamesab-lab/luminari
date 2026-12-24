@@ -55,6 +55,8 @@ Earlier verified ingestion pipelines:
 
 These are real-data pipelines, but they are limited in scope. They do not establish national coverage.
 
+> **Correction, 2026-12-24:** the `regulations_gov` / FCC-17-108 row above is not real data. The 1,000 records name regulations.gov as their source, but regulations.gov has no docket FCC-17-108 and no FCC comments, and none of the five record numbers looked up there exists. Don't use these records or anything counted from them. The entity and signal counts in the table above were not rechecked.
+
 ---
 
 ## Population Engine Status
