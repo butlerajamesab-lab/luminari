@@ -64,6 +64,25 @@ describe("Benefits tiles open the programs they count", () => {
     });
   }
 
+  it("shows none of the last state's programs while the next state loads", () => {
+    const last_state = getBenefitCategories("PR");
+    const last_name = last_state.find(cat => cat.category === "food")!.programs[0].short_name;
+    state.categories = { data: last_state, isPlaceholderData: true };
+    const switching = page("open=food&state=WA");
+    expect(text_of(switching)).toContain("Loading the programs for WA");
+    expect(text_of(switching)).not.toContain(last_name);
+    expect(text_of(switching)).not.toMatch(/\d+ programs?\b/);
+    expect(switching).toContain('href="tel:988"');
+    expect(text_of(page("state=WA"))).toContain(`Crisis Hotlines ${CRISIS_NUMBERS.length} numbers`);
+    expect_every_crisis_number(page("open=crisis_hotline&state=WA"));
+
+    const next_state = getBenefitCategories("WA");
+    state.categories = { data: next_state, isPlaceholderData: false };
+    const switched = text_of(page("open=food&state=WA"));
+    expect(switched).toContain(next_state.find(cat => cat.category === "food")!.programs[0].short_name);
+    expect(switched).not.toContain("Loading the programs");
+  });
+
   it("still covers every program the registry holds", () => {
     const counted = getBenefitCategories().reduce((sum, cat) => sum + cat.count, 0);
     expect(counted).toBe(8);

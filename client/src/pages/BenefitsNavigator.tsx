@@ -559,7 +559,7 @@ export default function BenefitsNavigator() {
   const opened_heading = useRef<HTMLHeadingElement>(null);
 
   // Queries
-  const { data: categories, isError: categories_failed, refetch: refetch_categories } = trpc.benefits.categories.useQuery(
+  const { data: categories, isError: categories_failed, isPlaceholderData: changing_place, refetch: refetch_categories } = trpc.benefits.categories.useQuery(
     selectedState ? { state_code: selectedState } : undefined,
     { placeholderData: keepPreviousData },
   );
@@ -653,7 +653,9 @@ export default function BenefitsNavigator() {
     ...(categories ?? []).filter(cat => cat.category !== CRISIS_CATEGORY),
   ];
   const opened_tile = tiles.find(tile => tile.category === opened_category);
-  const opened_programs = categories?.find(cat => cat.category === opened_category)?.programs ?? [];
+  // While another state loads, `categories` is still the last state's. Its programs must
+  // not be shown, counted or tracked under the new one.
+  const opened_programs = changing_place ? [] : categories?.find(cat => cat.category === opened_category)?.programs ?? [];
 
   const open_category = (category: string) => {
     set_opened_category(category);
@@ -796,7 +798,12 @@ export default function BenefitsNavigator() {
                 isTracked={tracked_program_ids.has(program.id)}
               />
             ))}
-            {opened_category !== CRISIS_CATEGORY && opened_programs.length === 0 && (
+            {opened_category !== CRISIS_CATEGORY && changing_place && (
+              <p role="status" className="text-sm text-muted-foreground">
+                Loading the programs{selectedState ? ` for ${selectedState}` : ""}…
+              </p>
+            )}
+            {opened_category !== CRISIS_CATEGORY && !changing_place && opened_programs.length === 0 && (
               <p className="text-sm text-muted-foreground">
                 We don't have a guided program for this yet{selectedState ? ` in ${selectedState}` : ""}. Look through the registry references below, or <a href="tel:211" className="underline underline-offset-2">call 2-1-1</a> and ask what's near you.
               </p>
@@ -1067,7 +1074,11 @@ export default function BenefitsNavigator() {
                       </div>
                       <div>
                         <h3 className="text-sm font-medium text-foreground">{cat.label}</h3>
-                        <p className="text-xs text-muted-foreground">{cat.count} {cat.category === CRISIS_CATEGORY ? "number" : "program"}{cat.count !== 1 ? "s" : ""}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {changing_place && cat.category !== CRISIS_CATEGORY
+                            ? "Loading…"
+                            : `${cat.count} ${cat.category === CRISIS_CATEGORY ? "number" : "program"}${cat.count !== 1 ? "s" : ""}`}
+                        </p>
                       </div>
                     </div>
                   </button>
