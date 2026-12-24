@@ -36,7 +36,7 @@ import { sunamRouter } from "./routers/sunam";
 import { analyzeRouter } from "./routers/analyze";
 import { read_canonical_case_layer_outputs } from "./intake-case-layer-reader";
 import { case_intake_continuity_origin_context_schema } from "@shared/case-intake-continuity";
-import { declared_intake_submission_schema } from "@shared/declared-intake-context";
+import { declared_intake_submission_schema, INTAKE_STATEMENT_LIMIT } from "@shared/declared-intake-context";
 import { register_declared_intake_context } from "./declared-intake-context";
 import { create_intake_case_with_compensation } from "./intake-case-creation";
 import { build_deterministic_intake_turn } from "./intake-conversation-state";
@@ -113,7 +113,7 @@ const intakeRouter = router({
       messages: z.array(z.object({
         role: z.enum(["assistant", "user"]),
         content: z.string().trim().min(1).max(20_000),
-      })).max(24),
+      })).max(INTAKE_STATEMENT_LIMIT),
       conversationalWording: z.boolean().optional().default(false),
     }))
     .mutation(async ({ ctx, input }) => {

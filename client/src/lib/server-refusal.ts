@@ -1,6 +1,9 @@
 /** Why a page got no answer: the visitor is signed out, their account isn't let in, or nothing came back. */
 export type ServerRefusal = "sign_in" | "not_admitted" | "no_answer";
 
+/** Every reason a page can give for having no answer to show. */
+export type NoAnswerReason = ServerRefusal | "own_error" | "conversation_full";
+
 /** The front gate's own answers (server/_core/invite-only-gate.ts). */
 const REFUSAL_BY_GATE_ERROR: Readonly<Record<string, ServerRefusal>> = {
   invite_only_sign_in_required: "sign_in",

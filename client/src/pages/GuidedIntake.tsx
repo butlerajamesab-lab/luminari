@@ -22,7 +22,7 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { getLoginUrl } from "@/const";
-import { server_refusal, type ServerRefusal } from "@/lib/server-refusal";
+import { server_refusal, type NoAnswerReason } from "@/lib/server-refusal";
 import { WordsKeptNotice } from "@/components/WordsKeptNotice";
 import { hand_over_words } from "@/lib/typed-words";
 
@@ -195,7 +195,7 @@ export default function GuidedIntake() {
     restoredDraft?.detectResult ? restoredDraft.phase : "questions",
   );
   const [useSmartDetect, setUseSmartDetect] = useState(false);
-  const [refusal, set_refusal] = useState<ServerRefusal | null>(null);
+  const [refusal, set_refusal] = useState<NoAnswerReason | null>(null);
   const [mapContextApplied, setMapContextApplied] = useState(false);
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -205,6 +205,9 @@ export default function GuidedIntake() {
   /** While the notice is up it scrolls itself into view, so the question under it doesn't. */
   const is_refused = useRef(false);
   is_refused.current = refusal !== null;
+
+  /** Counts the times we asked what the answers are about, so a late reply to an older one changes nothing. */
+  const latest_ask = useRef(0);
 
   // tRPC mutations
   const autoDetect = trpc.intake.autoDetect.useMutation();
@@ -334,6 +337,7 @@ export default function GuidedIntake() {
 
   // Run auto-detection after each answer
   const runDetection = useCallback(async (updatedAnswers: Record<string, string>) => {
+    const ask = ++latest_ask.current;
     set_refusal(null);
     setIsDetecting(true);
     try {
@@ -344,6 +348,7 @@ export default function GuidedIntake() {
         where: updatedAnswers.where,
         additional_context: updatedAnswers.additional_context,
       });
+      if (ask !== latest_ask.current) return;
       setDetectResult(result);
 
       // If ready to recommend and we have enough answers, show suggestions
@@ -352,14 +357,13 @@ export default function GuidedIntake() {
         setTimeout(() => suggestionsRef.current?.scrollIntoView({ behavior: "smooth" }), 300);
       }
     } catch (error) {
-      // Matching is a helper, not a blocker. With no answer at all, there is nothing to show as a finding.
-      const reason = server_refusal(error);
-      if (reason) {
-        set_refusal(reason);
-        setPhase("questions");
-      }
+      if (ask !== latest_ask.current) return;
+      // With no answer there is nothing to show as a finding, and an older one doesn't fit the new words.
+      set_refusal(server_refusal(error) ?? "own_error");
+      setDetectResult(null);
+      setPhase("questions");
     } finally {
-      setIsDetecting(false);
+      if (ask === latest_ask.current) setIsDetecting(false);
     }
   }, [autoDetect]);
 
@@ -389,14 +393,18 @@ export default function GuidedIntake() {
     const combinedText = Object.values(answers).join(". ");
     if (!combinedText.trim()) return;
 
+    const ask = ++latest_ask.current;
     set_refusal(null);
+    setIsDetecting(false);
     setIsSmartDetecting(true);
     setUseSmartDetect(true);
     try {
       const result = await smartDetect.mutateAsync({ text: combinedText });
+      if (ask !== latest_ask.current) return;
       setDetectResult(result);
       setPhase("suggestions");
     } catch (error) {
+      if (ask !== latest_ask.current) return;
       const reason = server_refusal(error);
       if (reason) {
         set_refusal(reason);
@@ -531,7 +539,6 @@ export default function GuidedIntake() {
     <WordsKeptNotice
       key={refusal}
       reason={refusal}
-      return_path={window.location.pathname + window.location.search}
       on_retry={phase === "questions" ? () => void runDetection(answers) : undefined}
     />
   );
