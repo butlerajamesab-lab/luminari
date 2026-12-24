@@ -267,7 +267,7 @@ async function run_export_and_notify(
     await notify_owner_best_effort(
       `Quarterly Spine Export failed (${kind.toLowerCase()})`,
       [
-        `Error: ${err_msg}`,
+        "The export failed. See Lighthouse.",
         `Time: ${new Date().toISOString()}`,
         "Run a Full Export from Sovereign Control → Export Spine to make sure a current backup exists.",
       ].join("\n"),
