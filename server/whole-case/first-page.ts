@@ -12,6 +12,8 @@ export type FileResult = {
   text: string | null;
   /** Whether a code of the person's that still works is in it. "not_searched" when it isn't plain text. */
   link_code: "found" | "none" | "not_searched";
+  /** Whether a working code of someone else's link was seen in it. False isn't proof there is none: a picture can't be searched. */
+  others_link_code: boolean;
 };
 
 export const FILES_FOLDER = "Your files";
@@ -81,11 +83,12 @@ export function problems_in_words(files: readonly FileResult[], gathered: Pick<G
 }
 
 /** What a person should know before giving the zip to someone. Nothing is missing because of these. */
-export function notes_in_words(files: readonly FileResult[], gathered: Pick<GatheredCase, "working_codes" | "code_in_own_words" | "intakes_in_another_case">): string[] {
+export function notes_in_words(files: readonly FileResult[], gathered: Pick<GatheredCase, "working_codes" | "code_in_own_words" | "others_code_in_own_words" | "intakes_in_another_case">): string[] {
   const not_searched = gathered.working_codes.length ? files.filter(file => file.name !== null && file.link_code === "not_searched").map(file => file.original_name || "a file with no name") : [];
   const shared = gathered.intakes_in_another_case;
   return [
     ...(gathered.code_in_own_words || files.some(file => file.link_code === "found") ? ["A link you shared appears in your own text. Anyone with this file could use it until you turn the link off."] : []),
+    ...(gathered.others_code_in_own_words || files.some(file => file.others_link_code) ? ["A link someone shared with you appears in your own text. Anyone with this file could use it."] : []),
     ...(not_searched.length ? [`You have a shared link that still works. Lighthouse couldn't search all of ${not_searched.length === 1 ? "this file" : "these files"} for it: ${not_searched.join(", ")}.`] : []),
     ...(shared.length ? [`What came in through ${shared.length === 1 ? "one intake" : `${shared.length} intakes`} (${shared.map(when => in_words("created_at", when)).join(", ")}) also belongs to another of your cases. It is in here too.`] : []),
   ];
