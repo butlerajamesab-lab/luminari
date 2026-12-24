@@ -50,6 +50,14 @@ export function create_worksheet_validator(sheet_name: string) {
   };
 }
 
+/** Attributes and body of each cell, row or shared string, in order. An empty
+ * element may close itself (`<c r="F7" s="3"/>`). It has no body, and it must
+ * not take the body of the element that follows it. */
+export function* workbook_elements(xml: string, name: "c" | "row" | "si"): Generator<{ attributes: string; body: string }> {
+  const pattern = new RegExp(`<${name}\\b([^>]*?)(?:/\\s*>|>([\\s\\S]*?)</${name}\\s*>)`, "g");
+  for (const match of xml.matchAll(pattern)) yield { attributes: match[1], body: match[2] ?? "" };
+}
+
 export function resolve_shared_string(raw: string, shared: string[]): string {
   const index = raw.trim();
   if (!/^\d+$/.test(index) || Number(index) >= shared.length) {

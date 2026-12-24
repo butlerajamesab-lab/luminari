@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import JSZip from "jszip";
 import { forEachXlsxRow as for_each_xlsx_row, workbookSheetRoute as workbook_sheet_route } from "./fresh-corpus-reconciliation-v1";
-import { workbookSheets as workbook_sheets } from "./xlsx-workbook-structure";
+import { workbookSheets as workbook_sheets, workbook_elements } from "./xlsx-workbook-structure";
 
 /** Preserve all resolved worksheets, including those with no emitted rows. */
 export async function audit_registry_workbook(source: Buffer) {
@@ -14,7 +14,7 @@ export async function audit_registry_workbook(source: Buffer) {
     throw new Error("xlsx_duplicate_worksheet_name");
   }
   const shared_xml = await zip.file("xl/sharedStrings.xml")?.async("text");
-  const shared_count = shared_xml ? [...shared_xml.matchAll(/<si\b[^>]*>[\s\S]*?<\/si>/g)].length : 0;
+  const shared_count = shared_xml ? [...workbook_elements(shared_xml, "si")].length : 0;
   for (const sheet of resolved_sheets) {
     const xml = await zip.file(sheet.path)?.async("text");
     if (!xml) throw new Error(`xlsx_worksheet_part_missing:${sheet.name}`);
@@ -30,9 +30,9 @@ export async function audit_registry_workbook(source: Buffer) {
         throw new Error(`xlsx_unclosed_worksheet_content:${sheet.name}`);
       }
     }
-    for (const cell of xml.matchAll(/<c\b([^>]*)>([\s\S]*?)<\/c>/g)) {
-      if (!/\bt\s*=\s*(["'])s\1/.test(cell[1])) continue;
-      const index = cell[2].match(/<v\b[^>]*>\s*(\d+)\s*<\/v>/)?.[1];
+    for (const { attributes, body } of workbook_elements(xml, "c")) {
+      if (!/\bt\s*=\s*(["'])s\1/.test(attributes)) continue;
+      const index = body.match(/<v\b[^>]*>\s*(\d+)\s*<\/v>/)?.[1];
       if (index === undefined || Number(index) >= shared_count) {
         throw new Error(`xlsx_invalid_shared_string_reference:${sheet.name}`);
       }
