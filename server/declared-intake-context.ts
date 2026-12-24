@@ -105,6 +105,7 @@ async function build_stabilization(case_id: number, submission: declared_intake_
     ...earlier,
     ...(submission.urgent_situation ? { urgent_situation: submission.urgent_situation } : {}),
     ...(deadlines.length > 0 ? { deadlines } : {}),
+    ...(submission.state_code ? { state_code: submission.state_code } : {}),
     ...(submission.origin_context ? { origin_context: submission.origin_context } : {}),
   };
 }

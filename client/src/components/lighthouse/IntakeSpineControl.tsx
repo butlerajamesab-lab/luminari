@@ -72,8 +72,9 @@ export function IntakeSpineControl({
   );
 
   useEffect(() => {
-    if (!jurisdiction && selectedSession?.last_governed_jurisdiction) {
-      setJurisdiction(selectedSession.last_governed_jurisdiction);
+    const known_jurisdiction = selectedSession?.last_governed_jurisdiction ?? selectedSession?.declared_state_code;
+    if (!jurisdiction && known_jurisdiction) {
+      setJurisdiction(known_jurisdiction);
     }
     if (selectedSession?.last_governed_rule_as_of) {
       setAsOf(selectedSession.last_governed_rule_as_of);

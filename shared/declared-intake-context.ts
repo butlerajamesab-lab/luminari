@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { is_calendar_date } from "./act-by-date";
 import { case_intake_continuity_origin_context_schema } from "./case-intake-continuity";
+import { ALL_PLACES } from "./jurisdiction-substrate";
 
 export const DECLARED_INTAKE_CONTEXT_CONTRACT_VERSION =
   "luminari.declared_intake_context.v1.0.0" as const;
@@ -37,6 +38,8 @@ export const declared_intake_submission_schema = z.object({
     description: z.string().trim().min(1).max(200),
     date: z.string().refine(is_calendar_date, "Use a real date"),
   })).max(12).optional(),
+  /** The state or territory the person picked themselves. */
+  state_code: z.string().refine(value => ALL_PLACES.some(place => place.code === value), "Use a state or territory code").optional(),
   origin_context: case_intake_continuity_origin_context_schema.optional(),
   language_assistance: z.object({
     requested: z.boolean(),

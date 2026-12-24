@@ -1,11 +1,10 @@
-import { US_STATES, DISTRICT_OF_COLUMBIA, US_TERRITORIES } from "@shared/jurisdiction-substrate";
+import { ALL_PLACES } from "@shared/jurisdiction-substrate";
 import type { CaseFootholdData, FindHelpProblemKey } from "@shared/find-help";
 import { getPool } from "./db-legacy";
 import type { ClaimCandidate } from "./engines/intake-spine/layer-12-rights_and_duties_matrix";
 import { read_canonical_case_layer_outputs } from "./intake-case-layer-reader";
 import { match_story_to_find_help } from "./story-find-help";
 
-const PLACES: ReadonlyArray<{ name: string; code: string }> = [...US_STATES, DISTRICT_OF_COLUMBIA, ...US_TERRITORIES];
 const EVICTION_PROBLEM: FindHelpProblemKey = "housing_violation";
 
 export interface person_deadline {
@@ -54,21 +53,24 @@ async function read_case_story(case_id: number): Promise<string> {
 
 function place_code(written_place: string): string | null {
   const place = written_place.trim().toLowerCase();
-  return PLACES.find(({ code, name }) => code.toLowerCase() === place || name.toLowerCase() === place)?.code ?? null;
+  return ALL_PLACES.find(({ code, name }) => code.toLowerCase() === place || name.toLowerCase() === place)?.code ?? null;
 }
 
 /**
- * The way to Find Help. An eviction the engine read comes first, then what the
- * person's own story says. With neither, the page asks them to pick.
+ * The way to Find Help. An eviction the engine read comes first, then the
+ * state the person picked, then what their story says. With none, the page asks.
  */
 export function find_help_for_case(
   candidates: ReadonlyArray<Pick<ClaimCandidate, "claim_type_id" | "jurisdiction">>,
   story: string,
+  picked_state?: unknown,
 ): Pick<CaseFootholdData, "find_help_path" | "found_in"> {
   const eviction = candidates.find(candidate => candidate.claim_type_id === "eviction_unlawful");
   const matched = match_story_to_find_help([story]);
   const problem = eviction ? EVICTION_PROBLEM : matched.problem;
-  const state = (eviction && place_code(eviction.jurisdiction)) ?? matched.state_code;
+  const state = (eviction && place_code(eviction.jurisdiction)) 
+    ?? (typeof picked_state === "string" ? place_code(picked_state) : null)
+    ?? matched.state_code;
   const search = new URLSearchParams({ ...(problem ? { problem } : {}), ...(state ? { state } : {}) }).toString();
   return {
     find_help_path: `/find-help${search ? `?${search}` : ""}`,
@@ -86,6 +88,6 @@ export async function read_case_foothold(case_id: number): Promise<CaseFootholdD
     dates: person_deadlines(stabilization.deadlines)
       .map(({ description, date }) => ({ description, date }))
       .sort((a, b) => a.date.localeCompare(b.date)),
-    ...find_help_for_case(rights.outputs.flatMap(output => output.data), story),
+    ...find_help_for_case(rights.outputs.flatMap(output => output.data), story, stabilization.state_code),
   };
 }

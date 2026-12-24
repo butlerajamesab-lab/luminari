@@ -30,6 +30,15 @@ export interface FindHelpContact {
   source: FindHelpSource;
 }
 
+export interface FindHelpDeadline {
+  text: string;
+  source: FindHelpSource;
+  /** Places where this rule doesn't apply. */
+  except?: readonly string[];
+  /** The only places where this rule applies. */
+  only?: readonly string[];
+}
+
 export interface FindHelpProblem {
   key: FindHelpProblemKey;
   label: string;
@@ -37,7 +46,7 @@ export interface FindHelpProblem {
   why: string;
   do_first: string;
   contacts: FindHelpContact[];
-  deadlines: Array<{ text: string; source: FindHelpSource }>;
+  deadlines: FindHelpDeadline[];
   /** Opening on the intake page that fits, for the second choice. */
   intake_situation: string;
 }
@@ -48,6 +57,9 @@ export const LEGAL_AID_CONTACT: FindHelpContact = {
   what_they_do: "Refers you to nonprofit legal aid offices in every state and territory, with free forms and guides. Each office sets its own rules on who it can take.",
   source: { label: "LawHelp.org", url: "https://www.lawhelp.org/", read_on: "2026-12-22" },
 };
+
+/** 7 CFR 271.2 defines the SNAP states without these three territories. */
+const PLACES_WITHOUT_SNAP = ["AS", "MP", "PR"] as const;
 
 /** Offered under every problem, for whatever the office above cannot do. */
 export const LOCAL_HELP_CONTACT: FindHelpContact = {
@@ -131,6 +143,12 @@ export const FIND_HELP_PROBLEMS: readonly FindHelpProblem[] = [
       {
         text: "Your notice gives the date for your own benefit. For food stamps (SNAP), you can ask for a hearing on a cut or denial from the past 90 days. If you ask before the date your notice gives for the change, SNAP generally continues while you wait. If you lose, you may have to pay it back.",
         source: { label: "7 CFR 273.15", url: "https://www.law.cornell.edu/cfr/text/7/273.15", read_on: "2026-12-21" },
+        except: PLACES_WITHOUT_SNAP,
+      },
+      {
+        text: "Your notice gives the date for your own benefit. The food stamps (SNAP) time limit doesn't apply here, because this territory runs its own food program. Ask the office on your notice how long you have to appeal, and whether your benefits can continue while you wait.",
+        source: { label: "7 CFR 271.2", url: "https://www.law.cornell.edu/cfr/text/7/271.2", read_on: "2026-12-24" },
+        only: PLACES_WITHOUT_SNAP,
       },
     ],
     intake_situation: "snap_denial",
@@ -210,6 +228,12 @@ export const FIND_HELP_BY_CATEGORY: Readonly<Record<string, FindHelpProblemKey>>
   benefits: "benefits_denial",
   elder: "elder_abuse",
 };
+
+/** The time limits that apply in a place. With no place picked, the ones most places share. */
+export function deadlines_in(problem: FindHelpProblem, state_code: string): FindHelpDeadline[] {
+  return problem.deadlines.filter(({ except, only }) =>
+    !except?.includes(state_code) && (!only || only.includes(state_code)));
+}
 
 export function is_find_help_problem(value: string | null | undefined): value is FindHelpProblemKey {
   return FIND_HELP_PROBLEM_KEYS.some(key => key === value);

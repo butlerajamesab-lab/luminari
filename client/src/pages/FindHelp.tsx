@@ -15,6 +15,7 @@ import {
   FIND_HELP_PROBLEMS,
   LEGAL_AID_CONTACT,
   LOCAL_HELP_CONTACT,
+  deadlines_in,
   is_find_help_problem,
   type CheckedStepList,
   type FindHelpContact,
@@ -22,9 +23,9 @@ import {
   type FindHelpSource,
   type StepListOffice,
 } from "@shared/find-help";
-import { DISTRICT_OF_COLUMBIA, US_STATES, US_TERRITORIES } from "@shared/jurisdiction-substrate";
+import { ALL_PLACES } from "@shared/jurisdiction-substrate";
 
-export const PLACES = [...US_STATES, DISTRICT_OF_COLUMBIA, ...US_TERRITORIES];
+export const PLACES = ALL_PLACES;
 const NOT_LISTED = "not_listed";
 
 export const ACTION_CLASS =
@@ -228,6 +229,7 @@ export default function FindHelp() {
   // Keep the exact link the person came from while they stay on its problem.
   const situation = problem && (requested_problem === problem.key && params.get("situation") || problem.intake_situation);
   const not_listed = problem_key === NOT_LISTED;
+  const deadlines = problem ? deadlines_in(problem, state_code) : [];
   const contacts = problem ? problem.contacts : [LEGAL_AID_CONTACT];
 
   return (
@@ -275,10 +277,10 @@ export default function FindHelp() {
               </ul>
             </section>
 
-            {problem && problem.deadlines.length > 0 && (
+            {deadlines.length > 0 && (
               <section aria-labelledby="deadlines" className="space-y-3">
                 <h2 id="deadlines" className="text-xl font-semibold">Time limits</h2>
-                {problem.deadlines.map(deadline => (
+                {deadlines.map(deadline => (
                   <div key={deadline.text}>
                     <p>{deadline.text}</p>
                     <SourceLine source={deadline.source} />
