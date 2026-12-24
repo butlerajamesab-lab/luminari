@@ -155,3 +155,12 @@ export function isRegisteredClientRoute(path: string): boolean {
     matchesRegisteredPattern(pathname, pattern),
   );
 }
+
+/** The registered pattern a concrete path belongs to, or null. */
+export function find_registered_client_route(path: string): string | null {
+  const pathname = normalizeClientRoutePath(path);
+  if (registered_client_route_patterns.has(pathname)) return pathname;
+  return REGISTERED_CLIENT_ROUTE_PATTERNS.find((pattern) =>
+    matchesRegisteredPattern(pathname, pattern),
+  ) ?? null;
+}
