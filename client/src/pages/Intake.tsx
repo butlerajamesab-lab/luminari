@@ -29,6 +29,7 @@ import { intake_opening } from "@/lib/intake-openings";
 import { StoryHelpCard } from "@/components/StoryHelpCard";
 import type { StoryFindHelp } from "@shared/find-help";
 import { ALL_PLACES } from "@shared/jurisdiction-substrate";
+import { use_handed_words } from "@/lib/typed-words";
 
 type IntakeMessage = {
   role: "assistant" | "user";
@@ -97,7 +98,8 @@ export default function Intake() {
         : intake_opening(situationId).opener,
     }],
   );
-  const [input, setInput] = useState(restoredDraft?.input ?? "");
+  const handed_story = use_handed_words("intake");
+  const [input, setInput] = useState(handed_story || (restoredDraft?.input ?? ""));
   const [isThinking, setIsThinking] = useState(false);
   const [plan, setPlan] = useState<IntakePlan | null>(restoredDraft?.plan ?? null);
   const [story_help, set_story_help] = useState(restoredDraft?.story_help ?? null);

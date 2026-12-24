@@ -42,6 +42,7 @@ import Benefits_registry_programs from "@/components/benefits/BenefitsRegistryPr
 import { Crisis_line, Crisis_numbers } from "@/components/benefits/CrisisNumbers";
 import { CRISIS_NUMBERS } from "@shared/crisis-numbers";
 import { format_date } from "./FindHelp";
+import { use_handed_words } from "@/lib/typed-words";
 
 /* ─── Category Icons & Colors ─── */
 
@@ -532,7 +533,7 @@ export default function BenefitsNavigator() {
   const { user } = useAuth();
 
   // Get context from URL params
-  const initialText = params.get("situation") || "";
+  const initialText = use_handed_words("benefits", params.get("situation"));
   const pipelineCategory = params.get("category") || undefined;
   const pipelineId = params.get("pipeline") || undefined;
   const initialState = params.get("state") || null;
@@ -545,6 +546,8 @@ export default function BenefitsNavigator() {
 
   // State
   const [situationText, setSituationText] = useState(initialText);
+  // What was last searched for. Typing changes the box, and the button sends it.
+  const [submitted_text, set_submitted_text] = useState(initialText);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategories, setSelectedCategories] = useState<Set<string>>(new Set());
   const [expandedCards, setExpandedCards] = useState<Set<string>>(new Set());
@@ -566,12 +569,12 @@ export default function BenefitsNavigator() {
 
   const { data: matchResults, isLoading: isMatching, refetch: refetchMatches } = trpc.benefits.match.useQuery(
     {
-      situation_text: situationText || undefined,
+      situation_text: submitted_text || undefined,
       pipeline_category: pipelineCategory,
       pipeline_id: pipelineId,
       state_code: selectedState || undefined,
     },
-    { enabled: hasSearched && situationText.length > 0 },
+    { enabled: hasSearched && submitted_text.length > 0 },
   );
 
   // Track existing applications
@@ -694,7 +697,9 @@ export default function BenefitsNavigator() {
     }
     set_opened_category(null);
     setHasSearched(true);
-    refetchMatches();
+    // New words are a new lookup. The same words again are asked again.
+    if (situationText === submitted_text) refetchMatches();
+    else set_submitted_text(situationText);
   };
 
   const handleTrackApplication = (program: any) => {
@@ -813,6 +818,7 @@ export default function BenefitsNavigator() {
         <Benefits_case_actions case_id={case_id} state_code={selectedState} />
         <Benefits_cascade_navigator case_id={case_id} state_code={selectedState} initial_scenario_id={params.get("cascade")} on_benefit_search={(query, resource_query) => {
           setSituationText(query);
+          set_submitted_text(query);
           setSearchQuery("");
           set_opened_category(null);
           setBrowseCategoryKeyword(resource_query);

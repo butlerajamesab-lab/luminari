@@ -1711,13 +1711,12 @@
     // an honest status note; no location is ever invented.
     async function focusFacility(facilityKey) {
       try {
-        const input = encodeURIComponent(
-          JSON.stringify({ json: { facilityKey } })
-        );
-        const response = await fetch(
-          `/api/trpc/vaFacilities.facility?input=${input}`,
-          { cache: "no-store", headers: sessionHeaders({ Accept: "application/json" }) }
-        );
+        const response = await fetch("/api/trpc/vaFacilities.facility", {
+          method: "POST",
+          cache: "no-store",
+          headers: sessionHeaders({ Accept: "application/json", "Content-Type": "application/json" }),
+          body: JSON.stringify({ json: { facilityKey } }),
+        });
         const payload = await response.json();
         const data = payload?.result?.data?.json;
         if (!response.ok || !data || data.held || !data.facility) {

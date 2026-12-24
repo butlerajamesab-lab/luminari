@@ -1,14 +1,17 @@
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/core/hooks/useAuth";
+import { use_settled } from "@/lib/typed-words";
 
 export function CaseActionContextPanel({ case_id }: { case_id: number }) {
   const { isAuthenticated: is_authenticated } = useAuth();
   const [opened, set_opened] = useState(false);
   const [jurisdiction, set_jurisdiction] = useState("");
   const [search, set_search] = useState("");
-  const context = trpc.luminari.get_action_context.useQuery({ case_id, jurisdiction: jurisdiction || undefined,
-    problem_context: search || undefined, limit_per_surface: 6 }, { enabled: opened && is_authenticated });
+  const asked_jurisdiction = use_settled(jurisdiction);
+  const asked_search = use_settled(search);
+  const context = trpc.luminari.get_action_context.useQuery({ case_id, jurisdiction: asked_jurisdiction || undefined,
+    problem_context: asked_search || undefined, limit_per_surface: 6 }, { enabled: opened && is_authenticated });
   if (!is_authenticated) return null;
   const data = context.data;
   const listed = (items: unknown[] | null, unavailable = false) => ({ items,

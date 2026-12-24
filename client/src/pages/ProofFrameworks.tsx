@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Scale, Search, ChevronDown, ChevronUp, Shield, AlertTriangle, BookOpen } from "lucide-react";
+import { use_settled } from "@/lib/typed-words";
 
 function Proof_card({ proof }: { proof: any }) {
   const [expanded, set_expanded] = useState(false);
@@ -111,8 +112,9 @@ function Proof_card({ proof }: { proof: any }) {
 
 export default function ProofFrameworks() {
   const [search, set_search] = useState("");
+  const asked_search = use_settled(search);
   const { data, isLoading } = trpc.architectureMap.list_proof_frameworks.useQuery(
-    search ? { search } : undefined
+    asked_search ? { search: asked_search } : undefined
   );
 
   if (isLoading) {

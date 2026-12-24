@@ -42,6 +42,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { InterpretationPanel } from "@/components/InterpretationPanel";
+import { use_handed_words } from "@/lib/typed-words";
 
 // ─── Resolution Pipeline Steps ───
 type PipelineStep = "problem" | "claims" | "proof" | "barriers" | "agency" | "action";
@@ -82,7 +83,8 @@ export default function CaseResolutionLens() {
     isLoading: case_context_loading,
   } = useCase();
   const [step, setStep] = useState<PipelineStep>("problem");
-  const [problem_text, set_problem_text] = useState("");
+  const handed_problem = use_handed_words("resolve");
+  const [problem_text, set_problem_text] = useState(handed_problem);
   const [jurisdiction, set_jurisdiction] = useState("");
   const [jurisdiction_source, set_jurisdiction_source] = useState<"manual" | "stored" | "link">("manual");
   const previous_jurisdiction_case_id = useRef<number | null | undefined>(undefined);

@@ -22,6 +22,7 @@ import {
   ChevronRight, Clock, CheckCircle, ArrowLeft, Loader2,
   Info, Zap, Eye, Edit3, Trash2, MailOpen,
 } from "lucide-react";
+import { use_handed_words } from "@/lib/typed-words";
 
 // ─── State Code List ───
 const US_STATES = [
@@ -780,12 +781,7 @@ export default function LumenSendPage() {
 
   // The kind of letter stays in the address so a refresh or sign-in keeps it.
   // The person's own words do not.
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (!params.has("situation")) return;
-    params.delete("situation");
-    window.history.replaceState({}, "", `${window.location.pathname}?${params}`);
-  }, []);
+  const handed_situation = use_handed_words("lumensend", link.situation);
 
   return (
     <div className="min-h-screen bg-background">
@@ -829,7 +825,7 @@ export default function LumenSendPage() {
               initialContext={link.context}
               initialProgramId={link.program_id}
               initialOversight={link.oversight}
-              initialSituation={link.situation}
+              initialSituation={handed_situation || null}
               topic={link.topic}
             />
           </div>

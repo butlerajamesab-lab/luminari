@@ -100,6 +100,7 @@ import { TrendPressurePanel as LighthouseTrendPressurePanel } from "@/components
 import { StrategyProjectionPanel } from "@/components/lighthouse/StrategyProjectionPanel";
 import { PipelineHealthPanel } from "@/components/lighthouse/PipelineHealthPanel";
 import { LiveIntakeOperationsPanel } from "@/components/lighthouse/LiveIntakeOperationsPanel";
+import { use_settled } from "@/lib/typed-words";
 
 /* ═══════════════════════════════════════════════════════════════════════
    LUMINARI — MISSION CONTROL (Admin Operational Dashboard)
@@ -1426,6 +1427,7 @@ function IngestionPanel() {
 function KnowledgeExplorerPanel() {
   const [activeTab, setActiveTab] = useState("statutes");
   const [search, setSearch] = useState("");
+  const asked_search = use_settled(search);
   const [jurisdiction, setJurisdiction] = useState("");
   const [page, setPage] = useState(0);
   const [selectedRow, setSelectedRow] = useState<string | null>(null);
@@ -1434,27 +1436,27 @@ function KnowledgeExplorerPanel() {
   const domains = trpc.knowledgeIngestion.getDomains.useQuery();
 
   const statutes = trpc.knowledgeIngestion.browseStatutes.useQuery(
-    { search: search || undefined, jurisdiction: jurisdiction || undefined, limit: 15, offset: page * 15 },
+    { search: asked_search || undefined, jurisdiction: jurisdiction || undefined, limit: 15, offset: page * 15 },
     { enabled: activeTab === "statutes" }
   );
   const caseLaw = trpc.knowledgeIngestion.browseCaseLaw.useQuery(
-    { search: search || undefined, jurisdiction: jurisdiction || undefined, limit: 15, offset: page * 15 },
+    { search: asked_search || undefined, jurisdiction: jurisdiction || undefined, limit: 15, offset: page * 15 },
     { enabled: activeTab === "caseLaw" }
   );
   const agencies = trpc.knowledgeIngestion.browseAgencies.useQuery(
-    { search: search || undefined, jurisdiction: jurisdiction || undefined, limit: 15, offset: page * 15 },
+    { search: asked_search || undefined, jurisdiction: jurisdiction || undefined, limit: 15, offset: page * 15 },
     { enabled: activeTab === "agencies" }
   );
   const courts = trpc.knowledgeIngestion.browseCourts.useQuery(
-    { search: search || undefined, jurisdiction: jurisdiction || undefined, limit: 15, offset: page * 15 },
+    { search: asked_search || undefined, jurisdiction: jurisdiction || undefined, limit: 15, offset: page * 15 },
     { enabled: activeTab === "courts" }
   );
   const targets = trpc.knowledgeIngestion.browseAdvocacyTargets.useQuery(
-    { search: search || undefined, limit: 15, offset: page * 15 },
+    { search: asked_search || undefined, limit: 15, offset: page * 15 },
     { enabled: activeTab === "targets" }
   );
   const formulas = trpc.knowledgeIngestion.browseSettlementFormulas.useQuery(
-    { search: search || undefined, limit: 15, offset: page * 15 },
+    { search: asked_search || undefined, limit: 15, offset: page * 15 },
     { enabled: activeTab === "formulas" }
   );
 

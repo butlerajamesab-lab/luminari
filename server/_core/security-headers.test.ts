@@ -52,7 +52,7 @@ describe("Lighthouse security headers", () => {
       "frame-ancestors 'self'",
     );
     expect(response.headers.get("referrer-policy")).toBe(
-      "strict-origin-when-cross-origin",
+      "strict-origin",
     );
     expect(response.headers.get("permissions-policy")).toBe(
       "camera=(), geolocation=(), microphone=(self), payment=(), usb=()",

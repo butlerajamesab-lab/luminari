@@ -4,6 +4,7 @@ import { trpc } from '@/lib/trpc';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { use_settled } from "@/lib/typed-words";
 
 const status_labels = {
   all: 'All registry records',
@@ -15,9 +16,10 @@ const status_labels = {
 export default function WorkflowCoveragePanel() {
   const [status, set_status] = useState<keyof typeof status_labels>('missing_claim_binding');
   const [search, set_search] = useState('');
+  const asked_search = use_settled(search);
   const [offset, set_offset] = useState(0);
   const coverage = trpc.analyze.get_workflow_coverage.useQuery(
-    { status, search, offset, limit: 50 },
+    { status, search: asked_search, offset, limit: 50 },
     { retry: false, refetchOnWindowFocus: false },
   );
   const result = coverage.data;

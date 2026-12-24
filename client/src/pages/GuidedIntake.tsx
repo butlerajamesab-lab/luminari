@@ -20,6 +20,7 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { getLoginUrl } from "@/const";
+import { hand_over_words } from "@/lib/typed-words";
 
 /* ─── Types ─── */
 
@@ -958,7 +959,8 @@ export default function GuidedIntake() {
                             const situationText = Object.values(answers).filter(Boolean).join(". ");
                             const cat = suggestion?.category || "";
                             const pid = selectedPipeline || "";
-                            setLocation(`/benefits?situation=${encodeURIComponent(situationText)}&category=${encodeURIComponent(cat)}&pipeline=${encodeURIComponent(pid)}`);
+                            hand_over_words("benefits", situationText);
+                            setLocation(`/benefits?category=${encodeURIComponent(cat)}&pipeline=${encodeURIComponent(pid)}`);
                           }}
                           className="w-full gap-2 text-xs border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10"
                           size="sm"
