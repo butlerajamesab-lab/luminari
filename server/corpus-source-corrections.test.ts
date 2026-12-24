@@ -53,6 +53,36 @@ describe("known errors in the registry source files", () => {
     expect(apply_source_corrections(WORKBOOK, benefits)).toBe(benefits);
   });
 
+  it("keeps Washington's agency deadlines apart from the limit for suing in court", () => {
+    const source_document_id = "luminari-washington-ENRICHED-PASS3-2026";
+    const deadlines = "SNAP/Apple Health: 90 days · UI: 30 days · WA PFML: 20 days · WLAD/WSHRC: 3 years (longest in registry) · WMWA wages: 3 years";
+    expect(correct_row({ value: deadlines, source_document_id }).payload.row).toMatchObject({
+      value: "SNAP/Apple Health: 90 days · UI: 30 days · WA PFML: 20 days · WSHRC complaint: 6 months (1 year for housing or pregnancy) · WLAD lawsuit in court: 3 years · WMWA wages: 3 years",
+    });
+    const filing = correct_row({
+      deadline: "3 YEARS from last discriminatory act",
+      agency_contact: "WSHRC: 800-233-3247 hr.wa.gov",
+      source_document_id,
+    }).payload.row;
+    expect(filing).toMatchObject({
+      deadline: "6 MONTHS from last discriminatory act (1 year if pregnancy-related)",
+      agency_contact: "WSHRC: 800-233-3247 hum.wa.gov",
+    });
+    const seattle = "3 YEARS — same as WLAD; broader Seattle coverage";
+    expect(correct_row({ deadline: seattle, source_document_id }).payload.row)
+      .toMatchObject({ deadline: "1.5 YEARS from the last act (employment); broader Seattle coverage" });
+  });
+
+  it("leaves Washington's court limit, wage limit and the DC file alone", () => {
+    const deadline = "3-year WLAD SOL for private action";
+    const source_document_id = "luminari-washington-ENRICHED-PASS3-2026";
+    for (const row of [
+      { deadline, source_document_id },
+      { deadline: "Within WMWA 3-year SOL", source_document_id },
+      { deadline: "3 YEARS from last discriminatory act", source_document_id: "luminari-washington-dc-ENRICHED-PASS3-2026-1" },
+    ]) expect(correct_row(row).payload.row).toEqual(row);
+  });
+
   it("is applied when the New Jersey Word file is imported, with the original excerpt kept", async () => {
     const cell = (text: string) => `<w:tc><w:p><w:r><w:t>${text}</w:t></w:r></w:p></w:tc>`;
     const notes = "myunemployment.nj.gov — file online. CRITICAL: 7-DAY APPEAL DEADLINE from mailing — contact LSNJ (888-576-5529) within 3 days of any denial.";
