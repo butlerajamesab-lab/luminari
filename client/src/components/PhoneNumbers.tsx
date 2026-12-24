@@ -6,18 +6,12 @@ const SEPARATE_LINK = "underline underline-offset-2";
 export const NO_PHONE_NUMBER = "No phone number on file";
 export const PHONE_NOT_SHOWN = "We don't have a working phone number for this entry yet.";
 
-/** Said in place of a phone. An entry filed as crisis help with an unreadable number points to numbers that work. */
+/** Said in place of a phone. */
 export function NoPhone({ entry, className }: {
-  entry: { phone_not_shown?: boolean; is_crisis_help?: boolean };
+  entry: { phone_not_shown?: boolean };
   className?: string;
 }) {
-  if (!entry.phone_not_shown) return <p className={className}>{NO_PHONE_NUMBER}</p>;
-  return (
-    <p className={className}>
-      {PHONE_NOT_SHOWN}
-      {entry.is_crisis_help && <> <a href="/mental-health" className={SEPARATE_LINK}>See crisis numbers you can call or text now</a></>}
-    </p>
-  );
+  return <p className={className}>{entry.phone_not_shown ? PHONE_NOT_SHOWN : NO_PHONE_NUMBER}</p>;
 }
 
 /** A value with each number in it as its own link, and the words around them kept. */

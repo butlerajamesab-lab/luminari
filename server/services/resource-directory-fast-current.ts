@@ -2,7 +2,7 @@ import { getPool as get_pool, query_with_diagnostics } from "../db";
 import { ENV } from "../_core/env";
 import { street_address } from "@shared/contact-details";
 import { resource_source_access } from "./resource-source-access";
-import { is_crisis_help, is_raw_code, shown_entry, shown_name, shown_name_sql, shown_text_sql } from "./shown-entry";
+import { is_raw_code, shown_entry, shown_name, shown_name_sql, shown_text_sql } from "./shown-entry";
 
 export type publishable_resource_directory_search_input = {
   query?: string;
@@ -284,7 +284,6 @@ function map_resource_row(stored_row: any) {
       row.source_transcription_correction ?? null,
     has_access_point: Boolean(row.has_access_point),
     phone_not_shown: is_raw_code(stored_row.phone),
-    is_crisis_help: is_crisis_help(category, row.category, row.layer, row.reviewed_category_memberships),
     person_facing_ready: Boolean(row.person_facing_ready),
     projection_state: row.projection_state ?? null,
     filing_portal: row.filing_portal ?? null,

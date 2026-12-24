@@ -11,7 +11,7 @@ import { build_place_other_resources_sql } from "./office-place";
 import { search_publishable_resource_directory } from "./resource-directory-fast-current";
 import { read_current_legal_authorities, read_current_legal_authority } from "./current-legal-authority-reader";
 import { get_unified_catalog_detail, get_unified_catalog_map_points, search_unified_catalog } from "./resource-directory-unified";
-import { is_crisis_help, NAME_NOT_LISTED, shown_entry, shown_name, shown_name_sql, shown_saved_help, shown_text, shown_text_sql } from "./shown-entry";
+import { NAME_NOT_LISTED, shown_entry, shown_name, shown_name_sql, shown_saved_help, shown_text, shown_text_sql } from "./shown-entry";
 import { getBoundedWorldIndex } from "./world-index-bounded";
 
 const ADDRESS = "made.up.person@office.example.org";
@@ -74,12 +74,6 @@ describe("what an entry may show", () => {
     expect(shown_saved_help({ resource_name: ADDRESS, note: ADDRESS })).toEqual({ resource_name: NAME_NOT_LISTED, note: ADDRESS });
     expect(shown_saved_help({ resource_name: null })).toEqual({ resource_name: null });
   });
-
-  it("knows crisis help only by how the entry is filed", () => {
-    expect(is_crisis_help("crisis_support")).toBe(true);
-    expect(is_crisis_help(null, ["housing", "domestic_violence"])).toBe(true);
-    expect(is_crisis_help("housing", ["food_nutrition"], undefined)).toBe(false);
-  });
 });
 
 describe("the directory, the map and places", () => {
@@ -127,10 +121,10 @@ describe("the directory, the map and places", () => {
 
   it("says the phone isn't shown, and keeps the website and the office's mailbox", async () => {
     expect(await get_unified_catalog_detail(id(2))).toMatchObject({
-      phone_not_shown: true, is_crisis_help: true, description: null,
+      phone_not_shown: true, description: null,
       contacts: [{ contact_type: "email", contact_value: "help@line.example.org" }, { contact_type: "website", contact_value: "https://line.example.org" }],
     });
-    expect(await get_unified_catalog_detail(id(3))).toMatchObject({ phone_not_shown: false, is_crisis_help: false, description: "Rent < $900 & utilities" });
+    expect(await get_unified_catalog_detail(id(3))).toMatchObject({ phone_not_shown: false, description: "Rent < $900 & utilities" });
   });
 
   it("doesn't take two entries without a name for the same place", async () => {
@@ -165,7 +159,7 @@ describe("the list inside a case", () => {
   it("keeps the entry, leaves the code out, and puts the website first", async () => {
     const { items } = await search_publishable_resource_directory({ query: "Made-up Crisis" });
     expect(items).toHaveLength(1);
-    expect(items[0]).toMatchObject({ resource_name: "Made-up Crisis Line", description: null, phone_not_shown: true, is_crisis_help: true, contacts: [{ contact_type: "website", is_primary: true }] });
+    expect(items[0]).toMatchObject({ resource_name: "Made-up Crisis Line", description: null, phone_not_shown: true, contacts: [{ contact_type: "website", is_primary: true }] });
     expect(JSON.stringify(items)).not.toMatch(/w:t|object Object/);
   });
 

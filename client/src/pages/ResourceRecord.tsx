@@ -96,7 +96,6 @@ type ResourceRecord = {
   contacts?: Contact[];
   /** The entry has a phone we can't show, which is not the same as having none. */
   phone_not_shown?: boolean;
-  is_crisis_help?: boolean;
   locations?: ResourceLocation[];
 };
 

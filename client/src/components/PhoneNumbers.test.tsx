@@ -19,11 +19,10 @@ it("says there is no number instead of showing one nobody can dial", () => {
   for (const value of ["52644", "N/A", null]) expect(shown(value)).toBe('<span class="text-sm">No phone number on file</span>');
 });
 
-it("says when an entry's number can't be shown, and points to crisis numbers only from crisis help", () => {
-  const without = (entry: { phone_not_shown?: boolean; is_crisis_help?: boolean }) => renderToStaticMarkup(<NoPhone entry={entry} />);
-  expect(without({ is_crisis_help: true })).toBe("<p>No phone number on file</p>");
+it("says when an entry's number can't be shown", () => {
+  const without = (entry: { phone_not_shown?: boolean }) => renderToStaticMarkup(<NoPhone entry={entry} />);
+  expect(without({})).toBe("<p>No phone number on file</p>");
   expect(without({ phone_not_shown: true })).toMatch(/^<p>We don(&#x27;|')t have a working phone number for this entry yet\.<\/p>$/);
-  expect(without({ phone_not_shown: true, is_crisis_help: true })).toMatch(/yet\. <a href="\/mental-health".*>See crisis numbers you can call or text now<\/a><\/p>$/);
 });
 
 it("is the only way a page turns a stored phone into a call link", () => {
