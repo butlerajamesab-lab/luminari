@@ -45,26 +45,43 @@ beforeEach(() => {
 });
 
 describe("deadline consumers share the applicability boundary", () => {
-  it("Resolve normalizes a legacy request and never emits an unscoped interval as a filing instruction", async () => {
+  it("Resolve normalizes a legacy request and reads no stored time limit", async () => {
     const caller = dualLensRouter.createCaller(authenticated);
-    const result = await caller.get_next_action({ claimType: "Wage theft", jurisdiction: "Colorado" });
-    expect(result.deadline_assessment.references.map(reference => reference.id)).toEqual([1]);
+    const result = await caller.get_next_action({ claimType: "wage_theft", jurisdiction: "Colorado" });
+    expect(result.deadline_assessment).toMatchObject({ reason: "not_checked", jurisdiction_code: "CO" });
     expect(result).toMatchObject({ has_urgent_deadline: null, nearest_deadline_days: null });
-    expect(result.actions[0]).toMatchObject({ urgency: "unknown", type: "deadline", href: "/deadline-calculator" });
+    expect(result.actions[0]).toMatchObject({ urgency: "unknown", type: "deadline", href: "/find-help?problem=wage_theft&state=CO" });
     expect(result.actions.map(action => action.action).join(" ")).not.toMatch(/File within|days to file/);
   });
 
-  it("Where to File and Next Action use the same exact claim/jurisdiction reference set", async () => {
+  it("Where to File and Next Action both say the time limit isn't checked, and neither reads one", async () => {
     const caller = dualLensRouter.createCaller(authenticated);
     const input = { claim_type: "Wage theft", jurisdiction: "CO" };
     const [agency, action] = await Promise.all([caller.find_agency_and_forum(input), caller.get_next_action(input)]);
-    expect(agency.deadlines).toEqual(action.deadline_assessment.references);
+    expect(agency.deadline_assessment).toEqual(action.deadline_assessment);
+    expect(JSON.stringify([agency, action])).not.toContain("source_duration_days");
+    expect(state.query.mock.calls.map(([, , options]) => options.label)).not.toContain("resolution_deadlines_references");
     expect(agency.reference_status).toBe("applicability_not_established");
+  });
+
+  it("Where to File keeps another state's office out and still offers a national one", async () => {
+    state.query.mockImplementation(async (_query, _params, options) => ({
+      rows: options.label !== "resolution_agencies_references" ? [] : [
+        { id: 10, agency: "CT DOL — Wage Enforcement", domain: "employment", statute: "CT Wage and Salary Act — 2-year SOL, double damages", complaint_pathway: "ctdol.state.ct.us SOL: 2 years — FATAL", added_by: "derived:knowledge-derivation-phase3:ob_connecticut_1" },
+      ],
+    }));
+    const caller = dualLensRouter.createCaller(authenticated);
+    const input = { claim_type: "wage_theft", domain: "employment" };
+    const washington = await caller.find_agency_and_forum({ ...input, jurisdiction: "WA" });
+    expect(washington.agencies).toEqual([]);
+    expect(washington.national_offices[0].name).toBe("U.S. Department of Labor, Wage and Hour Division");
+    const connecticut = await caller.find_agency_and_forum({ ...input, jurisdiction: "CT" });
+    expect(connecticut.agencies.map(agency => agency.name)).toEqual(["CT DOL — Wage Enforcement"]);
   });
 
   it("missing jurisdiction remains unresolved rather than matching every workflow", async () => {
     const result = await dualLensRouter.createCaller(authenticated).get_next_action({ claim_type: "Wage theft" });
-    expect(result.deadline_assessment.reason).toBe("jurisdiction_unresolved");
+    expect(result.deadline_assessment.jurisdiction_code).toBeNull();
     expect(result.workflow_available).toBe(false);
     expect(result.nearest_deadline_days).toBeNull();
   });
