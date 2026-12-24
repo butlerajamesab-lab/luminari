@@ -1,46 +1,8 @@
+import { find_phone_numbers } from "@shared/contact-details";
+import { FIND_HELP_BY_CATEGORY, FIND_HELP_BY_SITUATION, is_find_help_problem } from "@shared/find-help";
+import type { SupportEntry, SupportGroup, SupportHelp } from "@shared/support-help";
 import { pool } from "./db";
-import { getActiveSignalsByEffect } from "./live-signal-emitter";
-
-export interface MatchInput {
-  pipeline_type: string;
-  jurisdiction?: string;
-  urgency?: "crisis" | "urgent" | "standard" | "informational";
-  need_keywords?: string[];
-  domain?: string;
-  limit?: number;
-}
-
-export interface ScoredResource {
-  id: number;
-  name: string;
-  description: string | null;
-  resource_type: string;
-  domain: string;
-  need_types: string[];
-  urgency_level: string;
-  state_code: string | null;
-  jurisdiction_type: string;
-  phone: string | null;
-  website: string | null;
-  email: string | null;
-  agency: string | null;
-  category: string | null;
-  eligibility_notes: string | null;
-  apply_notes: string | null;
-  source_table: string;
-  source_id: string;
-  verification_status: string;
-  score: number;
-  match_reasons: string[];
-  score_breakdown: {
-    urgency_score: number;
-    location_score: number;
-    pipeline_score: number;
-    domain_score: number;
-    freshness_score: number;
-    need_overlap_score: number;
-  };
-}
+import type { case_state } from "./case-state";
 
 export const PIPELINE_DOMAIN_MAP: Record<string, string> = {
   tenant_rights: "housing",
@@ -89,167 +51,223 @@ export const PIPELINE_DOMAIN_MAP: Record<string, string> = {
   records_request: "legal",
 };
 
-export const URGENCY_RANK: Record<string, number> = {
-  crisis: 4,
-  urgent: 3,
-  standard: 2,
-  informational: 1,
+/**
+ * The kinds of help an entry can be, read from its own `category`. The table
+ * spells one kind many ways ("legal_aid", "Legal Aid", "legal_aid_hotline"),
+ * so each kind is a pattern. The words are plain, so Postgres and the browser
+ * read them the same.
+ */
+interface HelpKind {
+  label: string;
+  category: string;
+  /** Offices, where one phone means one office however often it is listed. Programs can share a phone. */
+  one_per_phone: boolean;
+}
+
+export const HELP_KINDS = {
+  legal: { label: "Free legal help", category: "legal[ _]aid(_organization|_hotline|_system)?$|legal_self_help|legal_resource_directory|pro_bono", one_per_phone: true },
+  housing_rights: { label: "Renters' rights and housing complaints", category: "tenant|landlord|fair[ _]housing|housing_discrimination|housing_and_|_and_housing|housing_legal", one_per_phone: true },
+  housing: { label: "Housing and help with rent", category: "^housing$|^housing_(rent|provider|resource|assistance_program|counseling_network)$|supportive_housing", one_per_phone: false },
+  appeals: { label: "Benefits appeals", category: "benefits_appeals|fair hearings|administrative hearings", one_per_phone: true },
+  benefits: { label: "Benefits programs and offices", category: "^benefits_office$|^cash_assistance$|^government_benefit$", one_per_phone: false },
+  food: { label: "Food", category: "^food_(nutrition|resource|support|bank|security_network)$|food_security_organization", one_per_phone: true },
+  work_rights: { label: "Workers' rights complaints", category: "^wage|labor_(board|enforcement|relations)|_labor_enforcement|workplace_|employment_discrimination|employment_and_|_and_employment|employment_rights", one_per_phone: true },
+  jobs: { label: "Jobs and unemployment", category: "^employment$|^employment_(service|resource)$|state_employment_agency|^unemployment", one_per_phone: false },
+  health: { label: "Health care and coverage", category: "^healthcare|health_center|healthcare_program|^clinic$|hospital|insurance_appeals|medicaid_and_medicare|medicare_appeals|medical_claims", one_per_phone: false },
+  safety: { label: "Domestic violence and safety", category: "domestic_violence|sexual_assault|victim_support", one_per_phone: true },
+  children: { label: "Children and families", category: "^child(care|_advocacy|_abuse)|foster", one_per_phone: true },
+  elder: { label: "Help for older adults", category: "elder|senior|nursing", one_per_phone: true },
+  disability: { label: "Disability rights", category: "disability|^ada_", one_per_phone: true },
+  consumer: { label: "Consumer complaints", category: "consumer|credit reporting", one_per_phone: true },
+} as const satisfies Record<string, HelpKind>;
+
+export type HelpKindKey = keyof typeof HELP_KINDS;
+
+/** Which kinds of help each area of life needs, in the order they are shown. */
+export const KINDS_BY_DOMAIN: Readonly<Record<string, readonly HelpKindKey[]>> = {
+  housing: ["housing_rights", "legal", "housing"],
+  benefits: ["appeals", "benefits", "food", "legal"],
+  employment: ["work_rights", "legal", "jobs"],
+  healthcare: ["health", "legal"],
+  safety: ["safety", "legal"],
+  family: ["children", "legal"],
+  elder: ["elder", "legal"],
+  disability: ["disability", "legal"],
+  consumer: ["consumer", "legal"],
+  legal: ["legal"],
 };
+
+/** Topics that need their area's kinds in another order. */
+const KINDS_BY_TOPIC: Readonly<Record<string, readonly HelpKindKey[]>> = {
+  snap_denial: ["appeals", "food", "benefits", "legal"],
+};
+
+/** Legal help that says it takes one kind of problem is shown for that problem only. */
+const LEGAL_SPECIALTIES: ReadonlyArray<{ says: RegExp; needs: HelpKindKey }> = [
+  { says: /renter|tenant|evict/i, needs: "housing_rights" },
+  { says: /unemploy/i, needs: "jobs" },
+];
+
+const FEDERAL_SPELLINGS = ["us", "federal", "national", "united states", "us-federal"];
+
+/** Entries for one city or county, told apart from the ones for the whole state. */
+const LOCAL_PLACES: Readonly<Record<string, string>> = {
+  "wa-seattle": "Seattle",
+  "wa-king-county": "King County",
+  "az-phx": "Phoenix",
+  "az-pima": "Pima County",
+  "az-tus": "Tucson",
+};
+
+const ENTRIES_PER_KIND = 10;
+/** A page that this many entries without a phone share is a list of offices, not one office's page. */
+const SHARED_PAGE_ENTRIES = 6;
+
+/** The table writes one state many ways: "WA", "wa-state", "Washington (WA)", "j_washington". */
+export function state_spellings({ code, name }: case_state): string[] {
+  const short = code.toLowerCase();
+  const long = name.toLowerCase();
+  const joined = long.replaceAll(" ", "_");
+  return [short, long, joined, `j_${short}`, `j_${joined}`, `${short}-state`, `${long} state`, `${long} (${short})`, `state (${short})`];
+}
 
 interface ResourceRow {
   id: number;
   name: string;
   description: string | null;
-  resource_type: string;
-  domain: string;
-  need_types: unknown;
-  urgency_level: string;
+  category: string;
   state_code: string | null;
-  jurisdiction_type: string;
   phone: string | null;
   website: string | null;
   email: string | null;
-  agency: string | null;
-  category: string | null;
   eligibility_notes: string | null;
   apply_notes: string | null;
-  source_table: string;
-  source_id: string;
-  matching_pipeline_types: unknown;
-  last_verified_at: number | null;
-  verification_status: string;
 }
 
-function parseJsonArray(value: unknown): string[] {
-  if (Array.isArray(value)) return value.filter((item): item is string => typeof item === "string");
-  if (typeof value !== "string" || value.length === 0) return [];
-  try {
-    const parsed = JSON.parse(value);
-    return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === "string") : [];
-  } catch {
-    return [];
-  }
-}
-
-function scoreResource(row: ResourceRow, input: MatchInput): ScoredResource {
-  const need_types = parseJsonArray(row.need_types);
-  const pipelines = parseJsonArray(row.matching_pipeline_types);
-  const inputDomain = input.domain || PIPELINE_DOMAIN_MAP[input.pipeline_type] || "general";
-  const inputUrgency = URGENCY_RANK[input.urgency || "standard"] || 2;
-  const resourceUrgency = URGENCY_RANK[row.urgency_level] || 2;
-  const match_reasons: string[] = [];
-
-  const urgency_score = resourceUrgency >= inputUrgency ? 1 : resourceUrgency / inputUrgency;
-  if (urgency_score >= 1) match_reasons.push("Urgency level matches your need");
-
-  const location_score = input.jurisdiction && row.state_code === input.jurisdiction
-    ? 1
-    : (!row.state_code || row.jurisdiction_type === "federal" ? 0.7 : 0.1);
-  if (input.jurisdiction && row.state_code === input.jurisdiction) match_reasons.push(`Located in your state (${row.state_code})`);
-  else if (!row.state_code || row.jurisdiction_type === "federal") match_reasons.push("Federal program available nationwide");
-
-  const pipeline_score = pipelines.includes(input.pipeline_type) ? 1 : 0.2;
-  if (pipeline_score === 1) match_reasons.push(`Directly handles ${input.pipeline_type.replace(/_/g, " ")} cases`);
-
-  const domain_score = row.domain === inputDomain ? 1 : (row.domain === "legal" ? 0.6 : 0.1);
-  if (row.domain === inputDomain) match_reasons.push(`${row.domain} domain match`);
-
-  const freshness_score = row.last_verified_at ? 0.7 : 0.5;
-  const keywords = input.need_keywords || [];
-  const overlap = keywords.filter((keyword) => need_types.some((need) => need.includes(keyword) || keyword.includes(need)));
-  const need_overlap_score = keywords.length ? Math.min(overlap.length / keywords.length, 1) : 0.5;
-  if (overlap.length) match_reasons.push(`Covers: ${overlap.join(", ")}`);
-
-  const score = Math.min(
-    urgency_score * 0.25 +
-      location_score * 0.20 +
-      pipeline_score * 0.20 +
-      domain_score * 0.15 +
-      freshness_score * 0.10 +
-      need_overlap_score * 0.10,
-    1,
+/**
+ * Every active entry of these kinds for this place, before any limit, so the
+ * right ones can't be crowded out by newer rows. An entry with no phone and no
+ * website is left out: a person could do nothing with it.
+ */
+export async function read_entries(kinds: readonly HelpKindKey[], state: case_state | null): Promise<ResourceRow[]> {
+  const local = state ? Object.keys(LOCAL_PLACES).filter(place => place.startsWith(`${state.code.toLowerCase()}-`)) : [];
+  const places = [...(state ? state_spellings(state) : []), ...local, ...FEDERAL_SPELLINGS];
+  const { rows }: { rows: ResourceRow[] } = await pool.query(
+    `select id, name, description, category, state_code, phone, website, email, eligibility_notes, apply_notes
+       from public.unified_resources
+      where is_active = 1
+        and coalesce(verification_status, '') <> 'flagged'
+        and category ~* $1
+        and lower(btrim(state_code)) = any($2::text[])
+        and (website ~* '^https?://' or phone ~ '[0-9]{3}')
+      order by name, id`,
+    [kinds.map(kind => HELP_KINDS[kind].category).join("|"), places],
   );
+  return rows;
+}
 
+function to_entry(row: ResourceRow): SupportEntry | null {
+  const website = /^https?:\/\//i.test(row.website ?? "") ? row.website : null;
+  const phone = !/^https?:/i.test(row.phone ?? "") && find_phone_numbers(row.phone).length > 0 ? row.phone : null;
+  if (!website && !phone) return null;
+  const who_for = row.eligibility_notes?.trim() || null;
+  const about = row.description?.trim() || null;
   return {
     id: row.id,
-    name: row.name,
-    description: row.description,
-    resource_type: row.resource_type,
-    domain: row.domain,
-    need_types: need_types,
-    urgency_level: row.urgency_level,
-    state_code: row.state_code,
-    jurisdiction_type: row.jurisdiction_type,
-    phone: row.phone,
-    website: row.website,
-    email: row.email,
-    agency: row.agency,
-    category: row.category,
-    eligibility_notes: row.eligibility_notes,
-    apply_notes: row.apply_notes,
-    source_table: row.source_table,
-    source_id: row.source_id,
-    verification_status: row.verification_status,
-    score,
-    match_reasons,
-    score_breakdown: { urgency_score, location_score, pipeline_score, domain_score, freshness_score, need_overlap_score },
+    name: row.name.trim(),
+    about: about === who_for ? null : about,
+    who_for,
+    how_to_apply: row.apply_notes?.trim() || null,
+    phone,
+    website,
+    email: row.email?.trim() || null,
+    place: LOCAL_PLACES[row.state_code?.trim().toLowerCase() ?? ""] ?? null,
   };
 }
 
-async function fetchCandidateResources(input: MatchInput): Promise<ResourceRow[]> {
-  const limit = Math.min(Math.max(input.limit || 5, 1), 100);
-  const params: unknown[] = [];
-  const filters = ["is_active = true", "verification_status != 'flagged'"];
+const plain_name = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "");
+const plain_page = (website: string) => website.toLowerCase().replace(/^https?:\/\/(www\.)?|\/$/g, "");
 
-  if (input.jurisdiction) {
-    params.push(input.jurisdiction);
-    filters.push(`(state_code = $${params.length} OR state_code IS NULL OR jurisdiction_type = 'federal')`);
-  }
-
-  params.push(limit * 4);
-  const query = `
-    SELECT id, name, description, resource_type, domain, need_types, urgency_level,
-           state_code, jurisdiction_type, phone, website, email, agency, category,
-           eligibility_notes, apply_notes, source_table, source_id,
-           matching_pipeline_types, last_verified_at, verification_status
-    FROM unified_resources
-    WHERE ${filters.join(" AND ")}
-    ORDER BY id DESC
-    LIMIT $${params.length}
-  `;
-
-  const result = await pool.query(query, params);
-  return (Array.isArray(result) ? result[0] : result.rows) as ResourceRow[];
+/** Statewide before local, a phone before a website alone, then by name. Nothing is scored. */
+function in_order(a: SupportEntry, b: SupportEntry): number {
+  return Number(a.place !== null) - Number(b.place !== null)
+    || Number(a.phone === null) - Number(b.phone === null)
+    || a.name.localeCompare(b.name)
+    || a.id - b.id;
 }
 
-export async function match_resources(input: MatchInput): Promise<ScoredResource[]> {
-  const limit = Math.min(Math.max(input.limit || 5, 1), 20);
-  const rows = await fetchCandidateResources(input);
-  const scored = rows
-    .map((row) => scoreResource(row, input))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit);
-
-  try {
-    const staleSignals = (await getActiveSignalsByEffect("RESOURCE_STALE", 200)) as Array<{ target_table?: string; targetTable?: string; target_id?: number | null; targetId?: number | null }>;
-    const staleIds = new Set(
-      staleSignals
-        .filter((signal) => (signal.target_table ?? signal.targetTable) === "unified_resources" && (signal.target_id ?? signal.targetId) !== null)
-        .map((signal) => (signal.target_id ?? signal.targetId) as number),
-    );
-    for (const resource of scored) {
-      if (staleIds.has(resource.id)) {
-        resource.score = Math.max(0, resource.score - 0.3);
-        resource.match_reasons.push("Resource flagged as stale; verify before acting");
-      }
+function group_entries(kinds: readonly HelpKindKey[], rows: ResourceRow[]): SupportGroup[] {
+  const shown = new Set<string>();
+  return kinds.flatMap(kind => {
+    const { label, category, one_per_phone } = HELP_KINDS[kind];
+    const pattern = new RegExp(category, "i");
+    const candidates = rows.filter(row => pattern.test(row.category)).flatMap(row => to_entry(row) ?? [])
+      .filter(entry => kind !== "legal" || LEGAL_SPECIALTIES.every(({ says, needs }) =>
+        kinds.includes(needs) || !says.test(`${entry.name} ${entry.who_for ?? ""}`)))
+      .sort(in_order);
+    const names_on_page = new Map<string, Set<string>>();
+    for (const { name, phone, website } of candidates) {
+      if (phone || !website) continue;
+      const page = plain_page(website);
+      names_on_page.set(page, (names_on_page.get(page) ?? new Set()).add(plain_name(name)));
     }
-  } catch {
-    // Signal lookup is advisory and must not block resource matching.
-  }
-
-  return scored.sort((a, b) => b.score - a.score);
+    const entries: SupportEntry[] = [];
+    for (const entry of candidates) {
+      const page = !entry.phone && entry.website ? plain_page(entry.website) : null;
+      if (page && names_on_page.get(page)!.size >= SHARED_PAGE_ENTRIES) continue;
+      const same = [
+        plain_name(entry.name),
+        ...(page ? [page] : []),
+        ...(one_per_phone ? find_phone_numbers(entry.phone).map(link => link.href) : []),
+      ];
+      if (same.some(key => shown.has(key))) continue;
+      same.forEach(key => shown.add(key));
+      if (one_per_phone && entry.website) shown.add(plain_page(entry.website));
+      entries.push(entry);
+      if (entries.length === ENTRIES_PER_KIND) break;
+    }
+    return entries.length ? [{ label, entries }] : [];
+  });
 }
 
-export async function matchResources(input: MatchInput): Promise<ScoredResource[]> {
-  return match_resources(input);
+const domain_of = (topic: string) => Object.hasOwn(PIPELINE_DOMAIN_MAP, topic) ? PIPELINE_DOMAIN_MAP[topic] : topic;
+
+/** Find Help on the problem that fits the topic, with only its plain name and the state. */
+function find_help_for(topic: string, state: case_state | null): string {
+  const domain = domain_of(topic);
+  const problem = is_find_help_problem(topic) ? topic
+    : Object.hasOwn(FIND_HELP_BY_SITUATION, topic) ? FIND_HELP_BY_SITUATION[topic]
+      : Object.hasOwn(FIND_HELP_BY_CATEGORY, domain) ? FIND_HELP_BY_CATEGORY[domain] : null;
+  const parts = new URLSearchParams({ ...(problem && { problem }), ...(state && { state: state.code }) }).toString();
+  return parts ? `/find-help?${parts}` : "/find-help";
+}
+
+/** The kinds of help for a topic, or null for a topic we hold no kinds for. */
+export function kinds_for(topic: string | null | undefined): readonly HelpKindKey[] | null {
+  const key = topic ?? "";
+  if (Object.hasOwn(KINDS_BY_TOPIC, key)) return KINDS_BY_TOPIC[key];
+  const domain = domain_of(key);
+  return Object.hasOwn(KINDS_BY_DOMAIN, domain) ? KINDS_BY_DOMAIN[domain] : null;
+}
+
+/** Puts read entries into groups by kind, the state's own apart from nationwide ones. */
+export function arrange_help(kinds: readonly HelpKindKey[], rows: ResourceRow[]): Pick<SupportHelp, "state_help" | "federal_help" | "nothing_for"> {
+  const is_federal = (row: ResourceRow) => FEDERAL_SPELLINGS.includes(row.state_code?.trim().toLowerCase() ?? "");
+  const state_help = group_entries(kinds, rows.filter(row => !is_federal(row)));
+  return {
+    state_help,
+    federal_help: group_entries(kinds, rows.filter(is_federal)),
+    nothing_for: kinds.map(kind => HELP_KINDS[kind].label).filter(label => !state_help.some(group => group.label === label)),
+  };
+}
+
+/**
+ * Help for a topic in a place, chosen by kind and state alone. What a person
+ * wrote in their case never changes it.
+ */
+export async function find_support(topic: string | null | undefined, state: case_state | null): Promise<SupportHelp> {
+  const kinds = kinds_for(topic);
+  const base = { topic: topic ?? null, state, find_help_path: find_help_for(topic ?? "", state) };
+  if (!kinds) return { ...base, topic_known: false, state_help: [], federal_help: [], nothing_for: [] };
+  return { ...base, topic_known: true, ...arrange_help(kinds, await read_entries(kinds, state)) };
 }

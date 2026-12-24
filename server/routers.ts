@@ -3584,70 +3584,23 @@ const resourceVerificationRouter = router({
 });
 
 // ─── Support Matcher Router: unified resource matching ───
-import { matchResources, PIPELINE_DOMAIN_MAP } from "./support-matcher";
+import { find_support } from "./support-matcher";
+import { find_place, read_case_state } from "./case-state";
 import { caseStateRouter } from "./routers/case-state";
 
 const supportMatcherRouter = router({
   match: publicProcedure
-    .input(z.object({
-      pipeline_type: z.string(),
-      jurisdiction: z.string().optional(),
-      urgency: z.enum(["crisis", "urgent", "standard", "informational"]).optional(),
-      need_keywords: z.array(z.string()).optional(),
-      domain: z.string().optional(),
-      limit: z.number().min(1).max(20).optional(),
-    }))
-    .query(async ({ input }) => {
-      const results = await matchResources({
-        pipeline_type: input.pipeline_type,
-        jurisdiction: input.jurisdiction || undefined,
-        urgency: input.urgency || undefined,
-        need_keywords: input.need_keywords || undefined,
-        domain: input.domain || PIPELINE_DOMAIN_MAP[input.pipeline_type] || undefined,
-        limit: input.limit || 5,
-      });
-      return results;
-    }),
+    .input(z.object({ pipeline_type: z.string(), jurisdiction: z.string().optional() }))
+    .query(({ input }) => find_support(input.pipeline_type, find_place(input.jurisdiction))),
 
   matchForCase: protectedProcedure
     .input(z.object({ caseId: z.number() }))
     .use(case_access("read"))
-    .query(async ({ input, ctx }) => {
-      // Get case details to extract pipeline type and jurisdiction
+    .query(async ({ input }) => {
       const { cases } = await import("../drizzle/schema");
-      const [caseData] = await db.select().from(cases).where(eq((cases as any).id, input.caseId as any)).limit(1);
-      if (!caseData) throw new TRPCError({ code: "NOT_FOUND", message: "Case not found" });
-
-      const pipeline_type = (caseData as any).pipeline_type || (caseData as any).pipelineType || "general_investigation";
-      const jurisdiction = (caseData as any).jurisdiction || undefined;
-
-      // Determine urgency from case signals if available
-      let urgency: "crisis" | "urgent" | "standard" | "informational" = "standard";
-      const signals = (caseData as any).intakeSignals || (caseData as any).signals;
-      if (signals) {
-        const signalStr = typeof signals === "string" ? signals : JSON.stringify(signals);
-        if (signalStr.includes("emergency") || signalStr.includes("immediate") || signalStr.includes("danger")) {
-          urgency = "crisis";
-        } else if (signalStr.includes("urgent") || signalStr.includes("denied") || signalStr.includes("evict")) {
-          urgency = "urgent";
-        }
-      }
-
-      const results = await matchResources({
-        pipeline_type,
-        jurisdiction: jurisdiction || undefined,
-        urgency,
-        domain: PIPELINE_DOMAIN_MAP[pipeline_type] || undefined,
-        limit: 5,
-      });
-
-      return {
-        case_id: input.caseId,
-        pipeline_type,
-        jurisdiction: jurisdiction || null,
-        urgency,
-        resources: results,
-      };
+      const [found] = await db.select({ topic: cases.pipelineType }).from(cases).where(eq(cases.id, input.caseId)).limit(1);
+      if (!found) throw new TRPCError({ code: "NOT_FOUND", message: "Case not found" });
+      return find_support(found.topic, await read_case_state(input.caseId));
     }),
 
   stats: publicProcedure.query(async () => {

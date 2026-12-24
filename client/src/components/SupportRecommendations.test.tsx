@@ -1,0 +1,61 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { Router } from "wouter";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { SupportEntry, SupportHelp } from "@shared/support-help";
+
+const state = vi.hoisted(() => ({ query: {} as Record<string, unknown>, asked: vi.fn() }));
+vi.mock("@/lib/trpc", () => ({
+  trpc: { supportMatcher: { matchForCase: { useQuery: (...asked: unknown[]) => { state.asked(...asked); return state.query; } } } },
+}));
+
+import { CaseSupportRecommendations } from "./SupportRecommendations";
+
+const entry = (id: number, more: Partial<SupportEntry> = {}): SupportEntry => ({
+  id, name: `Office ${id}`, about: null, who_for: null, how_to_apply: null, phone: "206-723-0500", website: "https://tenantsunion.org/", email: null, place: null, ...more,
+});
+const HELP: SupportHelp = {
+  topic: "tenant_rights", topic_known: true, state: { code: "WA", name: "Washington" },
+  state_help: [{ label: "Free legal help", entries: [entry(1), entry(2, { place: "Seattle" }), entry(3), entry(4)] }],
+  federal_help: [{ label: "Free legal help", entries: [entry(9)] }],
+  nothing_for: ["Housing and help with rent"],
+  find_help_path: "/find-help?problem=housing_violation&state=WA",
+};
+const show = (query: Record<string, unknown>) => {
+  state.query = { data: undefined, isLoading: false, isError: false, refetch: vi.fn(), ...query };
+  return renderToStaticMarkup(<Router ssrPath="/guide/7"><CaseSupportRecommendations caseId={7} /></Router>).replaceAll("&amp;", "&").replaceAll("&#x27;", "'");
+};
+
+beforeEach(() => state.asked.mockClear());
+
+describe("Support Resources For You", () => {
+  it("asks for the case it is shown on", () => {
+    show({ data: HELP });
+    expect(state.asked).toHaveBeenCalledWith({ caseId: 7 }, expect.objectContaining({ enabled: true }));
+  });
+
+  it("keeps the state's help apart from nationwide help, with numbers a person can tap", () => {
+    const page = show({ data: HELP });
+    expect(page.indexOf("In Washington")).toBeLessThan(page.indexOf("Anywhere in the country"));
+    expect(page).toContain('href="tel:+12067230500"');
+    expect(page).toContain("Serves Seattle");
+    expect(page).toContain("Show 1 more");
+    expect(page).not.toContain("Office 4");
+    expect(page).toContain("nothing on file in Washington for: Housing and help with rent");
+    expect(page).toContain('href="/find-help?problem=housing_violation&state=WA"');
+  });
+
+  it("shows no percent, rank or crisis label", () => {
+    expect(show({ data: HELP })).not.toMatch(/\d%|crisis|priority|matched/i);
+  });
+
+  it("says so when nothing was found, when it fails, and when the topic or state is unknown", () => {
+    const empty = { ...HELP, state_help: [], federal_help: [] };
+    expect(show({ data: { ...empty, nothing_for: ["Free legal help"] } })).toContain("nothing on file in Washington for: Free legal help");
+    expect(show({ data: { ...empty, topic_known: false, nothing_for: [] } })).toContain("We don't have a list for this kind of problem yet");
+    expect(show({ data: { ...empty, state: null } })).toContain("This case has no state set");
+    const failed = show({ isError: true });
+    expect(failed).toContain("We couldn't load this list. Your case is saved");
+    expect(failed).toContain("Try again");
+    for (const page of [show({ data: empty }), failed]) expect(page).toContain('href="/find-help');
+  });
+});

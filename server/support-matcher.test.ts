@@ -1,0 +1,158 @@
+/**
+ * Asks the real table definition, taken from the migrations, in a scratch
+ * Postgres. The Washington entries are stored ones, read on 2026-12-24.
+ */
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { PGlite } from "@electric-sql/pglite";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+const state = vi.hoisted(() => ({ query: vi.fn() }));
+vi.mock("./db", () => ({ pool: { query: state.query } }));
+
+import type { SupportGroup } from "@shared/support-help";
+import { ALL_PLACES } from "@shared/jurisdiction-substrate";
+import { find_support, HELP_KINDS, KINDS_BY_DOMAIN, kinds_for, PIPELINE_DOMAIN_MAP, state_spellings } from "./support-matcher";
+
+const MIGRATION = "supabase/migrations/20260816063000_visibility_legacy_tables_foundation.sql";
+const WASHINGTON = { code: "WA", name: "Washington" };
+const database = new PGlite();
+
+interface StoredEntry { name: string; category: string; state_code: string | null; phone?: string; website?: string; eligibility_notes?: string; is_active?: number }
+const HOUSING_AUTHORITY = { name: "Seattle Housing Authority", category: "housing_provider", state_code: "WA", phone: "206-615-3300", website: "https://seattlehousing.org", eligibility_notes: "Income-qualified Seattle residents" };
+const STORED: StoredEntry[] = [
+  { name: "Tenants Union of Washington State", category: "tenant_advocacy_organization", state_code: "Washington", phone: "206-723-0500", website: "https://tenantsunion.org/" },
+  { name: "Northwest Justice Project", category: "legal_aid_organization", state_code: "Washington", phone: "888-201-1014", website: "https://nwjustice.org/" },
+  { name: "Northwest Justice Project", category: "legal_aid", state_code: "WA", phone: "888-201-1014", website: "https://nwjustice.org", eligibility_notes: "Low-income Washingtonians" },
+  { name: "Housing Justice Project Eviction Defense", category: "legal_aid", state_code: "WA", phone: "206-267-7090", website: "https://tenantlawcenter.org", eligibility_notes: "King County renters facing eviction" },
+  HOUSING_AUTHORITY,
+  { name: "Plymouth Housing", category: "housing_rent", state_code: "wa-seattle", phone: "https://plymouthhousing.org", website: "https://plymouthhousing.org", eligibility_notes: "Chronically homeless adults" },
+  { name: "Basic Food (WA SNAP)", category: "food_nutrition", state_code: "wa-state", phone: "https://washingtonconnection.org", website: "https://washingtonconnection.org" },
+  { name: "WIC - Washington State", category: "benefits_office", state_code: "WA", phone: "800-841-1410", website: "https://doh.wa.gov/wic" },
+  { name: "Washington Office of Administrative Hearings", category: "benefits_appeals", state_code: "wa", phone: "https://oah.wa.gov/", website: "https://oah.wa.gov/" },
+  { name: "Washington Department of Labor and Industries", category: "workplace_safety_and_retaliation_enforcement", state_code: "wa", website: "https://www.lni.wa.gov/workers-rights/workplace-complaints/worker-rights-complaints" },
+  { name: "Wage and Hour Division", category: "federal_labor_enforcement_agency", state_code: "federal", phone: "866-487-9243", website: "https://www.dol.gov/agencies/whd" },
+  { name: "AARP", category: "senior_advocacy_organization", state_code: "national", phone: "888-687-2277", website: "https://www.aarp.org/" },
+  { name: "LawHelp.org", category: "legal_resource_directory", state_code: "national", phone: "unresolved_public_phone", website: "https://www.lawhelp.org/" },
+  // These must never show.
+  { name: "LADWP EZ-SAVE Program", category: "general_resource", state_code: null },
+  { name: "King County Bar Association – Lawyer Referral", category: "legal_aid", state_code: "WA" },
+  { name: "NHTSA", category: "enforcement", state_code: "Federal", website: "https://www.nhtsa.gov/vehicle-safety" },
+  { ...HOUSING_AUTHORITY, name: "An inactive entry", is_active: 0 },
+  { ...HOUSING_AUTHORITY, name: "An entry with no state", state_code: null },
+  { ...HOUSING_AUTHORITY, name: "Another state's entry", state_code: "OR" },
+];
+const OFFICES = ["Aberdeen", "Auburn", "Belltown", "Everett", "Kelso", "Yakima"].map(town => (
+  { name: `${town} Community Services Office`, category: "benefits_office", state_code: "WA", website: "https://www.dshs.wa.gov/office-locations" }));
+
+const names = (groups: SupportGroup[]) => groups.map(group => [group.label, ...group.entries.map(entry => entry.name)]);
+
+beforeAll(async () => {
+  const sql = readFileSync(resolve(process.cwd(), MIGRATION), "utf8");
+  const definition = /create table[^;]*?unified_resources[^;]*;/i.exec(sql)![0];
+  await database.exec(definition);
+  let id = 1;
+  const store = async (entry: StoredEntry) => {
+    const row = { id: id++, source_table: "test", source_id: String(id), resource_type: entry.category, domain: "civic", verification_status: "canonical", is_active: 1, ...entry };
+    const columns = Object.keys(row);
+    await database.query(`insert into unified_resources (${columns.join(", ")}) values (${columns.map((_, index) => `$${index + 1}`).join(", ")})`, Object.values(row));
+  };
+  for (const entry of [...STORED, ...OFFICES]) await store(entry);
+  // Newer rows of other kinds. The old lookup read only the newest 20.
+  for (let extra = 0; extra < 40; extra += 1) await store({ name: `Newer entry ${extra}`, category: "community_resource", state_code: "WA", phone: "206-555-0100" });
+}, 60_000);
+afterAll(() => database.close());
+beforeEach(() => state.query.mockImplementation((text: string, values: unknown[]) => database.query(text, values)));
+
+describe("help chosen by state and kind", () => {
+  it("answers for housing in Washington, though 40 newer rows are stored", async () => {
+    const help = await find_support("tenant_rights", WASHINGTON);
+    expect(names(help.state_help)).toEqual([
+      ["Renters' rights and housing complaints", "Tenants Union of Washington State"],
+      ["Free legal help", "Housing Justice Project Eviction Defense", "Northwest Justice Project"],
+      ["Housing and help with rent", "Seattle Housing Authority", "Plymouth Housing"],
+    ]);
+    expect(names(help.federal_help)).toEqual([["Free legal help", "LawHelp.org"]]);
+    expect(help.nothing_for).toEqual([]);
+    expect(help.find_help_path).toBe("/find-help?problem=housing_violation&state=WA");
+  });
+
+  it("answers for food, with food first", async () => {
+    const help = await find_support("snap_denial", WASHINGTON);
+    expect(names(help.state_help)).toEqual([
+      ["Benefits appeals", "Washington Office of Administrative Hearings"],
+      ["Food", "Basic Food (WA SNAP)"],
+      ["Benefits programs and offices", "WIC - Washington State"],
+      ["Free legal help", "Northwest Justice Project"],
+    ]);
+  });
+
+  it("answers for wages, and keeps nationwide offices apart", async () => {
+    const help = await find_support("wage_theft", WASHINGTON);
+    expect(names(help.state_help)[0]).toEqual(["Workers' rights complaints", "Washington Department of Labor and Industries"]);
+    expect(names(help.federal_help)[0]).toEqual(["Workers' rights complaints", "Wage and Hour Division"]);
+    expect(help.nothing_for).toEqual(["Jobs and unemployment"]);
+  });
+
+  it("says what is missing for elder care", async () => {
+    const help = await find_support("elder_abuse", WASHINGTON);
+    expect(help.nothing_for).toEqual(["Help for older adults"]);
+    expect(names(help.federal_help)[0]).toEqual(["Help for older adults", "AARP"]);
+    expect(help.find_help_path).toBe("/find-help?problem=elder_abuse&state=WA");
+  });
+
+  it("shows only nationwide help when the case has no state", async () => {
+    const help = await find_support("tenant_rights", null);
+    expect(help.state_help).toEqual([]);
+    expect(names(help.federal_help)).toEqual([["Free legal help", "LawHelp.org"]]);
+  });
+
+  it("doesn't guess for a topic it holds no kinds for", async () => {
+    for (const topic of ["other", null, "constructor"]) {
+      expect(await find_support(topic, WASHINGTON)).toMatchObject({ topic_known: false, state_help: [], federal_help: [] });
+    }
+  });
+
+  it("gives a phone only when it can be dialed, and names the place a local entry serves", async () => {
+    const { state_help } = await find_support("tenant_rights", WASHINGTON);
+    const plymouth = state_help.flatMap(group => group.entries).find(entry => entry.name === "Plymouth Housing");
+    expect(plymouth).toMatchObject({ phone: null, website: "https://plymouthhousing.org", place: "Seattle" });
+  });
+
+  it("leaves out offices that share one office-finder page", async () => {
+    const { state_help } = await find_support("benefits_denial", WASHINGTON);
+    expect(JSON.stringify(state_help)).not.toContain("Community Services Office");
+  });
+
+  it("carries no score, percent or urgency", async () => {
+    expect(JSON.stringify(await find_support("tenant_rights", WASHINGTON))).not.toMatch(/score|percent|urgency|rank/i);
+  });
+
+  it("passes a failure on instead of hiding it", async () => {
+    state.query.mockRejectedValueOnce(new Error("database is down"));
+    await expect(find_support("tenant_rights", WASHINGTON)).rejects.toThrow("database is down");
+  });
+});
+
+describe("what the lookup is built from", () => {
+  it("has kinds for every one of the 44 topics", () => {
+    expect(Object.keys(PIPELINE_DOMAIN_MAP)).toHaveLength(44);
+    for (const topic of Object.keys(PIPELINE_DOMAIN_MAP)) expect(kinds_for(topic), topic).not.toBeNull();
+    for (const kinds of Object.values(KINDS_BY_DOMAIN)) for (const kind of kinds) expect(HELP_KINDS[kind]).toBeDefined();
+  });
+
+  it("never reads one state's spelling as another's", () => {
+    const seen = new Map<string, string>();
+    for (const place of ALL_PLACES) for (const spelling of new Set(state_spellings(place))) {
+      expect(seen.get(spelling) ?? place.code, spelling).toBe(place.code);
+      seen.set(spelling, place.code);
+    }
+  });
+
+  it("takes nothing from what a person wrote", () => {
+    const router = readFileSync(resolve(process.cwd(), "server/routers.ts"), "utf8");
+    const lookup = router.slice(router.indexOf("const supportMatcherRouter"), router.indexOf("  stats: publicProcedure", router.indexOf("const supportMatcherRouter")));
+    expect(lookup).toContain('.use(case_access("read"))');
+    expect(lookup).not.toMatch(/signal|description|urgency|danger/i);
+  });
+});
