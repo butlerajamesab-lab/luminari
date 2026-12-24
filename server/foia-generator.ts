@@ -5,6 +5,10 @@
  * finds critical missing records. NOT user-triggered — the system evaluates case-stage
  * criteria and recommends requests when appropriate.
  *
+ * The law, the days and the fingerprint all come from the case's own state. With
+ * no state, or a law nobody has read at the source, no letter is written and the
+ * person is told why.
+ *
  * Architecture:
  * T1. Case-stage gating: evaluateCaseReadiness(caseId) → { ready, criteria, warmHandoff }
  * T2. Fingerprint generation: generateFingerprint(domain, recordType, agencyId, stateCode) → hash
@@ -32,7 +36,9 @@ import {
   type MissingRecord, type FoiaRequest,
 } from "../drizzle/schema";
 import { eq, and, inArray, sql } from "drizzle-orm";
-import { getAgenciesForRecord, normalizeDomainKey } from "./akb-lookup";
+import { getAgenciesForRecord, type AgencyRecordMatch } from "./akb-lookup";
+import { read_case_state, type case_state } from "./case-state";
+import { find_checked_records_law, type checked_records_law } from "./config/checked-records-laws";
 import { deadlineUnitLabel } from "./foia-deadline";
 
 // ─── Types ───
@@ -52,6 +58,10 @@ export interface CaseReadiness {
   warmHandoff: boolean;
   warmHandoffReasons: string[];
   eligibleRecords: MissingRecord[];
+  /** Records a letter can't be written for yet, each with a plain reason. */
+  blocked_records: Array<{ id: number; label: string; reason: string }>;
+  /** True when at least one letter would go out under a law with a fee waiver test. */
+  can_ask_fee_waiver: boolean;
 }
 
 export interface FoiaGenerationResult {
@@ -62,6 +72,40 @@ export interface FoiaGenerationResult {
   warmHandoff: boolean;
   warmHandoffReasons: string[];
   error?: string;
+}
+
+// ─── The case's own state, and its own law ───
+
+const CONFIDENCE_ORDER = { high: 3, medium: 2, low: 1 } as const;
+
+type letter_basis =
+  | { blocked: string }
+  | { blocked: null; match: AgencyRecordMatch; law: checked_records_law; fingerprint: string };
+
+/** Which agency, law and fingerprint a letter for this record would use. */
+async function resolve_letter_basis(
+  record: Pick<MissingRecord, "domain" | "recordType">,
+  state: case_state | null,
+): Promise<letter_basis> {
+  if (!state) {
+    return { blocked: "This case has no state set, so no letter was written. Set the state under Case settings, then try again." };
+  }
+  const matches = await getAgenciesForRecord(record.domain, record.recordType, state.code);
+  const match = [...matches].sort((a, b) => CONFIDENCE_ORDER[b.confidence] - CONFIDENCE_ORDER[a.confidence])[0];
+  if (!match?.statute) {
+    return { blocked: `Lighthouse has no public records law on file for ${state.name}, so no letter was written.` };
+  }
+  const law = find_checked_records_law(match.statute.stateCode);
+  if (!law) {
+    const whose = match.statute.stateCode === "US" ? "the federal" : `${state.name}'s`;
+    return { blocked: `Lighthouse hasn't checked ${whose} public records law yet, so no letter was written.` };
+  }
+  return {
+    blocked: null,
+    match,
+    law,
+    fingerprint: generateFingerprint(record.domain, record.recordType, match.agency?.id ?? null, state.code),
+  };
 }
 
 // ─── T1. Case-Stage Gating ───
@@ -90,6 +134,8 @@ export async function evaluateCaseReadiness(caseId: number): Promise<CaseReadine
       warmHandoff: false,
       warmHandoffReasons: [],
       eligibleRecords: [],
+      blocked_records: [],
+      can_ask_fee_waiver: false,
     };
   }
 
@@ -128,25 +174,29 @@ export async function evaluateCaseReadiness(caseId: number): Promise<CaseReadine
 
   const existingFingerprints = new Set(existingRequests.map((r: any) => r.fingerprint));
 
-  // Filter eligible records: critical/important, FOIA-eligible, no existing request
-  const eligibleRecords = foiaEligibleGaps.filter((g: any) => {
-    if (g.severity !== "critical" && g.severity !== "important") return false;
-    // Generate fingerprint to check for duplicates
-    const fp = generateFingerprint(
-      g.domain,
-      g.recordType,
-      null, // agencyId resolved later
-      "WA"  // default state
-    );
-    return !existingFingerprints.has(fp);
-  });
+  // Eligible: critical or important, open to a records request, and not already
+  // asked for. Each needs a letter basis, resolved the same way as generation.
+  const state = await read_case_state(caseId);
+  const eligibleRecords: MissingRecord[] = [];
+  const blocked_records: CaseReadiness["blocked_records"] = [];
+  let can_ask_fee_waiver = false;
+  for (const record of foiaEligibleGaps) {
+    if (record.severity !== "critical" && record.severity !== "important") continue;
+    const basis = await resolve_letter_basis(record, state);
+    if (basis.blocked !== null) {
+      blocked_records.push({ id: record.id, label: record.label, reason: basis.blocked });
+    } else if (!existingFingerprints.has(basis.fingerprint)) {
+      eligibleRecords.push(record);
+      can_ask_fee_waiver ||= basis.law.waiver_paragraph !== null;
+    }
+  }
 
   // Evaluate gating criteria
   const hasAnalyzedDocuments = analyzedDocumentCount > 0;
   const hasGapDetectionResults = gaps.length > 0;
-  const hasFoiaEligibleGaps = eligibleRecords.length > 0;
+  const hasFoiaEligibleGaps = eligibleRecords.length + blocked_records.length > 0;
 
-  const ready = hasAnalyzedDocuments && hasGapDetectionResults && hasFoiaEligibleGaps;
+  const ready = hasAnalyzedDocuments && hasGapDetectionResults && eligibleRecords.length > 0;
 
   // Warm handoff assessment
   const { warmHandoff, warmHandoffReasons } = assessWarmHandoff(caseRow, gaps);
@@ -166,6 +216,8 @@ export async function evaluateCaseReadiness(caseId: number): Promise<CaseReadine
     warmHandoff,
     warmHandoffReasons,
     eligibleRecords,
+    blocked_records,
+    can_ask_fee_waiver,
   };
 }
 
@@ -294,7 +346,8 @@ async function generateFoiaLetter(params: {
   statuteReference: string;
   responseDeadlineDays: number | null;
   responseDeadlineUnit: string | null;
-  feeWaiverAvailable: boolean;
+  feeParagraph: string;
+  officer: string;
   requesterName: string | null;
   requesterEmail: string | null;
   caseDescription: string | null;
@@ -313,20 +366,16 @@ async function generateFoiaLetter(params: {
     ? `\nPursuant to ${params.statuteName}, I expect a response within ${params.responseDeadlineDays} ${deadlineUnitLabel(params.responseDeadlineUnit)}. If you anticipate a delay, please notify me in writing of the reason for the delay and the expected date of response.\n`
     : `\nPlease respond to this request at your earliest convenience. If you anticipate a delay, please notify me in writing of the reason for the delay and the expected date of response.\n`;
 
-  const feeWaiverParagraph = params.feeWaiverAvailable
-    ? `\nI request a waiver of all fees associated with this request. Disclosure of the requested information is in the public interest because it is likely to contribute significantly to public understanding of the operations or activities of the government and is not primarily in my commercial interest.\n\nIf a fee waiver is not granted, please notify me of the estimated cost before processing this request. I am willing to pay reasonable fees up to $25.00. If estimated fees exceed this amount, please contact me for authorization.\n`
-    : `\nIf there are any fees associated with processing this request, please notify me of the estimated cost before proceeding. I am willing to pay reasonable fees up to $25.00. If estimated fees exceed this amount, please contact me for authorization.\n`;
-
   const letter = `${today}
 
-FOIA Officer / Public Records Officer
+${params.officer}
 ${params.agencyName}
 ${agencyAddress}
 ${params.agencyEmail ? `Email: ${params.agencyEmail}` : ""}
 
 RE: Public Records Request Pursuant to ${params.statuteName}
 
-Dear FOIA Officer:
+Dear ${params.officer}:
 
 Pursuant to ${params.statuteName} (${params.statuteReference}), I hereby request copies of the following records:
 
@@ -335,7 +384,9 @@ ${params.recordDescription}
 Record Type: ${params.recordType}
 ${params.caseDescription ? `\nContext for record identification: ${params.caseDescription}\n` : ""}
 I request that responsive records be provided in electronic format where available. If any portion of this request is denied, please cite the specific exemption(s) that justify the withholding and release any reasonably segregable non-exempt portions.
-${feeWaiverParagraph}${deadlineParagraph}
+
+${params.feeParagraph}
+${deadlineParagraph}
 If you have any questions regarding this request, or if I can provide clarification to assist in the identification of responsive records, please contact me at the information below.
 
 Thank you for your prompt attention to this matter.
@@ -374,7 +425,8 @@ export async function generateFoiaRequest(
     email?: string;
     address?: string;
     phone?: string;
-  }
+  },
+  ask_fee_waiver = false,
 ): Promise<FoiaGenerationResult> {
   // 1. Fetch the missing record
   const [missingRecord] = await db
@@ -401,26 +453,13 @@ export async function generateFoiaRequest(
     return { success: false, warmHandoff: false, warmHandoffReasons: [], error: "Case not found" };
   }
 
-  // 3. Resolve AKB agency data
-  const agencyMatches = await getAgenciesForRecord(
-    missingRecord.domain,
-    missingRecord.recordType,
-    "WA" // TODO: derive from case metadata when multi-state support is added
-  ) as any[];
-
-  // Use the highest-confidence agency match, or fall back to generic info
-  const primaryAgency = agencyMatches.sort((a, b) => {
-    const conf = { high: 3, medium: 2, low: 1 };
-    return (conf[b.confidence as keyof typeof conf] ?? 0) - (conf[a.confidence as keyof typeof conf] ?? 0);
-  })[0];
-
-  // 4. Generate fingerprint
-  const fingerprint = generateFingerprint(
-    missingRecord.domain,
-    missingRecord.recordType,
-    primaryAgency?.agency?.id ?? null,
-    "WA"
-  );
+  // 3. The case's own state decides the law, the agency and the fingerprint
+  const state = await read_case_state(caseId);
+  const basis = await resolve_letter_basis(missingRecord, state);
+  if (!state || basis.blocked !== null) {
+    return { success: false, warmHandoff: false, warmHandoffReasons: [], error: basis.blocked ?? undefined };
+  }
+  const { match, law, fingerprint } = basis;
 
   // 5. Check for duplicate
   const existing = await db
@@ -457,14 +496,15 @@ export async function generateFoiaRequest(
       domain: missingRecord.domain,
       recordType: missingRecord.recordType,
       recordDescription: missingRecord.description,
-      agencyName: primaryAgency?.agency?.agencyName ?? missingRecord.agencyType ?? "Records Custodian",
-      agencyAddress: primaryAgency?.agency?.mailingAddress ?? null,
-      agencyEmail: primaryAgency?.agency?.email ?? null,
-      statuteName: primaryAgency?.statute?.lawName ?? "Public Records Act",
-      statuteReference: primaryAgency?.statute?.statuteReference ?? missingRecord.legalBasis ?? "",
-      responseDeadlineDays: primaryAgency?.statute?.responseDeadlineDays ?? null,
-      responseDeadlineUnit: primaryAgency?.statute?.responseDeadlineUnit ?? null,
-      feeWaiverAvailable: primaryAgency?.statute?.feeWaiverAvailable ?? false,
+      agencyName: match.agency?.agencyName ?? missingRecord.agencyType ?? "Records Custodian",
+      agencyAddress: match.agency?.mailingAddress ?? null,
+      agencyEmail: match.agency?.email ?? null,
+      statuteName: law.law_name,
+      statuteReference: law.citation,
+      responseDeadlineDays: law.response_days,
+      responseDeadlineUnit: law.response_days_unit,
+      feeParagraph: (ask_fee_waiver && law.waiver_paragraph) || law.fee_paragraph,
+      officer: law.officer,
       requesterName: requesterInfo?.name ?? null,
       requesterEmail: requesterInfo?.email ?? null,
       caseDescription: caseRow.description,
@@ -492,24 +532,24 @@ export async function generateFoiaRequest(
     warmHandoff,
   });
 
-  const [result] = await db.insert(foiaRequests).values({
+  const [saved] = await db.insert(foiaRequests).values({
     caseId,
     userId,
     missingRecordId,
-    agencyId: primaryAgency?.agency?.id ?? null,
-    statuteId: primaryAgency?.statute?.id ?? null,
+    agencyId: match.agency?.id ?? null,
+    statuteId: match.statute?.id ?? null,
     domain: missingRecord.domain,
     recordType: missingRecord.recordType,
-    stateCode: "WA",
+    stateCode: state.code,
     requestFingerprint: fingerprint,
     letterContent,
     requesterName: requesterInfo?.name ?? null,
     requesterAddress: requesterInfo?.address ?? null,
     requesterEmail: requesterInfo?.email ?? null,
     requesterPhone: requesterInfo?.phone ?? null,
-    agencyName: primaryAgency?.agency?.agencyName ?? missingRecord.agencyType ?? null,
-    agencyAddress: primaryAgency?.agency?.mailingAddress ?? null,
-    agencyEmail: primaryAgency?.agency?.email ?? null,
+    agencyName: match.agency?.agencyName ?? missingRecord.agencyType ?? null,
+    agencyAddress: match.agency?.mailingAddress ?? null,
+    agencyEmail: match.agency?.email ?? null,
     status: "draft",
     gatingReason,
     warmHandoff,
@@ -517,9 +557,9 @@ export async function generateFoiaRequest(
     createdAt: now,
     updatedAt: now,
     responseDueAt,
-  });
+  }).returning({ id: foiaRequests.id });
 
-  const requestId = result.insertId;
+  const requestId = saved.id;
 
   // 9. Update missing_records status to "requested"
   await db
@@ -586,7 +626,8 @@ export async function generateAllEligibleRequests(
     email?: string;
     address?: string;
     phone?: string;
-  }
+  },
+  ask_fee_waiver = false,
 ): Promise<BatchGenerationResult> {
   const readiness = await evaluateCaseReadiness(caseId);
 
@@ -606,7 +647,7 @@ export async function generateAllEligibleRequests(
   const skipped: Array<{ recordType: string; reason: string }> = [];
 
   for (const record of readiness.eligibleRecords) {
-    const result = await generateFoiaRequest(caseId, record.id, userId, requesterInfo);
+    const result = await generateFoiaRequest(caseId, record.id, userId, requesterInfo, ask_fee_waiver);
     if (result.success) {
       generated.push(result);
     } else {

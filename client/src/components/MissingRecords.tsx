@@ -33,52 +33,38 @@ const STATUS_CONFIG = {
 } as const;
 
 interface AgencyInfo {
-  agencyName: string;
-  agencyComponent: string | null;
-  portalUrl: string | null;
+  agency_name: string;
+  agency_component: string | null;
+  portal_url: string | null;
   email: string | null;
-  mailingAddress: string | null;
-  submissionMethods: string;
-  statuteName: string;
-  statuteReference: string;
-  responseDeadlineDays: number | null;
-  feeWaiverAvailable: boolean;
-  confidence: string;
+  mailing_address: string | null;
+  law: { law_name: string; citation: string; response_days: number; response_days_unit: string } | null;
 }
 
-function AgencyCard({ agency }: { agency: AgencyInfo }) {
+export function AgencyCard({ agency }: { agency: AgencyInfo }) {
   return (
     <div className="bg-background/50 rounded-md p-2.5 border border-border/40 space-y-1.5">
       <div className="flex items-start gap-2">
         <Building2 className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
         <div className="flex-1 min-w-0">
           <p className="text-[11px] font-medium text-foreground">
-            {agency.agencyName}
-            {agency.agencyComponent && (
-              <span className="text-muted-foreground font-normal"> — {agency.agencyComponent}</span>
+            {agency.agency_name}
+            {agency.agency_component && (
+              <span className="text-muted-foreground font-normal"> — {agency.agency_component}</span>
             )}
           </p>
-          <div className="flex items-center gap-2 mt-1 flex-wrap">
-            <Badge variant="outline" className="text-[8px] px-1 py-0 bg-primary/5 text-primary/80 border-primary/20">
-              {agency.statuteReference}
-            </Badge>
-            {agency.responseDeadlineDays && (
-              <span className="text-[9px] text-muted-foreground">
-                {agency.responseDeadlineDays}-day response deadline
-              </span>
-            )}
-            {agency.feeWaiverAvailable && (
-              <Badge variant="outline" className="text-[8px] px-1 py-0 bg-emerald-500/10 text-emerald-400 border-emerald-500/20">
-                Fee waiver available
-              </Badge>
-            )}
-          </div>
+          {agency.law && (
+            <p className="mt-1 text-[10px] text-muted-foreground">
+              {agency.law.law_name} ({agency.law.citation}): {agency.law.response_days}{" "}
+              {agency.law.response_days_unit.replace("_", " ")} to answer
+            </p>
+          )}
         </div>
       </div>
       <div className="pl-5.5 flex items-center gap-3 flex-wrap">
-        {agency.portalUrl && (
+        {agency.portal_url && (
           <a
-            href={agency.portalUrl}
+            href={agency.portal_url}
             target="_blank"
             rel="noopener noreferrer"
             className="text-[9px] text-primary hover:underline flex items-center gap-0.5"
@@ -94,9 +80,9 @@ function AgencyCard({ agency }: { agency: AgencyInfo }) {
             <Mail className="h-2.5 w-2.5" /> {agency.email}
           </a>
         )}
-        {agency.mailingAddress && (
+        {agency.mailing_address && (
           <span className="text-[9px] text-muted-foreground flex items-center gap-0.5">
-            <MapPin className="h-2.5 w-2.5" /> {agency.mailingAddress}
+            <MapPin className="h-2.5 w-2.5" /> {agency.mailing_address}
           </span>
         )}
       </div>
@@ -250,10 +236,10 @@ export function MissingRecordsSection({ caseId }: { caseId: number }) {
 
   // Build a lookup map: recordType → agencies
   const agencyMap = new Map<string, AgencyInfo[]>();
-  if (akbData?.hasCoverage && akbData.records) {
+  if (akbData?.has_coverage) {
     for (const rec of akbData.records) {
-      if (rec.agencies.length > 0) {
-        agencyMap.set(rec.recordType, rec.agencies);
+      if (rec.offices.length > 0) {
+        agencyMap.set(rec.record_type, rec.offices);
       }
     }
   }
@@ -323,7 +309,7 @@ export function MissingRecordsSection({ caseId }: { caseId: number }) {
               {summary.activeGaps} gap{summary.activeGaps !== 1 ? "s" : ""}
             </Badge>
           )}
-          {akbData?.hasCoverage && (
+          {akbData?.has_coverage && (
             <Badge variant="outline" className="text-[9px] bg-violet-500/10 text-violet-400 border-violet-500/30">
               <Building2 className="h-2.5 w-2.5 mr-0.5" />
               Agency data available
@@ -395,7 +381,7 @@ export function MissingRecordsSection({ caseId }: { caseId: number }) {
       {/* Disclaimer */}
       <p className="text-[9px] text-muted-foreground/60 leading-relaxed">
         This analysis compares your uploaded evidence against known legal requirements for this case type.
-        {akbData?.hasCoverage
+        {akbData?.has_coverage
           ? " Agency contact information is sourced from the Agency Knowledge Base. Verify agency details before submitting any records requests."
           : " Missing records may indicate documents you haven't uploaded yet, or records the relevant agency was required to produce."
         }

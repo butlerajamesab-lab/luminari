@@ -2232,24 +2232,29 @@ const missingRecordsRouter = router({
       const hasCoverage = await hasAKBCoverage(pipelineType);
       if (!hasCoverage) return { has_coverage: false, records: [] };
 
+      const { read_case_state } = await import("./case-state");
+      const case_state = await read_case_state(input.caseId);
+      if (!case_state) return { has_coverage: false, records: [] };
+
       // Get missing records and resolve agencies
       const missing = await getMissingRecordsForCase(input.caseId, ["detected", "acknowledged"]);
       const withAgencies = await resolveAgenciesForMissingRecords(
         pipelineType,
-        missing.map((m: any) => ({ recordType: m.recordType, description: m.description, severity: m.severity })),
+        missing.map((m: any) => ({ recordType: m.recordType })),
+        case_state.code,
       );
       return { has_coverage: true, records: withAgencies };
     }),
 
   akbStatutes: protectedProcedure
-    .input(z.object({ stateCode: z.string().default("WA") }))
+    .input(z.object({ stateCode: z.string().trim().length(2) }))
     .query(async ({ input }) => {
       const { getStatutesForState } = (await import("./akb-lookup")) as any;
       return getStatutesForState(input.stateCode);
     }),
 
   akbAgencies: protectedProcedure
-    .input(z.object({ stateCode: z.string().default("WA") }))
+    .input(z.object({ stateCode: z.string().trim().length(2) }))
     .query(async ({ input }) => {
       const { getAgenciesForState } = (await import("./akb-lookup")) as any;
       return getAgenciesForState(input.stateCode);
@@ -2503,6 +2508,7 @@ const foiaRequestsRouter = router({
         address: z.string().optional(),
         phone: z.string().optional(),
       }).optional(),
+      ask_fee_waiver: z.boolean().default(false),
     }))
     .mutation(async ({ ctx, input }) => {
       await db_helpers.verifyCaseOwnership(input.caseId, ctx.user.id);
@@ -2511,7 +2517,8 @@ const foiaRequestsRouter = router({
         input.caseId,
         input.missingRecordId,
         ctx.user.id,
-        input.requesterInfo
+        input.requesterInfo,
+        input.ask_fee_waiver,
       );
     }),
 
@@ -2525,6 +2532,7 @@ const foiaRequestsRouter = router({
         address: z.string().optional(),
         phone: z.string().optional(),
       }).optional(),
+      ask_fee_waiver: z.boolean().default(false),
     }))
     .mutation(async ({ ctx, input }) => {
       await db_helpers.verifyCaseOwnership(input.caseId, ctx.user.id);
@@ -2532,7 +2540,8 @@ const foiaRequestsRouter = router({
       return generateAllEligibleRequests(
         input.caseId,
         ctx.user.id,
-        input.requesterInfo
+        input.requesterInfo,
+        input.ask_fee_waiver,
       );
     }),
 
