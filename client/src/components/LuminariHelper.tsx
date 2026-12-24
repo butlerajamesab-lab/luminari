@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { FEEDBACK_NOT_SAVED, WHO_READS_FEEDBACK } from "@shared/feedback";
 
 const FEEDBACK_TYPES = [
   { id: "question" as const, label: "Ask a Question", icon: HelpCircle, color: "text-blue-400" },
@@ -56,7 +57,7 @@ export function LuminariHelper() {
       setView("menu");
     },
     onError: () => {
-      toast.error("Failed to send feedback. Please try again.");
+      toast.error(FEEDBACK_NOT_SAVED);
     },
   });
 
@@ -205,6 +206,7 @@ export function LuminariHelper() {
                 {/* Type selector */}
                 <div className="relative">
                   <select
+                    aria-label="Kind of message"
                     value={feedbackType}
                     onChange={(e) => setFeedbackType(e.target.value as typeof feedbackType)}
                     className="w-full appearance-none bg-muted/30 border border-border/50 rounded-lg px-3 py-2 text-sm pr-8 focus:outline-none focus:ring-1 focus:ring-primary"
@@ -217,8 +219,11 @@ export function LuminariHelper() {
                 </div>
 
                 {/* Message */}
+                <p id="feedback-readers" className="text-xs text-muted-foreground">{WHO_READS_FEEDBACK}</p>
                 <textarea
                   ref={textareaRef}
+                  aria-label="Your message"
+                  aria-describedby="feedback-readers"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder={
