@@ -4478,11 +4478,11 @@
   "state": "WA",
   "date_checked": "2026-12-23",
   "deadline": {
-   "plain": "EEOC: 180 days, or 300 where a state or local agency enforces a similar law. Aim for 180. Federal job: 45 days. State agency: 6 months from the date of harm, or 12 months if it is about pregnancy",
+   "plain": "Washington State Human Rights Commission: 6 months from the date of harm, or 12 months if it is about pregnancy. This is usually the first to run out. EEOC: 300 days from the date of harm. Federal job: 45 days",
    "source": [
-    "https://www.eeoc.gov/time-limits-filing-charge",
-    "https://www.ecfr.gov/current/title-29/section-1601.13",
-    "https://www.hum.wa.gov/employment"
+    "https://www.hum.wa.gov/employment",
+    "https://www.eeoc.gov/field-office/seattle/timeliness",
+    "https://www.eeoc.gov/time-limits-filing-charge"
    ],
    "state_limit": "VERIFIED"
   },
@@ -4496,17 +4496,17 @@
    },
    {
     "step": "2",
-    "deadline": "Within 180 days of what happened, to be safe",
-    "action_required": "File a charge with the EEOC\nCall 800-669-4000.\nThe federal limit is 180 calendar days from the day it happened. It is 300 days if a state or local agency enforces a law against the same kind of discrimination. Aim for 180 so you do not have to rely on the longer one.\nWeekends and holidays count. If the last day falls on one, you have until the next business day.\nFor harassment, count from the last time it happened.\nhttps://www.eeoc.gov/time-limits-filing-charge",
-    "agency___contact": "EEOC: 800-669-4000",
+    "deadline": "6 months from the date of harm, or 12 months if it is about pregnancy",
+    "action_required": "File with the state, because its limit is usually shorter\nWashington State Human Rights Commission: 800-233-3247.\nThe limit is 6 months from the date of harm, or 12 months if it is about pregnancy.\nThe employer must have at least 8 employees. Religious organizations are not covered.\nStart early. Sending the questionnaire does not save your place. The Commission has to finish its intake, and you have to sign the charge, before the limit runs out.\nhttps://www.hum.wa.gov/employment",
+    "agency___contact": "Washington State Human Rights Commission: 800-233-3247",
     "documents_needed": "Your notes from step 1\nYour employer's name and address"
    },
    {
     "step": "3",
-    "deadline": "6 months from the date of harm, or 12 months if it is about pregnancy",
-    "action_required": "Ask about filing with the state too\nWashington State Human Rights Commission: 800-233-3247.\nState time limit: 6 months from the date of harm, or 12 months if it is about pregnancy.",
-    "agency___contact": "Washington State Human Rights Commission: 800-233-3247",
-    "documents_needed": "Your notes from step 1"
+    "deadline": "Within 300 days of what happened",
+    "action_required": "File a charge with the EEOC too\nCall 800-669-4000.\nIn Washington the federal limit is 300 calendar days from the day it happened. The employer must have at least 15 employees, or 20 if it is about age.\nWeekends and holidays count. If the last day falls on one, you have until the next business day.\nFor harassment, count from the last time it happened.\nhttps://www.eeoc.gov/field-office/seattle/timeliness",
+    "agency___contact": "EEOC: 800-669-4000",
+    "documents_needed": "Your notes from step 1\nYour employer's name and address"
    },
    {
     "step": "4",
@@ -4525,30 +4525,30 @@
   ],
   "official_sources": [
    "https://nwjustice.org/get-legal-help",
-   "https://www.ecfr.gov/current/title-29/section-1601.13",
+   "https://www.eeoc.gov/field-office/seattle/timeliness",
    "https://www.eeoc.gov/time-limits-filing-charge",
    "https://www.hum.wa.gov/employment",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
-   "Whether 180 or 300 days applies to each kind of discrimination in this state"
+   "Whether 300 days also applies to a complaint about genetic information"
   ],
   "contacts": [
-   {
-    "role": "federal_agency",
-    "office": "US Equal Employment Opportunity Commission (EEOC)",
-    "phone": "800-669-4000",
-    "web": "https://www.eeoc.gov/time-limits-filing-charge",
-    "source": "https://www.eeoc.gov/time-limits-filing-charge",
-    "status": "VERIFIED",
-    "date_checked": "2026-12-23"
-   },
    {
     "role": "state_agency",
     "office": "Washington State Human Rights Commission",
     "phone": "800-233-3247",
     "web": null,
     "source": "https://www.hum.wa.gov/employment",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "federal_agency",
+    "office": "US Equal Employment Opportunity Commission (EEOC)",
+    "phone": "800-669-4000",
+    "web": "https://www.eeoc.gov/field-office/seattle/timeliness",
+    "source": "https://www.eeoc.gov/time-limits-filing-charge",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
