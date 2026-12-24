@@ -84,6 +84,7 @@ function ReadinessPanel({
 }) {
   const { data: readiness, isLoading } = trpc.foiaRequests.evaluate.useQuery({ caseId });
   const [showRequesterForm, setShowRequesterForm] = useState(false);
+  const [ask_fee_waiver, set_ask_fee_waiver] = useState(false);
   const [requesterInfo, setRequesterInfo] = useState({
     name: "",
     email: "",
@@ -124,7 +125,7 @@ function ReadinessPanel({
 
   if (!readiness) return null;
 
-  const { ready, criteria, warmHandoff, warmHandoffReasons, eligibleRecords } = readiness;
+  const { ready, criteria, warmHandoff, warmHandoffReasons, eligibleRecords, blocked_records, can_ask_fee_waiver } = readiness;
 
   if (!ready) {
     return (
@@ -151,6 +152,7 @@ function ReadinessPanel({
               label={`FOIA-eligible gaps found (${criteria.foiaEligibleGapCount} eligible)`}
             />
           </div>
+          <BlockedRecords records={blocked_records} />
         </CardContent>
       </Card>
     );
@@ -195,6 +197,8 @@ function ReadinessPanel({
             </p>
           )}
         </div>
+
+        <BlockedRecords records={blocked_records} />
 
         {/* Requester info toggle */}
         <button
@@ -246,6 +250,21 @@ function ReadinessPanel({
           </div>
         )}
 
+        {can_ask_fee_waiver && (
+          <label className="flex items-start gap-2 text-xs text-foreground">
+            <input
+              type="checkbox"
+              className="mt-0.5"
+              checked={ask_fee_waiver}
+              onChange={event => set_ask_fee_waiver(event.target.checked)}
+            />
+            <span>
+              Ask federal agencies to waive their fees. Leave this off if the records are about you. The agency decides, and it
+              looks for records that help the public understand how the government works.
+            </span>
+          </label>
+        )}
+
         <Button
           size="sm"
           className="w-full text-xs"
@@ -256,6 +275,7 @@ function ReadinessPanel({
             generateAll.mutate({
               caseId,
               requesterInfo: Object.keys(info).length > 0 ? info : undefined,
+              ask_fee_waiver: can_ask_fee_waiver && ask_fee_waiver,
             });
           }}
           disabled={generateAll.isPending}
@@ -272,6 +292,32 @@ function ReadinessPanel({
         </p>
       </CardContent>
     </Card>
+  );
+}
+
+/** Says which records have no letter yet, and why, in the server's own words. */
+export function BlockedRecords({ records }: { records: { id: number; label: string; reason: string }[] }) {
+  const reasons = [...new Set(records.map(record => record.reason))];
+  if (reasons.length === 0) return null;
+  return (
+    <div role="status" className="space-y-2 rounded-md border border-amber-500/30 p-3 text-xs text-foreground">
+      {reasons.map(reason => (
+        <div key={reason}>
+          <p>{reason}</p>
+          <p className="text-muted-foreground">
+            {records.filter(record => record.reason === reason).map(record => record.label).join(", ")}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function OfficeNameNeeded() {
+  return (
+    <p role="status" className="rounded-md border border-amber-500/30 p-2.5 text-xs text-foreground">
+      This letter names a kind of office, not a real one. Before you send it, press Edit and add the office's own name and address.
+    </p>
   );
 }
 
@@ -411,6 +457,8 @@ function FoiaRequestCard({
                 </div>
               </div>
             )}
+
+            {request.agencyId == null && <OfficeNameNeeded />}
 
             {/* Letter content */}
             {editing ? (

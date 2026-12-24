@@ -19,6 +19,7 @@
  * Read-only. All queries use getPool() with bound parameters.
  */
 
+import { find_checked_records_law } from "./config/checked-records-laws";
 import { getPool } from "./db-legacy";
 
 export type AkbConfidence = "high" | "medium" | "low";
@@ -188,10 +189,14 @@ export async function getRecordTypesForDomain(domain: string): Promise<AkbRecord
  * Resolve candidate agencies + statute for a missing record.
  *
  * 1. Routing table (foia_agency_records) — curated, confidence-scored matches.
+ *    Only agencies and laws of the state asked for, or federal ones. A federal
+ *    match rated low is one whose own note says the state holds the record, so
+ *    the state's law is used instead.
  * 2. Fallback: statute-only match (agency = null) so generated letters still cite
  *    the correct statute and deadline even when no agency is mapped yet.
  *
- * Returns [] only when no statute exists for the state at all.
+ * Returns [] when the state has no law of its own on file. Another state's law,
+ * or the federal act, is never put in its place.
  */
 export async function getAgenciesForRecord(
   domain: string,
@@ -211,8 +216,10 @@ export async function getAgenciesForRecord(
        join public.foia_agency_records ar on ar.record_type_id = rt.id
        join public.foia_agencies a on a.id = ar.agency_id
        join public.foia_statutes s on s.id = ar.statute_id
-      where rt.domain = $1 and rt.record_type = $2`,
-    [normalizeDomainKey(domain), recordType],
+      where rt.domain = $1 and rt.record_type = $2
+        and a.state_code in ($3, 'US') and s.state_code = a.state_code
+        and not (a.state_code = 'US' and ar.confidence = 'low')`,
+    [normalizeDomainKey(domain), recordType, (stateCode ?? "").toUpperCase().trim()],
   );
 
   if (rows.length > 0) {
@@ -254,9 +261,9 @@ export async function getAgenciesForRecord(
   // Statute-only fallback — letter cites the right law; agency resolution
   // stays with the caller (e.g. missing_record.agency_type or manual choice).
   const statutes = await getStatutesForState(stateCode);
-  if (statutes.length === 0) return [];
   const code = (stateCode ?? "").toUpperCase().trim();
-  const preferred = statutes.find(s => s.stateCode === code) ?? statutes[0];
+  const preferred = statutes.find(s => s.stateCode === code);
+  if (!preferred) return [];
   return [{ confidence: "low", agency: null, statute: preferred, routingNotes: null }];
 }
 
@@ -271,19 +278,46 @@ export async function hasAKBCoverage(pipelineType: string): Promise<boolean> {
 
 export const AKBMissingRecords: any[] = [];
 
+/** One office as the Missing Records list shows it. */
+export interface record_office {
+  agency_name: string;
+  agency_component: string | null;
+  portal_url: string | null;
+  email: string | null;
+  mailing_address: string | null;
+  /** Only a law read at its source; null when it hasn't been. */
+  law: { law_name: string; citation: string; response_days: number; response_days_unit: string } | null;
+}
+
 /**
- * Attach agency/statute matches to each missing record for the case router
- * (foia.agenciesForCase). Input records: { recordType, description, severity }.
+ * The named offices for each missing record, for the case router
+ * (missingRecords.agenciesForCase). Records with no named office get an empty list.
  */
 export async function resolveAgenciesForMissingRecords(
   pipelineType: string,
-  records: Array<{ recordType: string; description?: string; severity?: string }>,
-  stateCode = "WA",
-): Promise<Array<{ recordType: string; description?: string; severity?: string; agencies: AgencyRecordMatch[] }>> {
+  records: Array<{ recordType: string }>,
+  stateCode: string,
+): Promise<Array<{ record_type: string; offices: record_office[] }>> {
   const out = [];
-  for (const rec of records) {
-    const agencies = await getAgenciesForRecord(pipelineType, rec.recordType, stateCode);
-    out.push({ ...rec, agencies });
+  for (const { recordType } of records) {
+    const matches = await getAgenciesForRecord(pipelineType, recordType, stateCode);
+    out.push({
+      record_type: recordType,
+      offices: matches.flatMap(({ agency, statute }) => {
+        if (!agency) return [];
+        const law = find_checked_records_law(statute?.stateCode);
+        return [{
+          agency_name: agency.agencyName,
+          agency_component: agency.agencyComponent,
+          portal_url: agency.portalUrl,
+          email: agency.email,
+          mailing_address: agency.mailingAddress,
+          law: law && {
+            law_name: law.law_name, citation: law.citation, response_days: law.response_days, response_days_unit: law.response_days_unit,
+          },
+        }];
+      }),
+    });
   }
   return out;
 }
