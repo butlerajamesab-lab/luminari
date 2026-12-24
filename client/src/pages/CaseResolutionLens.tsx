@@ -42,6 +42,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { InterpretationPanel } from "@/components/InterpretationPanel";
+import { WhereToFile } from "@/components/resolve/WhereToFile";
 import { use_handed_words } from "@/lib/typed-words";
 
 // ─── Resolution Pipeline Steps ───
@@ -93,15 +94,6 @@ export default function CaseResolutionLens() {
   const [selected_claim_type, set_selected_claim_type] = useState("");
   const [selected_domain, set_selected_domain] = useState("");
   const [graphExpanded, setGraphExpanded] = useState(false);
-  const [deadline_forum, set_deadline_forum] = useState("");
-  const [deadline_trigger_event, set_deadline_trigger_event] = useState("");
-  const [deadline_event_date, set_deadline_event_date] = useState("");
-
-  useEffect(() => {
-    set_deadline_forum("");
-    set_deadline_trigger_event("");
-    set_deadline_event_date("");
-  }, [current_case_id, selected_claim_type]);
 
   useEffect(() => {
     const claim_type = new URLSearchParams(window.location.search).get("claim_type");
@@ -217,8 +209,6 @@ export default function CaseResolutionLens() {
   const agency_query = trpc.dualLens.find_agency_and_forum.useQuery(
     {
       claim_type: selected_claim_type, jurisdiction, domain: selected_domain || undefined,
-      forum: deadline_forum || undefined, trigger_event: deadline_trigger_event || undefined,
-      event_date: deadline_event_date || undefined,
     },
     { enabled: step === "agency" && !!selected_claim_type }
   );
@@ -226,8 +216,6 @@ export default function CaseResolutionLens() {
   const action_query = trpc.dualLens.get_next_action.useQuery(
     {
       claim_type: selected_claim_type, jurisdiction, domain: selected_domain || undefined,
-      forum: deadline_forum || undefined, trigger_event: deadline_trigger_event || undefined,
-      event_date: deadline_event_date || undefined,
     },
     { enabled: step === "action" && !!selected_claim_type }
   );
@@ -927,44 +915,24 @@ export default function CaseResolutionLens() {
           <div className="space-y-6">
             <StepHeader
               title="Where to File"
-              description="Review agency and court references for applicability to your claim"
+              description="Offices that can take your complaint or help you with it"
               onBack={goBack}
             />
 
             {agency_query.isLoading ? (
               <LoadingState message="Finding agencies and forums..." />
             ) : agency_query.isError ? (
-              <EmptyState message="Agency and deadline references could not be loaded. No conclusion can be drawn from this failed lookup." />
+              <div className="space-y-3">
+                <p>The offices couldn't be loaded. Find Help still shows who to call.</p>
+                <Button variant="outline" onClick={() => navigate("/find-help")}>Open Find Help</Button>
+              </div>
             ) : (
               <div className="space-y-6">
-                <p className="text-xs text-muted-foreground">These are catalog references. Agency jurisdiction, eligibility and filing requirements still need confirmation.</p>
-                {/* Agencies */}
-                {agency_query.data?.agencies && agency_query.data.agencies.length > 0 && (
-                  <div className="space-y-3">
-                    <h3 className="text-sm font-semibold flex items-center gap-2">
-                      <Building2 className="w-4 h-4 text-primary" /> Administrative Agencies
-                    </h3>
-                    {agency_query.data.agencies.map((a: any) => (
-                      <Card key={a.id} className="border-border/50 hover:border-primary/30 transition-all">
-                        <CardContent className="py-4">
-                          <div className="flex items-start justify-between gap-3">
-                            <div className="flex-1 min-w-0">
-                              <h4 className="font-semibold text-sm">{a.agency}</h4>
-                              {a.agency_short && <p className="text-xs text-primary/70">{a.agency_short}</p>}
-                              {a.statute && <p className="text-xs text-muted-foreground mt-0.5">Statute: {a.statute}</p>}
-                              {a.complaint_pathway && (
-                                <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{a.complaint_pathway}</p>
-                              )}
-                              {a.response_timeline_days && (
-                                <p className="text-xs text-amber-400/80 mt-1">Source agency response interval: ~{a.response_timeline_days} days</p>
-                              )}
-                            </div>
-                            {a.domain && <Badge variant="outline" className="text-[10px] shrink-0">{a.domain}</Badge>}
-                          </div>
-                        </CardContent>
-                      </Card>
-                    ))}
-                  </div>
+                {agency_query.data && (
+                  <WhereToFile
+                    answer={agency_query.data}
+                    on_jurisdiction_change={update_jurisdiction}
+                  />
                 )}
 
                 {/* Courts */}
@@ -1009,54 +977,11 @@ export default function CaseResolutionLens() {
                         <CardContent className="py-4">
                           <h4 className="font-semibold text-sm">{w.title}</h4>
                           <p className="text-xs text-muted-foreground">{w.primary_agency} — {w.jurisdiction}</p>
-                          {w.estimated_duration && <p className="text-xs text-muted-foreground mt-1">Duration: {w.estimated_duration}</p>}
                         </CardContent>
                       </Card>
                     ))}
                   </div>
                 )}
-
-                {/* Source intervals remain references until applicability is established. */}
-                <div className="space-y-3">
-                  <h3 className="text-sm font-semibold flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-amber-500" /> Deadline references to review
-                  </h3>
-                  <p className="text-xs text-muted-foreground">{agency_query.data?.deadline_assessment.message}</p>
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    <div className="space-y-1">
-                      <Label htmlFor="deadline-jurisdiction">Jurisdiction to check</Label>
-                      <Input id="deadline-jurisdiction" value={jurisdiction} onChange={event => update_jurisdiction(event.target.value)} placeholder="For example, CO or Colorado" />
-                      <p className="text-xs text-muted-foreground">Confirm the jurisdiction for this situation; it is not established by the selected case.</p>
-                    </div>
-                    <div className="space-y-1">
-                      <Label htmlFor="deadline-forum">Agency or court, if known</Label>
-                      <Input id="deadline-forum" value={deadline_forum} onChange={event => set_deadline_forum(event.target.value)} placeholder="Name of agency or court" />
-                    </div>
-                    <div className="space-y-1">
-                      <Label htmlFor="deadline-trigger">Event starting the time limit</Label>
-                      <Input id="deadline-trigger" value={deadline_trigger_event} onChange={event => set_deadline_trigger_event(event.target.value)} placeholder="For example, receipt of a decision" />
-                    </div>
-                    <div className="space-y-1">
-                      <Label htmlFor="deadline-event-date">Date of that event, if known</Label>
-                      <Input id="deadline-event-date" type="date" value={deadline_event_date} onChange={event => set_deadline_event_date(event.target.value)} />
-                    </div>
-                  </div>
-                  <p className="text-xs text-muted-foreground">These details are context for review. Entering them does not establish a filing date.</p>
-                  {agency_query.data?.deadlines.map(reference => (
-                    <Card key={reference.id} className="border-amber-500/20 bg-amber-500/5">
-                      <CardContent className="py-3 space-y-1">
-                        <p className="text-sm font-medium">{reference.deadline_type} — {reference.jurisdiction}</p>
-                        <p className="text-xs text-muted-foreground">Source trigger: {reference.trigger_event || "Not recorded"}</p>
-                        <p className="text-xs text-muted-foreground">Authority reference: {reference.authority || "Not recorded"}</p>
-                        <p className="text-xs text-muted-foreground">
-                          Source interval: {reference.source_duration_days == null ? "Not recorded" : `${reference.source_duration_days} days`}. Days remaining have not been calculated.
-                        </p>
-                        {reference.extended_condition && <p className="text-xs text-muted-foreground">Possible extension condition in source: {reference.extended_condition}. Applicability is unverified.</p>}
-                      </CardContent>
-                    </Card>
-                  ))}
-                  <Button variant="outline" onClick={() => navigate("/deadline-calculator")}>Review agency filing instructions</Button>
-                </div>
 
                 {/* Escalation Routes */}
                 {agency_query.data?.escalations && agency_query.data.escalations.length > 0 && (
@@ -1075,9 +1000,6 @@ export default function CaseResolutionLens() {
                   </div>
                 )}
 
-                {(!agency_query.data?.agencies?.length && !agency_query.data?.courts?.length) && (
-                  <EmptyState message="No specific agencies or courts found for this claim type and jurisdiction combination." />
-                )}
                 <div className="flex justify-end">
                   <Button onClick={goNext} className="gap-2">
                     Get My Next Action <Sparkles className="w-4 h-4" />
@@ -1100,14 +1022,14 @@ export default function CaseResolutionLens() {
             {action_query.isLoading ? (
               <LoadingState message="Generating your action plan..." />
             ) : action_query.isError ? (
-              <EmptyState message="Action references could not be loaded. Deadline applicability is unknown; retry the lookup." />
+              <EmptyState message="Your next steps couldn't be loaded. Try again. Your time limit isn't checked, so ask an office today how long you have." />
             ) : action_query.data ? (
               <div className="space-y-6">
                 <Card className="border-amber-500/30 bg-amber-500/5">
                   <CardContent className="py-4 space-y-2">
-                    <p className="text-sm font-semibold">Filing deadline not established</p>
-                    <p className="text-xs text-muted-foreground">{action_query.data.deadline_assessment.message}</p>
-                    <Button variant="outline" onClick={() => setStep("agency")}>Review forum and triggering event</Button>
+                    <p className="text-sm font-semibold">Your time limit isn't checked yet</p>
+                    <p className="text-sm">{action_query.data.deadline_assessment.message}</p>
+                    <Button variant="outline" onClick={() => setStep("agency")}>See who to ask</Button>
                   </CardContent>
                 </Card>
 
@@ -1144,7 +1066,7 @@ export default function CaseResolutionLens() {
                                   <Badge variant="outline" className="text-[10px]">{action.urgency}</Badge>
                                 </div>
                                 <p className="text-xs text-muted-foreground">{action.detail}</p>
-                                {action.href && <Button variant="link" className="px-0" onClick={() => navigate(action.href)}>Open referenced guidance</Button>}
+                                {action.href && <Button variant="link" className="px-0" onClick={() => navigate(action.href)}>{action.type === "deadline" ? "Open Find Help" : "Open referenced guidance"}</Button>}
                               </div>
                               <span className="text-xs text-muted-foreground/50 shrink-0">#{action.priority}</span>
                             </div>

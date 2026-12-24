@@ -15,8 +15,9 @@ import { getCurrentCanonicalState } from "../services/current-canonical-state";
 import { barrier_reference_scope, reference_matches_domain, reference_strings } from "../diagnostic-reference-contract";
 import { read_diagnostic_signals, read_diagnostic_signal_summary } from "../diagnostic-signal-runtime";
 import { get_reviewed_claim_reference, match_catalog_claims, reviewed_barrier_references, reviewed_claim_catalog, reviewed_source_context, reviewed_proof_reference_issue, type claim_catalog_row } from "../reviewed-claim-references";
-import { assess_resolution_deadlines, deadline_jurisdiction_code, deadline_review_action } from "../resolution-deadline-contract";
-import { read_resolution_deadlines, read_resolution_workflows, read_resolution_agencies,
+import { deadline_jurisdiction_code } from "../resolution-deadline-contract";
+import { claim_find_help_path, claim_problem, deadline_not_checked, national_offices, offices_for_state } from "../resolution-office-scope";
+import { read_resolution_workflows, read_resolution_agencies,
   read_resolution_courts, read_resolution_escalations } from "../resolution-reference-runtime";
 
 // Normalize legacy request keys once, at the transport boundary.
@@ -196,16 +197,12 @@ export const dualLensRouter = router({
     .input(resolution_action_input)
     .query(async ({ input }) => {
       const jurisdiction_code = deadline_jurisdiction_code(input.jurisdiction);
-      const [agencies, courts, workflows, deadline_references, escalations] = await Promise.all([
+      const problem = claim_problem(input.claim_type, input.domain);
+      const [agencies, courts, workflows, escalations] = await Promise.all([
         read_resolution_agencies(), read_resolution_courts(), read_resolution_workflows(),
-        read_resolution_deadlines(), read_resolution_escalations(),
+        read_resolution_escalations(),
       ]);
       const domain_keywords = (input.domain || input.claim_type).toLowerCase().split(/[\s_-]+/).filter(word => word.length > 2);
-      const relevant_agencies = agencies.filter(reference => {
-        const text = [reference.agency, reference.agency_short, reference.domain, reference.statute,
-          reference.complaint_pathway, JSON.stringify(reference.statutory_authority)].join(" ").toLowerCase();
-        return domain_keywords.some(word => text.includes(word));
-      });
       const relevant_courts = jurisdiction_code ? courts.filter(reference =>
         deadline_jurisdiction_code(reference.jurisdiction) === jurisdiction_code,
       ) : [];
@@ -218,14 +215,14 @@ export const dualLensRouter = router({
       const relevant_escalations = escalations.filter(reference =>
         reference.workflow_id != null && workflow_ids.has(reference.workflow_id),
       );
-      const deadline_assessment = assess_resolution_deadlines(deadline_references, input);
       return {
         reference_status: "applicability_not_established" as const,
-        agencies: relevant_agencies.slice(0, 8),
+        agencies: offices_for_state(agencies, jurisdiction_code, input.domain || input.claim_type),
+        national_offices: national_offices(problem),
+        find_help_path: claim_find_help_path(problem, jurisdiction_code),
         courts: relevant_courts.slice(0, 5),
         workflows: relevant_workflows.slice(0, 3),
-        deadlines: deadline_assessment.references,
-        deadline_assessment,
+        deadline_assessment: deadline_not_checked(input.jurisdiction),
         escalations: relevant_escalations.slice(0, 3),
       };
     }),
@@ -237,11 +234,10 @@ export const dualLensRouter = router({
   get_next_action: publicProcedure
     .input(resolution_action_input)
     .query(async ({ input }) => {
-      const [deadline_references, workflows] = await Promise.all([
-        read_resolution_deadlines(), read_resolution_workflows(),
-      ]);
-      const deadline_assessment = assess_resolution_deadlines(deadline_references, input);
+      const workflows = await read_resolution_workflows();
+      const deadline_assessment = deadline_not_checked(input.jurisdiction);
       const jurisdiction_code = deadline_jurisdiction_code(input.jurisdiction);
+      const find_help_path = claim_find_help_path(claim_problem(input.claim_type, input.domain), jurisdiction_code);
       const domain_keywords = (input.domain || input.claim_type).toLowerCase().split(/[\s_-]+/).filter(word => word.length > 2);
       const matched_workflow = jurisdiction_code ? workflows.find(reference => {
         const text = [reference.domain, reference.primary_agency, reference.title].join(" ").toLowerCase();
@@ -259,7 +255,14 @@ export const dualLensRouter = router({
         href?: string;
       }> = [];
 
-      actions.push(deadline_review_action(deadline_assessment));
+      actions.push({
+        priority: 1,
+        action: "Ask today how long you have",
+        detail: deadline_assessment.message,
+        urgency: "unknown",
+        type: "deadline",
+        href: find_help_path,
+      });
 
       // Add workflow-driven actions
       if (matched_workflow) {

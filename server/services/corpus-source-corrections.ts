@@ -12,8 +12,18 @@ type source_correction = {
   source_document: string;
   // Some sheets drop the document name and keep only the state code.
   jurisdiction_code: string;
+  // For wording that belongs to one organization, such as a phone number: many
+  // sheets name neither the document nor the state, so match it in any row.
+  every_document?: true;
+  // Only rows that are about this organization.
+  only_for?: (row_owner: row_owner) => boolean;
   replacements: ReadonlyArray<readonly [string, string]>;
 };
+
+type row_owner = { names: ReadonlyArray<string>; org_code: unknown };
+
+const is_tenant_law_center = ({ names, org_code }: row_owner) =>
+  names.some(name => name.startsWith("Tenant Law Center")) || org_code === "WAREG-078" || org_code === "WAREG-151";
 
 export const CORPUS_SOURCE_CORRECTIONS: ReadonlyArray<source_correction> = [
   {
@@ -242,18 +252,48 @@ export const CORPUS_SOURCE_CORRECTIONS: ReadonlyArray<source_correction> = [
         "WA State Human Rights Commission (WSHRC): 800-233-3247 — 1-year deadline. Start early. Sending the questionnaire does not save your place. The Commission has to finish its intake, and you have to sign the charge, before the limit runs out."],
     ],
   },
+  {
+    id: "washington-tenant-law-center-phone",
+    // The files give it the Housing Justice Project's old number. Comes before the entry that corrects that number.
+    authority: "Tenant Law Center, Catholic Community Services: https://ccsww.org/services/tenant-law-center/. Read December 24, 2026.",
+    source_document: "luminari-washington-ENRICHED-PASS3-2026",
+    jurisdiction_code: "WA",
+    every_document: true,
+    only_for: is_tenant_law_center,
+    replacements: [["206-267-7090", "206-580-0762"]],
+  },
+  {
+    id: "washington-legal-help-phones",
+    authority: "Each organization's own page, read December 24, 2026. Housing Justice Project: https://www.kcba.org/About-KCBA/Contact-Us. Columbia Legal Services, Seattle and Yakima: https://columbialegal.org/about/. Benefits Law Center: https://benefitslawcenter.org/contact-blc/. Seattle Office of Police Accountability: https://www.seattle.gov/opa/about-us/contact-us.",
+    source_document: "luminari-washington-ENRICHED-PASS3-2026",
+    jurisdiction_code: "WA",
+    every_document: true,
+    replacements: [
+      ["206-267-7090", "206-267-7100"],
+      ["206-464-5933", "206-464-5911"],
+      ["509-865-5200", "509-575-5593"],
+      ["206-408-4274", "206-686-7252"],
+      ["206-233-5030", "206-684-8797"],
+    ],
+  },
 ];
 
-const CORRECTED_FIELDS = ["name", "organization_name", "website_url", "address", "eligibility_summary", "apply_notes", "description", "excerptForJurisdiction"] as const;
+const CORRECTED_FIELDS = ["name", "organization_name", "phone", "website_url", "address", "eligibility_summary", "apply_notes", "description", "excerptForJurisdiction"] as const;
 
 type correctable = { [field in typeof CORRECTED_FIELDS[number]]?: string | null } & { payload: Record<string, unknown> };
 
 export function apply_source_corrections<T extends correctable>(artifact_key: string, input: T): T {
   const row = input.payload.row as Record<string, unknown> | undefined;
   const documents = [artifact_key, row?.source_document_id, row?._source_file];
-  const corrections = CORPUS_SOURCE_CORRECTIONS.filter(({ source_document, jurisdiction_code }) =>
-    row?.jurisdiction_code === jurisdiction_code
-    || documents.some(value => typeof value === "string" && value.includes(source_document)));
+  const owner: row_owner = {
+    names: [input.name, row?.program_name, row?.org_name].filter((value): value is string => typeof value === "string"),
+    org_code: row?.org_code,
+  };
+  const corrections = CORPUS_SOURCE_CORRECTIONS.filter(({ source_document, jurisdiction_code, every_document, only_for }) =>
+    (every_document
+      || row?.jurisdiction_code === jurisdiction_code
+      || documents.some(value => typeof value === "string" && value.includes(source_document)))
+    && (!only_for || only_for(owner)));
   if (!corrections.length) return input;
 
   const applied = new Set<source_correction>();

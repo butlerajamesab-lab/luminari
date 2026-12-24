@@ -47,7 +47,7 @@ function SourceLine({ source }: { source: FindHelpSource }) {
   );
 }
 
-function ContactCard({ contact }: { contact: FindHelpContact }) {
+export function ContactCard({ contact }: { contact: FindHelpContact }) {
   return (
     <li className="space-y-3 rounded-lg border border-border p-4">
       <h3 className="text-lg font-semibold">{contact.name}</h3>
