@@ -4,6 +4,7 @@ import { useAuth } from "@/core/hooks/useAuth";
 import { useCase } from "@/contexts/CaseContext";
 import { trpc } from "@/lib/trpc";
 import { getLoginUrl } from "@/const";
+import { QuietCrisisLine } from "@/components/benefits/QuietCrisisLine";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -2518,6 +2519,7 @@ export default function Welcome() {
           )}
         </div>
       </header>
+      <QuietCrisisLine />
 
       <main className="flex-1 px-4 py-8 sm:py-12">
         <div className="max-w-4xl mx-auto space-y-8">
