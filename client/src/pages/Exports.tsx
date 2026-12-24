@@ -6,6 +6,7 @@ import { useLocation } from "wouter";
 import { FileText, Users, Clock, Network, Loader2, ExternalLink, Printer, Download, HardDrive, FileJson, Globe, Shield } from "lucide-react";
 import { useState, useRef, useCallback } from "react";
 import { toast } from "sonner";
+import { WholeCaseDownload } from "@/components/exports/WholeCaseDownload";
 
 export type SovereignExportType = "full-bundle" | "json-dump";
 
@@ -169,9 +170,11 @@ export default function Exports() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Export Evidence</h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Generate reports, download offline bundles, or export raw data for sovereign access.
+          Take your whole case with you, or make a report from it.
         </p>
       </div>
+
+      <WholeCaseDownload key={currentCaseId} case_id={currentCaseId} />
 
       {/* ─── SOVEREIGN EXPORT SECTION ─── */}
       <div>
@@ -180,7 +183,7 @@ export default function Exports() {
           <h2 className="text-lg font-semibold text-foreground">Sovereign Export</h2>
         </div>
         <p className="text-sm text-muted-foreground mb-4">
-          Download your entire case as a self-contained file. No internet, no platform dependency, no capture risk. These files work forever.
+          What Lighthouse worked out from your files, in one file that opens without the internet. Your original files aren't in these two. They're in "Download my whole case" above.
         </p>
         <div className="grid gap-4 md:grid-cols-2">
           {/* HTML Bundle */}
@@ -300,7 +303,6 @@ export default function Exports() {
         <CardContent className="p-6 text-center">
           <p className="text-sm text-muted-foreground">
             All reports include exhibit numbering, citation tables, chain-of-custody metadata, and professional formatting.
-            Sovereign exports contain your complete case data with no external dependencies.
           </p>
         </CardContent>
       </Card>
