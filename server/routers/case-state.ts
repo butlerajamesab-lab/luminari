@@ -12,6 +12,7 @@ import { cases, caseState, caseFlags } from "../../drizzle/schema";
 import { eq, and } from "drizzle-orm";
 import { emitSignal } from "../live-signal-emitter";
 import { isMissingCaseCommitmentRelation } from "../case-commitment-availability";
+import { shown_name, shown_saved_help } from "../services/shown-entry";
 
 async function verify_case_ownership(case_id: number, user_id: number) {
   const [case_row] = await db.select({ id: cases.id, user_id: cases.userId })
@@ -115,7 +116,7 @@ async function list_case_resource_links(case_id: number) {
         order by created_at, resource_ref`,
       [case_id]
     );
-    return rows;
+    return rows.map(shown_saved_help);
   } catch {
     return [] as Array<Record<string, unknown>>;
   }
@@ -380,7 +381,7 @@ export const caseStateRouter = router({
           input.case_id,
           ctx.user.id,
           input.resource_ref,
-          input.resource_name ?? null,
+          input.resource_name == null ? null : shown_name(input.resource_name),
           input.source_lane ?? null,
           Date.now(),
         ]

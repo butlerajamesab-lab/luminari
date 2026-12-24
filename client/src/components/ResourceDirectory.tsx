@@ -1,4 +1,4 @@
-import { NO_PHONE_NUMBER } from "@/components/PhoneNumbers";
+import { NoPhone } from "@/components/PhoneNumbers";
 import { main_phone_number } from "@shared/contact-details";
 import { trpc } from "@/lib/trpc";
 import {
@@ -28,6 +28,8 @@ type CompactResource = {
   description?: string | null;
   apply_notes?: string | null;
   contacts: CompactContact[];
+  /** The entry has a phone we can't show, which is not the same as having none. */
+  phone_not_shown?: boolean;
 };
 
 type CompactSearchResponse = {
@@ -226,7 +228,7 @@ export function ResourceDirectory({
                   )}
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {!call_href && <span className="text-xs text-muted-foreground">{NO_PHONE_NUMBER}</span>}
+                  {!call_href && <NoPhone entry={resource} className="text-xs text-muted-foreground" />}
                   {call_href && (
                     <a
                       href={call_href}

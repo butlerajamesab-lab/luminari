@@ -2,6 +2,7 @@ import type { PoolClient } from "pg";
 import { getPool } from "../db";
 import { loadCurrentCaseExportData } from "../export-current";
 import { CASE_COLUMN, FILES_TABLE, IN_THE_DOWNLOAD, LEFT_OUT, type CaseKey, type CaseTable } from "./tables";
+import { shown_saved_help } from "../services/shown-entry";
 
 export type Row = Record<string, unknown>;
 export type CaseFile = {
@@ -233,7 +234,8 @@ export async function gather_case(case_row: { id: number; userId: number } & Row
     const tables: GatheredCase["tables"] = [];
     for (const source of IN_THE_DOWNLOAD) {
       if (!present.has(source.table) || (source.through && !present.has(source.through.table))) continue;
-      const rows = await read(source.table, where(source), source.order);
+      const stored = await read(source.table, where(source), source.order);
+      const rows = source.table === "case_resource_links" ? stored.map(shown_saved_help) : stored;
       tables.push({
         source,
         rows: rows.map(row => clean_history(source, without_addresses(source.only ? Object.fromEntries(source.only.map(name => [name, row[name] ?? null])) : row) as Row)),

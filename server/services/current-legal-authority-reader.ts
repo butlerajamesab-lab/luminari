@@ -1,4 +1,5 @@
 import { query_with_diagnostics } from "../db-legacy";
+import { shown_entry } from "./shown-entry";
 
 export type Legal_authority_reference = {
   object_ref: string;
@@ -88,7 +89,7 @@ export async function read_current_legal_authorities(input: {
     jurisdiction_unresolved_total: count(row.jurisdiction_unresolved_total),
     limit: input.limit ?? 100,
     offset: input.offset ?? 0,
-    items: row.items as Legal_authority_reference[],
+    items: (row.items as Legal_authority_reference[]).map(shown_entry),
     catalog: "current_legal_authority_catalog_v2",
     reference_kind: "source_authority_reference",
     window_only: true,
@@ -111,5 +112,5 @@ export async function read_current_legal_authority(object_ref: string) {
       order by p.created_at desc limit 1
     ) p on true`, [object_ref], { label: "legal_authority_detail", pool_acquire_timeout_ms: 1_000, query_timeout_ms: 5_000 });
   if (result.rows.length > 1) throw new Error("Legal authority reference is ambiguous");
-  return (result.rows[0] as Legal_authority_reference | undefined) ?? null;
+  return result.rows[0] ? shown_entry(result.rows[0]) : null;
 }

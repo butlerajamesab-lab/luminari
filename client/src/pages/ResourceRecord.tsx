@@ -1,4 +1,4 @@
-import { NO_PHONE_NUMBER, PhoneNumbers } from "@/components/PhoneNumbers";
+import { NoPhone, PhoneNumbers } from "@/components/PhoneNumbers";
 import {
   ArrowLeft,
   ExternalLink,
@@ -94,6 +94,8 @@ type ResourceRecord = {
     ledgerhash?: string;
   } | null;
   contacts?: Contact[];
+  /** The entry has a phone we can't show, which is not the same as having none. */
+  phone_not_shown?: boolean;
   locations?: ResourceLocation[];
 };
 
@@ -320,14 +322,14 @@ export default function ResourceRecord() {
               </section>
             )}
 
-            {contacts.length > 0 && (
+            {(contacts.length > 0 || resource.phone_not_shown) && (
               <section className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
                 <h2 className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
                   Contact
                 </h2>
                 <div className="mt-3 grid gap-2">
                   {!contacts.some(({ contact_type }) => ["phone", "hotline"].includes(contact_type.toLowerCase())) && (
-                    <p className="text-sm">{NO_PHONE_NUMBER}</p>
+                    <NoPhone entry={resource} className="text-sm" />
                   )}
                   {contacts.map((contact, index) => (
                     <ContactRow

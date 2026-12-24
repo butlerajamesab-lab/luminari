@@ -31,7 +31,7 @@ describe("current source authority reader", () => {
     const reference = { object_ref: "a".repeat(64), artifact_key: "state.docx", source_candidate_hash: "b".repeat(64),
       source_locator: "lines:21-47:statutory_authority", state_code: "IA", source_authority_text: "25 U.S.C. § 1301" };
     query.mockResolvedValue({ rows: [reference] });
-    expect(await read_current_legal_authority(reference.object_ref)).toBe(reference);
+    expect(await read_current_legal_authority(reference.object_ref)).toEqual(reference);
     expect(query.mock.calls[0][1]).toEqual([reference.object_ref]);
     expect(query.mock.calls[0][0]).toContain("where object_ref=$1 and object_class='legal_authority' and legal_catalog_ready is true");
     expect(query.mock.calls[0][0]).toContain("p.candidate_hash=c.source_candidate_hash and p.artifact_key=c.artifact_key");
