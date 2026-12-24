@@ -15,6 +15,7 @@
  */
 
 import { query_with_diagnostics } from "../db";
+import { error_kind } from "../_core/error-words";
 
 // All registry reads share the same timeout budget.
 // Pool acquire: fail fast so a saturated pool doesn't queue indefinitely.
@@ -67,7 +68,7 @@ export async function getJurisdictions() {
   } catch (error) {
     if (jurisdictions_cache) {
       console.warn("[Registry] using stale jurisdictions cache after DB failure", {
-        error: error instanceof Error ? error.message : String(error),
+        error: error_kind(error),
         stale_count: jurisdictions_cache.rows.length,
       });
       return jurisdictions_cache.rows;

@@ -31,6 +31,7 @@ import { getSnapshotHash } from "../lib/get-snapshot-hash";
 import { normalizeClaimType } from "../lib/normalize-claim-type";
 import { computeCanonicalHash, sortByFields } from "../lib/determinism";
 import { routeCase, applySovereignOverride, generateJurisdictionExplanation, type JurisdictionRoute } from "./jurisdiction-engine";
+import { error_kind } from "../_core/error-words";
 
 export type InterpretationTraceRow = {
   claimId: number | null;
@@ -114,7 +115,7 @@ export async function getCaseInterpretation(
   try {
     return await interpretCase(caseId);
   } catch (error) {
-    console.error(`[getCaseInterpretation] Error for caseId ${caseId}:`, error);
+    console.error(`[getCaseInterpretation] Error for caseId ${caseId}:`, error_kind(error));
     return null;
   }
 }
@@ -229,7 +230,7 @@ export async function interpretCase(
 
     return output;
   } catch (error) {
-    console.error(`[Interpretation] Error interpreting case ${caseId}:`, error);
+    console.error(`[Interpretation] Error interpreting case ${caseId}:`, error_kind(error));
     return {
       caseId,
       snapshotHash: "error",
@@ -268,7 +269,7 @@ async function readClaimsForSnapshot(
       [caseId]
     );
   } catch (error) {
-    console.error(`[Interpretation] Error reading claims:`, error);
+    console.error(`[Interpretation] Error reading claims:`, error_kind(error));
     return [];
   }
 }
@@ -284,7 +285,7 @@ async function readFindingsForSnapshot(
       [caseId]
     );
   } catch (error) {
-    console.error(`[Interpretation] Error reading findings:`, error);
+    console.error(`[Interpretation] Error reading findings:`, error_kind(error));
     return [];
   }
 }
@@ -300,7 +301,7 @@ async function readSignalsForSnapshot(
       [caseId]
     );
   } catch (error) {
-    console.error(`[Interpretation] Error reading signals:`, error);
+    console.error(`[Interpretation] Error reading signals:`, error_kind(error));
     return [];
   }
 }
@@ -316,7 +317,7 @@ async function readContradictionsForSnapshot(
       [caseId]
     );
   } catch (error) {
-    console.error(`[Interpretation] Error reading contradictions:`, error);
+    console.error(`[Interpretation] Error reading contradictions:`, error_kind(error));
     return [];
   }
 }
@@ -332,7 +333,7 @@ async function readEvidenceGapsForSnapshot(
       [caseId]
     );
   } catch (error) {
-    console.error(`[Interpretation] Error reading evidence gaps:`, error);
+    console.error(`[Interpretation] Error reading evidence gaps:`, error_kind(error));
     return [];
   }
 }

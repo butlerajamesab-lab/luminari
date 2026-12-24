@@ -30,6 +30,7 @@ import {
   executeT9,
   type T7Result,
 } from "./cda-pipeline";
+import { error_kind } from "./_core/error-words";
 
 // ═══════════════════════════════════════════════════════════════════════
 // Types
@@ -184,11 +185,11 @@ export async function runCdaPipeline(input: CdaRunInput): Promise<CdaPipelineRes
             linkUrl: `/case/${input.caseId}`,
           });
         } catch (notifErr) {
-          console.warn("[CDA] Pattern notification failed (non-blocking):", notifErr);
+          console.warn("[CDA] Pattern notification failed (non-blocking):", error_kind(notifErr));
         }
       }
     } catch (patternErr) {
-      console.warn("[CDA] Pattern detection hook failed (non-blocking):", patternErr);
+      console.warn("[CDA] Pattern detection hook failed (non-blocking):", error_kind(patternErr));
     }
 
     return {

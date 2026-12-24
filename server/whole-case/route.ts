@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import archiver from "archiver";
 import type { Express, Request, Response } from "express";
+import { error_kind } from "../_core/error-words";
 import { sdk } from "../_core/sdk";
 import * as db_helpers from "../db";
 import { storageGet } from "../storage";
@@ -22,8 +23,7 @@ async function read_original(file: CaseFile): Promise<Buffer | null> {
     if (!response.ok) throw new Error(`status_${response.status}`);
     return Buffer.from(await response.arrayBuffer());
   } catch (error) {
-    const { name, message } = (error ?? {}) as { name?: string; message?: string };
-    console.error("[Whole case] a file couldn't be read:", name ?? "unknown", /^(?:no_storage_address|status_\d+)$/.test(message ?? "") ? message : "");
+    console.error("[Whole case] a file couldn't be read:", error_kind(error));
     return null;
   }
 }

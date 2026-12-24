@@ -16,6 +16,7 @@ import { makeRequest, type GeocodingResult } from "./_core/map";
 import { db } from "./db";
 import { geocodeCache } from "../drizzle/schema";
 import { eq } from "drizzle-orm";
+import { error_kind } from "./_core/error-words";
 
 // ─── Region Centroid Map ─────────────────────────────────────────────
 // Pre-computed centroids for registry region slugs.
@@ -338,7 +339,7 @@ export async function geocodeAddress(address: string): Promise<GeocodedLocation 
 
     return { lat, lng, formattedAddress, placeId, source: "google" };
   } catch (err) {
-    console.error("[Geocoding] API error:", err);
+    console.error("[Geocoding] API error:", error_kind(err));
     return null;
   }
 }

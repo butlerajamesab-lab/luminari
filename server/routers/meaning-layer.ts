@@ -13,6 +13,7 @@ import { router, publicProcedure } from "../_core/trpc";
 import { db } from "../db";
 import { eq, like, and, sql } from "drizzle-orm";
 import { legalStatutes, legalCaseLaw, legalEnforcementRecords, detectedSignals } from "../../drizzle/schema";
+import { error_kind } from "../_core/error-words";
 
 // ─── Static Signal Interpretation Lookup ───
 
@@ -84,7 +85,7 @@ export const meaningLayerRouter = router({
           source: "static",
         };
       } catch (error) {
-        console.error("Error interpreting signal:", error);
+        console.error("Error interpreting signal:", error_kind(error));
         return {
           signal_type: input.signalType,
           interpretation: `This signal indicates a potential ${input.signalType} issue that may require legal attention.`,
@@ -155,7 +156,7 @@ export const meaningLayerRouter = router({
           count: statutes.length,
         };
       } catch (error) {
-        console.error("Error finding statutes for signal:", error);
+        console.error("Error finding statutes for signal:", error_kind(error));
         return {
           signal_type: input.signalType,
           statutes: [],
@@ -224,7 +225,7 @@ export const meaningLayerRouter = router({
           count: statutes.length,
         };
       } catch (error) {
-        console.error("Error finding statutes for pattern:", error);
+        console.error("Error finding statutes for pattern:", error_kind(error));
         return {
           pattern_description: input.patternDescription,
           statutes: [],
@@ -296,7 +297,7 @@ export const meaningLayerRouter = router({
           count: cases.length,
         };
       } catch (error) {
-        console.error("Error finding precedents for pattern:", error);
+        console.error("Error finding precedents for pattern:", error_kind(error));
         return {
           pattern_description: input.patternDescription,
           precedents: [],
@@ -366,7 +367,7 @@ export const meaningLayerRouter = router({
           count: records.length,
         };
       } catch (error) {
-        console.error("Error finding enforcement records:", error);
+        console.error("Error finding enforcement records:", error_kind(error));
         return {
           query: input.query,
           records: [],

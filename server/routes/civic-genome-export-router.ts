@@ -24,6 +24,7 @@ import {
   list_momentum_snapshots,
   type GenomeBill,
 } from "../civic-genome-db";
+import { error_kind } from "../_core/error-words";
 
 export const civic_genome_export_router = Router();
 
@@ -380,7 +381,7 @@ civic_genome_export_router.get(
     } catch (error) {
       console.error("[CivicGenomeExport] law/decomposition report failed", {
         source_bill_id,
-        error,
+        error: error_kind(error),
       });
       return res
         .status(500)
@@ -453,7 +454,7 @@ civic_genome_export_router.get(
     } catch (error) {
       console.error("[CivicGenomeExport] current law machine export failed", {
         source_bill_id,
-        error,
+        error: error_kind(error),
       });
       return res
         .status(500)
@@ -476,7 +477,7 @@ civic_genome_export_router.get(
     } catch (error) {
       console.error("[CivicGenomeExport] summary report failed", {
         source_bill_id,
-        error,
+        error: error_kind(error),
       });
       return res
         .status(500)
@@ -499,7 +500,7 @@ civic_genome_export_router.get(
     } catch (error) {
       console.error("[CivicGenomeExport] detailed report failed", {
         source_bill_id,
-        error,
+        error: error_kind(error),
       });
       return res
         .status(500)
@@ -528,7 +529,7 @@ civic_genome_export_router.get("/bill/:source_bill_id", async (req, res) => {
   } catch (error) {
     console.error("[CivicGenomeExport] bill export failed", {
       source_bill_id,
-      error,
+      error: error_kind(error),
     });
     return res
       .status(500)
@@ -577,7 +578,7 @@ civic_genome_export_router.get("/current", async (req, res) => {
     console.error("[CivicGenomeExport] current export failed", {
       limit,
       offset,
-      error,
+      error: error_kind(error),
     });
     return res
       .status(500)

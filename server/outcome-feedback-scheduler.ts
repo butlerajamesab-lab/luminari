@@ -21,6 +21,7 @@ import {
 import { db } from "./db";
 import { sql } from "drizzle-orm";
 import { bulkUpdatePercentageChange } from "./signal-governance";
+import { error_kind } from "./_core/error-words";
 
 function getExecuteRows(result: unknown): any[] {
   if (Array.isArray(result)) {
@@ -137,7 +138,7 @@ export async function runScheduledFeedbackCycle(): Promise<{
   } catch (err: any) {
     const durationMs = Date.now() - startTime;
     errorCount++;
-    console.error("[OutcomeFeedbackScheduler] Cycle error:", err);
+    console.error("[OutcomeFeedbackScheduler] Cycle error:", error_kind(err));
     // Log failed run
     await logFeedbackRun({
       patternsProcessed: 0, strategiesUpdated: 0, signalsChanged: 0,
@@ -200,7 +201,7 @@ async function updateInterventionSuccessMetrics(): Promise<{
     `);
     return { updated: getAffectedRows(result) };
   } catch (e) {
-    console.warn("[OutcomeFeedbackScheduler] Intervention metrics update partial:", e);
+    console.warn("[OutcomeFeedbackScheduler] Intervention metrics update partial:", error_kind(e));
     return { updated: 0 };
   }
 }
@@ -241,7 +242,7 @@ async function correlateOutcomesWithPolicy(): Promise<{
 
     return { correlationsFound: updated };
   } catch (e) {
-    console.warn("[OutcomeFeedbackScheduler] Policy correlation partial:", e);
+    console.warn("[OutcomeFeedbackScheduler] Policy correlation partial:", error_kind(e));
     return { correlationsFound: 0 };
   }
 }
@@ -259,12 +260,12 @@ export function startOutcomeFeedbackScheduler(intervalMs: number = DEFAULT_INTER
 
   // Run immediately on start
   runScheduledFeedbackCycle().catch(err =>
-    console.error("[OutcomeFeedbackScheduler] Initial run error:", err)
+    console.error("[OutcomeFeedbackScheduler] Initial run error:", error_kind(err))
   );
 
   schedulerTimer = setInterval(() => {
     runScheduledFeedbackCycle().catch(err =>
-      console.error("[OutcomeFeedbackScheduler] Scheduled run error:", err)
+      console.error("[OutcomeFeedbackScheduler] Scheduled run error:", error_kind(err))
     );
   }, safeInterval);
 }
@@ -346,7 +347,7 @@ async function updateTrendClassifications(): Promise<{
 
     return { updated, pressureUpdated };
   } catch (e) {
-    console.warn("[OutcomeFeedbackScheduler] Trend update partial:", e);
+    console.warn("[OutcomeFeedbackScheduler] Trend update partial:", error_kind(e));
     return { updated: 0, pressureUpdated: 0 };
   }
 }
@@ -360,7 +361,7 @@ async function updateSignalChangePercentages(): Promise<{
     const changed = await bulkUpdatePercentageChange();
     return { changed };
   } catch (e) {
-    console.warn("[OutcomeFeedbackScheduler] Signal update partial:", e);
+    console.warn("[OutcomeFeedbackScheduler] Signal update partial:", error_kind(e));
     return { changed: 0 };
   }
 }
@@ -389,7 +390,7 @@ async function logFeedbackRun(params: {
         ${params.errorMessage || null}, ${nowMs})
     `);
   } catch (e) {
-    console.warn("[OutcomeFeedbackScheduler] Log write failed:", e);
+    console.warn("[OutcomeFeedbackScheduler] Log write failed:", error_kind(e));
   }
 }
 
@@ -400,7 +401,7 @@ export async function getFeedbackHistory(limit: number = 20): Promise<any[]> {
       SELECT * FROM feedback_scheduler_log ORDER BY run_timestamp DESC LIMIT ${limit}
     `));
   } catch (e) {
-    console.warn("[OutcomeFeedbackScheduler] History read failed:", e);
+    console.warn("[OutcomeFeedbackScheduler] History read failed:", error_kind(e));
     return [];
   }
 }

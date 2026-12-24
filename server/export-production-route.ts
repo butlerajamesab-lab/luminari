@@ -12,6 +12,7 @@ import {
   type CaseReportType,
 } from "./export-current";
 import { register_whole_case_download } from "./whole-case/route";
+import { error_kind } from "./_core/error-words";
 
 const REPORT_TYPES = new Set<CaseReportType>([
   "case-brief",
@@ -98,7 +99,7 @@ export function registerExportRoute(app: Express): void {
 
       res.status(400).json({ error: "Unknown export type" });
     } catch (error: unknown) {
-      console.error("[Export] Error:", error);
+      console.error("[Export] Error:", error_kind(error));
       if (res.headersSent) {
         res.destroy(error instanceof Error ? error : undefined);
         return;

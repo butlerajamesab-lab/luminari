@@ -20,6 +20,7 @@ import { fileURLToPath } from "url";
 import * as db from "./db";
 import { geocodeRegion, getStateCentroid, STATE_CENTROIDS, normalizeAddressKey } from "./geocoding";
 import { geocodeCache } from "../drizzle/schema";
+import { error_kind } from "./_core/error-words";
 // drizzle-orm operators imported as needed
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -399,7 +400,7 @@ async function loadGeocodeLookup(): Promise<void> {
     geocodeLookupLoaded = true;
     console.log(`[CivicMap] Loaded ${rows.length} geocode cache entries`);
   } catch (err) {
-    console.error("[CivicMap] Failed to load geocode cache:", err);
+    console.error("[CivicMap] Failed to load geocode cache:", error_kind(err));
   }
 }
 

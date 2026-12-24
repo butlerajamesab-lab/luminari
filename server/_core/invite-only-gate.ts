@@ -2,6 +2,7 @@ import type { NextFunction, Request, RequestHandler, Response } from "express";
 import { createContext, resolve_user_for_procedure, handoff_admitted_invite_gate_context } from "./context";
 import { has_valid_system_read_token } from "./express-admin-middleware";
 import { has_test_authorization } from "../routes/prism-verification-router";
+import { error_kind } from "./error-words";
 
 /**
  * Invite-only gate for the whole API while Lighthouse is being built.

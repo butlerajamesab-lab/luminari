@@ -12,6 +12,7 @@
  */
 
 import { ENV } from "../_core/env.js";
+import { error_kind } from "../_core/error-words";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -242,8 +243,7 @@ async function fetchView<T>(
       await new Promise((r) => setTimeout(r, delay));
       return fetchView<T>(viewName, params, attempt + 1);
     }
-    const msg = err instanceof Error ? err.message : String(err);
-    console.error(`[lighthouseClient] Failed to fetch ${viewName} after ${MAX_RETRIES + 1} attempts: ${msg}`);
+    console.error(`[lighthouseClient] Failed to fetch ${viewName} after ${MAX_RETRIES + 1} attempts: ${error_kind(err)}`);
     throw err;
   } finally {
     clearTimeout(timer);

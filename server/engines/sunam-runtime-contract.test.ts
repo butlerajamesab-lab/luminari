@@ -90,7 +90,7 @@ describe("launch_sunam_background_ingestion", () => {
         "[SUNAM] background_ingestion_failed",
         expect.objectContaining({
           stream_id: "broken-stream",
-          error: "expected failure",
+          error: expect.stringMatching(/^Error at /),
         }),
       );
       expect(sunam_background_queue_testing.get_state().active).toBe(0);

@@ -40,6 +40,7 @@ import { getAgenciesForRecord, type AgencyRecordMatch } from "./akb-lookup";
 import { read_case_state, type case_state } from "./case-state";
 import { find_checked_records_law, type checked_records_law } from "./config/checked-records-laws";
 import { deadlineUnitLabel } from "./foia-deadline";
+import { error_kind, sentence_for_person } from "./_core/error-words";
 
 // ─── Types ───
 
@@ -514,7 +515,7 @@ export async function generateFoiaRequest(
       success: false,
       warmHandoff,
       warmHandoffReasons,
-      error: `Letter generation failed: ${err instanceof Error ? err.message : "Unknown error"}`,
+      error: sentence_for_person(err, "The letter could not be made. Please try again."),
     };
   }
 
@@ -588,11 +589,11 @@ export async function generateFoiaRequest(
           linkUrl: `/guide/${caseId}`,
         });
       } catch (notifErr) {
-        console.warn("[FOIA] Pattern notification failed (non-blocking):", notifErr);
+        console.warn("[FOIA] Pattern notification failed (non-blocking):", error_kind(notifErr));
       }
     }
   } catch (patternErr) {
-    console.warn("[FOIA] Pattern detection hook failed (non-blocking):", patternErr);
+    console.warn("[FOIA] Pattern detection hook failed (non-blocking):", error_kind(patternErr));
   }
 
   return {

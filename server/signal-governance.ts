@@ -20,6 +20,7 @@
 
 import { db } from "./db";
 import { sql } from "drizzle-orm";
+import { error_kind } from "./_core/error-words";
 
 function rowsFromExecuteResult(result: unknown): any[] {
   const nativeRows = (result as { rows?: unknown })?.rows;
@@ -162,7 +163,7 @@ export async function updateProvenance(
       sql.raw(`UPDATE dataset_provenance SET ${setClauses.join(", ")} WHERE datasetId = '${datasetId}'`)
     );
   } catch (err) {
-    console.error('[SignalGovernance] updateProvenance error (non-fatal):', (err as Error).message);
+    console.error('[SignalGovernance] updateProvenance error (non-fatal):', error_kind(err));
   }
 }
 
@@ -289,7 +290,7 @@ async function logGenerationStep(
          ${verificationResult}, ${factorsJson}, ${Date.now()}, ${Date.now()})
     `);
   } catch (err) {
-    console.error('[SignalGovernance] logGenerationStep error (non-fatal):', (err as Error).message);
+    console.error('[SignalGovernance] logGenerationStep error (non-fatal):', error_kind(err));
   }
 }
 
@@ -306,7 +307,7 @@ async function findTemplate(signalType: string): Promise<ExtendedTemplate | null
     if (!arr || arr.length === 0) return null;
     return parseTemplate(arr[0]);
   } catch (err) {
-    console.error('[SignalGovernance] findTemplate error, returning null:', (err as Error).message);
+    console.error('[SignalGovernance] findTemplate error, returning null:', error_kind(err));
     return null;
   }
 }

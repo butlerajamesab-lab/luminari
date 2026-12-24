@@ -25,6 +25,7 @@
 
 import { db } from "./db";
 import { sql } from "drizzle-orm";
+import { error_kind } from "./_core/error-words";
 
 // ─── T1. Trend Classification ────────────────────────────────────────
 
@@ -463,7 +464,7 @@ export async function updateAllTrends(): Promise<{
       classifications[result.classification] = (classifications[result.classification] || 0) + 1;
       totalAlerts += result.alerts.length;
     } catch (err) {
-      console.error(`[TrendEngine] Failed to update trend for pattern ${pattern.pattern_id}:`, err);
+      console.error(`[TrendEngine] Failed to update trend for pattern ${pattern.pattern_id}:`, error_kind(err));
     }
   }
 

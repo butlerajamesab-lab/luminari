@@ -1,6 +1,7 @@
 import { router, publicProcedure } from '../_core/trpc';
 import { z } from 'zod';
 import { getPool } from '../db';
+import { error_kind } from "../_core/error-words";
 
 export const sunamRouter = router({
   /**
@@ -63,9 +64,9 @@ export const sunamRouter = router({
         try {
           await client.query('ROLLBACK');
         } catch (e) {
-          console.error('[Sunam] Rollback error:', e);
+          console.error('[Sunam] Rollback error:', error_kind(e));
         }
-        console.error('[Sunam] Enrichment failed:', error);
+        console.error('[Sunam] Enrichment failed:', error_kind(error));
         throw error;
       } finally {
         client.release();

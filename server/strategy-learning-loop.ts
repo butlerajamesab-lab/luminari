@@ -16,6 +16,7 @@ import { sql } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import { recordOutcome, updateOutcomeMetrics, feedbackLoop } from "./outcome-engine";
 import { evaluatePatternsForStrategies } from "./systemic-strategy-engine";
+import { error_kind } from "./_core/error-words";
 
 // ─── L1. Complete Strategy Path and Record Outcome ──────────────────────────
 
@@ -97,7 +98,7 @@ export async function completeStrategyPathWithOutcome(params: {
       `);
       trendUpdated = true;
     } catch (e) {
-      console.error("[LearningLoop] trend update error:", e);
+      console.error("[LearningLoop] trend update error:", error_kind(e));
     }
   }
 
@@ -117,7 +118,7 @@ export async function completeStrategyPathWithOutcome(params: {
         reEvaluationTriggered = true;
       }
     } catch (e) {
-      console.error("[LearningLoop] re-evaluation error:", e);
+      console.error("[LearningLoop] re-evaluation error:", error_kind(e));
     }
   }
 
@@ -159,7 +160,7 @@ export async function processPendingFeedback(): Promise<{
       `);
       processed++;
     } catch (e) {
-      console.error(`[LearningLoop] feedback error for ${row.outcome_id}:`, e);
+      console.error(`[LearningLoop] feedback error for ${row.outcome_id}:`, error_kind(e));
       errors++;
     }
   }
@@ -200,7 +201,7 @@ export async function recalculateStrategyWeights(): Promise<{
         strategiesUpdated++;
       }
     } catch (e) {
-      console.error(`[LearningLoop] weight recalc error for ${row.strategy_id}:`, e);
+      console.error(`[LearningLoop] weight recalc error for ${row.strategy_id}:`, error_kind(e));
     }
   }
 
@@ -227,7 +228,7 @@ export async function runFullLearningCycle(): Promise<{
     const result = await evaluatePatternsForStrategies();
     patternsReEvaluated = (result?.evaluated ?? 0) > 0;
   } catch (e) {
-    console.error("[LearningLoop] pattern re-evaluation error:", e);
+    console.error("[LearningLoop] pattern re-evaluation error:", error_kind(e));
   }
 
   return {

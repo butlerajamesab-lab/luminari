@@ -1,5 +1,6 @@
 import { Client, Pool } from "pg";
 import { install_database_pool_lease_guard } from "./database-pool-lease-guard";
+import { error_kind } from "./_core/error-words";
 
 const fast_fail_connection_string = "postgresql://x:x@127.0.0.1:1/x";
 const stripped_database_url_params = [
@@ -161,7 +162,7 @@ export function create_database_pool(options: database_pool_options = {}): Pool 
     ...(options.application_name ? { application_name: options.application_name } : {}),
   });
   pool.on("error", (err) => {
-    console.error(`[${label}] Unexpected PostgreSQL pool error:`, err);
+    console.error(`[${label}] Unexpected PostgreSQL pool error:`, error_kind(err));
   });
   install_database_pool_lease_guard(pool, {
     timeout_ms: client_lease_timeout_millis,

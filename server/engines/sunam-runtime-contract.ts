@@ -1,3 +1,4 @@
+import { error_kind } from "../_core/error-words";
 export type sunam_direct_instruction = {
   tool_name: string;
   args: Record<string, unknown>;
@@ -82,7 +83,7 @@ function drain_background_ingestion_queue(): void {
       .catch((error) => {
         console.error("[SUNAM] background_ingestion_failed", {
           stream_id: job.stream_id,
-          error: error instanceof Error ? error.message : String(error),
+          error: error_kind(error),
           duration_ms: Date.now() - started_at,
         });
       })

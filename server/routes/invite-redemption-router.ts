@@ -3,6 +3,7 @@ import { createContext } from "../_core/context";
 import { getPool } from "../db";
 import { INVITATION_NOT_OPENED } from "../../shared/shared-link";
 import { access_after_invite, invite_is_open } from "../invite-access";
+import { error_kind } from "../_core/error-words";
 
 export const invite_redemption_router = Router();
 
@@ -126,7 +127,7 @@ invite_redemption_router.post("/redeem", async (req, res) => {
     console.error("[INVITES] transactional redemption failed", {
       user_id: context.user.id,
       status,
-      error: error instanceof Error ? error.message : String(error),
+      error: error_kind(error),
     });
     return res.status(status).json({ ok: false, error: message });
   } finally {

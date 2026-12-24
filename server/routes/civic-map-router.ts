@@ -4,6 +4,7 @@ import {
   get_unified_catalog_map_points,
   get_unified_catalog_summary,
 } from "../services/resource-directory-unified";
+import { error_kind } from "../_core/error-words";
 
 export const civicMapRouter = express.Router();
 
@@ -26,7 +27,7 @@ function parsePositiveInteger(
 }
 
 function sendError(res: Response, error: unknown) {
-  console.error("[CivicMap] directory geography request failed", error);
+  console.error("[CivicMap] directory geography request failed", error_kind(error));
   return res
     .status(500)
     .json({ ok: false, error: "civic_map_directory_unavailable" });

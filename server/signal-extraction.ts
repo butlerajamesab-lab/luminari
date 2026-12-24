@@ -20,6 +20,7 @@ import { createHash } from "crypto";
 import { db as drizzle_db } from "./db";
 import { signalExtractions } from "../drizzle/schema";
 import { eq, sql } from "drizzle-orm";
+import { error_kind } from "./_core/error-words";
 
 // ─── Normalization Rules ───
 
@@ -666,7 +667,7 @@ export async function extractCase(caseId: number): Promise<{ total: number; extr
       await extractAndPersist(doc.id, caseId);
       extracted++;
     } catch (err) {
-      console.warn(`[SignalExtraction] Error extracting doc ${doc.id}:`, err);
+      console.warn(`[SignalExtraction] Error extracting doc ${doc.id}:`, error_kind(err));
       errors++;
     }
   }

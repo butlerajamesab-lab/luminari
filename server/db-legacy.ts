@@ -248,7 +248,7 @@ export async function query_with_diagnostics<T = any>(
       console.warn("[DB] query_diagnostics", { label, query_execution_time_ms: Date.now() - query_started_at, query_timeout_ms, row_count: result.rowCount });
       return result;
     } catch (error) {
-      console.warn("[DB] query_diagnostics", { label, query_execution_time_ms: Date.now() - query_started_at, query_timeout_ms, status: "failed", error: normalize_error_message(error) });
+      console.warn("[DB] query_diagnostics", { label, query_execution_time_ms: Date.now() - query_started_at, query_timeout_ms, status: "failed", error: error_kind(error) });
       throw error;
     }
   } catch (error) {
@@ -274,7 +274,7 @@ export async function verifyConnection() {
     console.log(`[DB] Successfully connected to Supabase PostgreSQL database.`);
     connection.release();
   } catch (error) {
-    console.error(`[DB] Failed to connect to the database:`, error);
+    console.error(`[DB] Failed to connect to the database:`, error_kind(error));
     process.exit(1);
   }
 }
@@ -968,7 +968,7 @@ export async function createEntity(e: {
       console.log(`[Entity] Phoenix signal emitted for entity ${entityId}`);
     }
   } catch (error) {
-    console.error(`[Entity] Phoenix detection error:`, error);
+    console.error(`[Entity] Phoenix detection error:`, error_kind(error));
     // Don't fail entity creation if Phoenix detection fails
   }
   
@@ -4789,6 +4789,7 @@ import type {
   LighthousePost, InsertLighthousePost,
 } from "../drizzle/schema";
 import { gte } from "drizzle-orm";
+import { error_kind } from "./_core/error-words";
 
 // ── Suggestions ──────────────────────────────────────────────────────
 

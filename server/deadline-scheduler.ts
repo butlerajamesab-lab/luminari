@@ -31,6 +31,7 @@ import {
   notifyFoiaDeadlineApproaching,
   notifyFoiaOverdue,
 } from "./db";
+import { error_kind } from "./_core/error-words";
 
 // ─── D1. Configuration ───
 
@@ -184,7 +185,7 @@ export async function runScheduledDeadlineCheck(): Promise<{
       totalNotified += result.notified;
     } catch (err) {
       errors++;
-      console.error(`[DeadlineScheduler] Error checking user ${userId}:`, err);
+      console.error(`[DeadlineScheduler] Error checking user ${userId}:`, error_kind(err));
     }
   }
 
@@ -224,13 +225,13 @@ export function startDeadlineScheduler(intervalMs: number = DEFAULT_INTERVAL_MS)
 
   // Run immediately (fire-and-forget)
   runScheduledDeadlineCheck().catch(err =>
-    console.error("[DeadlineScheduler] Initial run error:", err)
+    console.error("[DeadlineScheduler] Initial run error:", error_kind(err))
   );
 
   // Schedule recurring runs
   schedulerHandle = setInterval(() => {
     runScheduledDeadlineCheck().catch(err =>
-      console.error("[DeadlineScheduler] Scheduled run error:", err)
+      console.error("[DeadlineScheduler] Scheduled run error:", error_kind(err))
     );
   }, safeInterval);
 }

@@ -19,6 +19,7 @@
 import { db } from "./db";
 import { sql } from "drizzle-orm";
 import { randomUUID } from "crypto";
+import { error_kind } from "./_core/error-words";
 
 // ─── O1. Record Outcome ──────────────────────────────────────────────────────
 
@@ -260,7 +261,7 @@ export async function feedbackLoop(outcomeId: string): Promise<{
     }
     effectivenessUpdated = true;
   } catch (e) {
-    console.error("[FeedbackLoop] effectiveness update error:", e);
+    console.error("[FeedbackLoop] effectiveness update error:", error_kind(e));
   }
 
   // 2. Update strategy_success_rates
@@ -298,7 +299,7 @@ export async function feedbackLoop(outcomeId: string): Promise<{
     }
     successRateUpdated = true;
   } catch (e) {
-    console.error("[FeedbackLoop] success rate update error:", e);
+    console.error("[FeedbackLoop] success rate update error:", error_kind(e));
   }
 
   // 3. Record trend_intervention_impacts
@@ -321,7 +322,7 @@ export async function feedbackLoop(outcomeId: string): Promise<{
     `);
     trendImpactRecorded = true;
   } catch (e) {
-    console.error("[FeedbackLoop] trend impact error:", e);
+    console.error("[FeedbackLoop] trend impact error:", error_kind(e));
   }
 
   // 4. Update strategy_registry historical_success_rate
@@ -344,7 +345,7 @@ export async function feedbackLoop(outcomeId: string): Promise<{
       registryUpdated = true;
     }
   } catch (e) {
-    console.error("[FeedbackLoop] registry update error:", e);
+    console.error("[FeedbackLoop] registry update error:", error_kind(e));
   }
 
   return { effectivenessUpdated, successRateUpdated, trendImpactRecorded, registryUpdated };

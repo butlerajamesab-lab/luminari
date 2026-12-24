@@ -4,6 +4,7 @@
  */
 import { db } from "../db";
 import { sql } from "drizzle-orm";
+import { error_kind } from "../_core/error-words";
 
 export async function getSnapshotHash(caseId: number): Promise<string | null> {
   try {
@@ -17,7 +18,7 @@ export async function getSnapshotHash(caseId: number): Promise<string | null> {
     
     return (result[0] as any)?.snapshot_hash || null;
   } catch (error) {
-    console.error(`[Snapshot] Error resolving snapshot hash for case ${caseId}:`, error);
+    console.error(`[Snapshot] Error resolving snapshot hash for case ${caseId}:`, error_kind(error));
     return null;
   }
 }
@@ -40,7 +41,7 @@ export async function deriveSnapshotHash(caseId: number): Promise<string | null>
     
     return (result[0] as any)?.hash || null;
   } catch (error) {
-    console.error(`[Snapshot] Error deriving snapshot hash for case ${caseId}:`, error);
+    console.error(`[Snapshot] Error deriving snapshot hash for case ${caseId}:`, error_kind(error));
     return null;
   }
 }

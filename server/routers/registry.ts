@@ -13,6 +13,7 @@ import {
   list_live_registry_forms,
   mental_health_resources_unavailable,
 } from "../registry-live-read-compat";
+import { error_kind } from "../_core/error-words";
 
 console.log("🔥 REGISTRY ROUTER LOADED");
 
@@ -377,7 +378,7 @@ export const registryRouter = router({
           })),
         };
       } catch (err) {
-        console.error('[getResources] Error:', err);
+        console.error('[getResources] Error:', error_kind(err));
         return { agencies: [], forms: [], mental_health: [] };
       }
     }),

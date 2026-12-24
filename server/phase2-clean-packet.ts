@@ -7,6 +7,7 @@
  */
 
 import type { } from "./db";
+import { error_kind } from "./_core/error-words";
 
 const CONSUMER_FRAUD_CLEAN_PACKET = {
   domain: "consumer",
@@ -215,7 +216,7 @@ export async function runPhase2CleanPacket(db: any): Promise<{
       },
     };
   } catch (err) {
-    console.log(`\n✗ FAILURE: ${err}\n`);
+    console.log(`\n✗ FAILURE: ${error_kind(err)}\n`);
     return {
       success: false,
       result: `FAILURE: ${err}`,

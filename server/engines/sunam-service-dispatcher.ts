@@ -12,6 +12,7 @@ import * as luminari_context_service from "../services/luminariContextService";
 import * as civicObjectService from "../services/civic-object-service";
 import { get_unified_signals } from "../unified-queries";
 import { case_context_input, case_action_context_input } from "../case-context-boundary";
+import { error_kind } from "../_core/error-words";
 
 export interface DispatchResult {
   success: boolean;
@@ -263,7 +264,7 @@ export async function dispatchServiceTool(
         };
     }
   } catch (err: any) {
-    console.error(`[Sunam Service Tool] Error in ${toolName}:`, err);
+    console.error(`[Sunam Service Tool] Error in ${toolName}:`, error_kind(err));
     return {
       success: false,
       error: err.message || `Failed to execute ${toolName}`,

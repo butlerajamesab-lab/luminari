@@ -10,6 +10,7 @@
  */
 
 import type { } from "./db";
+import { error_kind } from "./_core/error-words";
 
 /**
  * HOUSING DISCRIMINATION PACKET
@@ -319,7 +320,7 @@ export async function phase2d_insertTransactional(
       success: true,
     };
   } catch (err) {
-    console.log(`  ✗ Transaction failed: ${err}`);
+    console.log(`  ✗ Transaction failed: ${error_kind(err)}`);
     return {
       inserted_agencies: 0,
       inserted_forms: 0,
