@@ -3,6 +3,7 @@ import { useLocation, useSearch } from "wouter";
 import { caseWorkspacePath } from "@/lib/caseNavigation";
 import { useAuth } from "@/core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
+import { QuietCrisisLine } from "@/components/benefits/QuietCrisisLine";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
@@ -160,7 +161,10 @@ export default function Intake() {
       story_help_ref.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    // Until the person has written something, the page stays at its top.
+    if (messages.some(message => message.role === "user")) {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }
   }, [messages, isThinking, story_help]);
 
   // Auto-read new advocate messages when accessibility mode is enabled
@@ -192,7 +196,7 @@ export default function Intake() {
 
   // Focus textarea on load
   useEffect(() => {
-    setTimeout(() => textareaRef.current?.focus(), 300);
+    setTimeout(() => textareaRef.current?.focus({ preventScroll: true }), 300);
   }, []);
 
   const handleSend = async () => {
@@ -431,6 +435,7 @@ export default function Intake() {
           </button>
         </div>
       </header>
+      <QuietCrisisLine />
 
       {/* Progress bar */}
       <div className="px-4 sm:px-6 pt-3">

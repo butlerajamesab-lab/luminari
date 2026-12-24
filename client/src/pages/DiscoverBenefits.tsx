@@ -1,3 +1,4 @@
+import { QuietCrisisLine } from "@/components/benefits/QuietCrisisLine";
 import { PhoneNumbers } from "@/components/PhoneNumbers";
 import { FormEvent, useMemo, useState } from "react";
 import { Link } from "wouter";
@@ -172,6 +173,7 @@ export default function DiscoverBenefits() {
           </Link>
         </div>
       </header>
+      <QuietCrisisLine />
 
       <main className="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6">
         <StationNav />
