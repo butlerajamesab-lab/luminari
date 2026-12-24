@@ -972,7 +972,7 @@ export default function BenefitsNavigator() {
             )}
 
             {/* Results Summary */}
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-sm font-semibold text-foreground">
                   {filteredResults.length} guided program match{filteredResults.length !== 1 ? "es" : ""}

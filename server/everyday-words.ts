@@ -34,13 +34,13 @@ const SELF_HARM = words(
 export const HURT = /\b(?:abus\w*|neglect\w*|hit|hits|hitting|hurt\w*|bruis\w*|bed ?sores?|steal\w*|stole|stolen|scam\w*|exploit\w*|understaffed|not being cared for|left (?:her|him|them|alone)|money (?:is )?missing|fell|falls)\b/;
 
 
-const ANY_HOUR = "Someone to talk to, free, at any hour";
+const ANY_HOUR = { line: "Someone to talk to, free, at any hour", other: "May help with a place to live or with money" } as const;
 
 type Need = {
   /** Finishes "You wrote about ...". */
   about: string;
-  /** Shown in place of that sentence, where naming what the person wrote would tell them how they feel. */
-  reason?: string;
+  /** Shown in place of that sentence, where naming what the person wrote would tell them how they feel: one for the phone line, one for the other programs. */
+  reason?: { line: string; other: string };
   said: RegExp;
   /** Also has to be somewhere in the same story. */
   and?: RegExp;

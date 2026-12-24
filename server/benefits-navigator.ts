@@ -267,7 +267,7 @@ export function matchBenefits(input: BenefitMatchInput): BenefitMatch[] {
       const named = need.programs?.includes(program.id);
       if (named || need.life_events?.some(event => program.life_events.includes(event))) {
         score += named ? 5 : 4;
-        reasons.push(need.reason ?? `You wrote about ${need.about}`);
+        reasons.push(need.reason ? need.reason[named ? "line" : "other"] : `You wrote about ${need.about}`);
       }
     }
 

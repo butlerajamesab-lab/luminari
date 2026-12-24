@@ -68,6 +68,9 @@ describe("what people say, on Benefits", () => {
     "finds the line for it, and doesn't tell the person how they feel: %s", (words, line) => {
       const found = matchBenefits({ situation_text: words }).find(match => match.program.id === line);
       expect(found?.match_reasons).toEqual(["Someone to talk to, free, at any hour"]);
+      for (const match of matchBenefits({ situation_text: words })) {
+        if (match.program.id !== line) expect(match.match_reasons, match.program.id).toEqual(["May help with a place to live or with money"]);
+      }
     });
 });
 
