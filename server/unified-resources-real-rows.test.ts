@@ -12,13 +12,21 @@ const names = async () => (await database.query<{ name: string }>("select name f
 beforeAll(async () => {
   await database.exec(`
     create table registry_programs (id text, name text);
-    create table normalized_civic_resource (id text, name text, normalized_payload jsonb);
+    create table normalized_civic_resource (id text, name text, source_key text, normalized_payload jsonb);
+    create table raw_table_cells (id integer primary key, cell_text text);
+    insert into raw_table_cells values
+      (17275, 'Purpose / Who It Helps'),
+      (13, E'Min. Wage\\n$7.25/hr (federal floor)'),
+      (6764, E'Greater Chicago Food Depository\\n📞 773-247-3663 · chicagosfoodbank.org\\nEligibility: Anyone in Cook County needing food assistance');
     insert into registry_programs values ('lmn_1', 'Basic Food (WA SNAP)');
     insert into normalized_civic_resource values
-      ('a', 'Kelso Community Services Office', '{"source": "wa_dshs_office_locator"}'),
-      ('b', 'An office with no payload', null),
-      ('c', 'Purpose / Who It Helps', '{"program_id": "RTCELL_17275"}'),
-      ('d', 'Basic Food (WA SNAP)', '{"program_id": "RP_lmn_1"}');
+      ('a', 'Kelso Community Services Office', 'wa_dshs', '{"source": "wa_dshs_office_locator"}'),
+      ('b', 'An office with no payload', null, null),
+      ('c', 'Purpose / Who It Helps', 'registry_entity_extraction_v4', '{"program_id": "RTCELL_17275"}'),
+      ('d', 'Basic Food (WA SNAP)', 'registry_entity_extraction_v4', '{"program_id": "RP_lmn_1"}'),
+      ('e', 'Min. Wage', 'RTCELL_13', '{"program_id": "RTCELL_13", "backfill": "raw_parse_v1"}'),
+      ('f', E'Greater Chicago Food Depository\\n📞 773-247-3663 · chicagosfood', 'registry_entity_extraction_v4', '{"program_id": "RTCELL_6764"}'),
+      ('g', 'Greater Chicago Food Depository', 'RTCELL_6764', '{"program_id": "RTCELL_6764", "backfill": "raw_parse_v1"}');
     create view unified_resources with (security_invoker = true) as
       select row_number() over (order by sub.source_table, sub.source_id)::int as id, sub.name from (
         select 'registry_programs'::text as source_table, rp.id as source_id, rp.name from registry_programs rp
@@ -28,16 +36,28 @@ beforeAll(async () => {
 }, 60_000);
 afterAll(() => database.close());
 
-it("keeps real offices and leaves out rows made by the extractor, deleting nothing", async () => {
-  expect(await names()).toHaveLength(5);
+const kept_names = ["An office with no payload", "Basic Food (WA SNAP)", "Greater Chicago Food Depository", "Kelso Community Services Office"];
+
+it("keeps real offices, whole-office cells included, and deletes nothing", async () => {
+  expect(await names()).toHaveLength(8);
   await database.exec(migration);
-  expect(await names()).toEqual(["An office with no payload", "Basic Food (WA SNAP)", "Kelso Community Services Office"]);
+  expect(await names()).toEqual(kept_names);
   const { rows } = await database.query("select count(*)::int as stored from normalized_civic_resource");
-  expect(rows).toEqual([{ stored: 4 }]);
+  expect(rows).toEqual([{ stored: 7 }]);
   const options = await database.query("select reloptions from pg_class where relname = 'unified_resources'");
   expect(options.rows).toEqual([{ reloptions: ["security_invoker=true"] }]);
 });
 
-it("refuses to run twice", async () => {
-  await expect(database.exec(migration)).rejects.toThrow("already filters");
+it("changes nothing on a second run", async () => {
+  const definition = async () => (await database.query("select pg_get_viewdef('unified_resources'::regclass) as text")).rows;
+  const before = await definition();
+  await database.exec(migration);
+  expect(await definition()).toEqual(before);
+  expect(await names()).toEqual(kept_names);
+});
+
+it("refuses a view that is filtered some other way", async () => {
+  await database.exec(`create or replace view unified_resources with (security_invoker = true) as
+    select 1 as id, ncr.name from normalized_civic_resource ncr where ncr.name is not null`);
+  await expect(database.exec(migration)).rejects.toThrow("in another way");
 });
