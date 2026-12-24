@@ -59,7 +59,8 @@ export function find_phone_numbers(value: string | null | undefined): PhoneLink[
     links.push({
       text, start: match.index, end,
       href: text_line ? `sms:${number}` : `tel:${number}${extension ? `,${extension}` : ""}`,
-      is_tty: /\b(?:tty|tdd)\b[^|·│;]*$/i.test(label),
+      // "TTY 800-555-0100 / 800-555-0101" is two lines for a text telephone.
+      is_tty: /\b(?:tty|tdd)\b[^|·│;]*$/i.test(label) || (/^\s*\/\s*$/.test(label) && links.at(-1)?.is_tty === true && links.at(-1)?.end === match.index - label.length),
     });
   }
   return links;
@@ -82,9 +83,12 @@ export interface PhoneChoice {
 /** Named in the field itself as a line for an emergency. */
 const CRISIS_WORDS = /(?<!\bnon[- ])\b(?:hot\s?line|crisis|lifeline)s?\b/i;
 
+/** A web or email address standing alone is where to read more, never what a number is for. */
+const ADDRESS = /(?:https?:\/\/|www\.)\S+|\S+@\S+\.\S+|(?<![\w.-])[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:gov|org|com|net|edu|us|info)(?:\/\S*)?(?![\w-])/gi;
+
 const as_label = (...parts: string[]): string | null => {
   const words = parts
-    .map(part => part.replace(/\(\s*[\d\s-]*\)/g, " ").replace(/\(\s*$|^\s*\)/g, "").replace(/\s+/g, " ").replace(/^[\s:,/\u2010-\u2015-]+|[\s:,/\u2010-\u2015-]+$/g, ""))
+    .map(part => (/\p{L}/u.test(part.replace(ADDRESS, " ")) ? part : part.replace(ADDRESS, " ")).replace(/\(\s*[\d\s-]*\)/g, " ").replace(/\(\s*$|^\s*\)/g, "").replace(/\s+/g, " ").replace(/^[\s:,/\u2010-\u2015-]+|[\s:,/\u2010-\u2015-]+$/g, ""))
     .filter(part => /[\p{L}\d]/u.test(part) && !/^(?:and|or|to)$/i.test(part));
   return words.length ? words.join(" ").replace(/^\(([^()]*)\)$/, "$1").trim() : null;
 };
@@ -98,7 +102,7 @@ export function phone_choices(value: string | null | undefined): PhoneChoice[] {
   const written = value ?? "";
   const links = find_phone_numbers(written);
   // Where one number's words stop and the next one's begin.
-  const cuts = [0, ...Array.from(written.matchAll(/[|\u00b7\u2502;\n]/g), cut => cut.index), written.length];
+  const cuts = [0, ...Array.from(written.matchAll(/[|\u00b7\u2502;\n]|(?<=[)\d])\.(?=\s+\p{Lu})/gu), cut => cut.index), written.length];
   for (const comma of written.matchAll(/,/g)) {
     const from = Math.max(...cuts.filter(cut => cut <= comma.index));
     const to = Math.min(...cuts.filter(cut => cut > comma.index));
@@ -113,7 +117,11 @@ export function phone_choices(value: string | null | undefined): PhoneChoice[] {
     const inside = links.filter(link => link.start >= from && link.end <= to);
     // The words before each number, then what follows the last one.
     const between = [...inside, null].map((link, at) => written.slice(inside[at - 1]?.end ?? (from === 0 ? 0 : from + 1), link?.start ?? to));
-    const words_follow = inside.length > 1 && as_label(between[0]) === null && as_label(between[inside.length]) !== null;
+    // "206-555-0100 main / 206-555-0111 crisis": each number's words come after it. Not when a
+    // colon points words at the number behind them, and not when only brackets follow the last one.
+    const words_follow = inside.length > 1 && as_label(between[0]) === null
+      && as_label(between[inside.length].replace(/\([^()]*\)/g, " ")) !== null
+      && !between.slice(1, -1).some(words => /:\s*$/.test(words));
     for (const [at, link] of inside.entries()) {
       let after = between[at + 1];
       const second_line = after.match(/^\s*\/\s*\d{1,4}(?!\d)/)?.[0] ?? "";
@@ -121,7 +129,7 @@ export function phone_choices(value: string | null | undefined): PhoneChoice[] {
       const in_brackets = after.match(/^\s*\([^()]*\)/)?.[0] ?? "";
       const before = words_follow && at > 0 ? "" : at === 0 ? between[0]
         : between[at].replace(/^\s*\/\s*\d{1,4}(?!\d)/, "").replace(/^\s*\([^()]*\)/, "");
-      const label = as_label(before, words_follow || at === inside.length - 1 ? after : in_brackets);
+      const label = as_label(before, words_follow || at === inside.length - 1 ? after : in_brackets) ?? (link.is_tty ? "TTY" : null);
       const same = found.get(link.href);
       if (!same) found.set(link.href, { text: link.text + second_line, href: link.href, label, is_tty: link.is_tty });
       else if (label && label !== same.label) same.label = same.label ? `${same.label}, ${label}` : label;

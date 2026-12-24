@@ -113,6 +113,31 @@ describe("each number with its own words", () => {
       ["Child abuse hotline (24 hrs), Benefits", "800-332-6347", "tel:+18003326347"], [null, "410-767-7109", "tel:+14107677109"]]],
   ])("%s", (value, expected) => expect(choices(value)).toEqual(expected));
 
+  it.each([
+    ["202-299-1181 DC DV Hotline: 844-443-5732 (24/7)", ["DC DV Hotline (24/7) 844-443-5732", "202-299-1181"]],
+    ["907-465-3347 Anchorage: 907-269-6529 myALASKA.gov", ["907-465-3347", "Anchorage 907-269-6529"]],
+    ["800-287-0589 Chittenden Co: 802-863-7605 dcf.vermont.gov/snap", ["800-287-0589", "Chittenden Co 802-863-7605"]],
+    ["603-224-3333 Manchester: 603-668-2900 Littleton (North Country): 603-444-8000 nhla.org", ["603-224-3333", "Manchester 603-668-2900", "Littleton (North Country) 603-444-8000"]],
+    ["787-625-2900 San Juan: 787-625-2900 Ponce: 787-840-0101 Mayaguez: 787-833-0700 adsef.pr.gov", ["San Juan 787-625-2900", "Ponce 787-840-0101", "Mayaguez 787-833-0700"]],
+    ["808-586-5230 Maui: 808-243-5440 Hawaii Island: 808-933-0339 Kauai: 808-274-3060 mybenefits.hawaii.gov", ["808-586-5230", "Maui 808-243-5440", "Hawaii Island 808-933-0339", "Kauai 808-274-3060"]],
+    ["855-697-4347 Providence: 401-462-2130 Cranston: 401-462-3000 Pawtucket: 401-462-2000 myRIbenefits.ri.gov", ["855-697-4347", "Providence 401-462-2130", "Cranston 401-462-3000", "Pawtucket 401-462-2000"]],
+    ["302-255-9500 New Castle Co: 302-255-9500 Kent Co: 302-739-8220 Sussex Co: 302-856-5380 benefits.delaware.gov", ["New Castle Co 302-255-9500", "Kent Co 302-739-8220", "Sussex Co 302-856-5380"]],
+    ["800-852-3345 Manchester: 603-668-2330 Nashua: 603-882-6000 Concord: 603-271-9700 North Country: 603-788-4845 nh.gov/dhhs/snap", ["800-852-3345", "Manchester 603-668-2330", "Nashua 603-882-6000", "Concord 603-271-9700", "North Country 603-788-4845"]],
+    ["855-797-4357 Cumberland: 207-822-2000 Penobscot: 207-941-3000 Androscoggin: 207-753-9000 Aroostook: 207-764-0431 maine.gov/mymaineconnection", ["855-797-4357", "Cumberland 207-822-2000", "Penobscot 207-941-3000", "Androscoggin 207-753-9000", "Aroostook 207-764-0431"]],
+    ["401-462-0311 855-697-4347 myRIbenefits.ri.gov", ["401-462-0311", "855-697-4347"]],
+    ["800-692-7462 · Enrollment: 800-692-7462 (or compass.dhs.pa.gov)", ["Enrollment (or compass.dhs.pa.gov) 800-692-7462"]],
+    ["517-241-5324, 800-605-6722 (Michigan.gov)", ["517-241-5324", "800-605-6722"]],
+    ["202-673-2200 Crisis line: 888-793-4357", ["Crisis line 888-793-4357", "202-673-2200"]],
+    ["217-782-9696 (Springfield) / 312-814-2080 (Chicago)", ["Springfield 217-782-9696", "Chicago 312-814-2080"]],
+    ["206-555-0100 main / 206-555-0111 crisis", ["crisis 206-555-0111", "main 206-555-0100"]],
+    // Nothing says whose words these are, so they stay with the number they stand in front of.
+    ["206-555-0100 Night hotline 206-555-0111 (24/7)", ["Night hotline (24/7) 206-555-0111", "206-555-0100"]],
+    ["701-328-2660 | Toll-free 800-582-8032 | TTY 800-366-6888 / 800-366-6889 | Fax 701-328-2031", ["701-328-2660", "Toll-free 800-582-8032", "TTY 800-366-6888", "TTY 800-366-6889"]],
+    ["877-734-6277 (24/7). Older guides list 866-363-4276, which is DCYF's child abuse line.", ["24/7 877-734-6277", "Older guides list which is DCYF's child abuse line. 866-363-4276"]],
+    ["St. Croix: 340-712-0096 St. Thomas: 340-774-6260", ["St. Croix 340-712-0096", "St. Thomas 340-774-6260"]],
+  ])("puts the words with their own number in %s", (value, expected) =>
+    expect(phone_choices(value).map(({ label, text }) => [label, text].filter(Boolean).join(" "))).toEqual(expected));
+
   it("never gives an office the words of the line beside it", () => {
     expect(choices("206-555-0100 main, 800-555-0111 crisis")).toEqual([["crisis", "800-555-0111", "tel:+18005550111"], ["main", "206-555-0100", "tel:+12065550100"]]);
     expect(choices("206-555-0100, Crisis 800-555-0111")).toEqual([["Crisis", "800-555-0111", "tel:+18005550111"], [null, "206-555-0100", "tel:+12065550100"]]);
