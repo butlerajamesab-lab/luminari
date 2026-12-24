@@ -3,7 +3,8 @@
  *
  * The source files are kept as received, as evidence. The import applies these
  * corrections to the fields people read and leaves raw_excerpt and the decoded
- * cells alone, so the original wording stays beside the corrected one.
+ * cells alone, so the original wording stays beside the corrected one. A state
+ * can have several entries; they apply in the order listed.
  */
 type source_correction = {
   id: string;
@@ -164,26 +165,86 @@ export const CORPUS_SOURCE_CORRECTIONS: ReadonlyArray<source_correction> = [
         "WSHRC: 800-233-3247\nhum.wa.gov"],
     ],
   },
+  {
+    id: "washington-wages-and-unemployment",
+    // The files give 2025 rates, two of them for the wrong city, and the unemployment maximum from an earlier year.
+    authority: "Washington minimum wage: $17.13 in 2026, $17.73 from January 1, 2027. https://www.lni.wa.gov/workers-rights/wages/minimum-wage/. Seattle: $21.30, then $22.14. https://content.govdelivery.com/accounts/WASEATTLE/bulletins/42cdd03. SeaTac hospitality and transportation workers: $20.74, then $21.47; claim forms go to the City Clerk. https://www.seatacwa.gov/files/assets/seatac/v/1/finance/documents/minimumwage_2027notice.pdf. Unemployment maximum: $1,208 a week for claims opened on or after July 5, 2026. https://esd.wa.gov/node/1254. Read December 24, 2026.",
+    source_document: "luminari-washington-ENRICHED-PASS3-2026",
+    jurisdiction_code: "WA",
+    replacements: [
+      ["$16.66/hr statewide (2025) · Seattle: $20.17/hr · SeaTac: $20.17/hr",
+        "$17.13/hr statewide (2026) · $17.73/hr from Jan 1, 2027 · Seattle: $21.30/hr (2026), $22.14/hr from Jan 1, 2027 · SeaTac hospitality and transportation workers: $20.74/hr (2026), $21.47/hr from Jan 1, 2027"],
+      ["WA minimum wage: $16.66/hr statewide (2025) · Seattle: $20.17/hr.",
+        "WA minimum wage: $17.13/hr statewide (2026), $17.73/hr from Jan 1, 2027 · Seattle: $21.30/hr (2026), $22.14/hr from Jan 1, 2027."],
+      ["WA minimum wage: $16.66/hr",
+        "WA minimum wage: $17.13/hr"],
+      ["State floor: $16.66/hr. Seattle: $20.17/hr.",
+        "State floor: $17.13/hr ($17.73/hr from Jan 1, 2027). Seattle: $21.30/hr ($22.14/hr from Jan 1, 2027)."],
+      ["WMWA minimum wage ($16.66)",
+        "WMWA minimum wage ($17.13 in 2026, $17.73 from Jan 1, 2027)"],
+      ["WMWA minimum wage ($17.13 in 2026)",
+        "WMWA minimum wage ($17.13 in 2026, $17.73 from Jan 1, 2027)"],
+      ["Seattle minimum wage ($20.17)",
+        "Seattle minimum wage ($21.30 in 2026, $22.14 from Jan 1, 2027)"],
+      ["($16.66/hr statewide, $20.17 in Seattle)",
+        "($17.13/hr statewide and $21.30 in Seattle in 2026; $17.73 and $22.14 from Jan 1, 2027)"],
+      ["Seattle minimum wage: $20.17/hr (2025) for large employers — significantly above the state $16.66 floor.",
+        "Seattle minimum wage: $21.30/hr (2026), $22.14/hr from Jan 1, 2027 — above the state floor of $17.13 ($17.73 from Jan 1, 2027)."],
+      ["SeaTac minimum wage: $20.17/hr",
+        "SeaTac minimum wage for hospitality and transportation workers: $20.74/hr (2026), $21.47/hr from Jan 1, 2027"],
+      ["$21.47/hr from Jan 1, 2027 — file with King County OLS (206-477-7600).",
+        "$21.47/hr from Jan 1, 2027 — file a claim form with the SeaTac City Clerk, 4800 S 188th St, SeaTac WA 98188."],
+      ["SEATTLE MINIMUM WAGE $20.17/HR",
+        "SEATTLE MINIMUM WAGE $21.30/HR, $22.14 FROM JAN 1, 2027"],
+      ["Seattle $20.17 min wage",
+        "Seattle min wage $21.30 ($22.14 from Jan 1, 2027)"],
+      ["Seattle $20.17 minimum wage",
+        "Seattle minimum wage $21.30 ($22.14 from Jan 1, 2027)"],
+      ["Seattle minimum wage: $20.17/hr.",
+        "Seattle minimum wage: $21.30/hr (2026), $22.14/hr from Jan 1, 2027."],
+      ["$1,019/week · 26 weeks (among highest in registry)",
+        "$1,208/week for claims opened since July 5, 2026 · up to 26 weeks"],
+      ["up to $1,019/week, 26 weeks.",
+        "up to $1,208/week for claims opened since July 5, 2026, for up to 26 weeks."],
+    ],
+  },
+  {
+    id: "washington-source-line",
+    // hr.wa.gov is the state's own human resources site, not the Human Rights Commission.
+    authority: "Washington State Human Rights Commission: https://www.hum.wa.gov/employment. Read December 24, 2026.",
+    source_document: "luminari-washington-ENRICHED-PASS3-2026",
+    jurisdiction_code: "WA",
+    replacements: [
+      ["June 2026 — app.leg.wa.gov, washingtonconnection.org, lni.wa.gov, hr.wa.gov, esd.wa.gov, insurance.wa.gov, eeoc.gov, dol.gov",
+        "June 2026 — app.leg.wa.gov, washingtonconnection.org, lni.wa.gov, esd.wa.gov, insurance.wa.gov, eeoc.gov, dol.gov · December 24, 2026 — hum.wa.gov, app.leg.wa.gov, seattle.gov (civil rights deadlines); lni.wa.gov, esd.wa.gov (wages, unemployment)"],
+      // Every other place the file names this site, it is the Commission's address.
+      ["hr.wa.gov", "hum.wa.gov"],
+    ],
+  },
 ];
 
-const CORRECTED_FIELDS = ["name", "organization_name", "apply_notes", "description", "excerptForJurisdiction"] as const;
+const CORRECTED_FIELDS = ["name", "organization_name", "website_url", "address", "eligibility_summary", "apply_notes", "description", "excerptForJurisdiction"] as const;
 
 type correctable = { [field in typeof CORRECTED_FIELDS[number]]?: string | null } & { payload: Record<string, unknown> };
 
 export function apply_source_corrections<T extends correctable>(artifact_key: string, input: T): T {
   const row = input.payload.row as Record<string, unknown> | undefined;
   const documents = [artifact_key, row?.source_document_id, row?._source_file];
-  const correction = CORPUS_SOURCE_CORRECTIONS.find(({ source_document, jurisdiction_code }) =>
+  const corrections = CORPUS_SOURCE_CORRECTIONS.filter(({ source_document, jurisdiction_code }) =>
     row?.jurisdiction_code === jurisdiction_code
     || documents.some(value => typeof value === "string" && value.includes(source_document)));
-  if (!correction) return input;
+  if (!corrections.length) return input;
 
-  let changed = false;
+  const applied = new Set<source_correction>();
   const fix = <V>(value: V): V => {
     if (typeof value !== "string") return value;
-    const fixed = correction.replacements.reduce((text, [wrong, right]) => text.replaceAll(wrong, right), value as string);
-    if (fixed !== value) changed = true;
-    return fixed as V;
+    let text: string = value;
+    for (const correction of corrections) {
+      const fixed = correction.replacements.reduce((current, [wrong, right]) => current.replaceAll(wrong, right), text);
+      if (fixed !== text) applied.add(correction);
+      text = fixed;
+    }
+    return text as V;
   };
 
   const output = { ...input };
@@ -191,11 +252,11 @@ export function apply_source_corrections<T extends correctable>(artifact_key: st
     if (field in output) output[field] = fix(output[field]);
   }
   const fixed_row = row && Object.fromEntries(Object.entries(row).map(([key, value]) => [key, fix(value)]));
-  if (!changed) return input;
+  if (!applied.size) return input;
   output.payload = {
     ...input.payload,
     ...(fixed_row ? { row: fixed_row } : {}),
-    source_correction: { id: correction.id, authority: correction.authority },
+    source_corrections: [...applied].map(({ id, authority }) => ({ id, authority })),
   };
   return output;
 }
