@@ -2,6 +2,14 @@ import { query_with_diagnostics } from "../db";
 import { ENV } from "../_core/env";
 import { registry_source_signed_url } from "../storage";
 import { resource_source_access } from "./resource-source-access";
+import { shown_name_sql, shown_record_label_sql } from "./shown-entry";
+
+/**
+ * The database stops these reads itself, a little before this, because their labels start
+ * with "canonical_core_" (see query_with_diagnostics). Otherwise it would go on working
+ * after the page has given up.
+ */
+const PAGE_LIMIT_MS = 8_000;
 
 /** The graph view's artifact branch, projected before any civic-object payload
  * hydration. Anchors still require a current object reference; a storage row
@@ -27,6 +35,23 @@ function current_jurisdiction_nodes() {
           jsonb_build_object('basis','current_civic_object_jurisdiction') as metadata
      from (select distinct coalesce(nullif(state_code,''),nullif(jurisdiction,'')) as jurisdiction_code
        from public.v_lighthouse_civic_object_current_v1) c where jurisdiction_code is not null`;
+}
+
+/** The records of v_lighthouse_graph_nodes_v1, without its source files and jurisdictions.
+ * That view reads every record three times to add those two, so a list of one kind of
+ * record reads the records themselves. The columns are the same.
+ */
+function current_object_nodes() {
+  return `select 'object:' || c.civic_object_uid as node_id,c.object_class as node_type,
+          ${shown_record_label_sql("c")} as label,
+          coalesce(nullif(c.state_code,''),nullif(c.jurisdiction,'')) as jurisdiction_code,
+          'civic_object'::text as node_origin,case when c.typed_ready then 'ready' else 'held' end as node_state,
+          c.object_ref,c.artifact_key,c.source_locator,c.source_content_sha256,c.source_candidate_hash,
+          jsonb_build_object('target_surface',c.target_surface,'category',c.category,'section_name',c.section_name,
+            'parser_version',c.parser_version,'current_run_role',c.current_run_role,'data_state',c.data_state,
+            'typed_ready',c.typed_ready,'jurisdiction_ready',c.jurisdiction_ready,'direct_access_ready',c.direct_access_ready,
+            'field_provenance',coalesce(c.field_provenance,'{}'::jsonb)) as metadata
+     from public.v_lighthouse_civic_object_current_v1 c`;
 }
 
 async function read_bound_source(node_id: string) {
@@ -55,7 +80,7 @@ async function read_bound_source(node_id: string) {
        left join storage.objects o on o.bucket_id=a.bucket_id and o.name=a.object_name
       where (select count(*) from bound_nodes)=1`,
     [node_id],
-    { label: "current_graph_bound_source_access", pool_acquire_timeout_ms: 1_000, query_timeout_ms: 5_000 },
+    { label: "canonical_core_bound_source_access", pool_acquire_timeout_ms: 1_000, query_timeout_ms: PAGE_LIMIT_MS },
   );
   const row = rows[0];
   return { row, source_access: resource_source_access(row, ENV.lighthouseSupabaseUrl, row?.expected_sha256) };
@@ -90,7 +115,20 @@ type page_input = { limit?: number; offset?: number };
  * scan. The classified view remains the authority for source/gate validation;
  * these ledger IDs are only lookup candidates, never permission to apply them.
  */
-function reviewed_resource_ctes() {
+function reviewed_resource_ctes(from_object_nodes = false) {
+  // Only a resource can carry a review. A list that holds none skips the classified
+  // view: PostgreSQL settles this condition once, before it reads any row.
+  const holds_a_resource = from_object_nodes
+    ? "and (select coalesce(bool_or(node_type='resource'),false) from object_nodes)" : "";
+  const identity_counts = from_object_nodes
+    ? `select substr(node_id,length('object:')+1) as civic_object_uid,count(*) as current_identity_count
+         from object_nodes
+        where node_id in (select 'object:' || civic_object_uid from review_targets)
+        group by node_id`
+    : `select civic_object_uid,count(*) as current_identity_count
+         from public.v_lighthouse_civic_object_current_v1
+        where civic_object_uid=any(coalesce((select array_agg(civic_object_uid) from review_targets),'{}'::text[]))
+        group by civic_object_uid`;
   return `review_targets as materialized (
        select civic_object_uid from public.luminari_resource_transcription_revision_v1 r
         where operation='correct' and not exists (
@@ -100,10 +138,7 @@ function reviewed_resource_ctes() {
         where operation='classify' and not exists (
           select 1 from public.luminari_resource_category_revision_v1 s where s.supersedes_revision_id=r.revision_id)
      ), current_review_identity_counts as materialized (
-       select civic_object_uid,count(*) as current_identity_count
-         from public.v_lighthouse_civic_object_current_v1
-        where civic_object_uid=any(coalesce((select array_agg(civic_object_uid) from review_targets),'{}'::text[]))
-        group by civic_object_uid
+       ${identity_counts}
      ), reviewed_resource_rows as materialized (
        select civic_object_uid,object_ref,run_id,artifact_key,source_content_sha256,source_candidate_hash,source_locator,
               name,organization_name,reviewed_primary_category,reviewed_category_memberships,
@@ -111,7 +146,7 @@ function reviewed_resource_ctes() {
               count(*) over(partition by civic_object_uid) as identity_count
          from public.v_lighthouse_resource_program_classified_v1
         where civic_object_uid=any(coalesce((select array_agg(civic_object_uid) from review_targets),'{}'::text[]))
-          and person_facing_ready is true and object_class='resource'
+          and person_facing_ready is true and object_class='resource' ${holds_a_resource}
           and (source_transcription_correction is not null or category_review is not null)
      ), reviewed_resources as (
        select r.* from reviewed_resource_rows r
@@ -133,7 +168,7 @@ function reviewed_resource_binding(raw_alias: string, reviewed_alias: string, gr
 
 function reviewed_resource_label(raw_label: string, object_ref: string) {
   return `case when r.civic_object_uid is null then ${raw_label}
-    else coalesce(nullif(r.name,''),nullif(r.organization_name,''),'resource ' || left(${object_ref},16)) end`;
+    else coalesce(nullif(${shown_name_sql("r.name")},''),nullif(${shown_name_sql("r.organization_name")},''),'resource ' || left(${object_ref},16)) end`;
 }
 
 function reviewed_resource_presentation(raw_label: string, raw_category: string) {
@@ -176,9 +211,9 @@ function endpoint_label_ctes(include_to: boolean) {
            or ('jurisdiction:' || coalesce(nullif(c.state_code,''),nullif(c.jurisdiction,''))) in (select node_id from endpoint_ids)
      ), label_candidates as (
        select ('object:' || c.civic_object_uid) as node_id,
-              ${reviewed_resource_label("coalesce(nullif(c.name,''),nullif(c.organization_name,''),c.object_class || ' ' || left(c.object_ref,16))", "c.object_ref")} as label,
+              ${reviewed_resource_label(shown_record_label_sql("c"), "c.object_ref")} as label,
               c.object_class as node_type,
-              ${reviewed_resource_presentation("coalesce(nullif(c.name,''),nullif(c.organization_name,''),c.object_class || ' ' || left(c.object_ref,16))", "c.category")} as presentation
+              ${reviewed_resource_presentation(shown_record_label_sql("c"), "c.category")} as presentation
          from current_identity c
          left join reviewed_resources r on ${reviewed_resource_binding("c", "r", false)}
        union
@@ -203,6 +238,7 @@ async function read_page(
   input: page_input,
   universe: string,
   endpoint_labels?: "both" | "from",
+  object_nodes?: string,
 ) {
   const limit = bounded_page_size(input.limit, 100);
   const offset = nonnegative_offset(input.offset);
@@ -215,7 +251,8 @@ async function read_page(
          ${endpoint_labels === "both" ? "left join endpoint_labels t on t.node_id=p.to_node_id" : ""}
         order by ${order_by}`
     : "select * from page";
-  const query = `with ${reviewed_resource_ctes()},filtered as materialized (${projection}),
+  const first_read = object_nodes ? `object_nodes as materialized (${object_nodes}),` : "";
+  const query = `with ${first_read}${reviewed_resource_ctes(Boolean(object_nodes))},filtered as materialized (${projection}),
      page as materialized (select * from filtered order by ${order_by}
               limit $${values.length - 1} offset $${values.length})
      ${endpoint_labels ? endpoint_label_ctes(endpoint_labels === "both") : ""}
@@ -224,7 +261,7 @@ async function read_page(
   const result = await share_in_flight_page(JSON.stringify([query, values]), () =>
     query_with_diagnostics<{ total: number; items: Record<string, unknown>[] }>(
       query, values,
-      { label: "current_corpus_connection_page", pool_acquire_timeout_ms: 1_000, query_timeout_ms: 5_000 },
+      { label: "canonical_core_connection_page", pool_acquire_timeout_ms: 1_000, query_timeout_ms: PAGE_LIMIT_MS },
     ),
   );
   return {
@@ -257,21 +294,29 @@ export async function read_current_graph_node_page(input: page_input & {
       or replace(coalesce((presentation->'reviewed_category_memberships')::text,''),'_',' ') ilike ${p})`);
   }
   const where = conditions.length ? `where ${conditions.join(" and ")}` : "";
-  const node_source = input.node_type?.trim() === "source_artifact" || input.node_id?.trim().startsWith("artifact:")
+  // One kind of record, or one record: read it once, and use that for everything below.
+  const is_object_list = input.node_type?.trim() ? !["source_artifact", "jurisdiction"].includes(input.node_type.trim())
+    : Boolean(input.node_id?.trim().startsWith("object:"));
+  const object_nodes = is_object_list
+    ? `${current_object_nodes()} where ${input.node_type?.trim() ? "c.object_class = $1" : "'object:' || c.civic_object_uid = $1"}`
+    : undefined;
+  const node_source = is_object_list ? "object_nodes" : input.node_type?.trim() === "source_artifact" || input.node_id?.trim().startsWith("artifact:")
     ? `(${current_artifact_nodes()})`
     : input.node_type?.trim() === "jurisdiction" || input.node_id?.trim().startsWith("jurisdiction:")
       ? `(${current_jurisdiction_nodes()})` : "public.v_lighthouse_graph_nodes_v1";
+  // The view gives a record's stored name. The records read directly already have the name to show.
+  const node_label = object_nodes ? "n.label" : `case when n.node_origin='civic_object' then ${shown_name_sql("n.label")} else n.label end`;
   return read_page(
     `select * from (
-       select n.node_id,n.node_type,${reviewed_resource_label("n.label", "n.object_ref")} as label,
+       select n.node_id,n.node_type,${reviewed_resource_label(node_label, "n.object_ref")} as label,
               n.jurisdiction_code,n.node_origin,n.node_state,n.object_ref,n.artifact_key,n.source_locator,
               n.source_content_sha256,n.source_candidate_hash,n.metadata,
-              ${reviewed_resource_presentation("n.label", "n.metadata->>'category'")} as presentation
+              ${reviewed_resource_presentation(node_label, "n.metadata->>'category'")} as presentation
          from ${node_source} n
          left join reviewed_resources r on ${reviewed_resource_binding("n", "r", true)}
       ) presented_nodes ${where}`,
     "case when node_origin='civic_object' then 0 else 1 end,node_type,label,node_id",
-    params, input, "v_lighthouse_graph_nodes_v1",
+    params, input, "v_lighthouse_graph_nodes_v1", undefined, object_nodes,
   );
 }
 

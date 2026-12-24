@@ -1,4 +1,5 @@
 import { query_with_diagnostics } from "../db";
+import { shown_record_label_sql } from "./shown-entry";
 
 export type CurrentCanonicalState = {
   contract: string;
@@ -301,7 +302,7 @@ export async function getCurrentGraphNodes(
        select
          'object:' || civic_object_uid as node_id,
          object_class as node_type,
-         coalesce(nullif(name,''),nullif(organization_name,''),object_class || ' ' || left(object_ref,16)) as label,
+         ${shown_record_label_sql()} as label,
          coalesce(nullif(state_code,''),nullif(jurisdiction,'')) as jurisdiction_code,
          'civic_object'::text as node_origin,
          case when typed_ready then 'ready' else 'held' end as node_state,
@@ -377,7 +378,7 @@ export async function getCurrentGraphEdges(
        ), needed_nodes as materialized (
          select
            'object:' || civic_object_uid as node_id,
-           coalesce(nullif(name,''),nullif(organization_name,''),object_class || ' ' || left(object_ref,16)) as label,
+           ${shown_record_label_sql()} as label,
            object_class as node_type
            from public.v_lighthouse_civic_object_current_v1
           where 'object:' || civic_object_uid in (select node_id from needed_node_ids)
@@ -439,7 +440,7 @@ export async function getCurrentUnresolvedRelationships(
        ), needed_nodes as materialized (
          select
            'object:' || civic_object_uid as node_id,
-           coalesce(nullif(name,''),nullif(organization_name,''),object_class || ' ' || left(object_ref,16)) as label,
+           ${shown_record_label_sql()} as label,
            object_class as node_type
            from public.v_lighthouse_civic_object_current_v1
           where 'object:' || civic_object_uid in (select from_node_id from limited_unresolved)

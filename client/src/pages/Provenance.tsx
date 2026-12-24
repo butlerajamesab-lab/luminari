@@ -48,10 +48,10 @@ export default function Provenance() {
 
   const reRunMatching = trpc.provenance.reRunMatching.useMutation({
     onSuccess: (result, variables) => {
-      if (result.matchedClaimIds.length > 0) {
-        toast.success(`Matched ${result.matchedClaimIds.length} claims — finding is now linked`);
+      if (result.matched_claim_ids.length > 0) {
+        toast.success(`Matched ${result.matched_claim_ids.length} claims — finding is now linked`);
       } else {
-        toast.info(`Re-run complete — ${result.candidateCount} candidates evaluated, no matches found`);
+        toast.info(`Re-run complete — ${result.candidate_count} candidates evaluated, no matches found`);
       }
       utils.provenance.listUnsupported.invalidate();
       utils.provenance.metrics.invalidate();

@@ -18,6 +18,13 @@ const WHOLE_EMAIL = String.raw`^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$`;
 /** An opening or closing tag of a Word document, such as <w:tc> or </w:r>. */
 const WORD_TAG = "</?(w|wp|wps|w10|w14|w15|mc):[A-Za-z]";
 const NOT_TEXT = "[object Object]";
+/**
+ * Only signs and pictures, with or without the word "undefined", such as "📞 undefined".
+ * The signs are listed by code, so a name in any language's letters is never taken for one.
+ */
+const MARKS = String.raw`[\u0001-\u002F\u003A-\u0040\u005B-\u0060\u007B-\u00A9\u2000-\u2BFF\uFE0F\U0001F000-\U0001FAFF]*`;
+const NO_NAME = `^${MARKS}(undefined)?${MARKS}$`;
+const NO_NAME_HERE = new RegExp(NO_NAME.replace(/\\U000([0-9A-F]{5})/g, String.raw`\u{$1}`), "iu");
 
 export function is_whole_email(value: unknown): boolean {
   return typeof value === "string" && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value.trim());
@@ -25,6 +32,11 @@ export function is_whole_email(value: unknown): boolean {
 
 export function is_raw_code(value: unknown): boolean {
   return typeof value === "string" && (value.trim() === NOT_TEXT || /<\/?(?:w|wp|wps|w10|w14|w15|mc):[A-Za-z]/.test(value));
+}
+
+/** A name nobody could read as one: an address, raw code, only signs, or "[object Object]" anywhere in it. A blank one is left to the page. */
+function is_no_name(name: string): boolean {
+  return is_whole_email(name) || is_raw_code(name) || name.includes(NOT_TEXT) || (name.trim() !== "" && NO_NAME_HERE.test(name));
 }
 
 /** The value, or null when it is raw code. */
@@ -39,7 +51,7 @@ function kind_in_words(kind: unknown): string | null {
 
 /** The name, or what the entry itself says about the office when the name can't be shown. */
 export function shown_name(name: string, office: { agency_key?: unknown; office_type?: unknown; city?: unknown } = {}): string {
-  if (!is_whole_email(name) && !is_raw_code(name)) return name;
+  if (!is_no_name(name)) return name;
   const agency = typeof office.agency_key === "string" ? OFFICE_FAMILY_ONE[office.agency_key] : undefined;
   const kind = kind_in_words(office.office_type);
   const what = [agency, kind === agency?.toLowerCase() ? null : kind].filter(Boolean);
@@ -63,7 +75,14 @@ export function shown_text_sql(value: string): string {
 export function shown_name_sql(name: string, office?: { agency_key: string; office_type: string; city: string }): string {
   const instead = office ? `case when coalesce(${agency_sql(office.agency_key)}, ${kind_sql(office.office_type)}) is null then ${quoted(NAME_NOT_LISTED)}
       else concat_ws(', ', ${agency_sql(office.agency_key)}, nullif(${kind_sql(office.office_type)}, coalesce(lower(${agency_sql(office.agency_key)}), '')), nullif(btrim(${office.city}), '')) end` : quoted(NAME_NOT_LISTED);
-  return `case when btrim(${name}) ~ ${quoted(WHOLE_EMAIL)} or ${raw_code_sql(name)} then ${instead} else ${name} end`;
+  return `case when btrim(${name}) ~ ${quoted(WHOLE_EMAIL)} or ${raw_code_sql(name)} or strpos(${name}, ${quoted(NOT_TEXT)}) > 0 or (${name} ~ '[^[:space:]]' and ${name} ~* ${quoted(NO_NAME)}) then ${instead} else ${name} end`;
+}
+
+/** What the map calls a record: its name, or its organization's, or its kind and the start of its reference. */
+export function shown_record_label_sql(record = ""): string {
+  const at = record && `${record}.`;
+  const shown = (field: string) => `nullif(nullif(${shown_name_sql(`${at}${field}`)},''),${quoted(NAME_NOT_LISTED)})`;
+  return `coalesce(${shown("name")},${shown("organization_name")},${at}object_class || ' ' || left(${at}object_ref,16))`;
 }
 
 function agency_sql(key: string): string {
