@@ -34,6 +34,7 @@ import { TabGate, PanelGate, PanelActivationSummary } from "@/components/PanelGa
 import { shouldRenderPanel } from "@/lib/panelRegistry";
 import { StreamUploader } from "@/components/StreamUploader";
 import { CanonicalSpineDashboard } from "@/components/CanonicalSpineDashboard";
+import { FeedbackMessages } from "@/components/feedback/FeedbackMessages";
 import { FlagQueuePanel } from "@/components/FlagQueuePanel";
 import { FlagButton } from "@/components/FlagButton";
 import { MissionControlSchemaLedgerPanel } from "@/components/mission/MissionControlSchemaLedgerPanel";
@@ -7049,6 +7050,9 @@ export default function MissionControl() {
             {shouldRenderPanel("operations") && <TabsTrigger value="operations" className="gap-1.5">
               <Activity className="h-3.5 w-3.5" /> Operations
             </TabsTrigger>}
+            {user.role === "admin" && <TabsTrigger value="messages" className="gap-1.5">
+              <MessageSquare className="h-3.5 w-3.5" /> Messages
+            </TabsTrigger>}
             {shouldRenderPanel("registry") && <TabsTrigger value="registry" className="gap-1.5">
               <Database className="h-3.5 w-3.5" /> Registry
             </TabsTrigger>}
@@ -7165,6 +7169,11 @@ export default function MissionControl() {
             </TabsTrigger>
           </TabsList>
 
+          {user.role === "admin" && <TabsContent value="messages">
+            <h2 className="text-lg font-semibold">Messages from people</h2>
+            <p className="mb-4 text-sm text-muted-foreground">Questions, ideas and problems sent from the helper button. They stay in Lighthouse.</p>
+            <FeedbackMessages />
+          </TabsContent>}
           {shouldRenderPanel("operations") && <TabsContent value="operations" className="space-y-6">
             {/* Quick Navigate — pass-through shortcuts to key functional tabs */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
