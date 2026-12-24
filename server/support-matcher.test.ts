@@ -50,7 +50,9 @@ const STORED: StoredEntry[] = [
   { name: "Consumer Financial Protection Bureau", category: "consumer_financial_protection", state_code: "federal", website: "https://www.consumerfinance.gov/complaint/" },
   { name: "Nevada Legal Services", category: "legal_aid", state_code: "NV", phone: "775-284-3491", website: "https://nlslaw.net" },
   { name: "Office at health.state.md.us", category: "legal_aid", state_code: "MD", phone: "410-555-0100" },
+  { name: "Hawaii Civil Rights Commission", category: "housing", state_code: "hi", phone: "https://labor.hawaii.gov/hcrc/", website: "https://labor.hawaii.gov/hcrc/" },
   // These must never show.
+  { source_table: "legal_enforcement_records", source_id: "345", name: "Hawaii Civil Rights Commission", category: "enforcement", state_code: "Hawaii (HI)", website: "https://labor.hawaii.gov/" },
   { source_table: "legal_aid_organizations", source_id: "30011", name: "Community Legal Aid Society", category: "Legal Aid", state_code: "DE", phone: "302-575-0408", website: "https://clasi.org" },
   { source_table: "normalized_civic_resource", source_id: "58275d45-ef3d-4a2a-9eb5-7517dfa62dd7", name: "Community Legal Aid Society Delaware", category: "legal_aid", state_code: "DE", phone: "302-575-0408", website: "https://clasi.org" },
   { source_table: "normalized_civic_resource", source_id: "b502c139-92f7-4d23-aae4-f1de1b013b7f", name: "Community Legal Aid Society Delaware", category: "legal_aid", state_code: "DE", phone: "302-575-0408", website: "https://clasi.org" },
@@ -154,8 +156,8 @@ describe("help chosen by state and kind", () => {
 
   it("holds back the entries named as wrong, and still gives renters legal help and Find Help", async () => {
     for (const topic of Object.keys(PIPELINE_DOMAIN_MAP)) {
-      const { state_help, federal_help } = await find_support(topic, WASHINGTON);
-      const shown = [...state_help, ...federal_help].flatMap(group => group.entries);
+      const { start_with, state_help, federal_help } = await find_support(topic, WASHINGTON);
+      const shown = [...start_with, ...state_help, ...federal_help].flatMap(group => group.entries);
       expect(JSON.stringify(shown), topic).not.toMatch(/267-7090|tenantlawcenter|kcha\.org/);
     }
     for (const topic of Object.keys(PIPELINE_DOMAIN_MAP).filter(topic => PIPELINE_DOMAIN_MAP[topic] === "housing")) {
@@ -169,8 +171,8 @@ describe("help chosen by state and kind", () => {
     const all_shown = async () => {
       const shown = new Set<string>();
       for (const topic of Object.keys(PIPELINE_DOMAIN_MAP)) {
-        const { state_help, federal_help } = await find_support(topic, WASHINGTON);
-        for (const { entries } of [...state_help, ...federal_help]) for (const { name, website } of entries) shown.add(`${name} ${website}`);
+        const { start_with, state_help, federal_help } = await find_support(topic, WASHINGTON);
+        for (const { entries } of [...start_with, ...state_help, ...federal_help]) for (const { name, website } of entries) shown.add(`${name} ${website}`);
       }
       return [...shown].sort();
     };
@@ -320,6 +322,11 @@ describe.each(["workplace_discrimination", "lgbtq_workplace_harassment"])("%s", 
     const [group] = (await find_support(topic, { code: "ID", name: "Idaho" })).start_with;
     expect(group.entries[1]).toMatchObject({ name: "Idaho Human Rights Commission (IHRC)", website: "https://humanrights.idaho.gov", who_for: null });
     expect(JSON.stringify(group)).not.toContain("1-year");
+  });
+
+  it("opens the commission's own page in Hawaii, not the labor department's", async () => {
+    const [group] = (await find_support(topic, { code: "HI", name: "Hawaii" })).start_with;
+    expect(group.entries.slice(1).map(entry => entry.website)).toEqual(["https://labor.hawaii.gov/hcrc/"]);
   });
 
   it("still starts with the EEOC where the state's office isn't on file, and says so", async () => {
