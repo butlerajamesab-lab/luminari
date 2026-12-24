@@ -92,6 +92,35 @@ describe("fresh corpus workbook parser", () => {
     expect(rows[1].cells[0].value).toBe(value);
   });
 
+  // Row 1620 of pass3_program_card in luminari_resource_directory (9).xlsx.
+  // Its address and website are empty, and the workbook writes an empty cell
+  // as one self-closing tag. The phone was read as a website number before.
+  it("keeps an empty self-closing cell from taking the value of the next cell", async () => {
+    const text = ["program_name", "address", "phone", "website", "eligibility",
+      "MMIW resources – WA State", "1-800-562-6025", "Families of MMIW cases"];
+    const zip = await JSZip.loadAsync(await fixtureWorkbook());
+    zip.file("xl/sharedStrings.xml", `<sst><si/>${text.map(value => `<si><t>${value}</t></si>`).join("")}</sst>`);
+    zip.file("xl/worksheets/sheet1.xml", `<worksheet><sheetData>
+      <row r="1">${["E", "F", "G", "H", "I"].map((column, index) => `<c r="${column}1" s="3" t="s"><v>${index + 1}</v></c>`).join("")}</row>
+      <row r="2"/>
+      <row r="1620"><c r="E1620" s="3" t="s"><v>6</v></c><c r="F1620" s="3"/><c r="G1620" s="3" t="s"><v>7</v></c><c r="H1620" s="3"/><c r="I1620" s="3" t="s"><v>8</v></c></row>
+    </sheetData></worksheet>`);
+    const source = await zip.generateAsync({ type: "nodebuffer" });
+    const expected = { program_name: text[5], phone: text[6], eligibility: text[7] };
+    const rows: XlsxSourceRow[] = [];
+    await forEachXlsxRow(source, row => { rows.push(row); });
+    expect(rows[1].row).toBe(1620);
+    expect(rows[1].values).toEqual(expected);
+    expect(rows[1].cells.map(cell => [cell.reference, cell.value])).toEqual([
+      ["E1620", text[5]], ["F1620", ""], ["G1620", text[6]], ["H1620", ""], ["I1620", text[7]],
+    ]);
+    const atomic = await parseXlsxAtomic(source, "fixture", null);
+    expect(atomic).toHaveLength(1);
+    expect(JSON.stringify(atomic[0])).toContain("1620");
+    for (const value of Object.values(expected)) expect(JSON.stringify(atomic[0])).toContain(value);
+    expect(JSON.stringify(atomic[0])).not.toContain('"address"');
+  });
+
   it("does not interpret comments, CDATA text or processing instructions as worksheet structure", () => {
     const xml = '<?xml version="1.0"?><worksheet><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t><![CDATA[literal <row> text]]></t></is></c></row><!-- <row>comment</row> --></sheetData><?source note="<row>"?></worksheet>';
     for (const chunk_size of [1, 7, xml.length]) {

@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { StringDecoder } from "node:string_decoder";
 import JSZip from "jszip";
-import { workbookSheets, create_worksheet_validator, resolve_shared_string } from "./xlsx-workbook-structure";
+import { workbookSheets, create_worksheet_validator, resolve_shared_string, workbook_elements } from "./xlsx-workbook-structure";
 import { getPool } from "../db";
 import { download_resolved_corpus_artifact } from "./corpus-source-resolution";
 import { apply_source_corrections } from "./corpus-source-corrections";
@@ -285,9 +285,7 @@ function parseXlsxRowXml(xml: string, shared: string[], fallbackRow: number): Pa
   const rowNumber = Number(xml.match(/<row\b[^>]*\br="(\d+)"/)?.[1] ?? fallbackRow);
   const values: string[] = [];
   const cells: XlsxSourceRow["cells"] = [];
-  for (const cell of xml.matchAll(/<c\b([^>]*)>([\s\S]*?)<\/c>/g)) {
-    const attrs = cell[1];
-    const body = cell[2];
+  for (const { attributes: attrs, body } of workbook_elements(xml, "c")) {
     const reference = attrs.match(/\br="([A-Z]+\d+)"/)?.[1] ?? `A${rowNumber}`;
     const columnReference = reference.match(/^([A-Z]+)/)?.[1] ?? "A";
     let index = 0;
@@ -364,10 +362,10 @@ export async function forEachXlsxRow(
   consume: (row: XlsxSourceRow) => Promise<void> | void,
 ): Promise<number> {
   const zip = await JSZip.loadAsync(buffer);
-  const sharedXml = await zip.file("xl/sharedStrings.xml")?.async("text");
+  const shared_xml = await zip.file("xl/sharedStrings.xml")?.async("text");
   const shared: string[] = [];
-  if (sharedXml) {
-    for (const si of sharedXml.matchAll(/<si\b[^>]*>([\s\S]*?)<\/si>/g)) shared.push(xmlCellText(si[1]));
+  if (shared_xml) {
+    for (const { body } of workbook_elements(shared_xml, "si")) shared.push(xmlCellText(body));
   }
   const workbookXml = await zip.file("xl/workbook.xml")?.async("text");
   const relsXml = await zip.file("xl/_rels/workbook.xml.rels")?.async("text");
