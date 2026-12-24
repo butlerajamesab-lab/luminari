@@ -183,9 +183,9 @@ export default function EvidenceLab() {
           </button>
           <div style={{ width: 1, height: 20, background: lb.cardBorder }} />
           <FlaskConical size={16} color={lb.purple} />
-          <span style={{ fontFamily: fontSerif, fontSize: 18, fontWeight: 600, color: lb.cream }}>
+          <h1 style={{ margin: 0, fontFamily: fontSerif, fontSize: 18, fontWeight: 600, color: lb.cream }}>
             Evidence Lab
-          </span>
+          </h1>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           {currentCase && (

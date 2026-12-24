@@ -8,6 +8,7 @@ import { create_database_pool, get_database_host_label, resolve_canonical_pool_i
 import { get_database_pool_lease_guard_snapshot } from "./database-pool-lease-guard";
 import { create_receiver_bound_lazy_proxy } from "./lazy-receiver-bound-proxy";
 import { describe_case_metadata_changes } from "./case-metadata-correction";
+import { access_after_invite } from "./invite-access";
 import {
   users, cases, documents, quotes, entities, entityRoles,
   relationships, relationshipEvidence, claims, findings,
@@ -44,6 +45,7 @@ import type {
 } from "../drizzle/schema";
 import { createHash } from "crypto";
 import { TRPCError } from "@trpc/server";
+import type { CreateNotificationRuntimeInput } from "./notifications-runtime-store";
 import { signSnapshot, type SnapshotSigningPayload } from "./crypto-signing";
 import { resolveTemporalOrder } from "./phase2-temporal-ordering";
 
@@ -3817,10 +3819,16 @@ export async function redeemInvite(invite_id: number, user_id: number, target_ro
     INSERT INTO public.invite_redemptions (invite_id, user_id, redeemed_at)
     VALUES (${invite_id}, ${user_id}, ${now})
   `);
-  // Apply role and plan to user
-  await db.update(users)
-    .set({ role: target_role as any, plan: target_plan as any, updatedAt: now })
-    .where(eq(users.id, user_id));
+  // Add the offered role and plan to the account, never lowering either
+  return db.transaction(async (tx: typeof db) => {
+    const [current] = await tx.select({ role: users.role, plan: users.plan })
+      .from(users).where(eq(users.id, user_id)).for("update");
+    const account = access_after_invite(current, { role: target_role, plan: target_plan });
+    await tx.update(users)
+      .set({ role: account.role as any, plan: account.plan as any, updatedAt: now })
+      .where(eq(users.id, user_id));
+    return account;
+  });
 }
 
 export async function listInviteRedemptions(invite_id: number) {
@@ -4156,27 +4164,33 @@ export async function findApproachingDeadlineFoiaRequests(userId: number) {
   return rows;
 }
 
+/** Saves a reminder with the Postgres notice store. Loaded when used, because the store imports this module. */
+async function save_records_reminder(reminder: CreateNotificationRuntimeInput) {
+  const { createNotificationRuntime } = await import("./notifications-runtime-store");
+  await createNotificationRuntime(reminder);
+}
+
 /** Notify user about FOIA deadline approaching */
 export async function notifyFoiaDeadlineApproaching(userId: number, requestId: number, caseId: number, agencyName: string, recordType: string, daysRemaining: number) {
-  await createNotification({
+  await save_records_reminder({
     userId,
     type: "foia_deadline_approaching",
     title: "FOIA response deadline approaching",
     message: `Your records request to ${agencyName || "the agency"} for "${recordType.replace(/_/g, " ")}" has a response deadline in ${daysRemaining} day${daysRemaining !== 1 ? "s" : ""}. If no response is received by the deadline, you may have grounds for an appeal.`,
     metadata: { caseId, requestId, agencyName, recordType, daysRemaining },
-    linkUrl: `/`,
+    linkUrl: "/foia",
   });
 }
 
 /** Notify user about overdue FOIA request */
 export async function notifyFoiaOverdue(userId: number, requestId: number, caseId: number, agencyName: string, recordType: string, daysOverdue: number) {
-  await createNotification({
+  await save_records_reminder({
     userId,
     type: "foia_overdue",
     title: "FOIA response overdue",
     message: `The response deadline for your records request to ${agencyName || "the agency"} for "${recordType.replace(/_/g, " ")}" has passed (${daysOverdue} day${daysOverdue !== 1 ? "s" : ""} overdue). Consider following up with the agency or preparing an appeal.`,
     metadata: { caseId, requestId, agencyName, recordType, daysOverdue },
-    linkUrl: `/`,
+    linkUrl: "/foia",
   });
 }
 

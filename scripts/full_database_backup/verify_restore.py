@@ -3,7 +3,12 @@
 Steps: check every piece's sha256 against manifest.json, rejoin split files and
 check the whole-file sha256, pg_restore into the scratch database, then count
 every table there and compare with the source counts taken in the dump's
-snapshot. Writes restore_report.json and exits non-zero on any mismatch.
+snapshot. Writes a report next to the backup and exits non-zero on any mismatch.
+
+Standard output is public (see run_quietly.py): it says only whether the
+restore passed, how many errors there were, and where the report is. A database
+error can quote a stored value, so error text, names and counts go to the
+report and to standard error, which the workflow keeps private.
 
 Any pg_restore error fails the check (a restore that loads every row but
 misses an index, constraint or function is not a complete restore), unless
@@ -13,6 +18,7 @@ same way, expected_restore_differences.txt names the tables whose rows pg_dump
 leaves out by design.
 
 Usage: python verify_restore.py --backup DIR --scratch-url URL [--jobs 2]
+       [--report-name restore_report.json]
 """
 import argparse
 import hashlib
@@ -99,21 +105,31 @@ def check_and_rejoin(dump_dir, files):
     return problems
 
 
+def finish(report_path, report, error_count):
+    """Write the full report, then say only what anyone may read."""
+    report_path.write_text(json.dumps({"passed": error_count == 0, "error_count": error_count, **report}, indent=2, sort_keys=True))
+    result = "passed" if error_count == 0 else "failed"
+    print(f"Restore test {result}. Errors: {error_count}. Full report: {report_path.name}, beside the backup in Google Drive.", flush=True)
+    sys.exit(0 if error_count == 0 else 1)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--backup", required=True)
     parser.add_argument("--scratch-url", required=True)
     parser.add_argument("--jobs", type=int, default=2)
+    parser.add_argument("--report-name", default="restore_report.json")
     args = parser.parse_args()
 
     backup = pathlib.Path(args.backup)
     dump_dir = backup / "dump"
+    report_path = backup / args.report_name
     manifest = json.loads((backup / "manifest.json").read_text())
 
     problems = check_and_rejoin(dump_dir, manifest["files"])
     if problems:
         print("\n".join(problems), file=sys.stderr)
-        sys.exit(1)
+        finish(report_path, {"snapshot_at": manifest["snapshot_at"], "file_problems": problems}, len(problems))
 
     created_roles = create_missing_roles(args.scratch_url, manifest.get("roles", roles_before_manifest))
 
@@ -161,24 +177,16 @@ def main():
         "restore_error_count": len(restore_errors),
         "unexpected_restore_error_count": len(unexpected_errors),
         "restore_errors": restore_errors[:200],
+        "unexpected_restore_errors": unexpected_errors[:200],
         "accepted_differences": accepted_differences,
         "roles_created_in_scratch": created_roles,
         "mismatches": mismatches,
     }
-    (backup / "restore_report.json").write_text(json.dumps(report, indent=2, sort_keys=True))
-    print(json.dumps({k: v for k, v in report.items() if k not in ("restore_errors", "mismatches")}, indent=2))
-    failed = False
-    if unexpected_errors:
-        print("unexpected pg_restore errors (first 50):\n" + "\n".join(unexpected_errors[:50]), file=sys.stderr)
-        failed = True
-    if restore.returncode != 0 and not restore_errors:
-        print(f"pg_restore exited {restore.returncode}:\n{restore.stderr[-4000:]}", file=sys.stderr)
-        failed = True
+    print(restore.stderr, file=sys.stderr)
     if mismatches:
         print(f"row count mismatches: {json.dumps(mismatches, indent=2)}", file=sys.stderr)
-        failed = True
-    if failed:
-        sys.exit(1)
+    stopped_without_a_reason = restore.returncode != 0 and not restore_errors
+    finish(report_path, report, len(unexpected_errors) + len(mismatches) + int(stopped_without_a_reason))
 
 
 if __name__ == "__main__":

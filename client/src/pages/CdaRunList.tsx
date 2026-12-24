@@ -30,6 +30,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
+import { DOWNLOAD_NOT_READY } from "@/lib/not-ready-yet";
 
 const STATUS_CONFIG: Record<string, { icon: React.ElementType; color: string; label: string }> = {
   complete: { icon: CheckCircle2, color: "text-emerald-400", label: "Complete" },
@@ -59,11 +60,9 @@ export default function CdaRunList() {
     refetchInterval: 10_000,
   });
 
-  const handleDownload = (runId: number, e: React.MouseEvent) => {
+  const handleDownload = (e: React.MouseEvent) => {
     e.stopPropagation();
-    const url = `/api/cda/export/${runId}`;
-    window.open(url, "_blank");
-    toast.info(`Downloading CDA run #${runId} bundle.`);
+    toast.info(DOWNLOAD_NOT_READY);
   };
 
   if (isLoading) {
@@ -167,8 +166,9 @@ export default function CdaRunList() {
                           variant="ghost"
                           size="icon"
                           className="h-8 w-8"
-                          onClick={(e) => handleDownload(run.id, e)}
-                          title="Download bundle"
+                          onClick={handleDownload}
+                          title="Download (not ready yet)"
+                          aria-label="Download (not ready yet)"
                         >
                           <Download className="h-4 w-4" />
                         </Button>

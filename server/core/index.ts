@@ -12,19 +12,16 @@ import { registerCdaExportRoute } from "../cda-export-route";
 import { registerBundleSyncRoute } from "../bundle-sync";
 import { registerBundleDownloadRoute } from "../bundle-download-route";
 import { expireStaleUploadSessions } from "../db";
-import { startDeadlineScheduler } from "../deadline-scheduler";
 import { initializeScheduler } from "../ingestion/scheduler";
-import { startOutcomeFeedbackScheduler } from "../outcome-feedback-scheduler";
 import { loadPipelineRegistry } from "../pipeline-resolver";
 import { loadLensRegistry } from "../lens-engine";
 import { appRouter } from "../routers";
 import { registerExecutorRoutes } from "../executor-routes";
 import { registerUIEditorRoutes } from "../ui-editor/routes";
 import { registerHealerRoutes } from "../healer-routes";
-import { startHealer } from "../autonomous-healer";
-import { start_quarterly_export_timer } from "../quarterly-export-cron";
 import { initSunamExecutor, shutdownSunamExecutor } from "../sunam-executor";
 import { runIntegrityLockdown } from "../services/integrity-lockdown";
+import { start_background_work_on_local_database } from "./background-work";
 import { createContext } from "./context";
 import { sessionMiddleware } from "./session-middleware";
 import { serveStatic, setupVite } from "./vite";
@@ -138,18 +135,12 @@ async function startServer() {
     } catch (err) {
       console.error("[Startup] Lens registry load error:", err);
     }
-    // Start FOIA deadline scheduler (checks every 24h, first run immediate)
-    startDeadlineScheduler();
+    // Reminders, outcome feedback, the healer and the quarterly export. Never on a hosted database.
+    start_background_work_on_local_database();
     // Start live data ingestion scheduler
     // DISABLED: Auto-start disabled to prevent socket crashes from broken external API endpoints.
     // Streams are triggered manually via Mission Control → Live Data → Ingest button.
     console.log("[Startup] Ingestion scheduler: manual-trigger mode only");
-    // Start outcome feedback scheduler (runs every 6 hours, first run immediate)
-    startOutcomeFeedbackScheduler();
-    console.log("[Startup] Outcome feedback scheduler started");
-    // Start autonomous healer (Sunam self-operating loop)
-    startHealer();
-    console.log("[Startup] Autonomous healer (Sunam) started");
     // Start Sunam autonomous executor (signal backfill with session loop)
     // DISABLED: Sunam backfill has undefined job definition - gate routes signals but backfill expects pattern extraction.
     // Re-enable after defining clear Sunam responsibilities.
@@ -162,8 +153,6 @@ async function startServer() {
     console.log("[Startup] Sunam autonomous executor disabled (backfill job undefined)");
     // ─── INTEGRITY LOCKDOWN ─── validate all canonical tables are populated
     runIntegrityLockdown(false).catch(err => console.error("[IntegrityLockdown] Error:", err));
-    // Quarterly spine export timer (dev only; production uses its own Render cron job)
-    start_quarterly_export_timer();
     // Graceful shutdown
     process.on("SIGTERM", () => {
       console.log("[Shutdown] SIGTERM received, shutting down...");

@@ -712,7 +712,7 @@ export default function ResourceDirectory() {
               onSubmit={submitSearch}
               className="mt-8 flex max-w-4xl flex-col gap-3 rounded-2xl border border-white/10 bg-slate-950/70 p-3 shadow-2xl shadow-black/25 sm:flex-row"
             >
-              <label className="flex min-w-0 flex-1 items-center gap-3 rounded-xl bg-white/[0.04] px-4">
+              <label className="flex min-w-0 flex-1 items-center gap-3 rounded-xl bg-white/[0.04] px-4 focus-within:outline-2 focus-within:outline-emerald-400">
                 <Search className="h-5 w-5 shrink-0 text-emerald-300" />
                 <span className="sr-only">Search resources</span>
                 <input
@@ -728,7 +728,7 @@ export default function ResourceDirectory() {
                   set_jurisdiction_draft(event.target.value);
                 }}
                 aria-label="Filter by jurisdiction"
-                className="h-12 rounded-xl border border-white/10 bg-slate-900 px-4 text-sm text-slate-200 outline-none focus:border-emerald-400/50"
+                className="h-12 rounded-xl border border-white/10 bg-slate-900 px-4 text-sm text-slate-200 focus-visible:outline-2 focus-visible:outline-emerald-400"
               >
                 <option value="">All jurisdictions</option>
                 {jurisdictionOptions.map((item) => (

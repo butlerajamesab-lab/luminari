@@ -4,10 +4,12 @@ import { useAuth } from "@/core/hooks/useAuth";
 import { useCase } from "@/contexts/CaseContext";
 import { trpc } from "@/lib/trpc";
 import { getLoginUrl } from "@/const";
+import { QuietCrisisLine } from "@/components/benefits/QuietCrisisLine";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
+import { OFFLINE_BUNDLE_NOT_AVAILABLE } from "@/lib/not-ready-yet";
 import {
   Heart, Shield, FileText, Scale, ArrowRight,
   Headphones, MessageCircle, Sparkles, ChevronRight,
@@ -2518,6 +2520,7 @@ export default function Welcome() {
           )}
         </div>
       </header>
+      <QuietCrisisLine />
 
       <main className="flex-1 px-4 py-8 sm:py-12">
         <div className="max-w-4xl mx-auto space-y-8">
@@ -2702,18 +2705,15 @@ export default function Welcome() {
           )}
 
           {/* Offline Intake Bundle */}
-          <div className="flex items-center justify-center gap-3 pt-4">
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
             <Button
               variant="outline"
               size="sm"
               className="text-xs"
-              onClick={() => {
-                window.open("/api/bundle/download", "_blank");
-                toast.info("Downloading offline intake bundle...");
-              }}
+              onClick={() => toast.info(OFFLINE_BUNDLE_NOT_AVAILABLE)}
             >
               <FileDown className="h-3.5 w-3.5 mr-1.5" />
-              Offline Intake Bundle
+              Offline Bundle (not available right now)
             </Button>
             <Button
               variant="outline"

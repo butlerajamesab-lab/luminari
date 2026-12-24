@@ -1,4 +1,5 @@
 import { trpc } from "@/lib/trpc";
+import { SHARED_LINK_NOT_OPENED } from "@shared/shared-link";
 import { useParams } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -6,8 +7,25 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Shield, Clock, FileText, Users, MessageSquareQuote, Scale,
   Lightbulb, CalendarDays, AlertTriangle, Link2, Loader2,
-  ShieldAlert, Lock,
+  Lock,
 } from "lucide-react";
+
+/** The same page for every link that doesn't open. It never says which reason it was. */
+export function SharedLinkNotOpened() {
+  return (
+    <div className="min-h-screen bg-background flex items-center justify-center">
+      <Card className="max-w-md w-full mx-4">
+        <CardContent className="pt-8 pb-6 text-center space-y-4">
+          <Lock className="h-12 w-12 text-muted-foreground mx-auto" />
+          <div>
+            <h1 className="text-lg font-semibold">This link didn't open</h1>
+            <p className="text-sm text-muted-foreground mt-1">{SHARED_LINK_NOT_OPENED}</p>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
 
 export default function SharedCaseView() {
   const params = useParams<{ token: string }>();
@@ -32,40 +50,7 @@ export default function SharedCaseView() {
     );
   }
 
-  if (error) {
-    const isExpired = error.message.includes("expired");
-    const isRevoked = error.message.includes("revoked");
-    const isMissing = error.message.includes("not found") || error.message.includes("invalid");
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <Card className="max-w-md w-full mx-4">
-          <CardContent className="pt-8 pb-6 text-center space-y-4">
-            {isExpired ? (
-              <Clock className="h-12 w-12 text-amber-400 mx-auto" />
-            ) : isRevoked ? (
-              <ShieldAlert className="h-12 w-12 text-destructive mx-auto" />
-            ) : (
-              <Lock className="h-12 w-12 text-muted-foreground mx-auto" />
-            )}
-            <div>
-              <h2 className="text-lg font-semibold">
-                {isExpired ? "Link Expired" : isRevoked ? "Access Revoked" : isMissing ? "Link Not Found" : "Shared Case Unavailable"}
-              </h2>
-              <p className="text-sm text-muted-foreground mt-1">
-                {isExpired
-                  ? "This share link has expired. Please ask the case owner to create a new one."
-                  : isRevoked
-                  ? "The case owner has revoked access to this link."
-                  : isMissing
-                  ? "This share link is invalid or no longer exists."
-                  : "The link is valid, but Lighthouse could not load the shared case data. Please ask the case owner to try again."}
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
+  if (error || !token) return <SharedLinkNotOpened />;
 
   if (!data) return null;
 

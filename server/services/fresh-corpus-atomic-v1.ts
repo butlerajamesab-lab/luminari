@@ -5,7 +5,7 @@ import type { PoolClient as pool_client } from "pg";
 import { getPool as get_pool } from "../db";
 import { download_resolved_corpus_artifact } from "./corpus-source-resolution";
 import { parse_batch_atomic_records } from "./batch-corpus-source";
-import { workbookSheets, create_worksheet_validator, resolve_shared_string } from "./xlsx-workbook-structure";
+import { workbookSheets, create_worksheet_validator, resolve_shared_string, workbook_elements } from "./xlsx-workbook-structure";
 
 export const ATOMIC_CORPUS_ENGINE_VERSION = "fresh_atomic_corpus_v1.0.0";
 export const ATOMIC_CORPUS_PARSER_VERSION = "fresh_atomic_parser_v1.0.4";
@@ -259,9 +259,9 @@ function xmlCellText(xml: string): string {
 
 export async function parseXlsxAtomic(buffer: Buffer, sourceFileSha256: string, containerMemberPath: string | null): Promise<atomic_record[]> {
   const zip = await JSZip.loadAsync(buffer);
-  const sharedXml = await zip.file("xl/sharedStrings.xml")?.async("text");
+  const shared_xml = await zip.file("xl/sharedStrings.xml")?.async("text");
   const shared: string[] = [];
-  if (sharedXml) for (const si of sharedXml.matchAll(/<si\b[^>]*>([\s\S]*?)<\/si>/g)) shared.push(xmlCellText(si[1]));
+  if (shared_xml) for (const { body } of workbook_elements(shared_xml, "si")) shared.push(xmlCellText(body));
   const workbookXml = await zip.file("xl/workbook.xml")?.async("text");
   const relsXml = await zip.file("xl/_rels/workbook.xml.rels")?.async("text");
   const sheets = workbookSheets(workbookXml, relsXml);
@@ -274,11 +274,11 @@ export async function parseXlsxAtomic(buffer: Buffer, sourceFileSha256: string, 
     validator.consume_chunk(xml);
     validator.finish();
     const rows: Array<{ row: number; cells: string[] }> = [];
-    for (const rowMatch of xml.matchAll(/<row\b[^>]*r="(\d+)"[^>]*>([\s\S]*?)<\/row>/g)) {
+    for (const sheet_row of workbook_elements(xml, "row")) {
+      const row_number = sheet_row.attributes.match(/\br="(\d+)"/)?.[1];
+      if (!row_number) continue;
       const cells: string[] = [];
-      for (const cell of rowMatch[2].matchAll(/<c\b([^>]*)>([\s\S]*?)<\/c>/g)) {
-        const attrs = cell[1];
-        const body = cell[2];
+      for (const { attributes: attrs, body } of workbook_elements(sheet_row.body, "c")) {
         const ref = attrs.match(/\br="([A-Z]+)\d+"/)?.[1] ?? "A";
         let index = 0;
         for (const char of ref) index = index * 26 + char.charCodeAt(0) - 64;
@@ -287,7 +287,7 @@ export async function parseXlsxAtomic(buffer: Buffer, sourceFileSha256: string, 
         const raw = body.match(/<v>([\s\S]*?)<\/v>/)?.[1] ?? body.match(/<is>([\s\S]*?)<\/is>/)?.[1] ?? "";
         cells[index] = type === "s" ? resolve_shared_string(raw, shared) : type === "inlineStr" ? xmlCellText(raw) : decodeXmlEntities(raw).trim();
       }
-      if (cells.some(value => compact(value))) rows.push({ row: Number(rowMatch[1]), cells });
+      if (cells.some(value => compact(value))) rows.push({ row: Number(row_number), cells });
       if (rows.length >= MAX_RECORDS_PER_SOURCE_FILE) break;
     }
     const headerIndex = rows.findIndex(item => item.cells.filter(Boolean).length >= 2);

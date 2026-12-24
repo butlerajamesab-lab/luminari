@@ -2555,7 +2555,7 @@ function FeedbackSchedulerSection() {
       </CardHeader>
       <CardContent>
         {logs.length === 0 ? (
-          <p className="text-sm text-muted-foreground text-center py-4">No feedback cycles recorded yet. The scheduler runs every 6 hours automatically.</p>
+          <p className="text-sm text-muted-foreground text-center py-4">No runs to show. This doesn't run by itself right now.</p>
         ) : (
           <div className="space-y-3">
             {logs.slice(0, 10).map((log: any, i: number) => (

@@ -23,6 +23,8 @@ type RedeemResponse = {
   ok: boolean;
   target_role?: string;
   target_plan?: string;
+  plan?: string;
+  changed?: boolean;
   error?: string;
 };
 
@@ -48,6 +50,7 @@ export default function InviteLanding() {
   const bootstrap = trpc.auth.bootstrap.useMutation();
   const [, setLocation] = useLocation();
   const [redeemed, setRedeemed] = useState(false);
+  const [access_added, set_access_added] = useState(true);
   const [redeemPending, setRedeemPending] = useState(false);
   const [redeemAttempted, setRedeemAttempted] = useState(false);
   const [redeemError, setRedeemError] = useState<string | null>(null);
@@ -85,8 +88,11 @@ export default function InviteLanding() {
         throw new Error(result.error || "Invite redemption failed.");
       }
       setRedeemed(true);
-      const planKey = result.target_plan ?? "advocacy";
-      toast.success(`Welcome! You've been upgraded to ${PLAN_LABELS[planKey] || planKey} plan.`);
+      set_access_added(result.changed ?? true);
+      const planKey = result.plan ?? "advocacy";
+      toast.success(result.changed === false
+        ? "Your account already had this access, so nothing changed."
+        : `Welcome! Your account is on the ${PLAN_LABELS[planKey] || planKey} plan.`);
     } catch (error) {
       const message = error instanceof Error ? error.message : "Invite redemption failed.";
       setRedeemError(message);
@@ -143,7 +149,9 @@ export default function InviteLanding() {
               </div>
               <div>
                 <p className="font-medium text-foreground">Invite Redeemed!</p>
-                <p className="text-sm text-muted-foreground mt-1">Your account has been upgraded.</p>
+                <p className="text-sm text-muted-foreground mt-1">
+                  {access_added ? "Your account now has this access." : "Your account already had this access, so nothing changed."}
+                </p>
               </div>
               <Button onClick={() => setLocation("/welcome")} className="w-full">
                 <Sparkles className="mr-2 h-4 w-4" />
@@ -193,7 +201,7 @@ export default function InviteLanding() {
               ) : (
                 <div className="space-y-3">
                   <p className="text-sm text-muted-foreground text-center">
-                    Sign in to redeem this invite and unlock your upgraded access.
+                    Sign in to use this invite.
                   </p>
                   <Button onClick={handleLogin} className="w-full" size="lg">
                     Sign In to Redeem

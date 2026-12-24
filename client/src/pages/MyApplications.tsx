@@ -831,8 +831,8 @@ export default function MyApplications() {
             <h2 className="text-lg font-semibold text-foreground mb-2">No Applications Yet</h2>
             <p className="text-sm text-muted-foreground mb-6 max-w-md mx-auto">
               Use the Benefits Navigator to find programs you may be eligible for,
-              then track your applications here. We'll help you stay organized with
-              document checklists and deadline reminders.
+              then track your applications here, with the documents each one needs
+              and the dates you add. Lighthouse doesn't send reminders yet.
             </p>
             <Button onClick={() => navigate("/benefits")}>
               <Search className="w-4 h-4 mr-1.5" />

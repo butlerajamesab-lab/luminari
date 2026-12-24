@@ -23,7 +23,7 @@ import { Streamdown } from "streamdown";
 import { MissingRecordsSection } from "@/components/MissingRecords";
 import { EnforcementSuggestions } from "@/components/EnforcementSuggestions";
 import { EnforcementNextSteps, CaseEnforcementNextSteps } from "@/components/EnforcementNextSteps";
-import { SupportRecommendations } from "@/components/SupportRecommendations";
+import { CaseSupportRecommendations } from "@/components/SupportRecommendations";
 import { IntakeSpineControl } from "@/components/lighthouse/IntakeSpineControl";
 import { CaseFoothold } from "@/components/CaseFoothold";
 import { CaseIntakeContinuityPanel } from "@/components/CaseIntakeContinuityPanel";
@@ -537,15 +537,8 @@ export default function GuidedDashboard() {
               <EnforcementNextSteps pipelineType={(caseData as any).pipelineType} />
             )}
 
-            {/* ─── SUPPORT RESOURCES: Unified matching from all data sources ─── */}
-            {/* No soul left behind — matched to pipeline type + jurisdiction + urgency */}
-            {(caseData as any)?.pipelineType && (
-              <SupportRecommendations
-                pipelineType={(caseData as any).pipelineType}
-                jurisdiction={(caseData as any)?.jurisdiction || undefined}
-                urgency="urgent"
-              />
-            )}
+            {/* ─── SUPPORT RESOURCES: chosen by the case's topic and state ─── */}
+            <CaseSupportRecommendations caseId={caseId} />
 
             {/* Share, Checklist & Resources */}
             <div className="space-y-4">

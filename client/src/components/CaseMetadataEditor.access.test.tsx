@@ -44,7 +44,7 @@ vi.mock("@/components/EnforcementNextSteps", () => ({
   EnforcementNextSteps: () => null,
   CaseEnforcementNextSteps: () => null,
 }));
-vi.mock("@/components/SupportRecommendations", () => ({ SupportRecommendations: () => null }));
+vi.mock("@/components/SupportRecommendations", () => ({ CaseSupportRecommendations: () => null }));
 vi.mock("@/components/lighthouse/IntakeSpineControl", () => ({ IntakeSpineControl: () => null }));
 vi.mock("@/components/CaseFoothold", () => ({ CaseFoothold: () => null }));
 vi.mock("streamdown", () => ({ Streamdown: () => null }));

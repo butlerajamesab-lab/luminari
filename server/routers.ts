@@ -3,6 +3,7 @@ import { z } from "zod";
 import { signalExtractionRouter } from "./routers/signal-extraction-router";
 import { router, publicProcedure, protectedProcedure, authenticatedProcedure, adminProcedure } from "./_core/trpc";
 import { case_access, only_open_cases, require_case_delete } from "./_core/case-access";
+import { SHARED_LINK_NOT_OPENED } from "../shared/shared-link";
 import { systemRouter } from "./_core/systemRouter";
 import * as db_helpers from "./db";
 import { db } from "./db";
@@ -35,7 +36,7 @@ import { sunamRouter } from "./routers/sunam";
 import { analyzeRouter } from "./routers/analyze";
 import { read_canonical_case_layer_outputs } from "./intake-case-layer-reader";
 import { case_intake_continuity_origin_context_schema } from "@shared/case-intake-continuity";
-import { declared_intake_submission_schema } from "@shared/declared-intake-context";
+import { declared_intake_submission_schema, INTAKE_STATEMENT_LIMIT } from "@shared/declared-intake-context";
 import { register_declared_intake_context } from "./declared-intake-context";
 import { create_intake_case_with_compensation } from "./intake-case-creation";
 import { build_deterministic_intake_turn } from "./intake-conversation-state";
@@ -112,7 +113,7 @@ const intakeRouter = router({
       messages: z.array(z.object({
         role: z.enum(["assistant", "user"]),
         content: z.string().trim().min(1).max(20_000),
-      })).max(24),
+      })).max(INTAKE_STATEMENT_LIMIT),
       conversationalWording: z.boolean().optional().default(false),
     }))
     .mutation(async ({ ctx, input }) => {
@@ -2061,22 +2062,29 @@ const shareRouter = router({
   access: publicProcedure
     .input(z.object({ token: z.string() }))
     .query(async ({ input }) => {
-      const link = await db_helpers.getShareLinkByToken(input.token);
-      if (!link) throw new TRPCError({ code: "NOT_FOUND", message: "Share link not found or invalid" });
-      if (link.revokedAt) throw new TRPCError({ code: "FORBIDDEN", message: "This share link has been revoked" });
-      if (link.expiresAt < Date.now()) throw new TRPCError({ code: "FORBIDDEN", message: "This share link has expired" });
-      // Record access and notify owner
-      await db_helpers.recordShareLinkAccess(link.id);
-      try { await db_helpers.notifyShareAccessed(link.id); } catch (e) { console.warn("[Notify] share access notification failed:", e); }
-      // Fetch read-only case data
-      const data = await db_helpers.getSharedCaseData(link.caseId);
-      if (!data) throw new TRPCError({ code: "NOT_FOUND", message: "Case data not found" });
-      return {
-        ...data,
-        permissions: link.permissions,
-        expiresAt: link.expiresAt,
-        label: link.label,
-      };
+      // Every link that doesn't open gets this one answer, whatever the reason.
+      const not_opened = () => new TRPCError({ code: "NOT_FOUND", message: SHARED_LINK_NOT_OPENED });
+      let link_id: number | undefined;
+      try {
+        const link = await db_helpers.getShareLinkByToken(input.token);
+        if (!link || link.revokedAt || link.expiresAt < Date.now()) throw not_opened();
+        link_id = link.id;
+        const data = await db_helpers.getSharedCaseData(link.caseId);
+        if (!data) throw new Error("The case has no data to show");
+        await db_helpers.recordShareLinkAccess(link.id);
+        try { await db_helpers.notifyShareAccessed(link.id); } catch (e) { console.warn("[Notify] share access notification failed:", e); }
+        return {
+          ...data,
+          permissions: link.permissions,
+          expiresAt: link.expiresAt,
+          label: link.label,
+        };
+      } catch (error) {
+        if (link_id !== undefined) console.error(`[Share] link ${link_id} could not be opened:`, error);
+        // A failed lookup carries the link's code in its message, so only the fact is logged.
+        else if (!(error instanceof TRPCError)) console.error("[Share] a link lookup failed");
+        throw not_opened();
+      }
     }),
 });
 
@@ -2160,8 +2168,8 @@ const invitesRouter = router({
       if (invite.invite_status === "exhausted") throw new TRPCError({ code: "BAD_REQUEST", message: "This invite has reached its usage limit" });
       if (invite.expires_at < Date.now()) throw new TRPCError({ code: "BAD_REQUEST", message: "This invite has expired" });
       if (invite.use_count >= invite.max_uses) throw new TRPCError({ code: "BAD_REQUEST", message: "This invite has reached its usage limit" });
-      await db_helpers.redeemInvite(invite.id, ctx.user.id, invite.target_role, invite.target_plan);
-      return { success: true, target_role: invite.target_role, target_plan: invite.target_plan };
+      const account = await db_helpers.redeemInvite(invite.id, ctx.user.id, invite.target_role, invite.target_plan);
+      return { success: true, target_role: invite.target_role, target_plan: invite.target_plan, ...account };
     }),
   redemptions: adminProcedure
     .input(z.object({ invite_id: z.number() }))
@@ -3576,70 +3584,23 @@ const resourceVerificationRouter = router({
 });
 
 // ─── Support Matcher Router: unified resource matching ───
-import { matchResources, PIPELINE_DOMAIN_MAP } from "./support-matcher";
+import { find_support } from "./support-matcher";
+import { find_place, read_case_state } from "./case-state";
 import { caseStateRouter } from "./routers/case-state";
 
 const supportMatcherRouter = router({
   match: publicProcedure
-    .input(z.object({
-      pipeline_type: z.string(),
-      jurisdiction: z.string().optional(),
-      urgency: z.enum(["crisis", "urgent", "standard", "informational"]).optional(),
-      need_keywords: z.array(z.string()).optional(),
-      domain: z.string().optional(),
-      limit: z.number().min(1).max(20).optional(),
-    }))
-    .query(async ({ input }) => {
-      const results = await matchResources({
-        pipeline_type: input.pipeline_type,
-        jurisdiction: input.jurisdiction || undefined,
-        urgency: input.urgency || undefined,
-        need_keywords: input.need_keywords || undefined,
-        domain: input.domain || PIPELINE_DOMAIN_MAP[input.pipeline_type] || undefined,
-        limit: input.limit || 5,
-      });
-      return results;
-    }),
+    .input(z.object({ pipeline_type: z.string(), jurisdiction: z.string().optional() }))
+    .query(({ input }) => find_support(input.pipeline_type, find_place(input.jurisdiction))),
 
   matchForCase: protectedProcedure
     .input(z.object({ caseId: z.number() }))
     .use(case_access("read"))
-    .query(async ({ input, ctx }) => {
-      // Get case details to extract pipeline type and jurisdiction
+    .query(async ({ input }) => {
       const { cases } = await import("../drizzle/schema");
-      const [caseData] = await db.select().from(cases).where(eq((cases as any).id, input.caseId as any)).limit(1);
-      if (!caseData) throw new TRPCError({ code: "NOT_FOUND", message: "Case not found" });
-
-      const pipeline_type = (caseData as any).pipeline_type || (caseData as any).pipelineType || "general_investigation";
-      const jurisdiction = (caseData as any).jurisdiction || undefined;
-
-      // Determine urgency from case signals if available
-      let urgency: "crisis" | "urgent" | "standard" | "informational" = "standard";
-      const signals = (caseData as any).intakeSignals || (caseData as any).signals;
-      if (signals) {
-        const signalStr = typeof signals === "string" ? signals : JSON.stringify(signals);
-        if (signalStr.includes("emergency") || signalStr.includes("immediate") || signalStr.includes("danger")) {
-          urgency = "crisis";
-        } else if (signalStr.includes("urgent") || signalStr.includes("denied") || signalStr.includes("evict")) {
-          urgency = "urgent";
-        }
-      }
-
-      const results = await matchResources({
-        pipeline_type,
-        jurisdiction: jurisdiction || undefined,
-        urgency,
-        domain: PIPELINE_DOMAIN_MAP[pipeline_type] || undefined,
-        limit: 5,
-      });
-
-      return {
-        case_id: input.caseId,
-        pipeline_type,
-        jurisdiction: jurisdiction || null,
-        urgency,
-        resources: results,
-      };
+      const [found] = await db.select({ topic: cases.pipelineType }).from(cases).where(eq(cases.id, input.caseId)).limit(1);
+      if (!found) throw new TRPCError({ code: "NOT_FOUND", message: "Case not found" });
+      return find_support(found.topic, await read_case_state(input.caseId));
     }),
 
   stats: publicProcedure.query(async () => {

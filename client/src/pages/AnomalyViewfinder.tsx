@@ -416,7 +416,7 @@ export default function AnomalyViewfinder() {
                   <Compass size={16} color={v.gold} />
                   <div style={{ color: v.bone, fontWeight: 700, fontSize: 13 }}>Jurisdiction index</div>
                 </div>
-                <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search jurisdiction or code…" style={{ width: "100%", boxSizing: "border-box", background: v.bg, border: `1px solid ${v.border}`, color: v.bone, borderRadius: 8, padding: "10px 11px", outline: "none", fontSize: 12, marginBottom: 11 }} />
+                <input value={search} onChange={(event) => setSearch(event.target.value)} aria-label="Search jurisdiction or code" placeholder="Search jurisdiction or code…" style={{ width: "100%", boxSizing: "border-box", background: v.bg, border: `1px solid ${v.border}`, color: v.bone, borderRadius: 8, padding: "10px 11px", fontSize: 12, marginBottom: 11 }} />
 
                 {viewfinderQuery.isLoading ? <div style={{ color: v.muted, padding: 12 }}>Loading live jurisdiction profiles…</div> : null}
                 {!viewfinderQuery.isLoading && !filteredStates.length ? <div style={{ color: v.muted, padding: 12 }}>No live jurisdiction profile matches this search.</div> : null}
@@ -454,8 +454,8 @@ export default function AnomalyViewfinder() {
                 <p style={{ color: v.smoke, margin: "7px 0 0", fontSize: 12 }}>Visible values are raw source-backed text. Numeric helpers only control ordering and color.</p>
               </div>
               <div style={{ display: "flex", gap: 8 }}>
-                <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Filter jurisdictions…" style={{ background: v.surface, border: `1px solid ${v.border}`, color: v.bone, borderRadius: 8, padding: "9px 10px", fontSize: 12 }} />
-                <select value={sortKey} onChange={(event) => setSortKey(event.target.value as SortKey)} style={{ background: v.surface, border: `1px solid ${v.border}`, color: v.bone, borderRadius: 8, padding: "9px 10px", fontSize: 12 }}>
+                <input value={search} onChange={(event) => setSearch(event.target.value)} aria-label="Filter jurisdictions" placeholder="Filter jurisdictions…" style={{ background: v.surface, border: `1px solid ${v.border}`, color: v.bone, borderRadius: 8, padding: "9px 10px", fontSize: 12 }} />
+                <select aria-label="Sort by" value={sortKey} onChange={(event) => setSortKey(event.target.value as SortKey)} style={{ background: v.surface, border: `1px solid ${v.border}`, color: v.bone, borderRadius: 8, padding: "9px 10px", fontSize: 12 }}>
                   <option value="name">Name</option>
                   <option value="ui">UI maximum</option>
                   <option value="wage">Minimum wage</option>
