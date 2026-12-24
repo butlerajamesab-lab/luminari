@@ -131,7 +131,7 @@ Immediate investigation required.
     try {
       await notifyOwner({
         title: "⚠️ Chain Verification Cron Failed",
-        content: `The periodic chain verification cron encountered an error: ${error instanceof Error ? error.message : String(error)}`,
+        content: "The chain check didn't finish. The reason is in the server's log.",
       });
     } catch (notifyError) {
       console.error("[Chain Verification Cron] Failed to notify owner of cron failure:", notifyError);
