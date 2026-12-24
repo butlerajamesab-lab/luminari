@@ -673,11 +673,11 @@ const own_entity = and(
 
 /**
  * Get all patterns detected for a specific case, with occurrence details.
+ * The signature stays out: it is made from the first case's wording.
  */
 export async function getPatternsForCase(caseId: number): Promise<{
   patternId: number;
   patternType: string;
-  signature: string;
   description: string;
   occurrenceCount: number;
   firstSeenAt: number;
@@ -702,7 +702,6 @@ export async function getPatternsForCase(caseId: number): Promise<{
     occurrenceCreatedAt: patternOccurrences.createdAt,
     // Pattern fields
     patternType: patternTypes.patternType,
-    signature: patterns.signature,
     description: patterns.description,
     occurrenceCount: patterns.occurrenceCount,
     firstSeenAt: patterns.firstSeenAt,
@@ -720,7 +719,6 @@ export async function getPatternsForCase(caseId: number): Promise<{
   const patternMap = new Map<number, {
     patternId: number;
     patternType: string;
-    signature: string;
     description: string;
     occurrenceCount: number;
     firstSeenAt: number;
@@ -740,7 +738,6 @@ export async function getPatternsForCase(caseId: number): Promise<{
       patternMap.set(row.patternId, {
         patternId: row.patternId,
         patternType: row.patternType,
-        signature: row.signature,
         description: described_for_own_case(row.patternType, row.description, row.ownName),
         occurrenceCount: row.occurrenceCount,
         firstSeenAt: row.firstSeenAt,

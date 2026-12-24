@@ -70,7 +70,6 @@ function PatternCard({ pattern }: {
   pattern: {
     patternId: number;
     patternType: string;
-    signature: string;
     description: string;
     occurrenceCount: number;
     firstSeenAt: number;

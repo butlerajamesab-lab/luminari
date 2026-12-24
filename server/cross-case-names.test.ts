@@ -135,8 +135,10 @@ const lists = Object.entries((appRouter as any)._def.procedures as Record<string
   _def.type === "query" && NAMESPACES.some((namespace) => path.startsWith(namespace)));
 const call = (caller: any, path: string, input: unknown = {}) =>
   path.split(".").reduce((target, key) => target[key], caller)(input) as Promise<any>;
+/** Letters and digits only, so a name counts however it is cased or punctuated. */
+const plain = (value: unknown) => JSON.stringify(value ?? null).toLowerCase().replace(/[^a-z0-9]/g, "");
 const names_in = (answer: unknown) =>
-  [SECOND_SPELLING, SECOND_CASE_ONLY].filter((name) => JSON.stringify(answer ?? null).includes(name));
+  [SECOND_SPELLING, SECOND_CASE_ONLY].filter((name) => plain(answer).includes(plain(name)));
 
 const ADMIN_LISTS = [
   "patternEngine.getEntityClusters",
@@ -189,7 +191,9 @@ describe("a person's own case", () => {
       [second_owner, SECOND_CASE, SECOND_SPELLING],
     ] as const) {
       const description = `"${spelling}" appears across multiple cases.`;
-      expect(await call(owner, "patterns.forCase", { caseId })).toMatchObject([{ description }]);
+      const found = await call(owner, "patterns.forCase", { caseId });
+      expect(found).toMatchObject([{ description }]);
+      expect(found[0]).not.toHaveProperty("signature");
       expect(await call(owner, "patterns.summary", undefined)).toMatchObject([{ description, caseCount: 1 }]);
     }
     expect(await call(bystander, "patterns.summary", undefined)).toEqual([]);
@@ -204,7 +208,7 @@ describe("a person's own case", () => {
   });
 
   it("puts a confirmed pattern in the shared registry without a name", async () => {
-    const { rows } = await database.query<any>("select pattern_name, pattern_description, metadata from pattern_registry");
+    const { rows } = await database.query<any>("select * from pattern_registry");
     expect(rows).toHaveLength(1);
     expect(rows[0].pattern_name).toBe("withheld_deposit — in WA");
     expect(names_in(rows)).toEqual([]);
