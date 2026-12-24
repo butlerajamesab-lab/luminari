@@ -44,7 +44,9 @@ const STORED: StoredEntry[] = [
   { name: "Administration for Children and Families Office of Child Care", category: "childcare_subsidy_and_provider_compliance", state_code: "federal", website: "https://www.acf.hhs.gov/occ" },
   { name: "Childhelp National Child Abuse Hotline", category: "child_abuse_hotline", state_code: "national", phone: "800-422-4453", website: "https://www.childhelphotline.org/" },
   { name: "Consumer Financial Protection Bureau", category: "consumer_financial_protection", state_code: "federal", website: "https://www.consumerfinance.gov/complaint/" },
+  { name: "Community Legal Aid Society", category: "legal_aid", state_code: "DE", phone: "302-555-0100", website: "https://example.org/clasi" },
   // These must never show.
+  ...[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map(table => ({ name: `luminari-delaware-registry.docx table ${table}`, category: "legal_aid", state_code: "DE", phone: `302-555-01${table}` })),
   { source_table: "normalized_civic_resource", source_id: "cc1e93c8-ec71-4a11-a342-6cfc95db24b6", name: "Housing Justice Project Eviction Defense", category: "legal_aid", state_code: "WA", phone: "206-267-7090", website: "https://tenantlawcenter.org" },
   { source_table: "normalized_civic_resource", source_id: "d8aa7b5a-1928-4f3a-9073-e403734b71b3", name: "Housing Justice Project - Eviction Defense", category: "legal_aid", state_code: "WA", phone: "206-267-7090", website: "https://tenantlawcenter.org" },
   { source_table: "registry_programs", source_id: "lmn_92cfd5ca4deca2e22decf2c4", name: "Section 184 Indian Home Loan (WA)", category: "housing_rent", state_code: "wa-state", phone: "https://kcha.org", website: "https://kcha.org" },
@@ -189,6 +191,28 @@ describe("help chosen by state and kind", () => {
     expect(for_wages[0]).toBe("CLEAR*Online / Washington Law Help");
     expect(for_wages).toContain("Unemployment Law Project");
     expect(for_wages).not.toContain("Housing Justice Project (Eviction Defense)");
+  });
+
+  it("keeps the eviction office when ten statewide legal offices would fill the list", () => {
+    const row = (id: number, name: string, state_code: string, category = "legal_aid") => ({
+      id, name, state_code, category, description: null, phone: null, website: `https://example.org/${id}`, email: null, eligibility_notes: null, apply_notes: null });
+    const statewide = Array.from({ length: 12 }, (_, index) => row(index + 1, `Statewide legal office ${String.fromCharCode(65 + index)}`, "WA"));
+    const [legal] = arrange_help(["housing_rights", "legal"], [...statewide, row(50, "Housing Justice Project (Eviction Defense)", "wa-king-county")]).state_help;
+    expect(legal.entries.map(entry => entry.name)).toEqual([...statewide.slice(0, 9).map(entry => entry.name), "Housing Justice Project (Eviction Defense)"]);
+  });
+
+  it("shows the real office, not entries named after an import file", async () => {
+    for (const topic of ["tenant_rights", "domestic_violence"]) {
+      const { state_help } = await find_support(topic, { code: "DE", name: "Delaware" });
+      expect(names(state_help), topic).toEqual([["Free legal help", "Community Legal Aid Society"]]);
+    }
+  });
+
+  it("doesn't say nothing is on file when the office shows under another kind", () => {
+    const office = { id: 1, name: "Legal Services of Eastern Missouri", state_code: "MO", description: null, phone: "314-555-0100", website: null, email: null, eligibility_notes: null, apply_notes: null };
+    const help = arrange_help(["housing_rights", "legal", "housing"], [{ ...office, category: "legal_aid" }, { ...office, id: 2, category: "housing" }]);
+    expect(names(help.state_help)).toEqual([["Free legal help", "Legal Services of Eastern Missouri"]]);
+    expect(help.nothing_for).toEqual(["Renters' rights and housing complaints"]);
   });
 
   it("opens an address stored without https, and no file name or sentence", async () => {
