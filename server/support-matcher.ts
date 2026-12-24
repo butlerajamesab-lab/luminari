@@ -136,6 +136,9 @@ const HELD_BACK_ROWS = HELD_BACK.flatMap(({ source_table, source_ids }) => sourc
 const WEB_ADDRESS = "^(https?://\\S+|([a-z0-9-]+\\.)+(gov|org|com|net|edu|us)(/\\S*)?)$";
 const IS_WEB_ADDRESS = new RegExp(WEB_ADDRESS, "i");
 
+/** An imported table that was stored under its file's name, such as "registry.docx table 10". It names no office. */
+const FILE_NAME = "\\.(docx?|pdf|xlsx?|csv|json|html?|md|txt)([^a-z0-9]|$)";
+
 const ENTRIES_PER_KIND = 10;
 /** A page that this many entries without a phone share is a list of offices, not one office's page. */
 const SHARED_PAGE_ENTRIES = 6;
@@ -164,7 +167,8 @@ interface ResourceRow {
 /**
  * Every active entry of these kinds for this place, before any limit, so the
  * right ones can't be crowded out by newer rows. An entry with no phone and no
- * website is left out: a person could do nothing with it.
+ * website is left out: a person could do nothing with it. So is one named after
+ * a file, because its phone and website could be anyone's.
  */
 export async function read_entries(kinds: readonly HelpKindKey[], state: case_state | null): Promise<ResourceRow[]> {
   const local = state ? Object.keys(LOCAL_PLACES).filter(place => place.startsWith(`${state.code.toLowerCase()}-`)) : [];
@@ -177,10 +181,11 @@ export async function read_entries(kinds: readonly HelpKindKey[], state: case_st
         and category ~* $1
         and lower(btrim(state_code)) = any($2::text[])
         and (btrim(website) ~* $3 or phone ~ '[0-9]{3}')
-        and not exists (select 1 from unnest($4::text[], $5::text[]) as held(source_table, source_id)
+        and name !~* $4
+        and not exists (select 1 from unnest($5::text[], $6::text[]) as held(source_table, source_id)
                          where held.source_table = unified_resources.source_table and held.source_id = unified_resources.source_id)
       order by name, id`,
-    [kinds.map(kind => HELP_KINDS[kind].category).join("|"), places, WEB_ADDRESS, HELD_BACK_ROWS.map(row => row.source_table), HELD_BACK_ROWS.map(row => row.source_id)],
+    [kinds.map(kind => HELP_KINDS[kind].category).join("|"), places, WEB_ADDRESS, FILE_NAME, HELD_BACK_ROWS.map(row => row.source_table), HELD_BACK_ROWS.map(row => row.source_id)],
   );
   return rows;
 }
@@ -218,16 +223,21 @@ function in_order(a: SupportEntry, b: SupportEntry): number {
     || a.id - b.id;
 }
 
+/** The stored entries of one kind that a person could use for this topic, before duplicates and the limit. */
+function candidates_for(kind: HelpKindKey, kinds: readonly HelpKindKey[], rows: ResourceRow[]): SupportEntry[] {
+  const pattern = new RegExp(HELP_KINDS[kind].category, "i");
+  return rows.filter(row => pattern.test(row.category)).flatMap(row => to_entry(row) ?? [])
+    .filter(entry => kind !== "legal" || LEGAL_SPECIALTIES.every(({ says, needs }) =>
+      kinds.includes(needs) || !takes_one_problem(entry, says)));
+}
+
 function group_entries(kinds: readonly HelpKindKey[], rows: ResourceRow[]): SupportGroup[] {
   const shown = new Set<string>();
   return kinds.flatMap(kind => {
-    const { label, category, one_per_phone } = HELP_KINDS[kind];
-    const pattern = new RegExp(category, "i");
+    const { label, one_per_phone } = HELP_KINDS[kind];
     const main_problem = kind === "legal" ? LEGAL_SPECIALTIES.find(({ needs }) => needs === kinds[0]) : undefined;
     const for_main_problem = (entry: SupportEntry) => Number(!!main_problem && takes_one_problem(entry, main_problem.says));
-    const candidates = rows.filter(row => pattern.test(row.category)).flatMap(row => to_entry(row) ?? [])
-      .filter(entry => kind !== "legal" || LEGAL_SPECIALTIES.every(({ says, needs }) =>
-        kinds.includes(needs) || !takes_one_problem(entry, says)))
+    const candidates = candidates_for(kind, kinds, rows)
       .sort((a, b) => Number(a.place !== null) - Number(b.place !== null)
         || for_main_problem(b) - for_main_problem(a)
         || in_order(a, b));
@@ -237,21 +247,24 @@ function group_entries(kinds: readonly HelpKindKey[], rows: ResourceRow[]): Supp
       const page = plain_page(website);
       names_on_page.set(page, (names_on_page.get(page) ?? new Set()).add(plain_name(name)));
     }
-    const entries: SupportEntry[] = [];
-    for (const entry of candidates) {
-      const page = !entry.phone && entry.website ? plain_page(entry.website) : null;
-      if (page && names_on_page.get(page)!.size >= SHARED_PAGE_ENTRIES) continue;
-      const same = [
-        plain_name(entry.name),
-        ...(page ? [page] : []),
-        ...(one_per_phone ? find_phone_numbers(entry.phone).map(link => link.href) : []),
-      ];
-      if (same.some(key => shown.has(key))) continue;
-      same.forEach(key => shown.add(key));
-      if (one_per_phone && entry.website) shown.add(plain_page(entry.website));
-      entries.push(entry);
-      if (entries.length === ENTRIES_PER_KIND) break;
-    }
+    const keys_of = (entry: SupportEntry) => [
+      plain_name(entry.name),
+      ...(!entry.phone && entry.website ? [plain_page(entry.website)] : []),
+      ...(one_per_phone ? find_phone_numbers(entry.phone).map(link => link.href) : []),
+    ];
+    const also_covers = (entry: SupportEntry) => one_per_phone && entry.website ? [plain_page(entry.website)] : [];
+    const seen = new Set(shown);
+    const distinct = candidates.filter(entry => {
+      if (!entry.phone && entry.website && names_on_page.get(plain_page(entry.website))!.size >= SHARED_PAGE_ENTRIES) return false;
+      const keys = keys_of(entry);
+      if (keys.some(key => seen.has(key))) return false;
+      [...keys, ...also_covers(entry)].forEach(key => seen.add(key));
+      return true;
+    });
+    // The limit never drops an office that takes the topic's main problem in favor of a general one.
+    const chosen = new Set([...distinct].sort((a, b) => for_main_problem(b) - for_main_problem(a)).slice(0, ENTRIES_PER_KIND));
+    const entries = distinct.filter(entry => chosen.has(entry));
+    for (const entry of entries) [...keys_of(entry), ...also_covers(entry)].forEach(key => shown.add(key));
     return entries.length ? [{ label, entries }] : [];
   });
 }
@@ -279,11 +292,12 @@ export function kinds_for(topic: string | null | undefined): readonly HelpKindKe
 /** Puts read entries into groups by kind, the state's own apart from nationwide ones. */
 export function arrange_help(kinds: readonly HelpKindKey[], rows: ResourceRow[]): Pick<SupportHelp, "state_help" | "federal_help" | "nothing_for"> {
   const is_federal = (row: ResourceRow) => FEDERAL_SPELLINGS.includes(row.state_code?.trim().toLowerCase() ?? "");
-  const state_help = group_entries(kinds, rows.filter(row => !is_federal(row)));
+  const state_rows = rows.filter(row => !is_federal(row));
   return {
-    state_help,
+    state_help: group_entries(kinds, state_rows),
     federal_help: group_entries(kinds, rows.filter(is_federal)),
-    nothing_for: kinds.map(kind => HELP_KINDS[kind].label).filter(label => !state_help.some(group => group.label === label)),
+    // Counted before duplicates go, so an office shown under one kind isn't called missing under another.
+    nothing_for: kinds.filter(kind => candidates_for(kind, kinds, state_rows).length === 0).map(kind => HELP_KINDS[kind].label),
   };
 }
 
