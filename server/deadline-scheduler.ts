@@ -144,7 +144,7 @@ export async function hasRecentNotification(
       eq(notifications.userId, userId),
       eq(notifications.type, type),
       sql`${notifications.createdAt} > ${sinceTimestamp}`,
-      sql`JSON_EXTRACT(${notifications.metadata}, '$.requestId') = ${requestId}`,
+      sql`${notifications.metadata} ->> 'requestId' = ${String(requestId)}`,
     ))
     .limit(1);
 
