@@ -15,6 +15,7 @@
  */
 
 import type { BenefitProgram, BenefitCategory, UrgencyLevel } from "./benefits-navigator";
+import { food_help_rule } from "./benefits-snap-rules";
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // TYPES
@@ -308,7 +309,7 @@ export const STATE_OVERLAYS: Record<string, StateOverlay> = {
           "Visit your county social services office",
           "Emergency CalFresh can be issued within 3 days"
         ],
-        state_note: "California's CalFresh program has higher income limits than most states. The Restaurant Meals Program allows homeless, elderly, and disabled CalFresh recipients to use benefits at participating restaurants."
+        state_note: "The Restaurant Meals Program allows homeless, elderly, and disabled CalFresh recipients to use benefits at participating restaurants."
       },
       {
         federal_id: "medicaid",
@@ -506,8 +507,7 @@ export const STATE_OVERLAYS: Record<string, StateOverlay> = {
           "In NYC, apply at ACCESS HRA (a]ccesshra.nyc.gov)",
           "Call 1-800-342-3009 for help",
           "Visit your local Department of Social Services"
-        ],
-        state_note: "New York has some of the highest SNAP benefit levels in the country due to higher cost of living adjustments."
+        ]
       },
       {
         federal_id: "medicaid",
@@ -1159,11 +1159,11 @@ export const STATE_OVERLAYS: Record<string, StateOverlay> = {
         federal_id: "snap",
         local_name: "SNAP (Oregon)",
         local_short_name: "SNAP / OR EBT",
-        phone: "1-800-723-3638",
+        phone: "1-800-699-9075",
         website: "https://one.oregon.gov",
         how_to_apply: [
           "Apply online at ONE (one.oregon.gov)",
-          "Call 1-800-723-3638",
+          "Call 1-800-699-9075",
           "Visit your local DHS office"
         ]
       }
@@ -2068,7 +2068,12 @@ export function getStateBenefits(
   if (!overlay) return federalPrograms;
 
   // Apply overrides to federal programs
-  const localized = federalPrograms.map(p => applyOverlay(p, overlay));
+  // Every state gets its own food help rule, even one with no other SNAP override.
+  const localized = federalPrograms.map(p => {
+    const program = applyOverlay(p, overlay);
+    if (p.id !== "snap") return program;
+    return { ...program, income_threshold: undefined, max_benefit: undefined, ...food_help_rule(overlay.code, overlay.name) };
+  });
 
   // Add state-unique programs
   const uniquePrograms = overlay.unique_programs.map(u =>
