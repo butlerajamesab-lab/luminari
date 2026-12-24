@@ -1,5 +1,6 @@
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
+import { DOMAIN_1_STOPPED_COUNTING_NOTE } from "@shared/review-results-in-case";
 import type { read_intake_pattern_catalog } from "../../../../server/intake-pattern-catalog";
 
 type PatternCatalog = Awaited<ReturnType<typeof read_intake_pattern_catalog>>;
@@ -84,6 +85,7 @@ export function IntakePatternExplorer() {
             Repeated processing of the same declared pattern identity does not
             add another occurrence. Historical matches remain available.
           </p>
+          <p className="text-sm">{DOMAIN_1_STOPPED_COUNTING_NOTE}</p>
           {data.distinct_pattern_occurrences === 0 && (
             <p
               role="status"

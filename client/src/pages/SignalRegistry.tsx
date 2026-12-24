@@ -6,6 +6,7 @@ import { LayerNavBar } from "@/components/LayerNavBar";
 import { PublicWalkthroughShell } from "@/components/PublicWalkthroughShell";
 import { useAuth } from "@/core/hooks/useAuth";
 import { IntakePatternExplorer } from "@/components/signal-architecture/IntakePatternExplorer";
+import { DOMAIN_1_STOPPED_COUNTING_NOTE } from "@shared/review-results-in-case";
 import { SignalEvidenceDetails } from "@/components/signal-architecture/SignalEvidenceDetails";
 import {
   Activity,
@@ -366,7 +367,7 @@ export default function SignalRegistry() {
             </div>
             <div style={metric_label_style}>Records in the three signal domains</div>
             <div style={metric_note_style}>
-              The three domain cards below, added together. Each domain counts only its own records, from its own table.
+              The three domain cards below, added together. Each domain counts only its own records, from its own table. Domain 1 is a fixed total that no longer grows.
             </div>
           </div>
         </div>
@@ -486,6 +487,9 @@ export default function SignalRegistry() {
               <p style={{ color: palette.muted, lineHeight: 1.55, minHeight: 66 }}>
                 {displayDescription}
               </p>
+              {isCaseIntake && (
+                <p style={{ color: palette.text, lineHeight: 1.55 }}>{DOMAIN_1_STOPPED_COUNTING_NOTE}</p>
+              )}
 
               <div style={detail_row_style}>
                 <span>Owner</span>
