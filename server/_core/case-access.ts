@@ -143,6 +143,25 @@ export async function require_case_access(
   else await verifyCaseOwnership(id, user.id);
 }
 
+/**
+ * Deleting a case, or anything in it that can't be brought back, is the
+ * owner's decision. A person the case was shared with is refused, whatever
+ * they may change. An administrator keeps the access they have to the case.
+ */
+export async function require_case_delete(user: CaseUser, case_id: unknown): Promise<void> {
+  if (is_public_read_operator(user)) throw refused();
+  const id = await case_number(case_id);
+  if (id === null) throw refused();
+  if (await getCase(id, user.id)) return;
+  if (is_signed_in_admin(user)) {
+    await verifyCaseWriteAccess(id, user.id);
+    return;
+  }
+  // Someone who can't open the case gets the usual refusal, not this one.
+  await verifyCaseOwnership(id, user.id);
+  throw new TRPCError({ code: "FORBIDDEN", message: "Only the person who owns this case can delete it or what is in it." });
+}
+
 type CaseAccessOptions = {
   /**
    * Input names that point at something kept inside a case. A case number

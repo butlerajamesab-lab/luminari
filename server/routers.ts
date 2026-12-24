@@ -2,7 +2,7 @@ import { emitSignal, resolveSignalsForTarget } from "./live-signal-emitter";
 import { z } from "zod";
 import { signalExtractionRouter } from "./routers/signal-extraction-router";
 import { router, publicProcedure, protectedProcedure, authenticatedProcedure, adminProcedure } from "./_core/trpc";
-import { case_access, only_open_cases } from "./_core/case-access";
+import { case_access, only_open_cases, require_case_delete } from "./_core/case-access";
 import { systemRouter } from "./_core/systemRouter";
 import * as db_helpers from "./db";
 import { db } from "./db";
@@ -657,7 +657,7 @@ const casesRouter = router({
   delete: protectedProcedure
     .input(z.object({ id: z.number(), force: z.boolean().optional() }))
     .mutation(async ({ ctx, input }) => {
-      await db_helpers.verifyCaseWriteAccess(input.id, ctx.user.id);
+      await require_case_delete(ctx.user, input.id);
       const result = await canonical_hard_delete_case(input.id, ctx.user.id, "User-initiated case deletion", {
         force: input.force ?? false,
         cleanupStorage: true,
@@ -754,8 +754,7 @@ const documentsRouter = router({
     }))
     .mutation(async ({ ctx, input }) => {
       const hdDoc = await db_helpers.verifyDocumentOwnership(input.documentId, ctx.user.id);
-      // Enforce write access for hard delete
-      await db_helpers.verifyCaseWriteAccess(hdDoc.caseId, ctx.user.id);
+      await require_case_delete(ctx.user, hdDoc.caseId);
       // Canonical hard delete with cascade, audit, and storage cleanup
       const deleteResult = await canonical_hard_delete_document(input.documentId, hdDoc.caseId, ctx.user.id, input.reason, {
         cleanupStorage: true,
