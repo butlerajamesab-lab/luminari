@@ -106,6 +106,20 @@ describe("known errors in the registry source files", () => {
     expect(apply_source_corrections(WORKBOOK, contact)).toMatchObject({ website_url: "hum.wa.gov", address: "Olympia 98504 · hum.wa.gov" });
   });
 
+  it("says the Commission's questionnaire doesn't save your place, and says it only for the Commission", () => {
+    const source_document_id = "luminari-washington-ENRICHED-PASS3-2026";
+    const words = "Start early. Sending the questionnaire does not save your place. The Commission has to finish its intake, and you have to sign the charge, before the limit runs out.";
+    const row = correct_row({
+      job: "File WSHRC (Admin Route) — 3-Year SOL\nWA State Human Rights Commission: 800-233-3247\n711 S Capitol Way Ste 402, Olympia WA 98504\nhr.wa.gov\n3-year SOL. WSHRC workshares with EEOC. Covers all WLAD protected classes.",
+      housing: "WA State Human Rights Commission (WSHRC): 800-233-3247 — 3-year SOL\nSeattle SCHR: 206-684-4500 — 3-year SOL\nHUD: 800-669-9777 — 1-year deadline",
+      federal: "Required before federal lawsuit. Workshares with WSHRC. 300-day federal window.",
+      source_document_id,
+    }).payload.row as Record<string, string>;
+    expect(row.job).toContain(`6 months from the last act (1 year if pregnancy-related). ${words} WSHRC workshares with EEOC.`);
+    expect(row.housing).toBe(`WA State Human Rights Commission (WSHRC): 800-233-3247 — 1-year deadline. ${words}\nSeattle SCHR: 206-684-4500 — 1-year deadline\nHUD: 800-669-9777 — 1-year deadline`);
+    expect(row.federal).toBe("Required before federal lawsuit. Workshares with WSHRC. 300-day federal window.");
+  });
+
   it("leaves Washington's court limit, wage limit and the DC file alone", () => {
     const deadline = "3-year WLAD SOL for private action";
     const source_document_id = "luminari-washington-ENRICHED-PASS3-2026";
