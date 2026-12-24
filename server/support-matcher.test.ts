@@ -36,6 +36,14 @@ const STORED: StoredEntry[] = [
   { name: "Working Families Tax Credit", category: "benefits_office", state_code: "WA", phone: "", website: "https://workingfamiliescredit.wa.gov" },
   { name: "AARP", category: "senior_advocacy_organization", state_code: "national", phone: "888-687-2277", website: "https://www.aarp.org/" },
   { name: "LawHelp.org", category: "legal_resource_directory", state_code: "national", phone: "unresolved_public_phone", website: "https://www.lawhelp.org/" },
+  { name: "Washington State Human Rights Commission", category: "housing_and_public_accommodations", state_code: "wa", website: "https://www.hum.wa.gov/" },
+  { name: "Washington State Office of the Attorney General Consumer Protection Division", category: "housing_and_consumer_protection", state_code: "wa", website: "https://www.atg.wa.gov/file-complaint" },
+  { name: "Washington Insurance Consumer Complaint System", category: "state_insurance_appeals_system", state_code: "Washington", phone: "800-562-6900", website: "https://www.insurance.wa.gov/file-complaint-or-check-your-complaint-status" },
+  { name: "Harborview Medical Center", category: "public_hospital_system", state_code: "Washington", phone: "206-744-3000", website: "https://www.uwmedicine.org/locations/harborview-medical-center" },
+  { name: "Washington Employment Security Department", category: "state_employment_agency", state_code: "Washington", phone: "800-318-6022", website: "https://esd.wa.gov/" },
+  { name: "Administration for Children and Families Office of Child Care", category: "childcare_subsidy_and_provider_compliance", state_code: "federal", website: "https://www.acf.hhs.gov/occ" },
+  { name: "Childhelp National Child Abuse Hotline", category: "child_abuse_hotline", state_code: "national", phone: "800-422-4453", website: "https://www.childhelphotline.org/" },
+  { name: "Consumer Financial Protection Bureau", category: "consumer_financial_protection", state_code: "federal", website: "https://www.consumerfinance.gov/complaint/" },
   // These must never show.
   { id: 39107, name: "Housing Justice Project Eviction Defense", category: "legal_aid", state_code: "WA", phone: "206-267-7090", website: "https://tenantlawcenter.org" },
   { id: 41167, name: "Housing Justice Project - Eviction Defense", category: "legal_aid", state_code: "WA", phone: "206-267-7090", website: "https://tenantlawcenter.org" },
@@ -76,7 +84,7 @@ describe("help chosen by state and kind", () => {
   it("answers for housing in Washington, though 40 newer rows are stored", async () => {
     const help = await find_support("tenant_rights", WASHINGTON);
     expect(names(help.state_help)).toEqual([
-      ["Renters' rights and housing complaints", "Tenants Union of Washington State"],
+      ["Renters' rights and housing complaints", "Tenants Union of Washington State", "Washington State Human Rights Commission", "Washington State Office of the Attorney General Consumer Protection Division"],
       ["Free legal help", "Northwest Justice Project", "Housing Justice Project (legal aid)"],
       ["Housing and help with rent", "Seattle Housing Authority", "Plymouth Housing"],
     ]);
@@ -99,7 +107,7 @@ describe("help chosen by state and kind", () => {
     const help = await find_support("wage_theft", WASHINGTON);
     expect(names(help.state_help)[0]).toEqual(["Workers' rights complaints", "Washington Department of Labor and Industries"]);
     expect(names(help.federal_help)[0]).toEqual(["Workers' rights complaints", "Wage and Hour Division"]);
-    expect(help.nothing_for).toEqual(["Jobs and unemployment"]);
+    expect(help.nothing_for).toEqual([]);
   });
 
   it("says what is missing for elder care", async () => {
@@ -182,9 +190,69 @@ describe("help chosen by state and kind", () => {
   });
 });
 
+const RENTERS = ["Renters' rights and housing complaints", "Tenants Union of Washington State", "Washington State Human Rights Commission", "Washington State Office of the Attorney General Consumer Protection Division"];
+const HOUSING = ["Housing and help with rent", "Seattle Housing Authority", "Plymouth Housing"];
+const LEGAL = ["Free legal help", "Northwest Justice Project"];
+const LEGAL_FOR_RENTERS = [...LEGAL, "Housing Justice Project (legal aid)"];
+const LAWHELP = ["Free legal help", "LawHelp.org"];
+
+/** Each topic Welcome offers, and what a person in Washington gets for it from the stored entries above. */
+const WELCOME_TOPICS: Array<[topic: string, in_washington: string[][], nationwide: string[][], nothing_for: string[]]> = [
+  ["tribal_housing", [RENTERS, LEGAL_FOR_RENTERS, HOUSING], [LAWHELP], []],
+  ["lgbtq_housing_discrimination", [RENTERS, LEGAL_FOR_RENTERS, HOUSING], [LAWHELP], []],
+  ["lgbtq_workplace_harassment",
+    [["Workers' rights complaints", "Washington Department of Labor and Industries"], LEGAL, ["Jobs and unemployment", "Washington Employment Security Department"]],
+    [["Workers' rights complaints", "Wage and Hour Division"], LAWHELP], []],
+  ["lgbtq_healthcare_denial", [["Health coverage complaints and appeals", "Washington Insurance Consumer Complaint System"], LEGAL, ["Health care and coverage", "Harborview Medical Center"]], [LAWHELP], []],
+  ["parental_rights_termination", [LEGAL], [LAWHELP], []],
+  ["guardianship_abuse", [LEGAL], [["Help for older adults", "AARP"], LAWHELP], ["Help for older adults"]],
+  ["elder_financial_exploitation", [LEGAL], [["Help for older adults", "AARP"], LAWHELP], ["Help for older adults"]],
+  ["tax_dispute", [LEGAL], [LAWHELP], []],
+  ["securities_fraud",
+    [["Consumer complaints", "Washington State Office of the Attorney General Consumer Protection Division"], LEGAL],
+    [["Consumer complaints", "Consumer Financial Protection Bureau"], LAWHELP], []],
+];
+
+describe("the topics Welcome offers", () => {
+  it.each(WELCOME_TOPICS)("%s", async (topic, in_washington, nationwide, nothing_for) => {
+    const help = await find_support(topic, WASHINGTON);
+    expect(help.topic_known).toBe(true);
+    expect(names(help.state_help)).toEqual(in_washington);
+    expect(names(help.federal_help)).toEqual(nationwide);
+    expect(help.nothing_for).toEqual(nothing_for);
+  });
+
+  it("are still on Welcome", () => {
+    const welcome = readFileSync(resolve(process.cwd(), "client/src/pages/Welcome.tsx"), "utf8");
+    for (const [topic] of WELCOME_TOPICS) expect(welcome).toContain(`id: "${topic}"`);
+  });
+});
+
+/** What each topic led to before the Welcome ones came back. */
+const TOPICS_BEFORE = {
+  tenant_rights: "housing", housing_discrimination: "housing", eviction_defense: "housing", section8_disputes: "housing", voucher_termination: "housing",
+  benefits_denial: "benefits", snap_denial: "benefits", public_assistance_dispute: "benefits", social_security_disability: "benefits", veterans_benefits: "benefits",
+  workplace_discrimination: "employment", wrongful_termination: "employment", workers_compensation: "employment", wage_theft: "employment", unemployment_benefits: "employment",
+  insurance_claim_denial: "healthcare", health_insurance_denial: "healthcare", medical_malpractice: "healthcare", medicaid_denial: "healthcare", medicare_denial: "healthcare",
+  domestic_violence: "safety", emergency_safety: "safety", immediate_threat: "safety", human_trafficking: "safety",
+  custody: "family", custody_dispute: "family", family_law: "family", child_welfare: "family", juvenile_case: "family",
+  elder_abuse: "elder", eldercare: "elder", nursing_home_abuse: "elder",
+  disability_rights: "disability", ada_accommodation_dispute: "disability",
+  debt_collection_abuse: "consumer", predatory_lending: "consumer", consumer_fraud: "consumer", identity_theft: "consumer",
+  general_legal_question: "legal", pro_se_assistance: "legal", complaint_filing: "legal", document_review: "legal", legal_research: "legal", records_request: "legal",
+};
+
 describe("what the lookup is built from", () => {
-  it("has kinds for every one of the 44 topics", () => {
-    expect(Object.keys(PIPELINE_DOMAIN_MAP)).toHaveLength(44);
+  it("keeps the 44 topics from before, with the same area for each", () => {
+    expect(PIPELINE_DOMAIN_MAP).toMatchObject(TOPICS_BEFORE);
+    expect(Object.keys(TOPICS_BEFORE)).toHaveLength(44);
+    expect(Object.keys(PIPELINE_DOMAIN_MAP)).toHaveLength(44 + WELCOME_TOPICS.length);
+    for (const [topic, area] of Object.entries(TOPICS_BEFORE)) {
+      expect(kinds_for(topic), topic).toEqual(topic === "snap_denial" ? ["appeals", "food", "benefits", "legal"] : KINDS_BY_DOMAIN[area]);
+    }
+  });
+
+  it("has kinds for every topic", () => {
     for (const topic of Object.keys(PIPELINE_DOMAIN_MAP)) expect(kinds_for(topic), topic).not.toBeNull();
     for (const kinds of Object.values(KINDS_BY_DOMAIN)) for (const kind of kinds) expect(HELP_KINDS[kind]).toBeDefined();
   });

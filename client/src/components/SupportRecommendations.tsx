@@ -5,6 +5,7 @@ import type { SupportEntry, SupportGroup, SupportHelp } from "@shared/support-he
 import { PhoneNumbers } from "@/components/PhoneNumbers";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { topic_help } from "@/lib/help-links";
 import { trpc } from "@/lib/trpc";
 
 const SHOWN_FIRST = 3;
@@ -53,10 +54,10 @@ function Group({ group }: { group: SupportGroup }) {
   );
 }
 
-function FindHelpLink({ href }: { href: string }) {
+function FindHelpLink({ href, children = "Open Find Help" }: { href: string; children?: string }) {
   return (
     <Link href={href} className="flex min-h-11 w-fit items-center rounded-md border border-border px-4 py-2 text-sm font-medium underline-offset-4 hover:underline">
-      Open Find Help
+      {children}
     </Link>
   );
 }
@@ -69,6 +70,7 @@ export function SupportHelpCard({ help, loading, failed, on_retry }: {
   on_retry: () => void;
 }) {
   const place = help?.state?.name ?? null;
+  const own_page = topic_help(help?.topic ?? null, help?.state?.code ?? null);
   const found = !!help && help.state_help.length + help.federal_help.length > 0;
   return (
     <Card>
@@ -90,7 +92,7 @@ export function SupportHelpCard({ help, loading, failed, on_retry }: {
             </div>
           ) : (
             <>
-              {!help.topic_known && <p className="text-sm">We don't have a list for this kind of problem yet. Find Help shows who to call.</p>}
+              {!help.topic_known && <p className="text-sm">We don't have a list for this kind of problem yet. The link below shows who to call.</p>}
               {help.topic_known && !place && <p className="text-sm">This case has no state set, so only nationwide help is shown. You can pick a state in Find Help.</p>}
               {place && help.state_help.length > 0 && (
                 <div className="space-y-4">
@@ -99,7 +101,7 @@ export function SupportHelpCard({ help, loading, failed, on_retry }: {
                 </div>
               )}
               {place && help.nothing_for.length > 0 && (
-                <p className="text-sm text-muted-foreground">We have nothing on file in {place} for: {help.nothing_for.join("; ")}. Find Help below may show who to call.</p>
+                <p className="text-sm text-muted-foreground">We have nothing on file in {place} for: {help.nothing_for.join("; ")}. The link below may show who to call.</p>
               )}
               {help.federal_help.length > 0 && (
                 <div className="space-y-4">
@@ -107,7 +109,9 @@ export function SupportHelpCard({ help, loading, failed, on_retry }: {
                   {help.federal_help.map(group => <Group key={group.label} group={group} />)}
                 </div>
               )}
-              <FindHelpLink href={help.find_help_path} />
+              {own_page
+                ? <FindHelpLink href={own_page.href}>{`See who to call: ${own_page.label}`}</FindHelpLink>
+                : <FindHelpLink href={help.find_help_path} />}
               {found && (
                 <p className="text-xs text-muted-foreground">
                   Listed by kind of help and place, not ranked. We haven't checked every number, so if one doesn't work, use the website. Each office decides who it can help.

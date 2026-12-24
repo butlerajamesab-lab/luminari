@@ -49,6 +49,16 @@ export const PIPELINE_DOMAIN_MAP: Record<string, string> = {
   document_review: "legal",
   legal_research: "legal",
   records_request: "legal",
+  // Topics a person can pick on Welcome.
+  tribal_housing: "housing",
+  lgbtq_housing_discrimination: "housing",
+  lgbtq_workplace_harassment: "employment",
+  lgbtq_healthcare_denial: "healthcare",
+  parental_rights_termination: "family",
+  guardianship_abuse: "elder",
+  elder_financial_exploitation: "elder",
+  tax_dispute: "consumer",
+  securities_fraud: "consumer",
 };
 
 /**
@@ -73,6 +83,7 @@ export const HELP_KINDS = {
   food: { label: "Food", category: "^food_(nutrition|resource|support|bank|security_network)$|food_security_organization", one_per_phone: true },
   work_rights: { label: "Workers' rights complaints", category: "^wage|labor_(board|enforcement|relations)|_labor_enforcement|workplace_|employment_discrimination|employment_and_|_and_employment|employment_rights", one_per_phone: true },
   jobs: { label: "Jobs and unemployment", category: "^employment$|^employment_(service|resource)$|state_employment_agency|^unemployment", one_per_phone: false },
+  coverage: { label: "Health coverage complaints and appeals", category: "insurance_appeals|medicaid_and_medicare|medicare_appeals|medical_claims", one_per_phone: true },
   health: { label: "Health care and coverage", category: "^healthcare|health_center|healthcare_program|^clinic$|hospital|insurance_appeals|medicaid_and_medicare|medicare_appeals|medical_claims", one_per_phone: false },
   safety: { label: "Domestic violence and safety", category: "domestic_violence|sexual_assault|victim_support", one_per_phone: true },
   children: { label: "Children and families", category: "^child(care|_advocacy|_abuse)|foster", one_per_phone: true },
@@ -97,9 +108,15 @@ export const KINDS_BY_DOMAIN: Readonly<Record<string, readonly HelpKindKey[]>> =
   legal: ["legal"],
 };
 
-/** Topics that need their area's kinds in another order. */
+/** Topics whose help isn't their whole area's, or comes in another order. */
 const KINDS_BY_TOPIC: Readonly<Record<string, readonly HelpKindKey[]>> = {
   snap_denial: ["appeals", "food", "benefits", "legal"],
+  // Who takes a complaint comes before hospitals and clinics.
+  lgbtq_healthcare_denial: ["coverage", "legal", "health"],
+  // A parent needs a lawyer. The area's other entries are child care offices and abuse hotlines.
+  parental_rights_termination: ["legal"],
+  // Consumer complaint offices don't take tax problems.
+  tax_dispute: ["legal"],
 };
 
 /** Legal help that says it takes one kind of problem is shown for that problem only, and ahead of general help when it is the topic's main one. */

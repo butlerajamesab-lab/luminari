@@ -48,6 +48,18 @@ describe("Support Resources For You", () => {
     expect(show({ data: HELP })).not.toMatch(/\d%|crisis|priority|matched/i);
   });
 
+  it("links to the topic's own page of offices, on the case's state, and to Find Help when it has none", () => {
+    for (const topic of ["tribal_housing", "lgbtq_housing_discrimination", "lgbtq_healthcare_denial", "parental_rights_termination", "guardianship_abuse", "elder_financial_exploitation", "tax_dispute", "securities_fraud"]) {
+      const page = show({ data: { ...HELP, topic } });
+      expect(page, topic).toContain(`href="/help/${topic}?state=WA"`);
+      expect(page, topic).toContain("See who to call: ");
+    }
+    // Find Help holds checked steps for these, so they go there.
+    for (const topic of ["lgbtq_workplace_harassment", "tenant_rights", "not_a_topic", null]) {
+      expect(show({ data: { ...HELP, topic } }), String(topic)).toContain(`href="${HELP.find_help_path}"`);
+    }
+  });
+
   it("says so when nothing was found, when it fails, and when the topic or state is unknown", () => {
     const empty = { ...HELP, state_help: [], federal_help: [] };
     expect(show({ data: { ...empty, nothing_for: ["Free legal help"] } })).toContain("nothing on file in Washington for: Free legal help");
