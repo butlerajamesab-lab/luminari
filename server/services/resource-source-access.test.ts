@@ -36,6 +36,18 @@ describe("catalog source access", () => {
     }
   });
 
+  it("reports a private registry file without a link, and keeps files about Native Nations closed", () => {
+    const private_file = { ...artifact, bucket_public: false };
+    const access = (over = {}) => resource_source_access({ ...private_file, ...over }, project_url, artifact.content_sha256);
+    expect(access()).toEqual({ status: "private_source_available", url: null });
+    expect(access({ object_name: "state-TRIBAL-ADDENDUM.docx" })).toEqual({ status: "source_access_restricted", url: null });
+    expect(access({ object_name: "UNRECOGNIZED-TRIBES.docx" })).toEqual({ status: "source_access_restricted", url: null });
+    expect(access({ bucket_public: null }).status).toBe("source_access_restricted");
+    expect(access({ storage_version_matches: false }).status).toBe("source_version_unresolved");
+    expect(access({ storage_state: "missing" }).status).toBe("source_object_unavailable");
+    expect(access({ object_name: "../secret" }).status).toBe("source_url_unavailable");
+  });
+
   it("withholds absent, unregistered and changed source versions", () => {
     expect(
       resource_source_access(undefined, project_url, artifact.content_sha256)

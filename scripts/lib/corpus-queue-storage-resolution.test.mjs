@@ -19,6 +19,14 @@ it("downloads the retained bytes with private auth and preserves the queue ident
   expect(row.storage_path).toBe("original.docx");
 });
 
+it("signs in with the server key for every registered bucket", async () => {
+  const request = vi.fn().mockResolvedValue(new Response(bytes, { headers: { etag: '"retained-v1"' } }));
+  const registry = { ...target, bucket_id: "Registry files" };
+  await read_registered_queue_storage({ ...row, storage_bucket: "Registry files" }, pool(registry), env, request);
+  expect(String(request.mock.calls[0][0])).toBe("https://test.supabase.co/storage/v1/object/authenticated/Registry%20files/keeper.docx");
+  expect(request.mock.calls[0][1].headers).toMatchObject({ Authorization: "Bearer test-only", apikey: "test-only" });
+});
+
 it("fails closed on permissions, corrupt bytes and unresolved registered sources", async () => {
   const request = vi.fn().mockResolvedValue(new Response("denied", { status: 403 }));
   await expect(read_registered_queue_storage(row, pool(), env, request)).rejects.toThrow("http_403");

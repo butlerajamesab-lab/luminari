@@ -1,10 +1,12 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
 
-const bridge = vi.hoisted(() => ({ query: vi.fn() }));
+const bridge = vi.hoisted(() => ({ query: vi.fn(), sign: vi.fn() }));
+vi.mock("./storage", () => ({ registry_source_signed_url: bridge.sign }));
 vi.mock("./db", () => ({ query_with_diagnostics: bridge.query }));
 vi.mock("./_core/env", () => ({ ENV: { lighthouseSupabaseUrl: "https://luminari.test" } }));
 import {
+  open_current_graph_source,
   read_current_graph_source,
   read_current_graph_node_page,
   read_current_graph_edge_page,
@@ -147,6 +149,28 @@ describe("current object connection traversal", () => {
     expect((await read_current_graph_source('object:d')).source_access.url).toBeNull();
     await db.exec("delete from v_lighthouse_civic_object_current_v1 where civic_object_uid='d' and artifact_key='source-c'");
     expect((await read_current_graph_source('artifact:missing')).source_access.url).toBeNull();
+  });
+  it("signs a link only for a current registry file, and only when it is asked for", async () => {
+    bridge.sign.mockResolvedValue("https://luminari.test/signed");
+    const move_to = (bucket: string, name: string) => db.exec(`
+      insert into storage.buckets values ('${bucket}',false) on conflict do nothing;
+      update luminari_corpus_source_artifact_v1 set bucket_id='${bucket}',object_name='${name}' where artifact_key='source-d';
+      update storage.objects set bucket_id='${bucket}',name='${name}' where id='source-d'`);
+    await move_to("State Enriched Registry bucket", "Denver source.docx");
+    expect((await read_current_graph_source("object:d")).source_access).toEqual({ status: "private_source_available", url: null });
+    expect(bridge.sign).not.toHaveBeenCalled();
+    expect(await open_current_graph_source("object:d")).toEqual({ status: "private_source_available", url: "https://luminari.test/signed" });
+    expect(bridge.sign).toHaveBeenCalledWith("Denver source.docx");
+    bridge.sign.mockClear();
+    for (const [bucket, name] of [["Batch", "Denver source.docx"], ["case-documents", "Denver source.docx"], ["State Enriched Registry bucket", "TRIBAL-ADDENDUM.docx"]]) {
+      await move_to(bucket, name);
+      expect(await open_current_graph_source("object:d")).toEqual({ status: "source_access_restricted", url: null });
+    }
+    expect((await open_current_graph_source("jurisdiction:CO")).url).toBeNull();
+    expect((await open_current_graph_source("object:missing")).url).toBeNull();
+    expect(bridge.sign).not.toHaveBeenCalled();
+    await db.exec(`update luminari_corpus_source_artifact_v1 set bucket_id='docs',object_name='Denver source.docx' where artifact_key='source-d';
+      update storage.objects set bucket_id='docs',name='Denver source.docx' where id='source-d'`);
   });
   it("traverses all 52 incoming source edges and returns to the reviewed resource without changing evidence", async () => {
     const node_id = 'artifact:' + (await db.query<{ hash: string }>("select md5('source-d') as hash")).rows[0].hash;

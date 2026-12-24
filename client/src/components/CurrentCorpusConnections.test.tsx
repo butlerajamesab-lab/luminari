@@ -14,7 +14,7 @@ vi.mock('react', async import_original => {
   } };
 });
 vi.mock('wouter', () => ({ useSearch: () => ui.search,useLocation: () => ['/architecture-map',ui.navigate] }));
-vi.mock("@/lib/trpc", () => ({ trpc: { canonicalCore: {
+vi.mock("@/lib/trpc", () => ({ trpc: { useUtils: () => ({}),canonicalCore: {
   graph_node_page: { useQuery: ui.node_query },graph_edge_page: { useQuery: ui.edge_query },
   graph_node_source: { useQuery: ui.source_query },unresolved_relationship_page: { useQuery: ui.unresolved_query },
 } } }));
@@ -122,4 +122,15 @@ it("shows reviewed categories, original values and both limited review receipts"
 
 it("does not imply a review exists for an unreviewed source", () => {
   expect(render_markup(<ResourceReviewPresentation value={null} />)).toBe("");
+});
+
+it('offers a private source as a button that asks for a link, with no address in the page', () => {
+  open_selection('source_artifact','artifact:exact');
+  ui.source = { isSuccess: true,isLoading: false,data: { source_access: { status: 'private_source_available',url: null } } };
+  const html = render_inspector();
+  expect(html).toContain('Open original source document</button>');
+  expect(html).not.toContain('requires authorized access');
+  expect(html).not.toContain('/storage/');
+  ui.source = { isSuccess: true,isLoading: false,data: { source_access: { status: 'source_access_restricted',url: null } } };
+  expect(render_inspector()).toContain('This source requires authorized access.');
 });
