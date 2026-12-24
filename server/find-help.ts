@@ -30,6 +30,12 @@ function main_office(record: StepListRecord, today: string): StepListOffice {
   return closure?.expires ? { ...office, name: `${office.name} (closed until ${long_date(closure.expires)})` } : office;
 }
 
+/** "NOT VERIFIED", "VERIFIED", or the state's rule followed by its law and when it was read. */
+function confirmed_limit(state_limit: string | undefined): { confirmed: boolean; rule: string | null } {
+  const rule = state_limit && /^(.+\.) \((.+), read \d{4}-\d{2}-\d{2}, copy .+\)$/.exec(state_limit);
+  return { confirmed: state_limit === "VERIFIED" || Boolean(rule), rule: rule ? `${rule[1]} (${rule[2]})` : null };
+}
+
 /** The text without any sentence whose date is over. "Closed until" a date is over that same day. */
 function drop_past_dates(text: string, contacts: StepListContact[], today: string): string {
   const over = contacts.flatMap(({ expires }) => {
@@ -63,6 +69,7 @@ export function find_checked_step_list(
   if (!record) return { status: "not_checked" };
   const [main_contact] = record.contacts;
   const { plain, source, state_limit } = record.deadline;
+  const limit = confirmed_limit(state_limit);
   return {
     status: "checked",
     list: {
@@ -72,7 +79,7 @@ export function find_checked_step_list(
         offices: record.contacts
           .filter(({ role, status }) => status === "VERIFIED" && !NATIONAL_ROLES.has(role) && !FACT_ROLES.has(role))
           .map(to_office),
-        time_limit: state_limit === "VERIFIED",
+        time_limit: limit.confirmed,
       },
       not_confirmed: not_confirmed_facts(record),
       deadline: {
@@ -81,7 +88,7 @@ export function find_checked_step_list(
           ? `${source}.`
           : state_limit === "NOT VERIFIED"
             ? "We haven't confirmed the time limit set by your state or territory. It may be shorter, so ask for the last day to file on your first call."
-            : null,
+            : limit.rule,
         source_urls: typeof source === "string" ? [] : source,
       },
       checked_on: record.date_checked,
