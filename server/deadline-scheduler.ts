@@ -31,6 +31,7 @@ import {
   notifyFoiaDeadlineApproaching,
   notifyFoiaOverdue,
 } from "./db";
+import { get_database_host_label } from "./pg-config";
 
 // ─── D1. Configuration ───
 
@@ -233,6 +234,22 @@ export function startDeadlineScheduler(intervalMs: number = DEFAULT_INTERVAL_MS)
       console.error("[DeadlineScheduler] Scheduled run error:", err)
     );
   }, safeInterval);
+}
+
+const LOCAL_HOSTS = ["localhost", "127.0.0.1", "::1", "[::1]"];
+
+/**
+ * For the development server, which runs this check for everyone as it starts.
+ * On a hosted database that would leave real reminders for real people, so it
+ * starts on a local one only.
+ */
+export function start_deadline_scheduler_on_local_database(host: string = get_database_host_label()): boolean {
+  if (!LOCAL_HOSTS.includes(host)) {
+    console.warn("[DeadlineScheduler] Not started: the database isn't a local one.");
+    return false;
+  }
+  startDeadlineScheduler();
+  return true;
 }
 
 /**
