@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { keep_query_values_out_of_logs } from "./log-privacy";
 import express from "express";
 import { createServer } from "http";
 import net from "net";
@@ -11,6 +12,7 @@ import {
 } from "./express-admin-middleware";
 import { notificationRuntimeTrpcMiddleware } from "./notification-runtime-trpc-middleware";
 import { requireAdminForServiceTrpcOperations } from "./trpc-service-admin-middleware";
+import { refuse_typed_words_in_address } from "./typed-words-in-body";
 import { sessionMiddleware } from "./session-middleware";
 import { systemVisibilityRouter } from "../routes/system-visibility-router";
 import { conveyorRouter } from "../routes/conveyor-router";
@@ -51,6 +53,8 @@ import { start_docket_state_cache_warmer } from "../docket-state-cache-warmer";
 import "../services/fresh-state-enrichment-reconciliation-v1";
 import "../services/fresh-corpus-atomic-startup";
 import "../services/fresh-corpus-atomic-sql-recovery-startup";
+
+keep_query_values_out_of_logs();
 
 const runtime_fingerprint = Object.freeze({
   render_git_commit: process.env.RENDER_GIT_COMMIT || null,
@@ -192,9 +196,10 @@ async function startServer() {
   app.use("/api/invites", invite_redemption_router);
   app.use(
     "/api/trpc",
+    refuse_typed_words_in_address,
     notificationRuntimeTrpcMiddleware,
     requireAdminForServiceTrpcOperations,
-    createExpressMiddleware({ router: appRouter, createContext }),
+    createExpressMiddleware({ router: appRouter, createContext, allowMethodOverride: true }),
   );
 
   const send_liveness = (_req: express.Request, res: express.Response) => {

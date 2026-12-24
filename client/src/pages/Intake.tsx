@@ -29,6 +29,7 @@ import { intake_opening } from "@/lib/intake-openings";
 import { StoryHelpCard } from "@/components/StoryHelpCard";
 import type { StoryFindHelp } from "@shared/find-help";
 import { ALL_PLACES } from "@shared/jurisdiction-substrate";
+import { use_handed_words } from "@/lib/typed-words";
 
 type IntakeMessage = {
   role: "assistant" | "user";
@@ -80,7 +81,10 @@ export default function Intake() {
   const [, setLocation] = useLocation();
   const searchString = useSearch();
   const params = useMemo(() => new URLSearchParams(searchString), [searchString]);
-  const situationId = params.get("situation") || "other";
+  const situation = params.get("situation") || "other";
+  // A topic code. An older saved link may carry a sentence instead.
+  const is_topic_code = /^[\w-]+$/.test(situation);
+  const situationId = is_topic_code ? situation : "other";
   const existingCaseId = Number(params.get("caseId") || 0);
   const isAddingContext = params.get("mode") === "add_context"
     && Number.isSafeInteger(existingCaseId)
@@ -97,7 +101,8 @@ export default function Intake() {
         : intake_opening(situationId).opener,
     }],
   );
-  const [input, setInput] = useState(restoredDraft?.input ?? "");
+  const handed_story = use_handed_words("intake", is_topic_code ? undefined : "");
+  const [input, setInput] = useState(handed_story || (restoredDraft?.input ?? ""));
   const [isThinking, setIsThinking] = useState(false);
   const [plan, setPlan] = useState<IntakePlan | null>(restoredDraft?.plan ?? null);
   const [story_help, set_story_help] = useState(restoredDraft?.story_help ?? null);

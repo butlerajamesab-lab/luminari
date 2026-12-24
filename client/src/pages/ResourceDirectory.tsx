@@ -623,12 +623,13 @@ export default function ResourceDirectory() {
 
   useEffect(() => {
     const params = new URLSearchParams();
-    if (query) params.set("query", query);
+    // A search another page linked to can stay in the address. One a person typed can't.
+    if (query && query === initial_params.get("query")) params.set("query", query);
     if (jurisdiction) params.set("jurisdiction", jurisdiction);
     if (category) params.set("category", category);
     const suffix = params.toString() ? `?${params.toString()}` : "";
     window.history.replaceState({}, "", `${window.location.pathname}${suffix}`);
-  }, [query, jurisdiction, category]);
+  }, [query, jurisdiction, category, initial_params]);
 
   // Filter controls edit drafts only; a search load fires once per user
   // intent — on Search submit, which commits every draft together — or on

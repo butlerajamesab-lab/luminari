@@ -17,6 +17,7 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { CommitToCase } from "../CommitToCase";
+import { hand_over_words } from "@/lib/typed-words";
 
 /**
  * Explicit member shape, mirroring the legislators router's output
@@ -338,9 +339,11 @@ export default function LegislatorCard({
       >
         <button
           onClick={() =>
-            navigate(
-              `/lumensend?type=inquiry&context=manual&situation=${encodeURIComponent(lumenSendContext)}`,
-            )
+            {
+              // The office someone writes to gives away their district.
+              hand_over_words("lumensend", lumenSendContext);
+              navigate("/lumensend?type=inquiry&context=manual");
+            }
           }
           style={{
             background: "rgba(52,211,153,0.1)",

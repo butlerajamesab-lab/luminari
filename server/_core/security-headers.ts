@@ -27,7 +27,8 @@ export function registerSecurityHeaders(app: Express) {
     }
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("X-Frame-Options", "SAMEORIGIN");
-    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    // Pages pass on only which site they are, never the path or what follows it.
+    res.setHeader("Referrer-Policy", "strict-origin");
     res.setHeader(
       "Permissions-Policy",
       "camera=(), geolocation=(), microphone=(self), payment=(), usb=()",

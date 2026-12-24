@@ -28,6 +28,7 @@ import {
   Tag,
   Send,
 } from "lucide-react";
+import { use_settled } from "@/lib/typed-words";
 
 /* ═══════════════════════════════════════════════════════════════════════
    LEGAL LIBRARY — The Law Belongs to Everyone
@@ -143,6 +144,7 @@ export default function LegalLibrary() {
   const { isAuthenticated } = useAuth();
   const [, navigate] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
+  const asked_query = use_settled(searchQuery);
   const [selectedDomain, setSelectedDomain] = useState<string>("");
   const [selectedJurisdiction, setSelectedJurisdiction] = useState<string>("");
   const [activeTab, setActiveTab] = useState<"statutes" | "case_law" | "enforcement" | "contradictions" | "source_authorities">("statutes");
@@ -158,7 +160,7 @@ export default function LegalLibrary() {
     setCaseLawOffset(0);
     setEnforcementOffset(0);
     setContradictionOffset(0);
-  }, [searchQuery, selectedDomain, selectedJurisdiction]);
+  }, [asked_query, selectedDomain, selectedJurisdiction]);
 
   // Fetch stats
   const statsQuery = trpc.legalLibrary.stats.useQuery();
@@ -167,7 +169,7 @@ export default function LegalLibrary() {
   // Search statutes
   const searchStatutes = trpc.legalLibrary.searchStatutes.useQuery(
     {
-      query: searchQuery || undefined,
+      query: asked_query || undefined,
       domain: selectedDomain || undefined,
       jurisdiction: selectedJurisdiction || undefined,
       limit: PAGE_SIZE,
@@ -179,7 +181,7 @@ export default function LegalLibrary() {
   // Search case law
   const searchCaseLaw = trpc.legalLibrary.searchCaseLaw.useQuery(
     {
-      query: searchQuery || undefined,
+      query: asked_query || undefined,
       domain: selectedDomain || undefined,
       jurisdiction: selectedJurisdiction || undefined,
       limit: PAGE_SIZE,
@@ -395,7 +397,7 @@ export default function LegalLibrary() {
         {/* Content area */}
         <div style={{ minHeight: 400, paddingBottom: 80 }}>
           {activeTab === "source_authorities" && (
-            <Source_authority_catalog key={`${searchQuery}:${selectedJurisdiction}`} query={searchQuery || undefined} jurisdiction={selectedJurisdiction || undefined} />
+            <Source_authority_catalog key={`${asked_query}:${selectedJurisdiction}`} query={asked_query || undefined} jurisdiction={selectedJurisdiction || undefined} />
           )}
           {legal_ref && <section className="mb-5 space-y-2">
             <h2 className="font-semibold">Saved reference</h2>

@@ -1,13 +1,13 @@
 import { should_forward_session } from "@/lib/session-forwarding";
 import { trpc } from "@/lib/trpc";
+import { trpc_links } from "@/lib/trpc-links";
 import { supabase } from "@/lib/supabase";
 import { front_door_redirect } from "@/lib/front-door";
 import { UNAUTHED_ERR_MSG } from '@shared/const';
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { httpBatchLink, httpLink, splitLink, TRPCClientError } from "@trpc/client";
+import { TRPCClientError } from "@trpc/client";
 import { createRoot } from "react-dom/client";
 import type { ComponentType } from "react";
-import superjson from "superjson";
 import { getLoginUrl } from "./const";
 import { ClickToReadProvider } from "./contexts/ClickToReadContext";
 import { CivicGenomeExportDock } from "./components/civic-genome/CivicGenomeExportDock";
@@ -242,36 +242,7 @@ async function trpcSessionFetch(input: RequestInfo | URL, init?: RequestInit): P
   }
 }
 
-const trpcClient = trpc.createClient({
-  links: [
-    // Notifications must NEVER travel in a mixed batch. The server's
-    // notification-runtime-trpc-middleware
-    // (server/_core/notification-runtime-trpc-middleware.ts) intercepts a
-    // tRPC request only when EVERY procedure path in it belongs to
-    // `notifications` (paths.every(...)); a mixed batch falls through to
-    // the main router, whose legacy notification handlers query quoted
-    // camelCase columns (userId, readAt) against the production snake_case
-    // tables and fail on PostgreSQL. Notification operations therefore
-    // keep the plain single-call link — a notifications-only request is
-    // always intercepted, exactly as before batching — and everything else
-    // uses the batch link. Do not fold notifications into the batch link.
-    splitLink({
-      condition(op) {
-        return op.path === "notifications" || op.path.startsWith("notifications.");
-      },
-      true: httpLink({
-        url: "/api/trpc",
-        transformer: superjson,
-        fetch: trpcSessionFetch,
-      }),
-      false: httpBatchLink({
-        url: "/api/trpc",
-        transformer: superjson,
-        fetch: trpcSessionFetch,
-      }),
-    }),
-  ],
-});
+const trpcClient = trpc.createClient({ links: trpc_links(trpcSessionFetch) });
 
 function AppWithProviders({ RuntimeApp }: { RuntimeApp: ComponentType }) {
   return (

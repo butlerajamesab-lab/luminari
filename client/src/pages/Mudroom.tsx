@@ -16,6 +16,7 @@ import {
 import { CommunityBoardPreview } from "@/components/lighthouse/CommunityBoardPreview";
 import { COMMUNITY_BOARD_OPEN } from "@shared/community-board";
 import { toast } from "sonner";
+import { hand_over_words } from "@/lib/typed-words";
 
 /* ═══════════════════════════════════════════════════════════════════════
    THE MUDROOM — Calm Entry Layer
@@ -143,13 +144,10 @@ export default function Mudroom() {
       toast.info("Take your time. Describe what's happening in your own words.");
       return;
     }
-    // Navigate to the guided intake with the text pre-filled
-    const encoded = encodeURIComponent(conversationText.trim());
-    if (isAuthenticated) {
-      navigate(`/resolve?description=${encoded}`);
-    } else {
-      navigate(`/welcome?description=${encoded}`);
-    }
+    // The next page opens with these words already in its box.
+    const next_page = isAuthenticated ? "resolve" : "intake";
+    hand_over_words(next_page, conversationText.trim());
+    navigate(`/${next_page}`);
   };
 
   return (

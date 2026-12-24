@@ -145,7 +145,7 @@ if (expressAdmin.includes('supabase_user_id') || expressAdmin.includes('supabase
 if (!index.includes('import { requireAdminForServiceTrpcOperations } from "./trpc-service-admin-middleware"')) fail('service tRPC administrator middleware must be imported');
 const trpcMount = index.indexOf('app.use(\n    "/api/trpc"');
 const trpcGate = index.indexOf('requireAdminForServiceTrpcOperations', trpcMount);
-const trpcAdapter = index.indexOf('createExpressMiddleware({ router: appRouter, createContext })', trpcMount);
+const trpcAdapter = index.indexOf('createExpressMiddleware({ router: appRouter, createContext, allowMethodOverride: true })', trpcMount);
 if (trpcMount < 0 || trpcGate < 0 || trpcAdapter < 0 || !(trpcMount < trpcGate && trpcGate < trpcAdapter)) fail('/api/trpc service administrator gate must run before the tRPC adapter');
 if (!trpcServiceAdmin.includes('return requireExpressAdmin(req, res, next)')) fail('service tRPC boundary must reuse the canonical Express administrator gate');
 if (!trpcServiceAdmin.includes('decodeProcedurePath(rawPath)') || !trpcServiceAdmin.includes('.split(",")')) fail('service tRPC boundary must decode and inspect every batched procedure path');

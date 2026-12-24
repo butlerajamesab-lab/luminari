@@ -7,6 +7,7 @@ import { extractTrpcProcedurePaths } from "./trpc-service-admin-middleware";
 const notificationRuntimeAdapter = createExpressMiddleware({
   router: notificationRuntimeAppRouter,
   createContext,
+  allowMethodOverride: true,
 });
 
 function isNotificationProcedure(path: string): boolean {

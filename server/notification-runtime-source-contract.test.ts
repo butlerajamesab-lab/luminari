@@ -20,7 +20,7 @@ describe("notification runtime source contract", () => {
       mount
     );
     const legacy = indexSource.indexOf(
-      "createExpressMiddleware({ router: appRouter, createContext })",
+      "createExpressMiddleware({ router: appRouter, createContext, allowMethodOverride: true })",
       mount
     );
 
