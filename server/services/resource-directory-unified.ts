@@ -1,3 +1,4 @@
+import { is_crisis_help, is_raw_code, shown_name_sql, shown_text_sql } from "./shown-entry";
 import { getPool } from "../db";
 import { find_phone_numbers, main_phone_number, street_address } from "@shared/contact-details";
 
@@ -191,6 +192,7 @@ export function sanitize_contacts(
   contacts: catalog_contact[],
 ): catalog_contact[] {
   const shown = contacts.filter((contact) => {
+    if (is_raw_code(contact.contact_value)) return false;
     const type = contact.contact_type.toLowerCase();
     if (type === "email") return is_email_shaped(contact.contact_value);
     if (
@@ -213,6 +215,11 @@ export function sanitize_contacts(
   });
 }
 
+/** A phone that is there but can't be shown, which is not the same as having none. */
+function is_unreadable_phone({ contact_type, contact_value }: catalog_contact): boolean {
+  return ["phone", "hotline"].includes(contact_type.toLowerCase()) && is_raw_code(contact_value);
+}
+
 function unique_strings(values: Array<string | null | undefined>) {
   return [
     ...new Set(
@@ -231,14 +238,23 @@ function finite_number(value: unknown, fallback = 0) {
 /**
  * THE person-facing corpus. Every read in this module starts from this
  * CTE: catalog entities that are not publication-retired and whose name a
- * person can read. Summary counts, search results, detail, coverage, and
+ * person can read. The name and text columns are the shown ones, so a search
+ * never matches a value the page doesn't show. Summary counts, search results, detail, coverage, and
  * map pins are all projections of this one set — that is the invariant
  * that makes the on-screen numbers reconcile.
  */
 export function unified_corpus_cte_sql(): string {
   return `
     corpus as (
-      select e.*,
+      select e.resource_entity_id, e.canonical_id, e.source_family_key, e.source_table, e.source_pk,
+             e.source_hash, e.resource_type, e.resource_category, e.layer, e.jurisdiction,
+             e.jurisdiction_scope, e.state, e.county, e.city, e.service_categories,
+             e.domains, e.metadata, e.verification_status, e.promotion_status, e.provenance_status,
+             e.created_at, e.updated_at,
+             ${shown_name_sql("e.resource_name", { agency_key: "e.metadata->>'agency_key'", office_type: "e.metadata->>'office_type'", city: "e.city" })} as resource_name,
+             ${shown_text_sql("e.description")} as description,
+             ${shown_text_sql("e.eligibility_summary")} as eligibility_summary,
+             ${shown_text_sql("e.apply_notes")} as apply_notes,
              case
                when upper(btrim(e.state)) = 'USVI' then 'VI'
                -- 'XX' is a source placeholder for an unrecorded state
@@ -590,9 +606,6 @@ async function load_contacts_for(
     }
   }
 
-  for (const [id, contacts] of by_entity) {
-    by_entity.set(id, sanitize_contacts(contacts));
-  }
   return by_entity;
 }
 
@@ -655,9 +668,10 @@ async function load_locations_for(
 
 function map_catalog_row(
   row: any,
-  contacts: catalog_contact[],
+  stored_contacts: catalog_contact[],
   locations: catalog_location[],
 ) {
+  const contacts = sanitize_contacts(stored_contacts);
   const memberships = display_memberships(row.service_categories);
   const primary_category = display_primary_category(row.resource_category);
   const state = row.state ? String(row.state).toUpperCase() : null;
@@ -697,6 +711,8 @@ function map_catalog_row(
     catalog_kind: row.source_table ?? null,
     object_class: row.resource_type ?? null,
     has_access_point: contacts.length > 0,
+    phone_not_shown: stored_contacts.some(is_unreadable_phone),
+    is_crisis_help: is_crisis_help(row.resource_category, row.service_categories),
     person_facing_ready: true,
     contacts,
     locations,

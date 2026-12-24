@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/core/hooks/useAuth";
+import { NoPhone } from "@/components/PhoneNumbers";
 import { use_settled } from "@/lib/typed-words";
 
 export function CaseActionContextPanel({ case_id }: { case_id: number }) {
@@ -47,6 +48,7 @@ export function CaseActionContextPanel({ case_id }: { case_id: number }) {
         return <details key={String(row.object_ref ?? row.workflow_key ?? row.link_id ?? row.resource_ref ?? index)} className="ml-2 py-1 break-words">
           <summary className="cursor-pointer">{title}</summary>
           {row.object_class === "legal_authority" && typeof row.object_ref === "string" && <a className="underline" href={`/legal-library?legal_ref=${encodeURIComponent(`legal_authority:${row.object_ref}`)}`}>Open source reference</a>}
+          {row.phone_not_shown === true && <NoPhone entry={{ phone_not_shown: true, is_crisis_help: row.is_crisis_help === true }} className="mt-2 text-sm" />}
           <pre className="text-xs whitespace-pre-wrap break-all mt-2">{JSON.stringify(row, null, 2)}</pre>
         </details>;
       })}

@@ -18,6 +18,7 @@ import { read_case_context_subject } from "./case-context-subject";
 import { read_current_legal_authorities } from "./current-legal-authority-reader";
 import { read_canonical_case_layer_outputs, type CanonicalCaseLayerRead as canonical_case_layer_read } from "../intake-case-layer-reader";
 import type { ActionPath as action_path } from "../engines/intake-spine/layer-14-action_paths";
+import { shown_saved_help } from "./shown-entry";
 import { LEGAL_DOMAINS, type LegalDomain as legal_domain } from "../../drizzle/schema";
 
 const DEFAULT_LIMIT = 6;
@@ -134,7 +135,7 @@ async function list_case_resource_links(case_id: number) {
         order by created_at desc, resource_ref`,
       [case_id],
     );
-    return { items: rows as Array<Record<string, unknown>>, availability: read_availability(rows.length) };
+    return { items: rows.map(shown_saved_help) as Array<Record<string, unknown>>, availability: read_availability(rows.length) };
   } catch (error) {
     return { items: null, availability: read_availability(null, error) };
   }
