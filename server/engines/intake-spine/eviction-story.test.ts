@@ -189,6 +189,11 @@ describe('a landlord or manager the story names some other way', () => {
 
   it.each([
     'My landlord was evicted last year.',
+    'My landlord is getting evicted.',
+    'My landlord is about to be evicted.',
+    'My landlord told me he was evicted.',
+    'My landlord lost the house and was evicted.',
+    'I heard my landlord was evicted.',
     'My landlord got an eviction notice from the bank.',
     'My landlord has not given me an eviction notice.',
     'My landlord might have me evicted.',
@@ -200,6 +205,8 @@ describe('a landlord or manager the story names some other way', () => {
 
   it.each([
     'My landlord evicted me.',
+    'My landlord taped an eviction notice to my door.',
+    'My landlord told me they are giving me 14 days to move out.',
     'I was evicted by my landlord.',
     'My landlord says I was evicted.',
     'I got an eviction notice from my landlord.',
