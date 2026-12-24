@@ -8,6 +8,7 @@ import { CaseProvider } from "./contexts/CaseContext";
 import { PlainLanguageProvider } from "./contexts/PlainLanguageContext";
 import CivicGenome from "./pages/CivicGenome";
 import MobileBottomNav from "./components/MobileBottomNav";
+import { PageTitle } from "./lib/page-title";
 import GlobalUploadIndicator from "./components/GlobalUploadIndicator";
 import { LuminariHelper } from "./components/LuminariHelper";
 
@@ -43,6 +44,7 @@ export default function CivicGenomePublicApp() {
                 <Route path="/civic-genome/bill/:bill_id" component={CivicGenome} />
                 <Route component={FullApplicationForwarder} />
               </Switch>
+              <PageTitle />
               <MobileBottomNav />
               <GlobalUploadIndicator />
               <LuminariHelper />

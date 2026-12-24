@@ -838,6 +838,7 @@ export default function BenefitsNavigator() {
                 housing problems, health issues, or anything else. We'll find programs that can help.
               </p>
               <Textarea
+                aria-label="Your situation, in your own words"
                 value={situationText}
                 onChange={(e) => setSituationText(e.target.value)}
                 placeholder="Example: My grandfather just passed away and we can't afford the funeral. I also lost my job last month and I have two kids to feed..."

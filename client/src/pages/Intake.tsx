@@ -381,6 +381,7 @@ export default function Intake() {
     <div className="min-h-screen bg-background flex flex-col">
       {/* Top bar */}
       <header className="border-b border-border/50 px-4 sm:px-6 py-3 flex items-center justify-between shrink-0">
+        <h1 className="sr-only">Tell us what happened</h1>
         <div className="flex items-center gap-3">
           <Button
             variant="ghost"
@@ -688,6 +689,7 @@ export default function Intake() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
+            aria-label="Your message"
             placeholder={plan ? "Ask me anything else, or click 'Let's get started' above..." : "Tell me what's happening..."}
             maxLength={20_000}
             className="min-h-[44px] max-h-[120px] resize-none text-sm"
@@ -696,6 +698,7 @@ export default function Intake() {
           />
           <Button
             onClick={handleSend}
+            aria-label={isThinking ? "Sending" : "Send"}
             disabled={!input.trim() || isThinking}
             size="icon"
             className="shrink-0 h-[44px] w-[44px]"

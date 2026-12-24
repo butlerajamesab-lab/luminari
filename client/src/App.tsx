@@ -72,6 +72,7 @@ import CivicGenome from "./pages/CivicGenome";
 import LumenSend from "./pages/LumenSend";
 import LegalLibrary from "./pages/LegalLibrary";
 import MobileBottomNav from "./components/MobileBottomNav";
+import { PageTitle } from "./lib/page-title";
 import AgencyMetrics from "./pages/AgencyMetrics";
 import CivilGideon from "./pages/CivilGideon";
 import native_nations_hub_page from "./pages/NativeNationsHub";
@@ -277,6 +278,7 @@ function App() {
               </Switch>
               </AdminPages>
               </div>
+              <PageTitle />
               <MobileBottomNav />
               <GlobalUploadIndicator />
               <LuminariHelper />

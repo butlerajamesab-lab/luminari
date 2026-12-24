@@ -3,6 +3,7 @@ import { z } from "zod";
 import { signalExtractionRouter } from "./routers/signal-extraction-router";
 import { router, publicProcedure, protectedProcedure, authenticatedProcedure, adminProcedure } from "./_core/trpc";
 import { case_access, only_open_cases, require_case_delete } from "./_core/case-access";
+import { SHARED_LINK_NOT_OPENED } from "../shared/shared-link";
 import { systemRouter } from "./_core/systemRouter";
 import * as db_helpers from "./db";
 import { db } from "./db";
@@ -2061,22 +2062,29 @@ const shareRouter = router({
   access: publicProcedure
     .input(z.object({ token: z.string() }))
     .query(async ({ input }) => {
-      const link = await db_helpers.getShareLinkByToken(input.token);
-      if (!link) throw new TRPCError({ code: "NOT_FOUND", message: "Share link not found or invalid" });
-      if (link.revokedAt) throw new TRPCError({ code: "FORBIDDEN", message: "This share link has been revoked" });
-      if (link.expiresAt < Date.now()) throw new TRPCError({ code: "FORBIDDEN", message: "This share link has expired" });
-      // Record access and notify owner
-      await db_helpers.recordShareLinkAccess(link.id);
-      try { await db_helpers.notifyShareAccessed(link.id); } catch (e) { console.warn("[Notify] share access notification failed:", e); }
-      // Fetch read-only case data
-      const data = await db_helpers.getSharedCaseData(link.caseId);
-      if (!data) throw new TRPCError({ code: "NOT_FOUND", message: "Case data not found" });
-      return {
-        ...data,
-        permissions: link.permissions,
-        expiresAt: link.expiresAt,
-        label: link.label,
-      };
+      // Every link that doesn't open gets this one answer, whatever the reason.
+      const not_opened = () => new TRPCError({ code: "NOT_FOUND", message: SHARED_LINK_NOT_OPENED });
+      let link_id: number | undefined;
+      try {
+        const link = await db_helpers.getShareLinkByToken(input.token);
+        if (!link || link.revokedAt || link.expiresAt < Date.now()) throw not_opened();
+        link_id = link.id;
+        const data = await db_helpers.getSharedCaseData(link.caseId);
+        if (!data) throw new Error("The case has no data to show");
+        await db_helpers.recordShareLinkAccess(link.id);
+        try { await db_helpers.notifyShareAccessed(link.id); } catch (e) { console.warn("[Notify] share access notification failed:", e); }
+        return {
+          ...data,
+          permissions: link.permissions,
+          expiresAt: link.expiresAt,
+          label: link.label,
+        };
+      } catch (error) {
+        if (link_id !== undefined) console.error(`[Share] link ${link_id} could not be opened:`, error);
+        // A failed lookup carries the link's code in its message, so only the fact is logged.
+        else if (!(error instanceof TRPCError)) console.error("[Share] a link lookup failed");
+        throw not_opened();
+      }
     }),
 });
 
@@ -2160,8 +2168,8 @@ const invitesRouter = router({
       if (invite.invite_status === "exhausted") throw new TRPCError({ code: "BAD_REQUEST", message: "This invite has reached its usage limit" });
       if (invite.expires_at < Date.now()) throw new TRPCError({ code: "BAD_REQUEST", message: "This invite has expired" });
       if (invite.use_count >= invite.max_uses) throw new TRPCError({ code: "BAD_REQUEST", message: "This invite has reached its usage limit" });
-      await db_helpers.redeemInvite(invite.id, ctx.user.id, invite.target_role, invite.target_plan);
-      return { success: true, target_role: invite.target_role, target_plan: invite.target_plan };
+      const account = await db_helpers.redeemInvite(invite.id, ctx.user.id, invite.target_role, invite.target_plan);
+      return { success: true, target_role: invite.target_role, target_plan: invite.target_plan, ...account };
     }),
   redemptions: adminProcedure
     .input(z.object({ invite_id: z.number() }))

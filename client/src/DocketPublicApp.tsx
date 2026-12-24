@@ -9,6 +9,7 @@ import { CaseProvider } from "./contexts/CaseContext";
 import { useClickToRead } from "./contexts/ClickToReadContext";
 import DocketRoom from "./pages/DocketRoom";
 import MobileBottomNav from "./components/MobileBottomNav";
+import { PageTitle } from "./lib/page-title";
 
 /**
  * Read-aloud toggle for the direct-Docket shell. This shell never mounts
@@ -66,6 +67,7 @@ export default function DocketPublicApp() {
                 <Route component={FullApplicationForwarder} />
               </Switch>
             </main>
+            <PageTitle />
             <MobileBottomNav />
             <DocketReadAloudToggle />
           </CaseProvider>

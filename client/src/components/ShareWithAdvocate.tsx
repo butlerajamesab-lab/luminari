@@ -32,7 +32,7 @@ export function ShareWithAdvocate({ caseId }: ShareWithAdvocateProps) {
       const url = `${window.location.origin}/shared/${data.token}`;
       navigator.clipboard.writeText(url);
       toast.success("Share link created and copied to clipboard!", {
-        description: "Send this link to your advocate. They can view your case without logging in.",
+        description: "Send this link to your advocate. They need to be signed in to Lighthouse to open it.",
         duration: 6000,
       });
       setShowCreate(false);
@@ -103,8 +103,9 @@ export function ShareWithAdvocate({ caseId }: ShareWithAdvocateProps) {
             <Shield className="h-4 w-4 text-emerald-400 mt-0.5 shrink-0" />
             <p className="text-xs text-muted-foreground leading-relaxed">
               Create a secure, time-limited link to share your case findings with an attorney,
-              legal aid worker, or advocate. They can view your documents and analysis without
-              needing an account. You can revoke access at any time.
+              legal aid worker, or advocate. They need to be signed in to Lighthouse to open it. They
+              can see your case, its findings and the names of your documents. You can revoke
+              access at any time.
             </p>
           </div>
 

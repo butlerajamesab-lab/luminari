@@ -306,9 +306,9 @@ function StationCardView({ station, onExpand }: { station: StationCard; onExpand
 
   return (
     <div
+      className="focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#E8A820]"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onClick={() => onExpand(station.id)}
       style={{
         background: lh.cardBg,
         border: `1px solid ${hovered ? lh.goldBorder : lh.cardBorder}`,
@@ -351,7 +351,16 @@ function StationCardView({ station, onExpand }: { station: StationCard; onExpand
           marginBottom: 4,
         }}
       >
-        {station.title}
+        {/* The button covers the whole card, so a click anywhere, Enter or Space opens it. */}
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => onExpand(station.id)}
+          className="text-left outline-none after:absolute after:inset-0 after:content-['']"
+          style={{ font: "inherit", color: "inherit", background: "none", border: "none", padding: 0, cursor: "pointer" }}
+        >
+          {station.title}
+        </button>
       </h3>
 
       <p
@@ -2072,9 +2081,12 @@ export default function Lighthouse() {
           >
             {/* Spotlight dots */}
             <div style={{ position: "absolute", top: 12, right: 16, display: "flex", gap: 6 }}>
-              {spotlightItems.map((_, i) => (
+              {spotlightItems.map((item, i) => (
                 <button
                   key={i}
+                  type="button"
+                  aria-label={`Show ${item.title}`}
+                  aria-current={i === spotlightIndex % spotlightItems.length ? "true" : undefined}
                   onClick={() => setSpotlightIndex(i)}
                   style={{
                     width: 8,
