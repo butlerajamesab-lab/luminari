@@ -9,6 +9,18 @@
  */
 import { db } from "./db";
 import { sql } from "drizzle-orm";
+import { TRPCError } from "@trpc/server";
+
+/**
+ * Off until its design is decided. While it is off, every function here that
+ * writes refuses first, and so does the action that would start it.
+ */
+const CASE_TO_PATTERN_IS_ON: boolean = false;
+export const CASE_TO_PATTERN_IS_OFF = "This part isn't working yet. Nothing in your case was changed.";
+
+export function refuse_while_case_to_pattern_is_off(): void {
+  if (!CASE_TO_PATTERN_IS_ON) throw new TRPCError({ code: "PRECONDITION_FAILED", message: CASE_TO_PATTERN_IS_OFF });
+}
 
 // ─── CTP1. Case Signal Extraction ──────────────────────────────────────────
 export interface SignalCandidate {
@@ -97,6 +109,7 @@ export async function normalizeAndStoreSignals(
   caseId: number,
   signals: SignalCandidate[]
 ): Promise<{ stored: number; deduplicated: number; signalIds: string[] }> {
+  refuse_while_case_to_pattern_is_off();
   let stored = 0;
   let deduplicated = 0;
   const signalIds: string[] = [];
@@ -166,6 +179,7 @@ export async function checkPatternTriggers(
   signalType: string,
   jurisdiction: string
 ): Promise<PatternTriggerResult> {
+  refuse_while_case_to_pattern_is_off();
   const result: PatternTriggerResult = { patternsTriggered: [], patternsUpdated: [] };
 
   // Check signal density for pattern triggering
@@ -216,6 +230,7 @@ export async function linkCaseToPatterns(
   caseId: number,
   signalIds: string[]
 ): Promise<{ linked: number }> {
+  refuse_while_case_to_pattern_is_off();
   let linked = 0;
 
   for (const signalId of signalIds) {
@@ -321,6 +336,7 @@ export async function runCaseToPatternPipeline(params: {
   patternsUpdated: number;
   casePatternsLinked: number;
 }> {
+  refuse_while_case_to_pattern_is_off();
   // Step 1: Extract signals
   const { signals } = await extractCaseSignals(params);
 

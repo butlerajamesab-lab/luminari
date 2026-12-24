@@ -9,6 +9,7 @@ import { z } from "zod";
 import { router, protectedProcedure, adminProcedure } from "../_core/trpc";
 import { case_access } from "../_core/case-access";
 import { runRead, runAction } from "../lib/constitutional-enforce";
+import { refuse_while_case_to_pattern_is_off } from "../case-to-pattern-pipeline";
 
 export const operationalWorkflowRouter = router({
   // ─── Strategy Review ────────────────────────────────────────────────────
@@ -99,6 +100,7 @@ export const operationalWorkflowRouter = router({
     }))
     .use(case_access("write"))
     .mutation(async ({ input }) => {
+      refuse_while_case_to_pattern_is_off();
       return await runAction(input.caseId, "runCaseToPattern", input);
     }),
 
