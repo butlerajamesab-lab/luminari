@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { find_registered_client_route } from "@shared/client-route-registry";
+import { TWO_STEP_SIGN_IN_PATH, two_step_sign_in_enabled } from "./two-step-sign-in";
 
 /** Pages whose address doesn't read as their name. */
 const TITLES: Record<string, string> = {
@@ -25,7 +26,11 @@ const TITLES: Record<string, string> = {
  * only, never from a case name or anything a person typed, because titles are
  * kept in the browser's history.
  */
-export function page_title(path: string): string {
+export function page_title(path: string, environment: Parameters<typeof two_step_sign_in_enabled>[0] = import.meta.env): string {
+  // This page exists only while its switch is on, so the registry doesn't list it.
+  if (path.split(/[?#]/, 1)[0].replace(/\/+$/, "") === TWO_STEP_SIGN_IN_PATH && two_step_sign_in_enabled(environment)) {
+    return "Two-Step Sign-In | Luminari";
+  }
   const pattern = find_registered_client_route(path);
   if (pattern === null) return "Page not found | Luminari";
   const name = TITLES[pattern] ?? pattern
