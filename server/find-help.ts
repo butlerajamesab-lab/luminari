@@ -50,6 +50,15 @@ function drop_past_dates(text: string, contacts: StepListContact[], today: strin
     .join("\n");
 }
 
+function pacific_today(): string {
+  return new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+}
+
+/** A record's steps without notices whose date is over. Find Help and the case review both use it. */
+export function current_steps(record: StepListRecord, today = pacific_today()): StepListRecord["steps"] {
+  return record.steps.map(step => ({ ...step, action_required: drop_past_dates(step.action_required, record.contacts, today) }));
+}
+
 /** What this place's list still lacks, so the page never passes it off as complete. */
 function not_confirmed_facts(record: StepListRecord): string[] {
   if (record.not_verified) return record.not_verified;
@@ -63,7 +72,7 @@ function not_confirmed_facts(record: StepListRecord): string[] {
 export function find_checked_step_list(
   problem: FindHelpProblemKey,
   state_code: string,
-  today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" }),
+  today = pacific_today(),
 ): FindHelpStepListResult {
   const record = CHECKED_STEP_LISTS[problem]?.find(item => item.state === state_code);
   if (!record) return { status: "not_checked" };
@@ -99,9 +108,9 @@ export function find_checked_step_list(
         steps: place.steps.map(step => drop_past_dates(step, place.contacts, today)).filter(Boolean),
         pages: place.contacts.flatMap(({ office, web }) => web ? [{ office, url: web }] : []),
       })),
-      steps: record.steps.map(step => ({
+      steps: current_steps(record, today).map(step => ({
         step_number: Number(step.step),
-        action: drop_past_dates(step.action_required, record.contacts, today),
+        action: step.action_required,
         deadline: step.deadline,
         contact: step.agency___contact === "You" ? null : step.agency___contact,
         documents: step.documents_needed,

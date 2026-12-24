@@ -1,4 +1,5 @@
 import { CHECKED_STEP_LISTS } from './config/checked-step-lists';
+import { current_steps } from './find-help';
 import { getPool } from './db';
 import { connectSourceWorkflows, SOURCE_WORKFLOW_QUERY } from './engines/intake-spine/source-workflow-registry';
 import {
@@ -222,7 +223,7 @@ export async function load_governed_legal_registry(
   const source_workflows = connectSourceWorkflows(
     source_workflows_result.rows,
     new Map((CHECKED_STEP_LISTS.housing_violation ?? []).flatMap(record => record.id ? [[record.id, {
-      steps: record.steps, date_checked: record.date_checked, official_sources: record.official_sources,
+      steps: current_steps(record), date_checked: record.date_checked, official_sources: record.official_sources,
       not_confirmed: record.not_verified ?? [],
     }] as const] : [])),
   );

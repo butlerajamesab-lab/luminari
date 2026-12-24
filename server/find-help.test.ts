@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { FIND_HELP_BY_SITUATION, FIND_HELP_PROBLEMS, category_find_help_path, find_help_path } from "../shared/find-help";
 import { CHECKED_STEP_LISTS } from "./config/checked-step-lists";
-import { find_checked_step_list } from "./find-help";
+import { current_steps, find_checked_step_list } from "./find-help";
 
 const records = Object.entries(CHECKED_STEP_LISTS).flatMap(([problem, lists]) => lists.map(record => ({ problem, record })));
 
@@ -101,6 +101,11 @@ describe("checked step lists", () => {
     expect(maine("2027-01-04")).toContain("closed to new cases until noon on January 4, 2027");
     expect(maine("2027-01-05")).not.toContain("January 4, 2027");
     expect(maine("2027-01-05")).toContain("https://www.ptla.org/eviction");
+    for (const state of ["ME", "MT"]) {
+      const record = CHECKED_STEP_LISTS.housing_violation!.find(item => item.state === state)!;
+      expect(JSON.stringify(current_steps(record, "2027-01-03"))).toContain("January 4, 2027");
+      expect(JSON.stringify(current_steps(record, "2027-01-05"))).not.toContain("January 4, 2027");
+    }
   });
 
   it("names what is missing for a state and never leaves an unconfirmed phone unsaid", () => {
