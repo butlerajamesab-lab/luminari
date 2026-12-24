@@ -15,6 +15,9 @@ export interface HelpOffice {
   /** The part of the state this office covers, when it isn't all of it. */
   serves?: string;
   hours?: string;
+  /** Shown until closed_until, the day the office opens again. */
+  closed_note?: string;
+  closed_until?: string;
   source: string;
   read_on?: string;
 }
@@ -43,6 +46,7 @@ export const STATE_OFFICE_NAMES: Readonly<Record<string, string>> = {
   workers_compensation: "workers' compensation office",
   child_support: "child support office",
   disability_rights_office: "disability rights office",
+  child_abuse_report: "child abuse report line",
 };
 
 export function find_help_link(situation: string): HelpLink | null {
@@ -53,4 +57,9 @@ export function find_help_link(situation: string): HelpLink | null {
 export function welcome_link_path(situation: string): string {
   return find_help_path(situation)
     ?? (find_help_link(situation) ? `/help/${situation}` : `/intake?situation=${situation}`);
+}
+
+/** The office's closure notice, until the day it opens again. */
+export function closed_note(office: HelpOffice, today: string): string | null {
+  return office.closed_note && office.closed_until && today < office.closed_until ? office.closed_note : null;
 }

@@ -800,12 +800,13 @@
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nStatewide Legal Services of Connecticut: 800-453-3320\nStatewide Legal Services of Connecticut (central Connecticut): 860-344-0380\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Statewide Legal Services of Connecticut: 800-453-3320\nStatewide Legal Services of Connecticut (central Connecticut): 860-344-0380",
     "documents_needed": "The letter, and your notes"
    }
   ],
   "official_sources": [
+   "https://info.ctlawhelp.org/?p=1084",
    "https://www.cms.gov/about-cms/contact/directory",
    "https://www.cms.gov/about-cms/contact/directory/department-insurance-connecticut/1562326",
    "https://www.cms.gov/about-cms/contact/directory/department-social-services-connecticut/1563071",
@@ -853,6 +854,24 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Statewide Legal Services of Connecticut",
+    "phone": "800-453-3320",
+    "web": null,
+    "source": "https://info.ctlawhelp.org/?p=1084",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Statewide Legal Services of Connecticut (central Connecticut)",
+    "phone": "860-344-0380",
+    "web": null,
+    "source": "https://info.ctlawhelp.org/?p=1084",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -1280,12 +1299,13 @@
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nAtlanta Legal Aid Society (metro Atlanta): 404-524-5811\nGeorgia Legal Services Program: 833-457-7529\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Atlanta Legal Aid Society (metro Atlanta): 404-524-5811\nGeorgia Legal Services Program: 833-457-7529",
     "documents_needed": "The letter, and your notes"
    }
   ],
   "official_sources": [
+   "https://atlantalegalaid.org/",
    "https://www.cms.gov/about-cms/contact/directory",
    "https://www.cms.gov/about-cms/contact/directory/department-insurance-georgia/1562346",
    "https://www.cms.gov/about-cms/contact/directory/georgia-department-human-services/1560876",
@@ -1294,6 +1314,7 @@
    "https://www.ecfr.gov/current/title-42/section-438.408",
    "https://www.ecfr.gov/current/title-42/section-438.420",
    "https://www.ecfr.gov/current/title-45/section-147.136",
+   "https://www.glsp.org/",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
@@ -1333,6 +1354,24 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Atlanta Legal Aid Society (metro Atlanta)",
+    "phone": "404-524-5811",
+    "web": null,
+    "source": "https://atlantalegalaid.org/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Georgia Legal Services Program",
+    "phone": "833-457-7529",
+    "web": null,
+    "source": "https://www.glsp.org/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -1648,8 +1687,8 @@
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nIdaho Legal Aid Services, advice line: 208-746-7541\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Idaho Legal Aid Services, advice line: 208-746-7541",
     "documents_needed": "The letter, and your notes"
    }
   ],
@@ -1662,6 +1701,7 @@
    "https://www.ecfr.gov/current/title-42/section-438.408",
    "https://www.ecfr.gov/current/title-42/section-438.420",
    "https://www.ecfr.gov/current/title-45/section-147.136",
+   "https://www.idaholegalaid.org/ContactUs",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
@@ -1701,6 +1741,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Idaho Legal Aid Services, advice line",
+    "phone": "208-746-7541",
+    "web": null,
+    "source": "https://www.idaholegalaid.org/ContactUs",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -1874,12 +1923,13 @@
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nIndiana Legal Services: 844-243-8570\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Indiana Legal Services: 844-243-8570",
     "documents_needed": "The letter, and your notes"
    }
   ],
   "official_sources": [
+   "https://indianalegalservices.org/apply",
    "https://www.cms.gov/about-cms/contact/directory",
    "https://www.cms.gov/about-cms/contact/directory/family-social-services-administration-indiana/1563121",
    "https://www.cms.gov/about-cms/contact/directory/indiana-department-insurance-consumer-service-division/1560966",
@@ -1927,6 +1977,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Indiana Legal Services",
+    "phone": "844-243-8570",
+    "web": null,
+    "source": "https://indianalegalservices.org/apply",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -2110,8 +2169,8 @@
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nAppalReD Legal Aid (Prestonsburg office): 866-277-5733\nKentucky Legal Aid (Bowling Green office): 270-782-1924\nLegal Aid of the Bluegrass (Covington office): 859-431-8200\nLegal Aid Society (Louisville office): 502-584-1254\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "AppalReD Legal Aid (Prestonsburg office): 866-277-5733\nKentucky Legal Aid (Bowling Green office): 270-782-1924\nLegal Aid of the Bluegrass (Covington office): 859-431-8200\nLegal Aid Society (Louisville office): 502-584-1254",
     "documents_needed": "The letter, and your notes"
    }
   ],
@@ -2124,6 +2183,7 @@
    "https://www.ecfr.gov/current/title-42/section-438.408",
    "https://www.ecfr.gov/current/title-42/section-438.420",
    "https://www.ecfr.gov/current/title-45/section-147.136",
+   "https://www.kyjustice.org/",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
@@ -2163,6 +2223,42 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "AppalReD Legal Aid (Prestonsburg office)",
+    "phone": "866-277-5733",
+    "web": null,
+    "source": "https://www.kyjustice.org/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Kentucky Legal Aid (Bowling Green office)",
+    "phone": "270-782-1924",
+    "web": null,
+    "source": "https://www.kyjustice.org/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Aid of the Bluegrass (Covington office)",
+    "phone": "859-431-8200",
+    "web": null,
+    "source": "https://www.kyjustice.org/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Aid Society (Louisville office)",
+    "phone": "502-584-1254",
+    "web": null,
+    "source": "https://www.kyjustice.org/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -2572,8 +2668,8 @@
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nPine Tree Legal Assistance: 207-942-8322\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help\nPine Tree Legal Assistance is closed to new cases until noon on January 4, 2027.",
+    "agency___contact": "Pine Tree Legal Assistance: 207-942-8322",
     "documents_needed": "The letter, and your notes"
    }
   ],
@@ -2586,7 +2682,9 @@
    "https://www.ecfr.gov/current/title-42/section-438.408",
    "https://www.ecfr.gov/current/title-42/section-438.420",
    "https://www.ecfr.gov/current/title-45/section-147.136",
-   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
+   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+   "https://www.ptla.org/",
+   "https://www.ptla.org/contact-us"
   ],
   "not_verified": [
    "State review times and any longer state time limits"
@@ -2627,6 +2725,25 @@
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Pine Tree Legal Assistance",
+    "phone": "207-942-8322",
+    "web": null,
+    "source": "https://www.ptla.org/contact-us",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid_closed",
+    "office": "Pine Tree Legal Assistance",
+    "phone": null,
+    "web": "https://www.ptla.org/",
+    "source": "https://www.ptla.org/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23",
+    "expires": "2027-01-04"
    }
   ]
  },
@@ -3040,21 +3157,21 @@
     "step": "4",
     "deadline": "Job or private plan: 4 months after you get the final denial. Medicaid: the date on the plan's letter, at least 90 days",
     "action_required": "If the plan still says no, ask someone outside the plan\nJob or private plan: ask for an external review. Reviewers who do not work for the plan decide. You have at least 4 months after you get the final denial. It covers denials that turn on medical judgment, so ask if yours counts.\nMedicaid health plan: ask for a state fair hearing. You have at least 90 days from the date on the plan's decision. Mississippi Medicaid office: 800-421-2408.",
-    "agency___contact": "Mississippi Medicaid office: 800-421-2408",
+    "agency___contact": "Mississippi insurance department: 800-562-2957\nMississippi Medicaid office: 800-421-2408",
     "documents_needed": "The plan's final decision"
    },
    {
     "step": "5",
     "deadline": "Any time, and before your appeal date",
-    "action_required": "Get help from the state insurance office\nWe have not confirmed the phone number for the Mississippi insurance department yet. Your denial letter may list it. Ask how to file a complaint, and how external review works in Mississippi.\nIf your employer pays the claims itself, this office may not cover your plan. Ask them who does.",
-    "agency___contact": "The state insurance department",
+    "action_required": "Get help from the state insurance office\nMississippi insurance department: 800-562-2957. Ask how to file a complaint, and how external review works in Mississippi.\nIf your employer pays the claims itself, this office may not cover your plan. Ask them who does.",
+    "agency___contact": "Mississippi insurance department: 800-562-2957",
     "documents_needed": "The denial letter\nCopies of what you sent"
    },
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nMississippi Legal Services: 800-498-1804\nMississippi Center for Justice: 228-702-9983\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Mississippi Legal Services: 800-498-1804\nMississippi Center for Justice: 228-702-9983",
+    "action_required": "Get free legal help\nNorth Mississippi Rural Legal Services (north Mississippi): 800-898-8731\nMississippi Center for Legal Services (southern Mississippi): 800-519-2915\nMississippi Center for Justice: 228-702-9983\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "North Mississippi Rural Legal Services (north Mississippi): 800-898-8731\nMississippi Center for Legal Services (southern Mississippi): 800-519-2915\nMississippi Center for Justice: 228-702-9983",
     "documents_needed": "The letter, and your notes"
    }
   ],
@@ -3067,20 +3184,21 @@
    "https://www.ecfr.gov/current/title-42/section-438.420",
    "https://www.ecfr.gov/current/title-45/section-147.136",
    "https://www.hud.gov/states/mississippi",
-   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
+   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+   "https://www.mid.ms.gov/?p=740",
+   "https://www.mslegalservices.org/"
   ],
   "not_verified": [
-   "State review times and any longer state time limits",
-   "The state insurance department phone number"
+   "State review times and any longer state time limits"
   ],
   "contacts": [
    {
     "role": "insurance_department",
-    "office": "Mississippi insurance department",
-    "phone": null,
+    "office": "Mississippi Insurance Department",
+    "phone": "800-562-2957",
     "web": null,
-    "source": "https://www.cms.gov/about-cms/contact/directory",
-    "status": "NOT VERIFIED",
+    "source": "https://www.mid.ms.gov/?p=740",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
    {
@@ -3112,10 +3230,19 @@
    },
    {
     "role": "legal_aid",
-    "office": "Mississippi Legal Services",
-    "phone": "800-498-1804",
+    "office": "North Mississippi Rural Legal Services (north Mississippi)",
+    "phone": "800-898-8731",
     "web": null,
-    "source": "https://www.hud.gov/states/mississippi",
+    "source": "https://www.mslegalservices.org/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Mississippi Center for Legal Services (southern Mississippi)",
+    "phone": "800-519-2915",
+    "web": null,
+    "source": "https://www.mslegalservices.org/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
@@ -3185,8 +3312,8 @@
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nMontana Legal Services Association HelpLine: 800-666-6899\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help\nThe Montana HelpLine is closed until January 4, 2027.",
+    "agency___contact": "Montana Legal Services Association HelpLine: 800-666-6899",
     "documents_needed": "The letter, and your notes"
    }
   ],
@@ -3199,7 +3326,8 @@
    "https://www.ecfr.gov/current/title-42/section-438.408",
    "https://www.ecfr.gov/current/title-42/section-438.420",
    "https://www.ecfr.gov/current/title-45/section-147.136",
-   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
+   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+   "https://www.montanalawhelp.org/apply-legal-services"
   ],
   "not_verified": [
    "State review times and any longer state time limits"
@@ -3240,6 +3368,25 @@
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Montana Legal Services Association HelpLine",
+    "phone": "800-666-6899",
+    "web": null,
+    "source": "https://www.montanalawhelp.org/apply-legal-services",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid_closed",
+    "office": "Montana Legal Services Association HelpLine",
+    "phone": null,
+    "web": "https://www.montanalawhelp.org/apply-legal-services",
+    "source": "https://www.montanalawhelp.org/apply-legal-services",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23",
+    "expires": "2027-01-04"
    }
   ]
  },
@@ -3298,12 +3445,13 @@
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nLegal Aid of North Carolina: 866-219-5262\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Legal Aid of North Carolina: 866-219-5262",
     "documents_needed": "The letter, and your notes"
    }
   ],
   "official_sources": [
+   "https://legalaidnc.org/cta/legal-aid-helpline/",
    "https://www.cms.gov/about-cms/contact/directory",
    "https://www.cms.gov/about-cms/contact/directory/department-insurance-north-carolina/1562451",
    "https://www.cms.gov/about-cms/contact/directory/north-carolina-department-health-human-services/1563276",
@@ -3351,6 +3499,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Aid of North Carolina",
+    "phone": "866-219-5262",
+    "web": null,
+    "source": "https://legalaidnc.org/cta/legal-aid-helpline/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -3776,14 +3933,14 @@
     "step": "4",
     "deadline": "Job or private plan: 4 months after you get the final denial. Medicaid: the date on the plan's letter, at least 90 days",
     "action_required": "If the plan still says no, ask someone outside the plan\nJob or private plan: ask for an external review. Reviewers who do not work for the plan decide. You have at least 4 months after you get the final denial. It covers denials that turn on medical judgment, so ask if yours counts.\nMedicaid health plan: ask for a state fair hearing. You have at least 90 days from the date on the plan's decision. New Jersey Medicaid office: 800-356-1561.",
-    "agency___contact": "New Jersey Medicaid office: 800-356-1561",
+    "agency___contact": "New Jersey insurance department: 800-446-7467\nNew Jersey Medicaid office: 800-356-1561",
     "documents_needed": "The plan's final decision"
    },
    {
     "step": "5",
     "deadline": "Any time, and before your appeal date",
-    "action_required": "Get help from the state insurance office\nWe have not confirmed the phone number for the New Jersey insurance department yet. Your denial letter may list it. Ask how to file a complaint, and how external review works in New Jersey.\nIf your employer pays the claims itself, this office may not cover your plan. Ask them who does.",
-    "agency___contact": "The state insurance department",
+    "action_required": "Get help from the state insurance office\nNew Jersey insurance department: 800-446-7467. Ask how to file a complaint, and how external review works in New Jersey.\nIf your employer pays the claims itself, this office may not cover your plan. Ask them who does.",
+    "agency___contact": "New Jersey insurance department: 800-446-7467",
     "documents_needed": "The denial letter\nCopies of what you sent"
    },
    {
@@ -3795,6 +3952,7 @@
    }
   ],
   "official_sources": [
+   "https://nj.gov/dobi/about-us/contact-us",
    "https://www.cms.gov/about-cms/contact/directory",
    "https://www.cms.gov/about-cms/contact/directory/department-human-services-new-jersey/1563246",
    "https://www.ecfr.gov/current/title-29/section-2560.503-1",
@@ -3806,17 +3964,16 @@
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
-   "State review times and any longer state time limits",
-   "The state insurance department phone number"
+   "State review times and any longer state time limits"
   ],
   "contacts": [
    {
     "role": "insurance_department",
-    "office": "New Jersey insurance department",
-    "phone": null,
+    "office": "New Jersey Department of Banking and Insurance",
+    "phone": "800-446-7467",
     "web": null,
-    "source": "https://www.cms.gov/about-cms/contact/directory",
-    "status": "NOT VERIFIED",
+    "source": "https://nj.gov/dobi/about-us/contact-us",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
    {
@@ -4176,8 +4333,8 @@
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nLegal Services NYC (New York City only): 917-661-4500\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Legal Services NYC (New York City only): 917-661-4500",
     "documents_needed": "The letter, and your notes"
    }
   ],
@@ -4190,6 +4347,7 @@
    "https://www.ecfr.gov/current/title-42/section-438.408",
    "https://www.ecfr.gov/current/title-42/section-438.420",
    "https://www.ecfr.gov/current/title-45/section-147.136",
+   "https://www.lawhelpny.org/hotlines",
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
@@ -4229,6 +4387,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Services NYC (New York City only)",
+    "phone": "917-661-4500",
+    "web": null,
+    "source": "https://www.lawhelpny.org/hotlines",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -4402,12 +4569,13 @@
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nLegal Aid Services of Oklahoma: 888-534-5243\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Legal Aid Services of Oklahoma: 888-534-5243",
     "documents_needed": "The letter, and your notes"
    }
   ],
   "official_sources": [
+   "https://legalaidok.org/apply/",
    "https://www.cms.gov/about-cms/contact/directory",
    "https://www.cms.gov/about-cms/contact/directory/health-care-authority-oklahoma/1563311",
    "https://www.cms.gov/about-cms/contact/directory/insurance-department-oklahoma-consumer-service-division/1561066",
@@ -4457,6 +4625,15 @@
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Aid Services of Oklahoma",
+    "phone": "888-534-5243",
+    "web": null,
+    "source": "https://legalaidok.org/apply/",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
    }
   ]
  },
@@ -4502,14 +4679,14 @@
     "step": "4",
     "deadline": "Job or private plan: 4 months after you get the final denial. Medicaid: the date on the plan's letter, at least 90 days",
     "action_required": "If the plan still says no, ask someone outside the plan\nJob or private plan: ask for an external review. Reviewers who do not work for the plan decide. You have at least 4 months after you get the final denial. It covers denials that turn on medical judgment, so ask if yours counts.\nMedicaid health plan: ask for a state fair hearing. You have at least 90 days from the date on the plan's decision. Oregon Medicaid office: 800-527-5772.",
-    "agency___contact": "Oregon Medicaid office: 800-527-5772",
+    "agency___contact": "Oregon insurance department: 888-877-4894\nOregon Medicaid office: 800-527-5772",
     "documents_needed": "The plan's final decision"
    },
    {
     "step": "5",
     "deadline": "Any time, and before your appeal date",
-    "action_required": "Get help from the state insurance office\nWe have not confirmed the phone number for the Oregon insurance department yet. Your denial letter may list it. Ask how to file a complaint, and how external review works in Oregon.\nIf your employer pays the claims itself, this office may not cover your plan. Ask them who does.",
-    "agency___contact": "The state insurance department",
+    "action_required": "Get help from the state insurance office\nOregon insurance department: 888-877-4894. Ask how to file a complaint, and how external review works in Oregon.\nIf your employer pays the claims itself, this office may not cover your plan. Ask them who does.",
+    "agency___contact": "Oregon insurance department: 888-877-4894",
     "documents_needed": "The denial letter\nCopies of what you sent"
    },
    {
@@ -4521,6 +4698,7 @@
    }
   ],
   "official_sources": [
+   "https://dfr.oregon.gov/help/pages/questions.aspx",
    "https://www.cms.gov/about-cms/contact/directory",
    "https://www.cms.gov/about-cms/contact/directory/oregon-department-human-services/1563321",
    "https://www.ecfr.gov/current/title-29/section-2560.503-1",
@@ -4531,17 +4709,16 @@
    "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
   ],
   "not_verified": [
-   "State review times and any longer state time limits",
-   "The state insurance department phone number"
+   "State review times and any longer state time limits"
   ],
   "contacts": [
    {
     "role": "insurance_department",
-    "office": "Oregon insurance department",
-    "phone": null,
+    "office": "Oregon Division of Financial Regulation",
+    "phone": "888-877-4894",
     "web": null,
-    "source": "https://www.cms.gov/about-cms/contact/directory",
-    "status": "NOT VERIFIED",
+    "source": "https://dfr.oregon.gov/help/pages/questions.aspx",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
    {
@@ -4873,12 +5050,13 @@
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nSouth Carolina Legal Services: 888-346-5592\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "South Carolina Legal Services: 888-346-5592",
     "documents_needed": "The letter, and your notes"
    }
   ],
   "official_sources": [
+   "https://sclegal.org/contact-us/",
    "https://www.cms.gov/about-cms/contact/directory",
    "https://www.cms.gov/about-cms/contact/directory/department-insurance-south-carolina/1562486",
    "https://www.cms.gov/about-cms/contact/directory/south-carolina-department-health-human-services/1561021",
@@ -4926,6 +5104,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "South Carolina Legal Services",
+    "phone": "888-346-5592",
+    "web": null,
+    "source": "https://sclegal.org/contact-us/",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -5250,12 +5437,14 @@
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nTexas RioGrande Legal Aid (68 counties in southwest Texas): 833-329-8752\nLegal Aid of NorthWest Texas (114 counties in north and west Texas): 888-529-5277\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Texas RioGrande Legal Aid (68 counties in southwest Texas): 833-329-8752\nLegal Aid of NorthWest Texas (114 counties in north and west Texas): 888-529-5277",
     "documents_needed": "The letter, and your notes"
    }
   ],
   "official_sources": [
+   "https://texaslawhelp.org/directory/lanwt",
+   "https://texaslawhelp.org/directory/texas-riogrande-legal-aid",
    "https://www.cms.gov/about-cms/contact/directory",
    "https://www.cms.gov/about-cms/contact/directory/insurance-department-texas/1562506",
    "https://www.ecfr.gov/current/title-29/section-2560.503-1",
@@ -5294,6 +5483,24 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Texas RioGrande Legal Aid (68 counties in southwest Texas)",
+    "phone": "833-329-8752",
+    "web": null,
+    "source": "https://texaslawhelp.org/directory/texas-riogrande-legal-aid",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Legal Aid of NorthWest Texas (114 counties in north and west Texas)",
+    "phone": "888-529-5277",
+    "web": null,
+    "source": "https://texaslawhelp.org/directory/lanwt",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }
@@ -5341,25 +5548,26 @@
     "step": "4",
     "deadline": "Job or private plan: 4 months after you get the final denial. Medicaid: the date on the plan's letter, at least 90 days",
     "action_required": "If the plan still says no, ask someone outside the plan\nJob or private plan: ask for an external review. Reviewers who do not work for the plan decide. You have at least 4 months after you get the final denial. It covers denials that turn on medical judgment, so ask if yours counts.\nMedicaid health plan: ask for a state fair hearing. You have at least 90 days from the date on the plan's decision. Utah Medicaid office: 800-662-9651.",
-    "agency___contact": "Utah Medicaid office: 800-662-9651",
+    "agency___contact": "Utah insurance department: 801-957-9280\nUtah Medicaid office: 800-662-9651",
     "documents_needed": "The plan's final decision"
    },
    {
     "step": "5",
     "deadline": "Any time, and before your appeal date",
-    "action_required": "Get help from the state insurance office\nWe have not confirmed the phone number for the Utah insurance department yet. Your denial letter may list it. Ask how to file a complaint, and how external review works in Utah.\nIf your employer pays the claims itself, this office may not cover your plan. Ask them who does.",
-    "agency___contact": "The state insurance department",
+    "action_required": "Get help from the state insurance office\nUtah insurance department: 801-957-9280. Ask how to file a complaint, and how external review works in Utah.\nIf your employer pays the claims itself, this office may not cover your plan. Ask them who does.",
+    "agency___contact": "Utah insurance department: 801-957-9280",
     "documents_needed": "The denial letter\nCopies of what you sent"
    },
    {
     "step": "6",
     "deadline": "Today, so there is time before your deadline",
-    "action_required": "Get free legal help\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
-    "agency___contact": "Legal aid finder, Legal Services Corporation",
+    "action_required": "Get free legal help\nUtah Legal Services: 801-328-8891\nEnter your address to find the legal aid office for your area:\nhttps://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "agency___contact": "Utah Legal Services: 801-328-8891",
     "documents_needed": "The letter, and your notes"
    }
   ],
   "official_sources": [
+   "https://insurance.utah.gov/contact/",
    "https://www.cms.gov/about-cms/contact/directory",
    "https://www.cms.gov/about-cms/contact/directory/utah-department-health/1563381",
    "https://www.ecfr.gov/current/title-29/section-2560.503-1",
@@ -5367,20 +5575,20 @@
    "https://www.ecfr.gov/current/title-42/section-438.408",
    "https://www.ecfr.gov/current/title-42/section-438.420",
    "https://www.ecfr.gov/current/title-45/section-147.136",
-   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help"
+   "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+   "https://www.utahlegalservices.org/contact"
   ],
   "not_verified": [
-   "State review times and any longer state time limits",
-   "The state insurance department phone number"
+   "State review times and any longer state time limits"
   ],
   "contacts": [
    {
     "role": "insurance_department",
-    "office": "Utah insurance department",
-    "phone": null,
+    "office": "Utah Insurance Department, health insurance",
+    "phone": "801-957-9280",
     "web": null,
-    "source": "https://www.cms.gov/about-cms/contact/directory",
-    "status": "NOT VERIFIED",
+    "source": "https://insurance.utah.gov/contact/",
+    "status": "VERIFIED",
     "date_checked": "2026-12-23"
    },
    {
@@ -5407,6 +5615,15 @@
     "phone": null,
     "web": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     "source": "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    "status": "VERIFIED",
+    "date_checked": "2026-12-23"
+   },
+   {
+    "role": "legal_aid",
+    "office": "Utah Legal Services",
+    "phone": "801-328-8891",
+    "web": null,
+    "source": "https://www.utahlegalservices.org/contact",
     "status": "VERIFIED",
     "date_checked": "2026-12-23"
    }

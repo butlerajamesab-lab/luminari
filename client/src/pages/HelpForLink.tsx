@@ -8,16 +8,18 @@ import { ExternalLink } from "lucide-react";
 import { DomesticViolenceHelp } from "@/components/lighthouse/DomesticViolenceHelp";
 import { StationNav } from "@/components/station-nav";
 import {
-  HELP_CONTACTS, HELP_LINKS_CHECKED_ON, STATE_OFFICES, STATE_OFFICE_NAMES, find_help_link,
+  HELP_CONTACTS, HELP_LINKS_CHECKED_ON, STATE_OFFICES, STATE_OFFICE_NAMES, closed_note, find_help_link,
   type HelpLink, type HelpOffice,
 } from "@/lib/help-links";
 import { ACTION_CLASS, LinkedText, PLACES, SELECT_CLASS, format_date, site_label } from "@/pages/FindHelp";
 import NotFound from "@/pages/NotFound";
 
 function OfficeCard({ office }: { office: HelpOffice }) {
+  const closed = closed_note(office, new Date().toLocaleDateString("en-CA"));
   return (
     <li className="space-y-3 rounded-lg border border-border p-4">
-      <h3 className="text-lg font-semibold">{office.name}</h3>
+      <h3 className="text-lg font-semibold"><LinkedText text={office.name} /></h3>
+      {closed && <p className="font-medium">{closed}</p>}
       {office.serves && <p>Serves {office.serves}.</p>}
       {office.what_they_do && <p><LinkedText text={office.what_they_do} /></p>}
       {office.phone && <p className="text-lg"><strong>Call:</strong> <LinkedText text={office.phone} /></p>}

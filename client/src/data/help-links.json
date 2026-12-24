@@ -473,12 +473,11 @@
     "local_help"
    ],
    "state_offices": [
+    "child_abuse_report",
     "legal_aid"
    ],
    "deadlines": [],
-   "not_confirmed": [
-    "Your state's child abuse report line. In an emergency, call 911."
-   ]
+   "not_confirmed": []
   },
   "family_preservation": {
    "label": "Family Preservation",
@@ -2209,7 +2208,9 @@
     "childhelp",
     "local_help"
    ],
-   "state_offices": [],
+   "state_offices": [
+    "child_abuse_report"
+   ],
    "deadlines": [],
    "not_confirmed": []
   },
@@ -2838,10 +2839,17 @@
    ],
    "CT": [
     {
-     "name": "Connecticut legal help website",
+     "name": "Statewide Legal Services of Connecticut",
+     "phone": "800-453-3320",
      "web": "https://ctlawhelp.org/",
-     "source": "https://www.hud.gov/states/connecticut",
-     "read_on": "2026-12-13"
+     "source": "https://info.ctlawhelp.org/?p=1084"
+    },
+    {
+     "name": "Statewide Legal Services of Connecticut",
+     "phone": "860-344-0380",
+     "web": "https://ctlawhelp.org/",
+     "serves": "central Connecticut",
+     "source": "https://info.ctlawhelp.org/?p=1084"
     }
    ],
    "DE": [
@@ -2880,9 +2888,18 @@
    ],
    "GA": [
     {
-     "name": "Georgia legal help website",
+     "name": "Atlanta Legal Aid Society",
+     "phone": "404-524-5811",
      "web": "https://www.georgialegalaid.org/",
-     "source": "https://www.hud.gov/states/georgia"
+     "serves": "metro Atlanta",
+     "source": "https://atlantalegalaid.org/"
+    },
+    {
+     "name": "Georgia Legal Services Program",
+     "phone": "833-457-7529",
+     "web": "https://www.georgialegalaid.org/",
+     "source": "https://www.glsp.org/",
+     "read_on": "2026-12-22"
     }
    ],
    "HI": [
@@ -2914,18 +2931,19 @@
    ],
    "ID": [
     {
-     "name": "Idaho legal help website",
+     "name": "Idaho Legal Aid Services, advice line",
+     "phone": "208-746-7541",
      "web": "https://www.idaholegalaid.org/",
-     "source": "https://www.hud.gov/states/idaho",
-     "read_on": "2026-12-22"
+     "source": "https://www.idaholegalaid.org/ContactUs"
     }
    ],
    "IN": [
     {
-     "name": "Indiana legal help website",
+     "name": "Indiana Legal Services",
+     "phone": "844-243-8570",
      "web": "https://indianalegalhelp.org/",
-     "source": "https://www.hud.gov/states/indiana",
-     "read_on": "2026-12-09"
+     "hours": "Monday to Thursday, 10 am to 2 pm Eastern",
+     "source": "https://indianalegalservices.org/apply"
     }
    ],
    "KS": [
@@ -2940,9 +2958,32 @@
    ],
    "KY": [
     {
-     "name": "Kentucky legal help website",
+     "name": "AppalReD Legal Aid",
+     "phone": "866-277-5733",
      "web": "https://www.kyjustice.org/",
-     "source": "https://www.hud.gov/states/kentucky"
+     "serves": "Prestonsburg office",
+     "source": "https://www.kyjustice.org/"
+    },
+    {
+     "name": "Kentucky Legal Aid",
+     "phone": "270-782-1924",
+     "web": "https://www.kyjustice.org/",
+     "serves": "Bowling Green office",
+     "source": "https://www.kyjustice.org/"
+    },
+    {
+     "name": "Legal Aid of the Bluegrass",
+     "phone": "859-431-8200",
+     "web": "https://www.kyjustice.org/",
+     "serves": "Covington office",
+     "source": "https://www.kyjustice.org/"
+    },
+    {
+     "name": "Legal Aid Society",
+     "phone": "502-584-1254",
+     "web": "https://www.kyjustice.org/",
+     "serves": "Louisville office",
+     "source": "https://www.kyjustice.org/"
     }
    ],
    "LA": [
@@ -2972,10 +3013,14 @@
    ],
    "ME": [
     {
-     "name": "Maine legal help website",
+     "name": "Pine Tree Legal Assistance",
+     "phone": "207-942-8322",
      "web": "https://www.ptla.org/",
-     "source": "https://www.hud.gov/states/maine",
-     "read_on": "2026-12-21"
+     "hours": "Monday noon to 2:30 pm, Tuesday and Thursday 9 to 11:30 am",
+     "closed_note": "Pine Tree Legal Assistance is closed to new cases until noon on January 4, 2027.",
+     "closed_until": "2027-01-04",
+     "source": "https://www.ptla.org/contact-us",
+     "read_on": "2026-12-22"
     }
    ],
    "MN": [
@@ -3004,10 +3049,18 @@
    ],
    "MS": [
     {
-     "name": "Mississippi Legal Services",
-     "phone": "800-498-1804",
+     "name": "North Mississippi Rural Legal Services",
+     "phone": "800-898-8731",
      "web": "https://www.mslegalservices.org/",
-     "source": "https://www.hud.gov/states/mississippi"
+     "serves": "north Mississippi",
+     "source": "https://www.mslegalservices.org/"
+    },
+    {
+     "name": "Mississippi Center for Legal Services",
+     "phone": "800-519-2915",
+     "web": "https://www.mslegalservices.org/",
+     "serves": "southern Mississippi",
+     "source": "https://www.mslegalservices.org/"
     },
     {
      "name": "Mississippi Center for Justice",
@@ -3018,17 +3071,22 @@
    ],
    "MT": [
     {
-     "name": "Montana legal help website",
+     "name": "Montana Legal Services Association HelpLine",
+     "phone": "800-666-6899",
      "web": "https://www.montanalawhelp.org/",
-     "source": "https://www.hud.gov/states/montana"
+     "hours": "Tuesday to Thursday, 9 am to 1 pm",
+     "closed_note": "The Montana HelpLine is closed until January 4, 2027.",
+     "closed_until": "2027-01-04",
+     "source": "https://www.montanalawhelp.org/apply-legal-services"
     }
    ],
    "NC": [
     {
-     "name": "North Carolina legal help website",
+     "name": "Legal Aid of North Carolina",
+     "phone": "866-219-5262",
      "web": "https://legalaidnc.org/",
-     "source": "https://www.hud.gov/states/north-carolina",
-     "read_on": "2026-12-15"
+     "hours": "Monday to Friday, 9 am to 3 pm",
+     "source": "https://legalaidnc.org/cta/legal-aid-helpline/"
     }
    ],
    "ND": [
@@ -3112,10 +3170,12 @@
    ],
    "NY": [
     {
-     "name": "New York legal help website",
+     "name": "Legal Services NYC",
+     "phone": "917-661-4500",
      "web": "https://www.lawhelpny.org/",
-     "source": "https://www.hud.gov/states/new-york",
-     "read_on": "2026-11-19"
+     "serves": "New York City only",
+     "hours": "Monday to Friday, 10 am to 4 pm",
+     "source": "https://www.lawhelpny.org/hotlines"
     }
    ],
    "OH": [
@@ -3128,9 +3188,11 @@
    ],
    "OK": [
     {
-     "name": "Oklahoma legal help website",
+     "name": "Legal Aid Services of Oklahoma",
+     "phone": "888-534-5243",
      "web": "https://www.legalaidok.org/",
-     "source": "https://www.hud.gov/states/oklahoma"
+     "hours": "Monday to Thursday, 9 am to 4 pm",
+     "source": "https://legalaidok.org/apply/"
     }
    ],
    "PA": [
@@ -3167,10 +3229,10 @@
    ],
    "SC": [
     {
-     "name": "South Carolina legal help website",
+     "name": "South Carolina Legal Services",
+     "phone": "888-346-5592",
      "web": "https://sclegal.org/",
-     "source": "https://www.hud.gov/states/south-carolina",
-     "read_on": "2026-12-22"
+     "source": "https://sclegal.org/contact-us/"
     }
    ],
    "SD": [
@@ -3207,16 +3269,28 @@
    ],
    "TX": [
     {
-     "name": "Texas legal help website",
+     "name": "Texas RioGrande Legal Aid",
+     "phone": "833-329-8752",
      "web": "https://texaslawhelp.org/",
-     "source": "https://www.hud.gov/states/texas"
+     "serves": "68 counties in southwest Texas",
+     "hours": "Monday to Friday, 9 am to 5 pm",
+     "source": "https://texaslawhelp.org/directory/texas-riogrande-legal-aid",
+     "read_on": "2026-12-22"
+    },
+    {
+     "name": "Legal Aid of NorthWest Texas",
+     "phone": "888-529-5277",
+     "web": "https://texaslawhelp.org/",
+     "serves": "114 counties in north and west Texas",
+     "source": "https://texaslawhelp.org/directory/lanwt"
     }
    ],
    "UT": [
     {
-     "name": "Utah legal help website",
+     "name": "Utah Legal Services",
+     "phone": "801-328-8891",
      "web": "https://www.utahlegalservices.org/contact",
-     "source": "https://www.hud.gov/states/utah"
+     "source": "https://www.utahlegalservices.org/contact"
     }
    ],
    "VA": [
@@ -3468,6 +3542,13 @@
      "source": "https://www.cms.gov/about-cms/contact/directory/insurance-department-missouri-consumer-service-division/1562396"
     }
    ],
+   "MS": [
+    {
+     "name": "Mississippi Insurance Department",
+     "phone": "800-562-2957",
+     "source": "https://www.mid.ms.gov/?p=740"
+    }
+   ],
    "MT": [
     {
      "name": "Insurance Department of Montana - Consumer Service Division",
@@ -3503,6 +3584,13 @@
      "source": "https://www.cms.gov/about-cms/contact/directory/insurance-department-new-hampshire-consumer-service-division/1562416"
     }
    ],
+   "NJ": [
+    {
+     "name": "New Jersey Department of Banking and Insurance",
+     "phone": "800-446-7467",
+     "source": "https://nj.gov/dobi/about-us/contact-us"
+    }
+   ],
    "NM": [
     {
      "name": "Department of Insurance of New Mexico",
@@ -3536,6 +3624,13 @@
      "name": "Insurance Department of Oklahoma - Consumer Service Division",
      "phone": "800-522-0071",
      "source": "https://www.cms.gov/about-cms/contact/directory/insurance-department-oklahoma-consumer-service-division/1561066"
+    }
+   ],
+   "OR": [
+    {
+     "name": "Oregon Division of Financial Regulation",
+     "phone": "888-877-4894",
+     "source": "https://dfr.oregon.gov/help/pages/questions.aspx"
     }
    ],
    "PA": [
@@ -3578,6 +3673,13 @@
      "name": "Insurance Department of Texas",
      "phone": "800-252-3439",
      "source": "https://www.cms.gov/about-cms/contact/directory/insurance-department-texas/1562506"
+    }
+   ],
+   "UT": [
+    {
+     "name": "Utah Insurance Department",
+     "phone": "801-957-9280 for health, 801-957-9290 for life, 801-957-9305 for home and car",
+     "source": "https://insurance.utah.gov/contact/"
     }
    ],
    "VA": [
@@ -4034,12 +4136,28 @@
      "source": "https://www.cms.gov/about-cms/contact/directory/dc-longterm-care-ombudsman-program/1554011"
     }
    ],
+   "DE": [
+    {
+     "name": "Delaware Long-Term Care Ombudsman",
+     "phone": "855-773-1002",
+     "web": "https://dhss.delaware.gov/office-of-the-secretary/long-term-care-ombudsman-program/",
+     "source": "https://dhss.delaware.gov/office-of-the-secretary/long-term-care-ombudsman-program/"
+    }
+   ],
    "FL": [
     {
      "name": "Florida Long-Term Care Ombudsman",
      "phone": "888-831-0404",
      "web": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-florida/1553806",
      "source": "https://www.cms.gov/about-cms/contact/directory/long-term-care-ombudsman-florida/1553806"
+    }
+   ],
+   "GA": [
+    {
+     "name": "Georgia Long-Term Care Ombudsman",
+     "phone": "866-552-4464, option 5",
+     "web": "https://aging.georgia.gov/node/86",
+     "source": "https://aging.georgia.gov/node/86"
     }
    ],
    "HI": [
@@ -4064,6 +4182,14 @@
      "phone": "208-334-3833",
      "web": "https://www.cms.gov/about-cms/contact/directory/commission-aging-idaho/1553821",
      "source": "https://www.cms.gov/about-cms/contact/directory/commission-aging-idaho/1553821"
+    }
+   ],
+   "IL": [
+    {
+     "name": "Illinois Long-Term Care Ombudsman",
+     "phone": "800-252-8966",
+     "web": "https://ilaging.illinois.gov/programs/ltcombudsman.html",
+     "source": "https://ilaging.illinois.gov/programs/ltcombudsman.html"
     }
    ],
    "IN": [
@@ -4098,6 +4224,14 @@
      "source": "https://goea.la.gov/services/louisiana-ombudsman-program/"
     }
    ],
+   "MA": [
+    {
+     "name": "Massachusetts Long-Term Care Ombudsman",
+     "phone": "617-222-7495",
+     "web": "https://www.mass.gov/orgs/massachusetts-long-term-care-ombudsman-program",
+     "source": "https://www.mass.gov/orgs/massachusetts-long-term-care-ombudsman-program"
+    }
+   ],
    "MD": [
     {
      "name": "Maryland Long-Term Care Ombudsman",
@@ -4112,6 +4246,14 @@
      "phone": "207-621-1079",
      "web": "https://www.cms.gov/about-cms/contact/directory/maine-long-term-care-ombudsman-program/1553816",
      "source": "https://www.cms.gov/about-cms/contact/directory/maine-long-term-care-ombudsman-program/1553816"
+    }
+   ],
+   "MI": [
+    {
+     "name": "Michigan Long-Term Care Ombudsman",
+     "phone": "866-485-9393",
+     "web": "https://michiganlegalhelp.org/node/9192",
+     "source": "https://michiganlegalhelp.org/node/9192"
     }
    ],
    "MN": [
@@ -4178,6 +4320,14 @@
      "source": "https://www.aging.nm.gov/protecting-adults/"
     }
    ],
+   "NV": [
+    {
+     "name": "Nevada Long-Term Care Ombudsman",
+     "phone": "888-282-1155",
+     "web": "https://adsd.nv.gov/programs/seniors/ltcombudsman/ltcombudsprog",
+     "source": "https://adsd.nv.gov/programs/seniors/ltcombudsman/ltcombudsprog"
+    }
+   ],
    "NY": [
     {
      "name": "New York Long-Term Care Ombudsman",
@@ -4210,12 +4360,44 @@
      "source": "https://theconsumervoice.org/single-location/oregon/"
     }
    ],
+   "PA": [
+    {
+     "name": "Pennsylvania Long-Term Care Ombudsman",
+     "phone": "717-783-8975",
+     "web": "https://pa.gov/services/aging/request-assistance-from-a-long-term-care-ombudsman",
+     "source": "https://pa.gov/services/aging/request-assistance-from-a-long-term-care-ombudsman"
+    }
+   ],
    "RI": [
     {
      "name": "Rhode Island Long-Term Care Ombudsman",
      "phone": "401-785-3340",
      "web": "https://theconsumervoice.org/single-location/rhode-island/",
      "source": "https://theconsumervoice.org/single-location/rhode-island/"
+    }
+   ],
+   "SC": [
+    {
+     "name": "South Carolina Long-Term Care Ombudsman",
+     "phone": "800-868-9095",
+     "web": "https://www.aging.sc.gov/programs-initiatives/long-term-care-ombudsman-program",
+     "source": "https://www.aging.sc.gov/programs-initiatives/long-term-care-ombudsman-program"
+    }
+   ],
+   "TN": [
+    {
+     "name": "Tennessee Long-Term Care Ombudsman",
+     "phone": "877-236-0013",
+     "web": "https://www.tn.gov/disability-and-aging/disability-aging-programs/long-term-care-ombudsman.html",
+     "source": "https://www.tn.gov/disability-and-aging/disability-aging-programs/long-term-care-ombudsman.html"
+    }
+   ],
+   "TX": [
+    {
+     "name": "Texas Long-Term Care Ombudsman",
+     "phone": "800-252-2412",
+     "web": "https://ltco.texas.gov",
+     "source": "https://ltco.texas.gov"
     }
    ],
    "VA": [
@@ -4240,6 +4422,22 @@
      "phone": "800-562-6028",
      "web": "https://www.waombudsman.org/file-a-complaint/",
      "source": "https://www.waombudsman.org/file-a-complaint/"
+    }
+   ],
+   "WI": [
+    {
+     "name": "Wisconsin Long-Term Care Ombudsman",
+     "phone": "800-815-0015 for people 60 and older",
+     "web": "https://boaltc.wi.gov/Pages/Ombudsman.aspx",
+     "source": "https://boaltc.wi.gov/Pages/Ombudsman.aspx"
+    }
+   ],
+   "WV": [
+    {
+     "name": "West Virginia Long-Term Care Ombudsman",
+     "phone": "800-834-0598",
+     "web": "https://legalaidwv.org/our-programs/long-term-care",
+     "source": "https://legalaidwv.org/our-programs/long-term-care"
     }
    ]
   },
@@ -5931,6 +6129,393 @@
      "phone": "800-624-7648",
      "source": "https://www.ndrn.org/about/ndrn-member-agencies/",
      "read_on": "2026-12-23"
+    }
+   ]
+  },
+  "child_abuse_report": {
+   "AK": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-478-4444",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "AL": [
+    {
+     "name": "Reports go to your county Department of Human Resources. In an emergency, call 911",
+     "web": "https://childcare.gov/report-child-abuse-neglect",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "AR": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-482-5964",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "AZ": [
+    {
+     "name": "Child abuse report line",
+     "phone": "888-767-2445",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "CA": [
+    {
+     "name": "Reports go to the child protective services agency where the child lives. In an emergency, call 911",
+     "web": "https://childcare.gov/report-child-abuse-neglect",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "CO": [
+    {
+     "name": "Child abuse report line",
+     "phone": "844-264-5437",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "CT": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-842-2288",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "DC": [
+    {
+     "name": "Child abuse report line",
+     "phone": "202-671-7233",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "DE": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-292-9582",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "FL": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-962-2873",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "GA": [
+    {
+     "name": "Child abuse report line",
+     "phone": "855-422-4453",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "GU": [
+    {
+     "name": "Child abuse report line",
+     "phone": "671-475-2672",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "HI": [
+    {
+     "name": "Child abuse report line",
+     "phone": "808-832-5300 on Oahu. On the other islands, 888-380-3088",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "IA": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-362-2178",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "ID": [
+    {
+     "name": "Child abuse report line",
+     "phone": "855-552-5437",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "IL": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-252-2873",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "IN": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-800-5556",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "KS": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-922-5330",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "KY": [
+    {
+     "name": "Child abuse report line",
+     "phone": "877-597-2331",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "LA": [
+    {
+     "name": "Child abuse report line",
+     "phone": "855-452-5437",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "MA": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-792-5200",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "MD": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-917-7383",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "ME": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-452-1999",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "MI": [
+    {
+     "name": "Child abuse report line",
+     "phone": "855-444-3911",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "MN": [
+    {
+     "name": "Reports go to the county or reservation where the child lives. In an emergency, call 911",
+     "web": "https://childcare.gov/report-child-abuse-neglect",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "MO": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-392-3738",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "MP": [
+    {
+     "name": "Child abuse report line",
+     "phone": "670-285-2780 on Saipan, 670-287-3268 on Tinian, 670-287-2553 on Rota",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "MS": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-222-8000",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "MT": [
+    {
+     "name": "Child abuse report line",
+     "phone": "866-820-5437",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "NC": [
+    {
+     "name": "Reports go to your county Department of Social Services. In an emergency, call 911",
+     "web": "https://childcare.gov/report-child-abuse-neglect",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "ND": [
+    {
+     "name": "Child abuse report line",
+     "phone": "833-958-3500",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "NE": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-652-1999",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "NH": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-894-5533 inside New Hampshire, or 603-271-6562",
+     "source": "https://dhhs.nh.gov/report-concern/report-child-abuse"
+    }
+   ],
+   "NJ": [
+    {
+     "name": "Child abuse report line",
+     "phone": "877-652-2873",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "NM": [
+    {
+     "name": "Child abuse report line",
+     "phone": "855-333-7233",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "NV": [
+    {
+     "name": "Child abuse report line",
+     "phone": "833-571-1041. In Clark County, 702-399-0081. In Washoe County, 833-900-7233",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "NY": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-342-3720",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "OH": [
+    {
+     "name": "Child abuse report line",
+     "phone": "855-642-4453",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "OK": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-522-3511",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "OR": [
+    {
+     "name": "Child abuse report line",
+     "phone": "855-503-7233",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "PA": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-932-0313",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "PR": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-981-8333",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "RI": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-742-4453",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "SC": [
+    {
+     "name": "Child abuse report line",
+     "phone": "888-227-3487",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "SD": [
+    {
+     "name": "Child abuse report line",
+     "phone": "877-244-0864",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "TN": [
+    {
+     "name": "Child abuse report line",
+     "phone": "877-237-0004",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "TX": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-252-5400",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "UT": [
+    {
+     "name": "Child abuse report line",
+     "phone": "855-323-3237",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "VA": [
+    {
+     "name": "Child abuse report line",
+     "phone": "804-786-8536 or 800-552-7096",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "VI": [
+    {
+     "name": "Child abuse report line",
+     "phone": "340-774-0930 on St. Thomas, 340-718-2980 on St. Croix, 340-776-6334 on St. John",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "VT": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-649-5285",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "WA": [
+    {
+     "name": "Child abuse report line",
+     "phone": "866-363-4276",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "WI": [
+    {
+     "name": "Reports go to the county or tribe where the child lives. In an emergency, call 911",
+     "web": "https://childcare.gov/report-child-abuse-neglect",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "WV": [
+    {
+     "name": "Child abuse report line",
+     "phone": "800-352-6513",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
+    }
+   ],
+   "WY": [
+    {
+     "name": "Reports go to the county Department of Family Services where the child lives. In an emergency, call 911",
+     "web": "https://childcare.gov/report-child-abuse-neglect",
+     "source": "https://childcare.gov/report-child-abuse-neglect"
     }
    ]
   }

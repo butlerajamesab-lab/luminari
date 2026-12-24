@@ -64,8 +64,16 @@ describe("checked step lists", () => {
   });
 
   it("says who the main office helps when it isn't the whole state", () => {
-    expect(find_checked_step_list("housing_violation", "ME")).toMatchObject({ list: { office: { name: "Maine legal help website" } } });
     expect(find_checked_step_list("housing_violation", "NV")).toMatchObject({ list: { office: { name: "Legal Aid Center of Southern Nevada (southern Nevada)" } } });
+  });
+
+  it("says the first office is closed until the day it opens again", () => {
+    const office = (state: string, today: string) => find_checked_step_list("housing_violation", state, today);
+    expect(office("ME", "2027-01-03")).toMatchObject({ list: { office: { name: "Pine Tree Legal Assistance (closed until January 4, 2027)", phone: "207-942-8322" } } });
+    expect(office("MT", "2027-01-03")).toMatchObject({ list: { office: { name: "Montana Legal Services Association HelpLine (closed until January 4, 2027)" } } });
+    expect(office("MT", "2027-01-04")).toMatchObject({ list: { office: { name: "Montana Legal Services Association HelpLine" } } });
+    expect(JSON.stringify(office("MT", "2027-01-03"))).toContain("The Montana HelpLine is closed until January 4, 2027.");
+    expect(JSON.stringify(office("MT", "2027-01-04"))).not.toContain("closed until");
   });
 
   it("drops the rent lottery date once it has passed and keeps the rest", () => {
@@ -97,7 +105,7 @@ describe("checked step lists", () => {
     expect(facts("benefits_denial", "WA").not_confirmed).not.toContain("The SNAP office phone number");
     expect(JSON.stringify(facts("benefits_denial", "PR").steps)).not.toContain("90 days");
     expect(facts("benefits_denial", "PR").not_confirmed).toContain("Puerto Rico food program (PAN) hearing time limit");
-    expect(facts("insurance_denial", "NJ")).toMatchObject({ office: null, not_confirmed: expect.arrayContaining(["The state insurance department phone number"]) });
+    expect(facts("insurance_denial", "NJ")).toMatchObject({ office: { phone: "800-446-7467" }, not_confirmed: ["State review times and any longer state time limits"] });
     expect(facts("wage_theft", "OR").not_confirmed).toContain("The state time limit to file");
     for (const { problem, record } of records) {
       if (record.deadline.state_limit !== "NOT VERIFIED" && record.contacts.every(contact => contact.status === "VERIFIED")) continue;
