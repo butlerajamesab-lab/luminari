@@ -9,6 +9,7 @@
  */
 import { z } from "zod";
 import { router, publicProcedure, protectedProcedure, adminProcedure } from "../_core/trpc";
+import { case_access } from "../_core/case-access";
 import * as db from "../db";
 import { TRPCError } from "@trpc/server";
 import { COMMUNITY_BOARD_CLOSED_MESSAGE, COMMUNITY_BOARD_OPEN } from "../../shared/community-board";
@@ -866,6 +867,7 @@ const mapIntakeRouter = router({
       sessionId: z.number(),
       caseId: z.number(),
     }))
+    .use(case_access("write"))
     .mutation(async ({ ctx, input }) => {
       const session = await db.getMapIntakeSession(input.sessionId, ctx.user.id);
       if (!session) throw new TRPCError({ code: "NOT_FOUND", message: "Session not found" });

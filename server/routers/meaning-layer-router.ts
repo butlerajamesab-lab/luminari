@@ -1,10 +1,13 @@
 /**
  * Meaning Layer Router
  * 
- * Public procedures for accessing signal/case context and impact analysis.
+ * Signal/case context and impact analysis. Case context is for people who may
+ * open the case; signal context names the cases that depend on it, so it is
+ * for administrators.
  */
 
-import { router, publicProcedure } from "../_core/trpc.ts";
+import { adminProcedure, protectedProcedure, router } from "../_core/trpc.ts";
+import { case_access } from "../_core/case-access";
 import { z } from "zod";
 import {
   getSignalContext,
@@ -18,7 +21,7 @@ export const meaningLayerRouter = router({
    * Get full context for a signal
    * Shows which cases depend on it and what governance affects it
    */
-  getSignalContext: publicProcedure
+  getSignalContext: adminProcedure
     .input(z.object({ signalId: z.number() }))
     .query(async ({ input }) => {
       return await getSignalContext(input.signalId);
@@ -28,8 +31,9 @@ export const meaningLayerRouter = router({
    * Get full context for a case
    * Shows which signals it depends on and what governance affects it
    */
-  getCaseContext: publicProcedure
+  getCaseContext: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return await getCaseContext(input.caseId);
     }),
@@ -37,7 +41,7 @@ export const meaningLayerRouter = router({
   /**
    * Get impact analysis: what happens if we disable this signal?
    */
-  getSignalImpactAnalysis: publicProcedure
+  getSignalImpactAnalysis: adminProcedure
     .input(z.object({ signalId: z.number() }))
     .query(async ({ input }) => {
       return await getSignalImpactAnalysis(input.signalId);
@@ -46,8 +50,9 @@ export const meaningLayerRouter = router({
   /**
    * Get case health: are all dependent signals active?
    */
-  getCaseHealth: publicProcedure
+  getCaseHealth: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return await getCaseHealth(input.caseId);
     }),

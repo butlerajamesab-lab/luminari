@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { router, protectedProcedure, adminProcedure } from "../_core/trpc";
+import { case_access, only_open_cases } from "../_core/case-access";
 import {
   getEndpointsFiltered,
   getEndpointById,
@@ -22,12 +23,14 @@ import {
 
 export const interventionNetworkRouter = router({
   // ─── Dashboard ─────────────────────────────────────────────────────
-  dashboard: protectedProcedure.query(async () => {
-    return getInterventionDashboard();
+  dashboard: protectedProcedure.query(async ({ ctx }) => {
+    const dashboard = await getInterventionDashboard();
+    return { ...dashboard, submissions: await only_open_cases(ctx.user, dashboard.submissions, row => row.case_id) };
   }),
 
-  missionControlSummary: protectedProcedure.query(async () => {
-    return getMissionControlInterventionSummary();
+  missionControlSummary: protectedProcedure.query(async ({ ctx }) => {
+    const summary = await getMissionControlInterventionSummary();
+    return { ...summary, recentSubmissions: await only_open_cases(ctx.user, summary.recentSubmissions, row => row.case_id) };
   }),
 
   // ─── Endpoints ─────────────────────────────────────────────────────
@@ -73,12 +76,13 @@ export const interventionNetworkRouter = router({
   // ─── Submissions ───────────────────────────────────────────────────
   submissionsForPattern: protectedProcedure
     .input(z.object({ patternId: z.string() }))
-    .query(async ({ input }) => {
-      return getSubmissionsForPattern(input.patternId);
+    .query(async ({ ctx, input }) => {
+      return only_open_cases(ctx.user, await getSubmissionsForPattern(input.patternId), row => row.case_id);
     }),
 
   submissionsForCase: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return getSubmissionsForCase(input.caseId);
     }),
@@ -155,6 +159,7 @@ export const interventionNetworkRouter = router({
       caseId: z.number().optional(),
       patternId: z.string().optional(),
     }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return gatherEvidenceBundle(input);
     }),

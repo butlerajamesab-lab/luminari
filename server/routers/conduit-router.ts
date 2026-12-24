@@ -146,7 +146,7 @@ export const conduitRouter = router({
 
   // ─── Export Readiness Panel ───
 
-  exportReadiness: protectedProcedure.query(async ({ ctx }) => {
+  exportReadiness: adminProcedure.query(async ({ ctx }) => {
     // The integer engine_runs.snapshot_id contract is bound to the existing,
     // populated corpus_snapshots table. The separate UUID snapshots table is
     // an intake/run projection and cannot be joined to legacy engine runs.

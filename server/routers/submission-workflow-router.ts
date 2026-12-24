@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { protectedProcedure, router } from "../_core/trpc";
+import { case_access } from "../_core/case-access";
 import { runAction, runRead } from "../lib/constitutional-enforce";
 
 export const submissionWorkflowRouter = router({
@@ -13,6 +14,7 @@ export const submissionWorkflowRouter = router({
       actionType: z.string(),
       actionDescription: z.string().optional(),
     }))
+    .use(case_access("write"))
     .mutation(async ({ input }) => {
       const caseId = input.caseId || 0;
       return await runAction(caseId, "createDraftSubmission", input);
@@ -29,6 +31,7 @@ export const submissionWorkflowRouter = router({
         reference: z.string(),
       })).optional(),
     }))
+    .use(case_access("write", { records: { submissionId: "intervention_submission" } }))
     .mutation(async ({ input }) => {
       const caseId = input.caseId || 0;
       return await runAction(caseId, "attachEvidence", input);
@@ -42,6 +45,7 @@ export const submissionWorkflowRouter = router({
       patternId: z.string().optional(),
       strategyId: z.string().optional(),
     }))
+    .use(case_access("write", { records: { submissionId: "intervention_submission" } }))
     .mutation(async ({ input }) => {
       const caseId = input.caseId || 0;
       return await runAction(caseId, "generateSubmissionPackage", input);
@@ -52,6 +56,7 @@ export const submissionWorkflowRouter = router({
       submissionId: z.string(),
       caseId: z.number().optional(),
     }))
+    .use(case_access("write", { records: { submissionId: "intervention_submission" } }))
     .mutation(async ({ input }) => {
       const caseId = input.caseId || 0;
       return await runAction(caseId, "confirmSubmission", input);
@@ -63,6 +68,7 @@ export const submissionWorkflowRouter = router({
       newStatus: z.string(),
       caseId: z.number().optional(),
     }))
+    .use(case_access("write", { records: { submissionId: "intervention_submission" } }))
     .mutation(async ({ input }) => {
       const caseId = input.caseId || 0;
       return await runAction(caseId, "transitionSubmissionStatus", input);
@@ -73,18 +79,21 @@ export const submissionWorkflowRouter = router({
       submissionId: z.string(),
       caseId: z.number(),
     }))
+    .use(case_access("read", { records: { submissionId: "intervention_submission" } }))
     .query(async ({ input }) => {
       return await runRead(input.caseId);
     }),
 
   listActiveWorkflows: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return await runRead(input.caseId);
     }),
 
   getWorkflowSummary: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return await runRead(input.caseId);
     }),

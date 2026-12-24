@@ -7,6 +7,7 @@
 
 import { z } from "zod";
 import { router, protectedProcedure, adminProcedure } from "../_core/trpc";
+import { case_access } from "../_core/case-access";
 import { extractAndPersist, extractCase } from "../signal-extraction";
 import { signalExtractions } from "../../drizzle/schema";
 import { db } from "../db";
@@ -16,6 +17,7 @@ export const signalExtractionRouter = router({
   /** Extract signals from a single document */
   extractDocument: protectedProcedure
     .input(z.object({ documentId: z.number(), caseId: z.number() }))
+    .use(case_access("write", { records: { documentId: "document" } }))
     .mutation(async ({ input }) => {
       const record = await extractAndPersist(input.documentId, input.caseId);
       return { status: "EXTRACTION_STABLE", record };
@@ -24,6 +26,7 @@ export const signalExtractionRouter = router({
   /** Batch extract all ready documents in a case */
   extractCaseBatch: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("write"))
     .mutation(async ({ input }) => {
       const result = await extractCase(input.caseId);
       return { status: "EXTRACTION_STABLE", ...result };
@@ -32,6 +35,7 @@ export const signalExtractionRouter = router({
   /** List all extractions for a case */
   listExtractions: protectedProcedure
     .input(z.object({ caseId: z.number(), limit: z.number().optional() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       const rows = await db
         .select()
@@ -79,6 +83,7 @@ export const signalExtractionRouter = router({
   /** Get a single extraction by document ID */
   getByDocument: protectedProcedure
     .input(z.object({ documentId: z.number() }))
+    .use(case_access("read", { records: { documentId: "extracted_document" } }))
     .query(async ({ input }) => {
       const [row] = await db
         .select()
@@ -127,6 +132,7 @@ export const signalExtractionRouter = router({
   /** Get extraction stats for a case */
   stats: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       const [rows] = await db.execute(
         sql`SELECT 

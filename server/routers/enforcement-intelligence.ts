@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { router, protectedProcedure, publicProcedure } from "../_core/trpc";
+import { case_access } from "../_core/case-access";
 import { db, getPool } from "../db";
 import { read_signal_architecture } from "../signal-architecture-read-model";
 import { read_intake_pattern_catalog } from "../intake-pattern-catalog";
@@ -527,8 +528,9 @@ export const enforcementIntelligenceRouter = router({
     }),
 
   // ═══ Cross-Link: Case Missing Records → Resources ═══
-  suggestResourcesForCase: publicProcedure
+  suggestResourcesForCase: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       // Get missing records for the case
       const gaps = await db.select().from(missingRecords).where(eq(missingRecords.caseId, input.caseId));

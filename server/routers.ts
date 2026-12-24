@@ -2,6 +2,7 @@ import { emitSignal, resolveSignalsForTarget } from "./live-signal-emitter";
 import { z } from "zod";
 import { signalExtractionRouter } from "./routers/signal-extraction-router";
 import { router, publicProcedure, protectedProcedure, authenticatedProcedure, adminProcedure } from "./_core/trpc";
+import { case_access, only_open_cases } from "./_core/case-access";
 import { systemRouter } from "./_core/systemRouter";
 import * as db_helpers from "./db";
 import { db } from "./db";
@@ -1206,6 +1207,7 @@ const presentationsRouter = router({
       metadata: z.any().optional(),
       sourceCitations: z.array(z.any()).optional(),
     }))
+    .use(case_access("write", { records: { id: "presentation_slide" } }))
     .mutation(async ({ ctx, input }) => {
       await verifyPresentationWriteAccess(input.presentationId, ctx.user.id);
       const { id, presentationId, ...updates } = input;
@@ -1215,6 +1217,7 @@ const presentationsRouter = router({
 
   deleteSlide: protectedProcedure
     .input(z.object({ id: z.number(), presentationId: z.number() }))
+    .use(case_access("write", { records: { id: "presentation_slide" } }))
     .mutation(async ({ ctx, input }) => {
       await verifyPresentationWriteAccess(input.presentationId, ctx.user.id);
       await db_helpers.deleteSlide(input.id, input.presentationId);
@@ -1577,6 +1580,7 @@ const uploadSessionsRouter = router({
 const provenanceRouter = router({
   listUnsupported: protectedProcedure
     .input(z.object({ caseId: z.number().optional() }))
+    .use(case_access("read"))
     .query(async ({ ctx, input }) => {
       if (input.caseId) await db_helpers.verifyCaseOwnership(input.caseId, ctx.user.id);
       return db_helpers.listUnsupportedFindings(input.caseId);
@@ -1594,6 +1598,7 @@ const provenanceRouter = router({
 
   metrics: protectedProcedure
     .input(z.object({ caseId: z.number().optional() }))
+    .use(case_access("read"))
     .query(async ({ ctx, input }) => {
       if (input.caseId) await db_helpers.verifyCaseOwnership(input.caseId, ctx.user.id);
       return db_helpers.getProvenanceDrilldownMetrics(input.caseId);
@@ -1832,6 +1837,7 @@ const provenanceRouter = router({
 
   exportAuditTrail: protectedProcedure
     .input(z.object({ caseId: z.number().optional(), limit: z.number().optional() }))
+    .use(case_access("read"))
     .query(async ({ ctx, input }) => {
       if (input.caseId) await db_helpers.verifyCaseOwnership(input.caseId, ctx.user.id);
       const logs = await db_helpers.listProvenanceAuditLogs(input.caseId, input.limit ?? 1000);
@@ -1923,6 +1929,7 @@ const checklistRouter = router({
     }),
   toggle: protectedProcedure
     .input(z.object({ itemId: z.number(), checked: z.boolean(), caseId: z.number() }))
+    .use(case_access("write", { records: { itemId: "checklist_item" } }))
     .mutation(async ({ ctx, input }) => {
       const c = await db_helpers.getCase(input.caseId, ctx.user.id);
       if (!c) throw new TRPCError({ code: "NOT_FOUND" });
@@ -2183,6 +2190,7 @@ const missingRecordsRouter = router({
 
   updateStatus: protectedProcedure
     .input(z.object({ id: z.number(), status: z.enum(["detected", "acknowledged", "requested", "received", "not_applicable"]) }))
+    .use(case_access("write", { records: { id: "missing_record" } }))
     .mutation(async ({ input }) => {
       const { updateMissingRecordStatus } = await import("./gap-detection");
       await updateMissingRecordStatus(input.id, input.status);
@@ -2990,7 +2998,7 @@ const patternsRouter = router({
     .input(z.object({ patternId: z.number() }))
     .query(async ({ ctx, input }) => {
       const { getCasesForPattern } = await import("./pattern-detection");
-      return getCasesForPattern(input.patternId);
+      return only_open_cases(ctx.user, await getCasesForPattern(input.patternId), row => row.caseId);
     }),
 
   // Get global pattern summary for the current user
@@ -3586,6 +3594,7 @@ const supportMatcherRouter = router({
 
   matchForCase: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input, ctx }) => {
       // Get case details to extract pipeline type and jurisdiction
       const { cases } = await import("../drizzle/schema");

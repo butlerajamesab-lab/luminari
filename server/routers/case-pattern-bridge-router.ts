@@ -10,6 +10,7 @@
  */
 import { z } from "zod";
 import { protectedProcedure, router, adminProcedure } from "../_core/trpc";
+import { case_access, only_open_cases } from "../_core/case-access";
 import {
   runCasePatternBridge,
   getCaseSignals,
@@ -26,6 +27,7 @@ export const casePatternBridgeRouter = router({
   // Run the full bridge pipeline for a case
   runBridge: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("write"))
     .mutation(async ({ ctx, input }) => {
       const result = await runCasePatternBridge(input.caseId, ctx.user.id);
       return result;
@@ -34,6 +36,7 @@ export const casePatternBridgeRouter = router({
   // Get all signals extracted from a specific case
   getCaseSignals: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return getCaseSignals(input.caseId);
     }),
@@ -41,6 +44,7 @@ export const casePatternBridgeRouter = router({
   // Get all pattern candidates linked to a specific case
   getCasePatterns: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return getCasePatterns(input.caseId);
     }),
@@ -54,8 +58,8 @@ export const casePatternBridgeRouter = router({
   // Get cases supporting a specific pattern candidate
   supportingCases: protectedProcedure
     .input(z.object({ candidateId: z.number() }))
-    .query(async ({ input }) => {
-      return getPatternSupportingCases(input.candidateId);
+    .query(async ({ ctx, input }) => {
+      return only_open_cases(ctx.user, await getPatternSupportingCases(input.candidateId), row => row.caseId);
     }),
 
   // Update pattern candidate status (promote, reject, dormant)

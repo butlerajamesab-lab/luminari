@@ -1,4 +1,5 @@
 import { router, protectedProcedure, adminProcedure } from "../_core/trpc";
+import { case_access } from "../_core/case-access";
 import { z } from "zod";
 import { db } from "../db";
 import { sql } from "drizzle-orm";
@@ -186,6 +187,7 @@ export const governanceRouter = router({
    */
   getGovernanceEvents: protectedProcedure
     .input(z.object({ caseId: z.string() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       const events = await db.execute(
         sql`SELECT * FROM governance_events 

@@ -11,6 +11,7 @@
  */
 
 import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
+import { case_access } from "../_core/case-access";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { case_context_input, case_action_context_input } from "../case-context-boundary";
@@ -110,6 +111,7 @@ export const luminariRouter = router({
    */
   getCase: protectedProcedure
     .input(z.object({ case_id: z.number() }))
+    .use(case_access("read", { records: { case_id: "matched_case" } }))
     // @ts-ignore
     .query(async ({ input }) => {
       try {
@@ -134,6 +136,7 @@ export const luminariRouter = router({
         description: z.string(),
       })
     )
+    .use(case_access("write", { records: { case_id: "matched_case" } }))
     .mutation(async ({ input }) => {
       try {
         await matchingService.recordAction(
@@ -161,6 +164,7 @@ export const luminariRouter = router({
         note: z.string(),
       })
     )
+    .use(case_access("write", { records: { case_id: "matched_case" } }))
     .mutation(async ({ input }) => {
       try {
         await matchingService.addNote(input.case_id, input.note);
@@ -179,6 +183,7 @@ export const luminariRouter = router({
    */
   requestExpungement: protectedProcedure
     .input(z.object({ case_id: z.number() }))
+    .use(case_access("write", { records: { case_id: "matched_case" } }))
     .mutation(async ({ input }) => {
       try {
         await matchingService.requestExpungement(input.case_id);
@@ -337,6 +342,7 @@ export const luminariRouter = router({
         notes: z.string().optional(),
       })
     )
+    .use(case_access("write", { records: { case_id: "matched_case" } }))
     .mutation(async ({ input }) => {
       try {
         await luminari_context_service.recordValidationResult(input.case_id, {
@@ -371,6 +377,7 @@ export const luminariRouter = router({
         notes: z.string().optional(),
       })
     )
+    .use(case_access("write", { records: { case_id: "matched_case" } }))
     .mutation(async ({ input }) => {
       try {
         await luminari_context_service.recordReconciliation(input.case_id, {

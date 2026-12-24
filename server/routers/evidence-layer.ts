@@ -8,6 +8,7 @@
  */
 import { z } from "zod";
 import { router, protectedProcedure } from "../_core/trpc";
+import { case_access, only_open_evidence } from "../_core/case-access";
 import { TRPCError } from "@trpc/server";
 import * as dbHelpers from "../db";
 import { EVIDENCE_TYPES } from "../../drizzle/schema";
@@ -131,13 +132,15 @@ export const evidenceLayerRouter = router({
       frameworkId: z.number(),
       elementNumber: z.number(),
     }))
-    .query(async ({ input }) => {
-      return dbHelpers.listEvidenceProofLinksByElement(input.frameworkId, input.elementNumber);
+    .query(async ({ ctx, input }) => {
+      const links = await dbHelpers.listEvidenceProofLinksByElement(input.frameworkId, input.elementNumber);
+      return only_open_evidence(ctx.user, links);
     }),
 
   /** Remove a proof link */
   unlinkFromProof: protectedProcedure
     .input(z.object({ linkId: z.number() }))
+    .use(case_access("write", { records: { linkId: "evidence_proof_link" } }))
     .mutation(async ({ input }) => {
       await dbHelpers.deleteEvidenceProofLink(input.linkId);
       return { success: true };
@@ -175,13 +178,14 @@ export const evidenceLayerRouter = router({
   /** List evidence linked to a specific event */
   eventLinksByEvent: protectedProcedure
     .input(z.object({ eventId: z.number() }))
-    .query(async ({ input }) => {
-      return dbHelpers.listEvidenceEventLinksByEvent(input.eventId);
+    .query(async ({ ctx, input }) => {
+      return only_open_evidence(ctx.user, await dbHelpers.listEvidenceEventLinksByEvent(input.eventId));
     }),
 
   /** Remove an event link */
   unlinkFromEvent: protectedProcedure
     .input(z.object({ linkId: z.number() }))
+    .use(case_access("write", { records: { linkId: "evidence_event_link" } }))
     .mutation(async ({ input }) => {
       await dbHelpers.deleteEvidenceEventLink(input.linkId);
       return { success: true };
@@ -225,6 +229,7 @@ export const evidenceLayerRouter = router({
   /** Delete a graph edge */
   deleteGraphEdge: protectedProcedure
     .input(z.object({ id: z.number() }))
+    .use(case_access("write", { records: { id: "evidence_graph_edge" } }))
     .mutation(async ({ input }) => {
       await dbHelpers.deleteEvidenceGraphEdge(input.id);
       return { success: true };

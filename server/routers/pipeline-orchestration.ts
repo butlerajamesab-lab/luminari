@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { protectedProcedure, router, adminProcedure } from "../_core/trpc";
+import { case_access } from "../_core/case-access";
 import { db } from "../db";
 import { eq, and, desc } from "drizzle-orm";
 import { engineRunsCanonical as engineRuns } from "../engine-runs-schema";
@@ -21,6 +22,7 @@ import {
 export const pipelineOrchestrationRouter = router({
   getEngineRuns: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       return db.select().from(engineRuns)
         .where(eq(engineRuns.caseId, input.caseId))
@@ -29,6 +31,7 @@ export const pipelineOrchestrationRouter = router({
 
   getPipelineStatus: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       const matterProfiles = await db.select().from(strategyMatterProfile)
         .where(eq(strategyMatterProfile.caseId, input.caseId));
@@ -127,6 +130,7 @@ export const pipelineOrchestrationRouter = router({
 
   getLatestRun: protectedProcedure
     .input(z.object({ caseId: z.number() }))
+    .use(case_access("read"))
     .query(async ({ input }) => {
       const [run] = await db.select().from(engineRuns)
         .where(eq(engineRuns.caseId, input.caseId))
