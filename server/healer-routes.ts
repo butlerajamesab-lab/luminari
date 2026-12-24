@@ -4,6 +4,7 @@
  * Exposes the autonomous healer for monitoring and manual trigger.
  */
 import type { Express, Request, Response } from "express";
+import { database_is_local } from "./pg-config";
 import {
   startHealer,
   stopHealer,
@@ -11,6 +12,8 @@ import {
   getHealerStatus,
   getHealerLog,
 } from "./autonomous-healer";
+
+const LOCAL_ONLY = "The healer runs on a local database only.";
 
 export function registerHealerRoutes(app: Express) {
   // GET /api/healer/status — current healer state
@@ -25,6 +28,7 @@ export function registerHealerRoutes(app: Express) {
 
   // POST /api/healer/start — start the autonomous loop
   app.post("/api/healer/start", async (_req: Request, res: Response) => {
+    if (!database_is_local()) return res.status(403).json({ success: false, error: LOCAL_ONLY });
     try {
       startHealer();
       res.json({ success: true, message: "Autonomous healer started" });
@@ -45,6 +49,7 @@ export function registerHealerRoutes(app: Express) {
 
   // POST /api/healer/runOnce — trigger a single cycle manually
   app.post("/api/healer/runOnce", async (_req: Request, res: Response) => {
+    if (!database_is_local()) return res.status(403).json({ success: false, error: LOCAL_ONLY });
     try {
       const actions = await runHealerCycle();
       res.json({ success: true, actionsThisCycle: actions.length, actions });

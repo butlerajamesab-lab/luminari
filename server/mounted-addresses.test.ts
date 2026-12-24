@@ -55,6 +55,12 @@ describe("the list of addresses", () => {
     for (const lost of ["/api/docket-upload", "/api/cda-export", "/api/bundle-sync", "/api/bundle-download", "/api/ui-editor", "/api/healer"]) {
       expect(paths.filter(mounted => mounted.startsWith(lost))).toEqual([]);
     }
+    // An address that answers every method is one line, and so is one with its own guard in front.
+    const lines_for = (start: string) => addresses.filter(({ path: mounted }) => mounted.startsWith(start)).map(({ method, path: mounted }) => `${method} ${mounted}`);
+    expect(lines_for("/api/corpus-footprint")).toEqual(["GET /api/corpus-footprint"]);
+    expect(lines_for("/api/oauth/").concat(lines_for("/api/stripe/")).filter(line => !line.startsWith("ALL ") && !line.startsWith("POST "))).toEqual([]);
+    expect(addresses.some(({ method }) => method === "ALL")).toBe(true);
+    expect(new Set(addresses.map(({ method }) => method)).size).toBeLessThan(8);
     expect(addresses.filter(({ path: mounted }) => !/^\/[\w/:.*-]+$/.test(mounted))).toEqual([]);
   });
 

@@ -1970,8 +1970,9 @@ const feedbackRouter = router({
         const saved = await db_helpers.createFeedback(ctx.user.id, input);
         return { id: saved.id, success: true };
       } catch (error) {
-        // The code alone: a database error can repeat what it was given.
-        console.error("[Feedback] a message was not saved. Database code:", (error as { code?: string } | null)?.code ?? "none");
+        // The kind of error and its code alone: a database error can repeat what it was given.
+        const { name, code } = (error ?? {}) as { name?: string; code?: string };
+        console.error("[Feedback] a message was not saved:", name ?? "unknown", code ?? "no code");
         throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: FEEDBACK_NOT_SAVED });
       }
     }),

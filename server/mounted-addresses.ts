@@ -1,3 +1,4 @@
+import { METHODS } from "node:http";
 import type { Application } from "express";
 
 type RouterLayer = {
@@ -18,13 +19,17 @@ function use_path(layer: RouterLayer): string {
     .replace(/\\(.)/g, "$1");
 }
 
+/** `app.all` is kept as one entry for every method there is. */
+const method_names = (methods: Record<string, boolean>) =>
+  methods._all || METHODS.every(method => methods[method.toLowerCase()]) ? ["ALL"] : Object.keys(methods).map(method => method.toUpperCase());
+
 function read_layers(layers: RouterLayer[], prefix: string): MountedAddress[] {
   return layers.flatMap(layer => {
     if (layer.route) {
       const { path, methods } = layer.route;
       return [path].flat().flatMap(part =>
-        Object.keys(methods).map(method => ({
-          method: method === "_all" ? "ALL" : method.toUpperCase(),
+        method_names(methods).map(method => ({
+          method,
           path: `${prefix}${part}`.replace(/(.)\/$/, "$1"),
           source: "route",
         })));
@@ -44,6 +49,6 @@ export function mounted_addresses(app: Application): MountedAddress[] {
     .filter(({ path }) => path !== "*");
   const unique = [...new Map(found.map(address => [`${address.method} ${address.path}`, address])).values()];
   return unique
-    .filter(({ method, path }) => method !== "USE" || !unique.some(other => other.method !== "USE" && other.path.startsWith(`${path}/`)))
+    .filter(({ method, path }) => method !== "USE" || !unique.some(other => other.method !== "USE" && (other.path === path || other.path.startsWith(`${path}/`))))
     .sort((a, b) => a.path.localeCompare(b.path) || a.method.localeCompare(b.method));
 }
