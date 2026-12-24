@@ -79,6 +79,19 @@ it("reminds nobody about answered, closed, draft or distant requests, or another
   await request(23, -1, { status: "draft" });
   await request(24, 20);
   await request(25, -1, { user_id: SOMEONE_ELSE });
+  await request(26, 3, { user_id: SOMEONE_ELSE });
   expect(await checkUserDeadlines(PERSON)).toEqual({ overdue: 0, approaching: 0, notified: 0 });
   expect(await notices()).toEqual([]);
+});
+
+it("isn't silenced by another person's reminder, or by the due-soon one for the same request", async () => {
+  await request(11, 2.5);
+  await checkUserDeadlines(PERSON);
+  await database.query("update foia_requests set response_due_at = $1", [Math.round(Date.now() - DAY)]);
+  expect(await checkUserDeadlines(PERSON)).toEqual({ overdue: 1, approaching: 0, notified: 1 });
+  await database.query("update foia_requests set user_id = $1", [SOMEONE_ELSE]);
+  expect(await checkUserDeadlines(SOMEONE_ELSE)).toMatchObject({ overdue: 1, notified: 1 });
+  expect((await notices()).map(notice => [notice.user_id, notice.type])).toEqual([
+    [PERSON, "foia_deadline_approaching"], [PERSON, "foia_overdue"], [SOMEONE_ELSE, "foia_overdue"],
+  ]);
 });
