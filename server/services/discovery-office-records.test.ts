@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 const query = vi.hoisted(() => vi.fn());
-vi.mock('../db', () => ({ getPool: () => ({ query }) }));
+vi.mock('../db', () => ({ getPool: () => ({ query }), query_with_diagnostics: query }));
 import { connect_discovery_office_records, readCurrentDiscoveryFacts } from './current-discovery-facts';
 import { getGovOfficeDetail } from './resource-directory';
 
@@ -75,7 +75,7 @@ describe('native office identity from discovery to detail', () => {
       if (sql.includes('select fact_id')) return { rows: [{ ...fact, fact_kind: 'resource_listing', filtered_total: 1 }] };
       return { rows: [] };
     });
-    const result = await readCurrentDiscoveryFacts({ limit: 1 });
+    const result = await readCurrentDiscoveryFacts({ query: 'Vet Center', limit: 1 });
     expect(result.items[0].record_link?.record_id).toBe(office_id);
     expect(result.daily?.record_link?.href).toBe(`/resource/${office_id}`);
     expect(result.total).toBe(1);

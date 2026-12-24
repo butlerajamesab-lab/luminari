@@ -28,7 +28,7 @@ import {
   read_current_unresolved_relationship_page,
 } from "../services/current-corpus-page-reader";
 import { check_registry_source_read } from "../services/registry-source-read-check";
-import { readCurrentDiscoveryFacts } from "../services/current-discovery-facts";
+import { read_discovery_overview, readCurrentDiscoveryFacts } from "../services/current-discovery-facts";
 import { read_current_legal_authorities, read_current_legal_authority } from "../services/current-legal-authority-reader";
 import { reconnectAllSectors } from "../services/knowledge-reconnect";
 
@@ -134,6 +134,9 @@ export const canonicalCoreRouter = router({
       offset: z.number().int().min(0).max(100_000).default(0),
     }).optional())
     .query(async ({ input }) => readCurrentDiscoveryFacts(input ?? {})),
+
+  // Apart from discoveryFacts, so a person's results never wait for the counts.
+  discovery_overview: publicProcedure.query(async () => read_discovery_overview()),
 
   legalAuthorities: publicProcedure
     .input(z.object({
