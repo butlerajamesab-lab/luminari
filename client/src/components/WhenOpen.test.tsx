@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
 import { Router } from "wouter";
 import { CLOSED_PARTS } from "@shared/closed-parts";
+import { case_opened_by_address } from "@/lib/open-case";
 import { WhenOpen } from "./WhenOpen";
 
 const shown = (part: string) => renderToStaticMarkup(<Router ssrPath="/"><WhenOpen part={part}><textarea /></WhenOpen></Router>);
@@ -18,6 +19,36 @@ it("shows a part that isn't on the list", () => expect(shown("made_up_part")).to
 
 it("sends a person who came to tell their story to Intake", () => expect(shown("front_door")).toContain('href="/intake"'));
 
+it.each([
+  ["strategy", "StrategyReviewPanel"],
+  ["escalation", "EscalationPanel"],
+  ["remedy", "RemedyGeneratorPanel"],
+  ["memory", "MemoryPanel"],
+  ["attorney", "AttorneyMatchPanel"],
+  ["patterns", "CasePatternBridgePanel"],
+])("the Workbench puts %s behind its sentence, and nowhere else", (part, panel) => {
+  const page = source("pages/WorkbenchDashboard.tsx");
+  expect(page).toContain(`<WhenOpen part="workbench_${part}"><${panel} caseId={caseId} /></WhenOpen>`);
+  expect(page.split(`<${panel} `)).toHaveLength(2);
+});
+
+it("links to Exports only when Exports would open the same case", () => {
+  const share = (with_link: boolean) => renderToStaticMarkup(<Router ssrPath="/"><WhenOpen part="workbench_share" with_link={with_link}>{null}</WhenOpen></Router>);
+  expect(share(true)).toContain('href="/exports"');
+  expect(share(false)).not.toContain("href");
+  expect(source("pages/WorkbenchDashboard.tsx")).toContain('<WhenOpen part="workbench_share" with_link={currentCaseId === caseId}><CaseLinkPanel caseId={caseId} /></WhenOpen>');
+});
+
+it("picks the case the Workbench's address names, when it is the person's own", () => {
+  const own_cases = [{ id: 33 }, { id: 31 }];
+  expect(case_opened_by_address(33, 31, own_cases)).toBe(33);
+  expect(case_opened_by_address(33, null, own_cases)).toBe(33);
+  expect(case_opened_by_address(33, 33, own_cases)).toBeNull();
+  expect(case_opened_by_address(40, 31, own_cases)).toBeNull();
+  expect(case_opened_by_address(33, 31, undefined)).toBeNull();
+  expect(case_opened_by_address(Number.NaN, 31, own_cases)).toBeNull();
+});
+
 it("only links to pages that exist", () => {
   const pages = source("App.tsx");
   for (const { link } of Object.values(CLOSED_PARTS)) if (link) expect(pages).toContain(`path="${link.href}"`);
@@ -30,6 +61,7 @@ it.each([
   ["pages/MissionControl.tsx", "time_travel", "TimeTravelPanel"],
   ["pages/MissionControl.tsx", "entity_transparency", "EntityTransparencyPanel"],
   ["pages/WorkbenchDashboard.tsx", "workbench_reform", "ReformPanel"],
+  ["pages/WorkbenchDashboard.tsx", "workbench_policy", "PolicyChangePanel"],
 ])("%s puts %s behind its sentence, and nowhere else", (file, part, panel) => {
   const page = source(file);
   expect(page).toContain(`<WhenOpen part="${part}"><${panel} /></WhenOpen>`);

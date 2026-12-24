@@ -27,6 +27,7 @@ import {
 import { eq, and, sql, desc, gte, inArray } from "drizzle-orm";
 import { randomUUID } from "crypto";
 import { error_kind } from "./_core/error-words";
+import { refuse_while_case_to_pattern_is_off } from "./case-to-pattern-pipeline";
 
 // ─── Types ───
 
@@ -300,6 +301,7 @@ export async function storeCaseSignals(
   userId: number,
   signals: ExtractedSignal[]
 ): Promise<number[]> {
+  refuse_while_case_to_pattern_is_off();
   if (signals.length === 0) return [];
 
   const now = Date.now();
@@ -348,6 +350,7 @@ export async function evaluatePatternCandidates(
   candidatesStrengthened: number;
   candidatesPromoted: number;
 }> {
+  refuse_while_case_to_pattern_is_off();
   let candidatesCreated = 0;
   let candidatesStrengthened = 0;
   let candidatesPromoted = 0;
@@ -525,6 +528,7 @@ export async function runCasePatternBridge(caseId: number, userId: number): Prom
   candidatesStrengthened: number;
   candidatesPromoted: number;
 }> {
+  refuse_while_case_to_pattern_is_off();
   // Load case data
   const caseData = await loadCaseData(caseId, userId);
 
