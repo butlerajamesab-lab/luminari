@@ -9,9 +9,6 @@ import {
   cases,
   checklistItems,
   documents,
-  evidenceEventLinks,
-  evidenceGraphEdges,
-  evidenceProofLinks,
   missingRecords,
   generatedDocuments,
   presentations,
@@ -86,16 +83,15 @@ const RECORD_OWNERS = {
     .from(presentationSlides)
     .innerJoin(presentations, eq(presentations.id, presentationSlides.presentationId))
     .where(eq(presentationSlides.id, Number(id))).limit(1)),
-  evidence_graph_edge: (id: unknown) => first(db.select({ case_id: evidenceGraphEdges.caseId })
-    .from(evidenceGraphEdges).where(eq(evidenceGraphEdges.id, Number(id))).limit(1)),
-  evidence_proof_link: (id: unknown) => first(db.select({ case_id: sql`evidence_items.case_id` })
-    .from(evidenceProofLinks)
-    .innerJoin(sql`public.evidence_items`, sql`evidence_items.id::text = ${evidenceProofLinks.evidenceId}::text`)
-    .where(eq(evidenceProofLinks.id, Number(id))).limit(1)),
-  evidence_event_link: (id: unknown) => first(db.select({ case_id: sql`evidence_items.case_id` })
-    .from(evidenceEventLinks)
-    .innerJoin(sql`public.evidence_items`, sql`evidence_items.id::text = ${evidenceEventLinks.evidenceId}::text`)
-    .where(eq(evidenceEventLinks.id, Number(id))).limit(1)),
+  // The database's own column names: the Drizzle declarations of these three tables differ.
+  evidence_graph_edge: (id: unknown) => first(db.select({ case_id: sql`case_id` })
+    .from(sql`public.evidence_graph_edges`).where(sql`id = ${Number(id)}`).limit(1)),
+  evidence_proof_link: (id: unknown) => first(db.select({ case_id: sql`item.case_id` })
+    .from(sql`public.evidence_proof_links link join public.evidence_items item on item.id::text = link.evidence_id::text`)
+    .where(sql`link.id = ${Number(id)}`).limit(1)),
+  evidence_event_link: (id: unknown) => first(db.select({ case_id: sql`item.case_id` })
+    .from(sql`public.evidence_event_links link join public.evidence_items item on item.id::text = link.evidence_id::text`)
+    .where(sql`link.id = ${Number(id)}`).limit(1)),
   remedy_document: (id: unknown) => first(db.select({ case_id: sql`case_id`, user_id: sql`generated_by` })
     .from(sql`public.remedy_doc_generated`).where(sql`doc_id = ${text_id(id)}`).limit(1)),
   remedy_path: (id: unknown) => first(db.select({ case_id: remedyPaths.caseId, user_id: remedyPaths.userId })

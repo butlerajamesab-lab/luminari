@@ -99,17 +99,17 @@ beforeAll(async () => {
     create table case_identity_bridge (case_uuid uuid primary key, legacy_case_id integer not null unique);
     insert into case_identity_bridge values ('${uuid(1)}', 1), ('${uuid(2)}', 2), ('${uuid(3)}', 3);
     ${["assembly_filing_packets", "assembly_generated_sections", "assembly_exhibit_index",
-      "strategy_matter_profile", "strategy_missing_evidence_tasks", "evidence_graph_edges"]
+      "strategy_matter_profile", "strategy_missing_evidence_tasks"]
       .map((table) => in_case(table, '"caseId"')).join("")}
-    ${["shareable_case_links", "missing_records", "checklist_items", "documents", "presentations"]
+    ${["shareable_case_links", "missing_records", "checklist_items", "documents", "presentations", "evidence_graph_edges"]
       .map((table) => in_case(table, "case_id")).join("")}
     ${in_case("generated_documents", '"caseId"')}
     ${in_case("remedy_paths", "case_id", ", user_id integer")}
     ${in_case("remedy_steps", '"pathId"')}
     ${in_case("remedy_doc_requirements", '"stepId"')}
     ${in_case("presentation_slides", "presentation_id")}
-    ${in_case("evidence_proof_links", '"evidenceId"')}
-    ${in_case("evidence_event_links", '"evidenceId"')}
+    ${in_case("evidence_proof_links", "evidence_id")}
+    ${in_case("evidence_event_links", "evidence_id")}
     create table signal_extractions (id serial primary key, doc_id_se integer, case_id_se integer);
     insert into signal_extractions (doc_id_se, case_id_se) values (1, 1), (2, 2), (3, 3);
     create table strategy_paths (id text primary key, case_id uuid);
