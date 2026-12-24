@@ -172,6 +172,11 @@ export const US_TERRITORIES = [
   { name: "Northern Mariana Islands", code: "MP" },
 ] as const;
 
+/** Every state, D.C. and territory a person can pick. */
+export const ALL_PLACES: ReadonlyArray<{ name: string; code: string }> = [
+  ...US_STATES, DISTRICT_OF_COLUMBIA, ...US_TERRITORIES,
+];
+
 export const NATIONWIDE_DOMAINS = [
   "civil_rights",
   "housing",

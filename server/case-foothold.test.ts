@@ -48,6 +48,36 @@ describe("the date the person gave", () => {
   });
 });
 
+describe("the state the person picked", () => {
+  beforeEach(() => pool_query.mockReset());
+
+  it("is saved with the case, and stays when they add more later", async () => {
+    pool_query
+      .mockResolvedValueOnce({ rows: [{ intake_session_id: "session" }] })
+      .mockResolvedValueOnce({ rows: [{ stabilization: { state_code: "OR" } }] })
+      .mockResolvedValue({ rows: [{ intake_session_id: "session" }] });
+    await register_declared_intake_context({ case_id: 42, user_id: 7, submission: { ...base, state_code: "OR" } });
+    expect(JSON.parse(pool_query.mock.calls[0][1][5])).toEqual({ state_code: "OR" });
+    await register_declared_intake_context({
+      case_id: 42, user_id: 7,
+      submission: { ...base, origin_context: { case_id: 42, originating_route: "/guide/42", originating_surface: "documents", user_intent: "new_evidence" } },
+    });
+    expect(JSON.parse(pool_query.mock.calls[2][1][5])).toMatchObject({ state_code: "OR" });
+  });
+
+  it("must be a real place", async () => {
+    await expect(register_declared_intake_context({ case_id: 42, user_id: 7, submission: { ...base, state_code: "ZZ" } }))
+      .rejects.toThrow("Use a state or territory code");
+  });
+
+  it("wins over a place named in the story, but not over the place of a reviewed eviction", () => {
+    const story = "My landlord gave me a 14-day notice to pay rent or move out. I live in Tacoma, Washington.";
+    expect(find_help_for_case([], story, "OR").find_help_path).toBe("/find-help?problem=housing_violation&state=OR");
+    expect(find_help_for_case([{ claim_type_id: "eviction_unlawful", jurisdiction: "WA" }], story, "OR").find_help_path)
+      .toBe("/find-help?problem=housing_violation&state=WA");
+  });
+});
+
 describe("the way from a case to Find Help", () => {
   const eviction = (jurisdiction: string) => [{ claim_type_id: "eviction_unlawful", jurisdiction }];
   const short_story = "My landlord gave me a 14-day notice to pay rent or move out. I live in Tacoma, Washington.";

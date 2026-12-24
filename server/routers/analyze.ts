@@ -186,6 +186,7 @@ export const analyzeRouter = router({
         sealed_layer_names: string[] | null;
         latest_receipt_hash: string | null;
         last_governed_jurisdiction: string | null;
+        declared_state_code: string | null;
         last_governed_rule_as_of: string | null;
         projection_invalidated_at: string | null;
         last_successful_review_epoch_ms: string | null;
@@ -204,6 +205,7 @@ export const analyzeRouter = router({
            layer_stats.sealed_layer_names,
            layer_stats.latest_receipt_hash,
            s.metadata #>> '{last_governed_execution,jurisdiction}' as last_governed_jurisdiction,
+           s.metadata #>> '{stabilization,state_code}' as declared_state_code,
            s.metadata #>> '{last_governed_execution,rule_as_of}' as last_governed_rule_as_of,
            s.metadata ->> 'runtime_projection_invalidated_at' as projection_invalidated_at,
            audit_stats.last_successful_review_epoch_ms
@@ -301,6 +303,7 @@ export const analyzeRouter = router({
             ? row.latest_receipt_hash
             : null,
         last_governed_jurisdiction: row.last_governed_jurisdiction,
+        declared_state_code: row.declared_state_code,
         last_governed_rule_as_of: row.last_governed_rule_as_of,
         projection_invalidated_at: row.projection_invalidated_at,
         ...review_status,

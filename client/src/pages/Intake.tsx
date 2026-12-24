@@ -28,6 +28,7 @@ import { SpeakButton } from "@/components/SpeakButton";
 import { intake_opening } from "@/lib/intake-openings";
 import { StoryHelpCard } from "@/components/StoryHelpCard";
 import type { StoryFindHelp } from "@shared/find-help";
+import { ALL_PLACES } from "@shared/jurisdiction-substrate";
 
 type IntakeMessage = {
   role: "assistant" | "user";
@@ -61,6 +62,7 @@ type ConversationIntakeDraft = {
   conversationalWording: boolean;
   actByDate?: string | null;
   story_help?: StoryFindHelp | null;
+  picked_state?: string | null;
 };
 
 function readConversationDraft(key: string): ConversationIntakeDraft | null {
@@ -123,13 +125,13 @@ export default function Intake() {
   const createCase = trpc.intake.createCase.useMutation();
   const addContext = trpc.intake.addContext.useMutation();
   const logEvent = trpc.analytics.logEvent.useMutation();
-  const jurisdictionsQuery = trpc.luminari.jurisdictions.useQuery();
 
   const act_by = use_act_by_date(
     messages.filter(message => message.role === "user").map(message => message.content).join("\n"),
     restoredDraft?.actByDate ?? null,
   );
-  const [selectedJurisdiction, setSelectedJurisdiction] = useState<number | null>(null);
+  const [picked_state, set_picked_state] = useState<string | null>(restoredDraft?.picked_state ?? null);
+  const state_code = picked_state ?? story_help?.state_code ?? "";
   const [showJurisdictionStep, setShowJurisdictionStep] = useState(false);
 
   useEffect(() => {
@@ -142,8 +144,9 @@ export default function Intake() {
       conversationalWording,
       actByDate: act_by.edited,
       story_help,
+      picked_state,
     } satisfies ConversationIntakeDraft));
-  }, [draftKey, messages, input, plan, caseName, caseNameEdited, conversationalWording, act_by.edited, story_help]);
+  }, [draftKey, messages, input, plan, caseName, caseNameEdited, conversationalWording, act_by.edited, story_help, picked_state]);
 
   // Auto-scroll to bottom
   useEffect(() => {
@@ -242,9 +245,8 @@ export default function Intake() {
       setShowJurisdictionStep(true);
       return;
     }
-    // Validate jurisdiction selected
-    if (!selectedJurisdiction) {
-      toast.error("Please select your jurisdiction.");
+    if (!state_code) {
+      toast.error("Please pick your state or territory.");
       return;
     }
     if (!user) {
@@ -282,6 +284,7 @@ export default function Intake() {
           selection_basis: plan.selectionBasis,
           selected_pipeline: plan.pipelineType,
           statements,
+          state_code,
           ...act_by.declaration,
           language_assistance: {
             requested: conversationalWording,
@@ -595,22 +598,23 @@ export default function Intake() {
                 {showJurisdictionStep && (
                   <div className="mt-4 pt-4 border-t border-border space-y-3">
                     <div>
-                      <label className="text-sm font-medium block mb-2">Where are you located?</label>
+                      <label htmlFor="intake-state" className="text-sm font-medium block mb-2">Where did this happen?</label>
                       <select
-                        value={selectedJurisdiction || ""}
-                        onChange={(e) => setSelectedJurisdiction(e.target.value ? parseInt(e.target.value) : null)}
+                        id="intake-state"
+                        value={state_code}
+                        onChange={(e) => set_picked_state(e.target.value)}
                         className="w-full px-3 py-2 border border-border rounded-md bg-background text-foreground text-sm"
                       >
                         <option value="">Select your state or territory...</option>
-                        {jurisdictionsQuery.data?.map((j: any) => (
-                          <option key={j.id} value={j.id}>
-                            {j.name}
+                        {ALL_PLACES.map(place => (
+                          <option key={place.code} value={place.code}>
+                            {place.name}
                           </option>
                         ))}
                       </select>
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      We'll match you with programs, workflows, and resources specific to your location.
+                      We'll save this with your case, so Find Help opens on that place.
                     </p>
                   </div>
                 )}
