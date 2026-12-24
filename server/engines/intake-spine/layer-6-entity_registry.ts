@@ -54,8 +54,8 @@ export interface MessageAuthorBinding {
   verification_state: 'verified';
 }
 
-export const LAYER_VERSION = '2.7.0';
-export const RULE_VERSION = '2.7.0';
+export const LAYER_VERSION = '2.8.0';
+export const RULE_VERSION = '2.8.0';
 
 const CARE_PERSON_NAME = "[A-Z][a-z]+(?:[’'-][A-Z]?[a-z]+)*(?:[ \\t]+[A-Z][a-z]+(?:[’'-][A-Z]?[a-z]+)*){0,3}";
 const CARE_DECLARANT = `(?:I|${CARE_PERSON_NAME})`;
@@ -197,6 +197,16 @@ export const RULE_MANIFEST = {
     source: '\\b(?:Management|Properties|Property|Apartments|Realty|Rentals?|Residential|Housing|Homes|Group|Partners|Holdings|Associates|Trust|Authority|Company|Corporation|Corp|Inc|LLC|LLP|LP)$',
     flags: '',
   },
+  declared_manager_pattern: {
+    source: "\\b(?:[Mm]y|[Oo]ur|[Tt]he)[ \\t]+(?:(?:property|building|apartment)[ \\t]+)?manager(?: is|['’]s name is|,)[ \\t]+([A-Z][A-Za-z'’&-]+(?:[ \\t]+(?:[A-Z][A-Za-z'’&-]+|&)){0,6})",
+    flags: 'g',
+  },
+  declared_company_pattern: {
+    source: "\\b(?:[Mm]y|[Oo]ur|[Tt]he)[ \\t]+(?:(?:property[ \\t]+)?management[ \\t]+|rental[ \\t]+)?company(?: is|['’]s name is)(?: called)?[ \\t]+([A-Z][A-Za-z'’&-]+(?:[ \\t]+(?:[A-Z][A-Za-z'’&-]+|&)){0,6})",
+    flags: 'g',
+  },
+  unnamed_landlord_pattern: { source: "\\b[Mm]y[ \\t]+(landlord)\\b(?!['’])", flags: 'g' },
+  unnamed_landlord_policy: 'outside_quotes_only_when_the_writer_names_themselves_once_and_never_types_a_name_for_the_landlord',
   declared_landlord_type: 'organization_when_the_name_ends_in_a_business_word_else_unknown',
   contained_name_policy: 'drop_unknown_mention_inside_a_full_person_name_already_read_at_the_same_place',
   message_author_agreement: 'one_normalized_author_identity_with_all_distinct_provenance_refs',
@@ -216,6 +226,9 @@ const CLINICAL_UNCERTAIN_REMAINDER = regexFromManifest(RULE_MANIFEST.clinical_un
 const CLINICAL_BUSINESS_SUFFIX = regexFromManifest(RULE_MANIFEST.clinical_business_suffix_pattern);
 const DECLARED_AUTHOR_PATTERN = regexFromManifest(RULE_MANIFEST.declared_author_pattern);
 const DECLARED_LANDLORD_PATTERN = regexFromManifest(RULE_MANIFEST.declared_landlord_pattern);
+const DECLARED_MANAGER_PATTERN = regexFromManifest(RULE_MANIFEST.declared_manager_pattern);
+const DECLARED_COMPANY_PATTERN = regexFromManifest(RULE_MANIFEST.declared_company_pattern);
+const UNNAMED_LANDLORD_PATTERN = regexFromManifest(RULE_MANIFEST.unnamed_landlord_pattern);
 const DECLARED_LANDLORD_BUSINESS = regexFromManifest(RULE_MANIFEST.declared_landlord_business_pattern);
 const AMBIGUOUS_NAME_PATTERNS = RULE_MANIFEST.ambiguous_name_patterns.map(regexFromManifest);
 const ORG_PATTERNS = RULE_MANIFEST.organization_patterns.map(regexFromManifest);
@@ -245,6 +258,10 @@ export function processLayer6(input: Layer6Input): EngineResult<Entity[]> {
   const unresolved: UnresolvedDependency[] = [];
   const entityMap = new Map<string, Entity>();
   const personEvidenceByArtifact = new Map<string, Set<string>>();
+
+  const landlord_is_named = artifacts.some(artifact => artifact.spans.some(span =>
+    span.source_kind === 'declared_statement'
+    && Array.from(span.text.matchAll(DECLARED_LANDLORD_PATTERN)).some(match => !isExcludedPersonMention(match[1]))));
 
   for (const artifact of artifacts) {
     if (artifact.extraction_status !== 'success') {
@@ -325,16 +342,30 @@ export function processLayer6(input: Layer6Input): EngineResult<Entity[]> {
       const text = span.text;
 
       if (span.source_kind === 'declared_statement') {
-        for (const match of text.matchAll(DECLARED_LANDLORD_PATTERN)) {
-          const rawName = match[1];
-          if (isExcludedPersonMention(rawName)) continue;
-          addEntity(
-            entityMap,
-            rawName,
-            DECLARED_LANDLORD_BUSINESS.test(rawName) ? 'organization' : 'unknown',
-            artifact.artifact_key,
-            span.start_offset + match.index + match[0].length - rawName.length,
-          );
+        for (const pattern of [DECLARED_LANDLORD_PATTERN, DECLARED_MANAGER_PATTERN, DECLARED_COMPANY_PATTERN]) {
+          for (const match of text.matchAll(pattern)) {
+            const rawName = match[1];
+            if (isExcludedPersonMention(rawName)) continue;
+            addEntity(
+              entityMap,
+              rawName,
+              pattern === DECLARED_COMPANY_PATTERN || DECLARED_LANDLORD_BUSINESS.test(rawName) ? 'organization' : 'unknown',
+              artifact.artifact_key,
+              span.start_offset + match.index + match[0].length - rawName.length,
+            );
+          }
+        }
+        if (declaredAuthors.length === 1 && !landlord_is_named) {
+          for (const match of text.matchAll(UNNAMED_LANDLORD_PATTERN)) {
+            if (isInsideQuotes(text, match.index)) continue;
+            addEntity(
+              entityMap,
+              match[1],
+              'unknown',
+              artifact.artifact_key,
+              span.start_offset + match.index + match[0].length - match[1].length,
+            );
+          }
         }
       }
 

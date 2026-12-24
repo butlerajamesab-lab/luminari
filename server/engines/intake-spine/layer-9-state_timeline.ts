@@ -41,8 +41,8 @@ export interface Layer9Input {
   artifacts: ParsedArtifact[];
 }
 
-export const LAYER_VERSION = '2.8.0';
-export const RULE_VERSION = '2.8.0';
+export const LAYER_VERSION = '2.9.0';
+export const RULE_VERSION = '2.9.0';
 
 type StateRule = {
   regex: { source: string; flags: string };
@@ -71,6 +71,11 @@ export const RULE_MANIFEST: {
   attribution_scope: 'sentence';
   mention_binding: 'exact_extracted_mention_offsets_only';
   ambiguous_entity_policy: 'unresolved';
+  /** Layer 6's name for "my landlord" when the writer gives no name. */
+  unnamed_landlord_name: 'landlord';
+  landlord_received_pattern: { source: string; flags: string };
+  landlord_to_writer_before_pattern: { source: string; flags: string };
+  landlord_to_writer_after_pattern: { source: string; flags: string };
   missing_date_policy: 'null';
   from_state_policy: 'null_without_explicit_prior_state_rule';
   semantic_substrate_version: string;
@@ -146,6 +151,19 @@ export const RULE_MANIFEST: {
   attribution_scope: 'sentence',
   mention_binding: 'exact_extracted_mention_offsets_only',
   ambiguous_entity_policy: 'unresolved',
+  unnamed_landlord_name: 'landlord',
+  landlord_to_writer_before_pattern: {
+    source: '\\blandlord\\b.*\\b(?:me|us|I|we)\\b(?!.*\\b(?:he|she|they|his|her|their|about|landlord)\\b)',
+    flags: 'is',
+  },
+  landlord_to_writer_after_pattern: {
+    source: '^\\s+(?:(?:to|on|in|at|under|against)\\s+)?(?:me|us|my|our)\\b',
+    flags: 'i',
+  },
+  landlord_received_pattern: {
+    source: '\\blandlord(?:\\s+(?:has|had|also|just|recently|already))*\\s+(?:is|was|been|being|gets?|getting|got|gotten|receiv(?:es?|ed|ing))(?:\\s+(?:also|just|recently|already|being|a|an|the))*\\s*$',
+    flags: 'i',
+  },
   missing_date_policy: 'null',
   from_state_policy: 'null_without_explicit_prior_state_rule',
   semantic_substrate_version: SEMANTIC_SUBSTRATE_VERSION,
@@ -160,6 +178,9 @@ const STATE_RULES = RULE_MANIFEST.state_rules.map(rule => ({
   pattern: regexFromManifest(rule.regex),
   notYetBefore: rule.not_yet_before ? regexFromManifest(rule.not_yet_before) : null,
 }));
+const LANDLORD_TO_WRITER_BEFORE = regexFromManifest(RULE_MANIFEST.landlord_to_writer_before_pattern);
+const LANDLORD_TO_WRITER_AFTER = regexFromManifest(RULE_MANIFEST.landlord_to_writer_after_pattern);
+const LANDLORD_RECEIVED = regexFromManifest(RULE_MANIFEST.landlord_received_pattern);
 const DATE_RULES = RULE_MANIFEST.date_rules.map(rule => ({ ...rule, pattern: regexFromManifest(rule.regex) }));
 
 export function processLayer9(input: Layer9Input): EngineResult<StateTransition[]> {
@@ -224,12 +245,17 @@ export function processLayer9(input: Layer9Input): EngineResult<StateTransition[
             });
             continue;
           }
-          const entities = entitiesMentionedInSentence(
-            input.entities,
-            artifact.artifact_key,
-            span.start_offset,
-            bounds.start,
-            bounds.end,
+          const entities = without_landlord_who_acted(
+            entitiesMentionedInSentence(
+              input.entities,
+              artifact.artifact_key,
+              span.start_offset,
+              bounds.start,
+              bounds.end,
+            ),
+            rule.domain,
+            span.text.substring(bounds.start, match.index) + (/^(?:was|been|got) /i.exec(match[0])?.[0] ?? ''),
+            span.text.substring(match.index + match[0].length, bounds.end),
           );
 
           if (entities.length === 0) {
@@ -330,6 +356,20 @@ function entitiesMentionedInSentence(
     }
   }
   return Array.from(matches.values()).sort((a, b) => a.entity_id.localeCompare(b.entity_id));
+}
+
+/**
+ * In "my landlord gave me a 14-day notice" the notice is the writer's. An
+ * unnamed landlord is left out only when the words say so: the landlord comes
+ * after ("I was evicted by my landlord"), or did it to "me". Anything else,
+ * such as "my landlord is getting evicted", keeps both names and is held.
+ */
+function without_landlord_who_acted(entities: Entity[], domain: string, words_before: string, words_after: string): Entity[] {
+  if (domain !== 'housing' || entities.length < 2) return entities;
+  const to_writer = !/\blandlord\b/i.test(words_before)
+    || (!LANDLORD_RECEIVED.test(words_before)
+      && (LANDLORD_TO_WRITER_BEFORE.test(words_before) || LANDLORD_TO_WRITER_AFTER.test(words_after)));
+  return to_writer ? entities.filter(entity => entity.canonical_name !== RULE_MANIFEST.unnamed_landlord_name) : entities;
 }
 
 function extractDate(sentence: string): string | null {
