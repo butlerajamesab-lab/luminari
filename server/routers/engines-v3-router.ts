@@ -24,7 +24,7 @@ export const enginesV3Router = router({
     return getTransparencyStats();
   }),
 
-  generateExplainer: protectedProcedure
+  generateExplainer: adminProcedure
     .input(z.object({
       patternId: z.number().optional(),
       patternName: z.string().optional(),
@@ -46,7 +46,7 @@ export const enginesV3Router = router({
       });
     }),
 
-  generateBrief: protectedProcedure
+  generateBrief: adminProcedure
     .input(z.object({
       briefType: z.enum(["accountability_report", "crisis_warning", "enforcement_gap_brief", "industry_overview"]),
       industry: z.string().optional(),
@@ -107,7 +107,7 @@ export const enginesV3Router = router({
     return getCollaborationStats();
   }),
 
-  registerPartner: protectedProcedure
+  registerPartner: adminProcedure
     .input(z.object({
       name: z.string(),
       organization: z.string().optional(),
@@ -143,7 +143,7 @@ export const enginesV3Router = router({
       return listPartners(input);
     }),
 
-  createShare: protectedProcedure
+  createShare: adminProcedure
     .input(z.object({
       dossierId: z.number(),
       partnerId: z.number(),
@@ -157,7 +157,7 @@ export const enginesV3Router = router({
       });
     }),
 
-  revokeShare: protectedProcedure
+  revokeShare: adminProcedure
     .input(z.object({ shareId: z.number() }))
     .mutation(async ({ input }) => {
       return withEngineTracking({ engineId: ENGINE_IDS.COLLABORATION, caseId: 0 }, async () => {
@@ -188,7 +188,7 @@ export const enginesV3Router = router({
       return listSharesForDossier(input.dossierId);
     }),
 
-  addComment: protectedProcedure
+  addComment: adminProcedure
     .input(z.object({
       shareId: z.number(),
       partnerId: z.number(),
@@ -208,7 +208,7 @@ export const enginesV3Router = router({
       return getCommentsForShare(input.shareId);
     }),
 
-  addRedaction: protectedProcedure
+  addRedaction: adminProcedure
     .input(z.object({
       dossierId: z.number(),
       sectionId: z.number().optional(),

@@ -2,7 +2,7 @@
  * Systemic Strategy Pathfinding Engine — tRPC Router
  */
 import { z } from "zod";
-import { protectedProcedure, router } from "../_core/trpc";
+import { protectedProcedure, router, adminProcedure } from "../_core/trpc";
 import {
   selectStrategy,
   calculateSuccessProbability,
@@ -76,7 +76,7 @@ export const systemicStrategyRouter = router({
     }),
 
   /** Generate a strategy path for a pattern */
-  generatePath: protectedProcedure
+  generatePath: adminProcedure
     .input(z.object({
       patternId: z.string(),
       strategyId: z.string(),
@@ -93,12 +93,12 @@ export const systemicStrategyRouter = router({
     }),
 
   /** Evaluate all active patterns and generate strategy paths */
-  evaluateAll: protectedProcedure.mutation(async () => {
+  evaluateAll: adminProcedure.mutation(async () => {
     return evaluatePatternsForStrategies();
   }),
 
   /** Update a strategy step status — with automated paperwork trigger */
-  updateStep: protectedProcedure
+  updateStep: adminProcedure
     .input(z.object({
       stepId: z.string(),
       status: z.string(),
@@ -135,7 +135,7 @@ export const systemicStrategyRouter = router({
     }),
 
   /** Update a strategy path status */
-  updatePathStatus: protectedProcedure
+  updatePathStatus: adminProcedure
     .input(z.object({
       pathId: z.string(),
       status: z.string(),
@@ -146,7 +146,7 @@ export const systemicStrategyRouter = router({
     }),
 
   /** Trigger paperwork for all eligible steps in a path */
-  triggerPathPaperwork: protectedProcedure
+  triggerPathPaperwork: adminProcedure
     .input(z.object({
       pathId: z.string(),
       caseId: z.number(),

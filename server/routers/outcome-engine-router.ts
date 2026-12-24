@@ -2,7 +2,7 @@
  * Outcome & Feedback Engine — tRPC Router
  */
 import { z } from "zod";
-import { protectedProcedure, router } from "../_core/trpc";
+import { protectedProcedure, router, adminProcedure } from "../_core/trpc";
 import {
   recordOutcome,
   updateOutcomeMetrics,
@@ -31,7 +31,7 @@ export const outcomeEngineRouter = router({
   }),
 
   /** Record a new outcome for a completed strategy path */
-  recordOutcome: protectedProcedure
+  recordOutcome: adminProcedure
     .input(z.object({
       pathId: z.string(),
       strategyId: z.string(),
@@ -49,7 +49,7 @@ export const outcomeEngineRouter = router({
     }),
 
   /** Update outcome with post-intervention metrics */
-  updateMetrics: protectedProcedure
+  updateMetrics: adminProcedure
     .input(z.object({
       outcomeId: z.string(),
       outcomeStatus: z.string().optional(),
@@ -67,7 +67,7 @@ export const outcomeEngineRouter = router({
     }),
 
   /** Record a granular metric measurement */
-  recordMetric: protectedProcedure
+  recordMetric: adminProcedure
     .input(z.object({
       outcomeId: z.string(),
       metricName: z.string(),
@@ -81,7 +81,7 @@ export const outcomeEngineRouter = router({
     }),
 
   /** Trigger full feedback loop for a completed outcome */
-  triggerFeedback: protectedProcedure
+  triggerFeedback: adminProcedure
     .input(z.object({ outcomeId: z.string() }))
     .mutation(async ({ input }) => {
       return withEngineTracking({ engineId: ENGINE_IDS.OUTCOME, caseId: 0 }, async () => {

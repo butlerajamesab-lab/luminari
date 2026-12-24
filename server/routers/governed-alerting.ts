@@ -9,7 +9,7 @@
  */
 
 import { z } from "zod";
-import { protectedProcedure, router } from "../_core/trpc";
+import { protectedProcedure, router, adminProcedure } from "../_core/trpc";
 import {
   countAwaitingReview,
   createReviewSubscription,
@@ -19,6 +19,7 @@ import {
   listReviewSubscriptions,
   runGovernedCandidateAlerting,
 } from "../alerting/governed-candidate-alerts";
+import { owner_scope_for, require_changed } from "../alerting/subscription-owner";
 
 export const governedAlertingRouter = router({
   /** Awaiting-review count from the true candidate store. */
@@ -61,13 +62,14 @@ export const governedAlertingRouter = router({
 
   deleteSubscription: protectedProcedure
     .input(z.object({ subscriptionId: z.number() }))
-    .mutation(async ({ input }) => {
-      await deleteReviewSubscription(input.subscriptionId);
+    .mutation(async ({ ctx, input }) => {
+      const removed = await deleteReviewSubscription(input.subscriptionId, owner_scope_for(ctx.user));
+      require_changed(removed, "Alert subscription not found.");
       return { deleted: true };
     }),
 
   /** Run one deterministic evaluation pass; records new deliveries. */
-  runEvaluation: protectedProcedure.mutation(async () => {
+  runEvaluation: adminProcedure.mutation(async () => {
     return runGovernedCandidateAlerting();
   }),
 

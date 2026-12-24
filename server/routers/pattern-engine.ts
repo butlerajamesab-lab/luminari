@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { protectedProcedure, router } from "../_core/trpc";
+import { protectedProcedure, router, adminProcedure } from "../_core/trpc";
 import { db } from "../db";
 import { eq, and, desc, sql } from "drizzle-orm";
 import { governedPatternStrategyBoost } from "../governance-hooks";
@@ -82,7 +82,7 @@ function nameSimilar(a: string, b: string): boolean {
 export const patternEngineRouter = router({
 
   // ─── P1: Cluster Entities (Levenshtein similarity) ─────────────────
-  clusterEntities: protectedProcedure
+  clusterEntities: adminProcedure
     .input(z.object({ caseIds: z.array(z.number()).optional() }))
     .mutation(async ({ input }) => {
       const now = Date.now();
@@ -178,7 +178,7 @@ export const patternEngineRouter = router({
     }),
 
   // ─── P2: Cluster Conduct (exact type match) ───────────────────────
-  clusterConduct: protectedProcedure
+  clusterConduct: adminProcedure
     .input(z.object({ caseIds: z.array(z.number()).optional() }))
     .mutation(async ({ input }) => {
       const now = Date.now();
@@ -262,7 +262,7 @@ export const patternEngineRouter = router({
     }),
 
   // ─── P3: Detect Case Links ─────────────────────────────────────────
-  detectCaseLinks: protectedProcedure
+  detectCaseLinks: adminProcedure
     .input(z.object({ caseIds: z.array(z.number()).optional() }))
     .mutation(async ({ input }) => {
       const now = Date.now();
@@ -324,7 +324,7 @@ export const patternEngineRouter = router({
     }),
 
   // ─── P4: Generate Systemic Inferences (template-based) ─────────────
-  generateSystemicInferences: protectedProcedure
+  generateSystemicInferences: adminProcedure
     .mutation(async () => {
       const now = Date.now();
       const entityClusters = await db.select().from(patternEntityClusters);
@@ -424,7 +424,7 @@ export const patternEngineRouter = router({
     }),
 
   // ─── P5: Apply Feedback Loop ────────────────────────────────────────
-  applyFeedbackLoop: protectedProcedure
+  applyFeedbackLoop: adminProcedure
     .input(z.object({ caseId: z.number() }))
     .mutation(async ({ input }) => {
       const now = Date.now();
@@ -490,7 +490,7 @@ export const patternEngineRouter = router({
     }),
 
   // ─── Full Pattern Run ───────────────────────────────────────────────
-  runFullAggregation: protectedProcedure
+  runFullAggregation: adminProcedure
     .input(z.object({ caseIds: z.array(z.number()).optional() }))
     .mutation(async ({ input }) => {
       return withEngineTracking({

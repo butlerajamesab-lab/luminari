@@ -19,7 +19,7 @@ export const enginesV2Router = router({
   // ═══════════════════════════════════════════
 
   // Enforcement Actions
-  ingestEnforcementAction: protectedProcedure
+  ingestEnforcementAction: adminProcedure
     .input(z.object({
       agencyName: z.string(),
       entityName: z.string(),
@@ -58,7 +58,7 @@ export const enginesV2Router = router({
   }),
 
   // Litigation Cases
-  ingestLitigationCase: protectedProcedure
+  ingestLitigationCase: adminProcedure
     .input(z.object({
       courtName: z.string(),
       jurisdiction: z.string().optional(),
@@ -100,7 +100,7 @@ export const enginesV2Router = router({
   }),
 
   // Investigative Reports
-  ingestInvestigativeReport: protectedProcedure
+  ingestInvestigativeReport: adminProcedure
     .input(z.object({
       publicationName: z.string(),
       reportTitle: z.string(),
@@ -137,7 +137,7 @@ export const enginesV2Router = router({
   }),
 
   // Oversight Reports
-  ingestOversightReport: protectedProcedure
+  ingestOversightReport: adminProcedure
     .input(z.object({
       oversightBody: z.string(),
       reportTitle: z.string(),

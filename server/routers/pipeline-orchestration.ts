@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { protectedProcedure, router } from "../_core/trpc";
+import { protectedProcedure, router, adminProcedure } from "../_core/trpc";
 import { db } from "../db";
 import { eq, and, desc } from "drizzle-orm";
 import { engineRunsCanonical as engineRuns } from "../engine-runs-schema";
@@ -135,7 +135,7 @@ export const pipelineOrchestrationRouter = router({
       return run ?? null;
     }),
 
-  cancelRun: protectedProcedure
+  cancelRun: adminProcedure
     .input(z.object({ runId: z.number() }))
     .mutation(async ({ input }) => {
       await db.update(engineRuns)

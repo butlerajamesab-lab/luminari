@@ -15,7 +15,7 @@
  *   registry.getSignals
  *   registry.getCounts
  */
-import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
+import { router, publicProcedure, adminProcedure } from "../_core/trpc";
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import * as registry_db from "../registry-db";
@@ -465,7 +465,7 @@ export const issueReportsRouter = router({
     };
   }),
 
-  resolve: publicProcedure
+  resolve: adminProcedure
     .input(z.object({
       id: z.number(),
       status: z.enum(["reviewed", "resolved", "dismissed"]),

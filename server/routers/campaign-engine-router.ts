@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { protectedProcedure, router } from "../_core/trpc";
+import { protectedProcedure, router, adminProcedure } from "../_core/trpc";
 import { withEngineTracking, ENGINE_IDS } from "../engine-entrypoint-wrapper";
 import {
   checkAndCreateCampaigns,
@@ -24,13 +24,13 @@ import {
 
 export const campaignEngineRouter = router({
   // Auto-create campaigns from critical patterns
-  autoCreate: protectedProcedure
+  autoCreate: adminProcedure
     .mutation(async () => {
       return withEngineTracking({ engineId: ENGINE_IDS.CAMPAIGN, caseId: 0 }, () => checkAndCreateCampaigns());
     }),
 
   // Manual campaign creation
-  create: protectedProcedure
+  create: adminProcedure
     .input(z.object({
       name: z.string(),
       patternId: z.string().optional(),
@@ -69,7 +69,7 @@ export const campaignEngineRouter = router({
     }),
 
   // Advance stage
-  advanceStage: protectedProcedure
+  advanceStage: adminProcedure
     .input(z.object({
       campaignId: z.string(),
       notes: z.string().optional(),
@@ -79,7 +79,7 @@ export const campaignEngineRouter = router({
     }),
 
   // Link reform package
-  linkReformPackage: protectedProcedure
+  linkReformPackage: adminProcedure
     .input(z.object({
       campaignId: z.string(),
       reformPackageId: z.string(),
@@ -92,7 +92,7 @@ export const campaignEngineRouter = router({
     }),
 
   // Coalition members
-  addMember: protectedProcedure
+  addMember: adminProcedure
     .input(z.object({
       campaignId: z.string(),
       memberType: z.string(),
@@ -115,7 +115,7 @@ export const campaignEngineRouter = router({
     }),
 
   // Campaign targets
-  addTarget: protectedProcedure
+  addTarget: adminProcedure
     .input(z.object({
       campaignId: z.string(),
       targetType: z.string(),
@@ -137,7 +137,7 @@ export const campaignEngineRouter = router({
       return getCampaignTargets(input.campaignId);
     }),
 
-  updateTargetStatus: protectedProcedure
+  updateTargetStatus: adminProcedure
     .input(z.object({
       targetId: z.string(),
       status: z.string(),
@@ -151,7 +151,7 @@ export const campaignEngineRouter = router({
     }),
 
   // Actions
-  logAction: protectedProcedure
+  logAction: adminProcedure
     .input(z.object({
       campaignId: z.string(),
       stageNumber: z.number(),
@@ -179,7 +179,7 @@ export const campaignEngineRouter = router({
     }),
 
   // Outcomes
-  recordOutcome: protectedProcedure
+  recordOutcome: adminProcedure
     .input(z.object({
       campaignId: z.string(),
       result: z.string(),

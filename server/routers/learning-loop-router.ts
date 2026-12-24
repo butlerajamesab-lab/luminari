@@ -2,7 +2,7 @@
  * Strategy Learning Loop — tRPC Router
  */
 import { z } from "zod";
-import { protectedProcedure, router } from "../_core/trpc";
+import { protectedProcedure, router, adminProcedure } from "../_core/trpc";
 import {
   completeStrategyPathWithOutcome,
   processPendingFeedback,
@@ -22,7 +22,7 @@ export const learningLoopRouter = router({
   }),
 
   /** Complete a strategy path and record its outcome in one step */
-  completePathWithOutcome: protectedProcedure
+  completePathWithOutcome: adminProcedure
     .input(z.object({
       pathId: z.string(),
       outcomeStatus: z.enum(["successful", "partial", "failed"]),
@@ -40,17 +40,17 @@ export const learningLoopRouter = router({
     }),
 
   /** Process all pending feedback (batch) */
-  processPendingFeedback: protectedProcedure.mutation(async () => {
+  processPendingFeedback: adminProcedure.mutation(async () => {
     return processPendingFeedback();
   }),
 
   /** Recalculate strategy weights from success rates */
-  recalculateWeights: protectedProcedure.mutation(async () => {
+  recalculateWeights: adminProcedure.mutation(async () => {
     return recalculateStrategyWeights();
   }),
 
   /** Run full learning cycle: feedback → weights → re-evaluation */
-  runFullCycle: protectedProcedure.mutation(async () => {
+  runFullCycle: adminProcedure.mutation(async () => {
     return runFullLearningCycle();
   }),
 
@@ -60,7 +60,7 @@ export const learningLoopRouter = router({
   }),
 
   /** Manually trigger a scheduled feedback cycle */
-  triggerScheduledCycle: protectedProcedure.mutation(async () => {
+  triggerScheduledCycle: adminProcedure.mutation(async () => {
     return runScheduledFeedbackCycle();
   }),
 });

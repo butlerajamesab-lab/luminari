@@ -29,6 +29,7 @@
 
 import { and, desc, eq } from "drizzle-orm";
 import { db, pool } from "../db";
+import { within_owner_scope, type SubscriptionOwnerScope } from "./subscription-owner";
 import {
   alertDeliveryLog,
   alertEvents,
@@ -314,15 +315,22 @@ export async function listReviewSubscriptions(): Promise<ReviewAlertSubscription
   return rows.map(rowToSubscription);
 }
 
-export async function deleteReviewSubscription(subscriptionId: number): Promise<void> {
-  await db
+/** Returns false when no review subscription in the caller's scope has that id. */
+export async function deleteReviewSubscription(
+  subscriptionId: number,
+  owner_scope: SubscriptionOwnerScope,
+): Promise<boolean> {
+  const removed = await db
     .delete(alertSubscriptions)
     .where(
       and(
         eq(alertSubscriptions.id, subscriptionId),
         eq(alertSubscriptions.subscriptionType, GOVERNED_CANDIDATE_SUBSCRIPTION_TYPE),
+        within_owner_scope(owner_scope),
       ),
-    );
+    )
+    .returning({ id: alertSubscriptions.id });
+  return removed.length > 0;
 }
 
 async function loadExistingAlertKeys(): Promise<Set<string>> {
