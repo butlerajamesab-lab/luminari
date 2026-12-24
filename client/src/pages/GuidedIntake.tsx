@@ -2,6 +2,8 @@ import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
+import { focus_question } from "@/lib/focus-question";
+import { QuietCrisisLine } from "@/components/benefits/QuietCrisisLine";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { ActByDateField, use_act_by_date } from "@/components/ActByDateField";
@@ -195,6 +197,8 @@ export default function GuidedIntake() {
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const suggestionsRef = useRef<HTMLDivElement>(null);
+  /** True once the person sends an answer or goes back to the questions, so a restored draft opens at the top. */
+  const person_moved_on = useRef(false);
 
   // tRPC mutations
   const autoDetect = trpc.intake.autoDetect.useMutation();
@@ -318,7 +322,7 @@ export default function GuidedIntake() {
   // Focus textarea when question changes
   useEffect(() => {
     if (phase === "questions") {
-      setTimeout(() => textareaRef.current?.focus(), 300);
+      setTimeout(() => focus_question(textareaRef.current, person_moved_on.current), 300);
     }
   }, [currentQuestion, phase]);
 
@@ -352,6 +356,7 @@ export default function GuidedIntake() {
     const text = currentInput.trim();
     if (!text || !currentQuestion) return;
 
+    person_moved_on.current = true;
     const updatedAnswers = { ...answers, [currentQuestion.id]: text };
     setAnswers(updatedAnswers);
     setCurrentInput("");
@@ -497,6 +502,7 @@ export default function GuidedIntake() {
 
   // Go back to questions
   const handleBackToQuestions = () => {
+    person_moved_on.current = true;
     setPhase("questions");
     setSelectedPipeline(null);
   };
@@ -530,6 +536,7 @@ export default function GuidedIntake() {
           )}
         </div>
       </header>
+      <QuietCrisisLine />
 
       {/* ─── Progress ─── */}
       <div className="px-4 sm:px-6 pt-3">

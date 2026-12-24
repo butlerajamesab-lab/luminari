@@ -1,3 +1,4 @@
+import { correct_reference_entry } from "../services/reference-entry-corrections";
 import { z } from "zod";
 import { router, publicProcedure } from "../_core/trpc";
 import { db, query_with_diagnostics } from "../db";
@@ -107,7 +108,7 @@ export const agencyMetricsRouter = router({
 
       const hasMore = result.rows.length > limit;
       return {
-        items: result.rows.slice(0, limit),
+        items: result.rows.slice(0, limit).map(correct_reference_entry),
         limit,
         has_more: hasMore,
         projection_contract: "lighthouse_workflow_accountability_catalog_v1",

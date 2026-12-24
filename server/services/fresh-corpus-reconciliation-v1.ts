@@ -1,10 +1,11 @@
 import crypto from "node:crypto";
 import { StringDecoder } from "node:string_decoder";
 import JSZip from "jszip";
-import { workbookSheets, create_worksheet_validator, resolve_shared_string } from "./xlsx-workbook-structure";
+import { workbookSheets, create_worksheet_validator, resolve_shared_string, workbook_elements } from "./xlsx-workbook-structure";
 import { getPool } from "../db";
 import { download_resolved_corpus_artifact } from "./corpus-source-resolution";
 import { apply_source_corrections } from "./corpus-source-corrections";
+import { import_waiting_for_check } from "./corpus-import-release";
 
 export const FRESH_CORPUS_ENGINE_VERSION = "fresh_corpus_reconciliation_v1.2.7";
 export const FRESH_CORPUS_PARSER_VERSION = "fresh_registry_typed_parser_v1.2.6";
@@ -284,9 +285,7 @@ function parseXlsxRowXml(xml: string, shared: string[], fallbackRow: number): Pa
   const rowNumber = Number(xml.match(/<row\b[^>]*\br="(\d+)"/)?.[1] ?? fallbackRow);
   const values: string[] = [];
   const cells: XlsxSourceRow["cells"] = [];
-  for (const cell of xml.matchAll(/<c\b([^>]*)>([\s\S]*?)<\/c>/g)) {
-    const attrs = cell[1];
-    const body = cell[2];
+  for (const { attributes: attrs, body } of workbook_elements(xml, "c")) {
     const reference = attrs.match(/\br="([A-Z]+\d+)"/)?.[1] ?? `A${rowNumber}`;
     const columnReference = reference.match(/^([A-Z]+)/)?.[1] ?? "A";
     let index = 0;
@@ -363,10 +362,10 @@ export async function forEachXlsxRow(
   consume: (row: XlsxSourceRow) => Promise<void> | void,
 ): Promise<number> {
   const zip = await JSZip.loadAsync(buffer);
-  const sharedXml = await zip.file("xl/sharedStrings.xml")?.async("text");
+  const shared_xml = await zip.file("xl/sharedStrings.xml")?.async("text");
   const shared: string[] = [];
-  if (sharedXml) {
-    for (const si of sharedXml.matchAll(/<si\b[^>]*>([\s\S]*?)<\/si>/g)) shared.push(xmlCellText(si[1]));
+  if (shared_xml) {
+    for (const { body } of workbook_elements(shared_xml, "si")) shared.push(xmlCellText(body));
   }
   const workbookXml = await zip.file("xl/workbook.xml")?.async("text");
   const relsXml = await zip.file("xl/_rels/workbook.xml.rels")?.async("text");
@@ -1550,14 +1549,20 @@ async function finalizeRun(runId: string): Promise<void> {
   const jurisdictionConflicts = Number(candidateResult.rows[0]?.jurisdiction_conflicts ?? 0);
   const receiptHash = sha256(stable({ engine_version: FRESH_CORPUS_ENGINE_VERSION, run_id: runId,
     artifact_receipts: receiptRows.rows, identity_count: identities.identities, candidate_count: candidateCount }));
-  await pool.query(`update public.luminari_corpus_rebuild_run_v1 set status=$2,artifact_count=$3,candidate_count=$4,identity_count=$5,unresolved_count=$6,completed_at=now(),receipt_hash=$7,result_json=$8::jsonb where run_id=$1`,
-    [runId, failed ? "completed_with_failures" : "completed", Number(artifactResult.rows[0]?.n ?? 0), candidateCount, identities.identities,
+  await pool.query(`update public.luminari_corpus_rebuild_run_v1 set status=$2,artifact_count=$3,candidate_count=$4,identity_count=$5,unresolved_count=$6,completed_at=now(),receipt_hash=$7,result_json=$8::jsonb where run_id=$1 and status in ('queued','running')`,
+    [runId, failed ? "completed_with_failures" : import_waiting_for_check, Number(artifactResult.rows[0]?.n ?? 0), candidateCount, identities.identities,
       identities.unresolved + jurisdictionConflicts, receiptHash,
       JSON.stringify({ artifact_status_counts: statusCounts, identity_conflicts: identities.unresolved, jurisdiction_conflicts: jurisdictionConflicts, parser_version: FRESH_CORPUS_PARSER_VERSION })]);
 }
 
 export async function runFreshCorpusRebuildBatch(runId: string, limit = 8): Promise<{ processed: number; remaining: number; finalized: boolean }> {
   const pool = getPool();
+  // Only a run that is still importing can take another batch. A stopped run stays stopped,
+  // and a run the live pages already read is not sent back to waiting.
+  const run = await pool.query(`select status from public.luminari_corpus_rebuild_run_v1 where run_id=$1`, [runId]);
+  if (!["queued", "running"].includes(run.rows[0]?.status)) {
+    throw new Error(`fresh_corpus_run_not_active:${run.rows[0]?.status ?? "not_found"}`);
+  }
   const boundedLimit = Math.max(1, Math.min(20, Math.floor(limit)));
   const artifacts = await nextArtifacts(runId, boundedLimit);
   for (const artifact of artifacts) await processArtifact(runId, artifact);
@@ -1651,7 +1656,7 @@ export async function resumeFreshCorpusRebuildFromDatabase(options: { batchSize?
   for (let batch = 0; batch < maxBatches; batch += 1) {
     const result = await runFreshCorpusRebuildBatch(runId, batchSize);
     processed += result.processed;
-    if (result.finalized) return { status: "completed", run_id: runId, processed };
+    if (result.finalized) return { status: "finished", run_id: runId, processed };
     await new Promise(resolve => setTimeout(resolve, 250));
   }
   return { status: "yielded", run_id: runId, processed };
@@ -1671,10 +1676,10 @@ export async function reconcileFreshCorpusAutomatically(
                and a.status not in ('completed','failed','skipped_exact_duplicate','preserved_derivative'))
              as nonterminal_count
       from public.luminari_corpus_rebuild_run_v1 r
-     where engine_version=$1 and status in ('completed','completed_with_failures')
+     where engine_version=$1 and status in ('completed','completed_with_failures',$2)
      order by completed_at desc nulls last,started_at desc
      limit 1
-  `, [FRESH_CORPUS_ENGINE_VERSION]);
+  `, [FRESH_CORPUS_ENGINE_VERSION, import_waiting_for_check]);
   const latest_run = latest.rows[0];
   const active_artifacts = Number(manifest_sync.typed_eligible_artifacts ?? 0);
   const requires_replay = !latest_run
