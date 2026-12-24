@@ -78,6 +78,13 @@ export function shown_name_sql(name: string, office?: { agency_key: string; offi
   return `case when btrim(${name}) ~ ${quoted(WHOLE_EMAIL)} or ${raw_code_sql(name)} or strpos(${name}, ${quoted(NOT_TEXT)}) > 0 or (${name} ~ '[^[:space:]]' and ${name} ~* ${quoted(NO_NAME)}) then ${instead} else ${name} end`;
 }
 
+/** What the map calls a record: its name, or its organization's, or its kind and the start of its reference. */
+export function shown_record_label_sql(record = ""): string {
+  const at = record && `${record}.`;
+  const shown = (field: string) => `nullif(nullif(${shown_name_sql(`${at}${field}`)},''),${quoted(NAME_NOT_LISTED)})`;
+  return `coalesce(${shown("name")},${shown("organization_name")},${at}object_class || ' ' || left(${at}object_ref,16))`;
+}
+
 function agency_sql(key: string): string {
   return `case ${key} ${Object.entries(OFFICE_FAMILY_ONE).map(([family, label]) => `when ${quoted(family)} then ${quoted(label)}`).join(" ")} end`;
 }

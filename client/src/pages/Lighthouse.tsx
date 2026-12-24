@@ -1310,8 +1310,14 @@ function CommunityBoardPanel({ onClose }: { onClose: () => void }) {
 }
 
 function CanonicalCoreStats() {
-  const { nodes, edges, isLoading, jurisdictions } = useWorldIndex();
+  const { nodes, edges, isLoading, error, jurisdictions } = useWorldIndex();
   if (isLoading) return null;
+  // Without an answer these counts are unknown, and a row of zeros would say otherwise.
+  if (error) return (
+    <p role="status" style={{ color: lh.muted, fontSize: 13, marginBottom: 24 }}>
+      The knowledge library's counts couldn't be read just now. Reload the page to try again.
+    </p>
+  );
   const typeCounts = nodes.reduce((acc: Record<string, number>, n) => {
     acc[n.type] = (acc[n.type] || 0) + 1;
     return acc;

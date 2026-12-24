@@ -12,6 +12,7 @@ import {
   read_current_graph_edge_page,
   read_current_unresolved_relationship_page,
 } from "./services/current-corpus-page-reader";
+import { getCurrentGraphEdges, getCurrentGraphNodes, getCurrentUnresolvedRelationships } from "./services/current-canonical-state";
 import { architecture_layer_route, current_object_inspection_route } from "../shared/architecture-routes";
 
 let db: PGlite;
@@ -40,6 +41,11 @@ beforeAll(async () => {
       add column source_candidate_hash text,add column source_locator text,add column category text;
     update v_lighthouse_civic_object_current_v1 set run_id='run-'||civic_object_uid,
       source_content_sha256='sha-'||civic_object_uid,source_candidate_hash='candidate-'||civic_object_uid;
+    alter table v_lighthouse_civic_object_current_v1 add column target_surface text,add column section_name text,
+      add column parser_version text,add column current_run_role text,add column data_state text,add column typed_ready boolean,
+      add column jurisdiction_ready boolean,add column direct_access_ready boolean,add column field_provenance jsonb,add column reconciled_at timestamptz;
+    update v_lighthouse_civic_object_current_v1 set typed_ready=(civic_object_uid<>'b'),
+      source_locator=case civic_object_uid when 'a' then 'P12' when 'b' then 'P13' else 'P99' end;
     create table luminari_corpus_source_artifact_v1 (artifact_key text primary key,object_name text);
     insert into luminari_corpus_source_artifact_v1 values ('source-a','Colorado source.json'),('source-c','Alaska source.json');
     create table luminari_resource_transcription_revision_v1 (
@@ -62,6 +68,7 @@ beforeAll(async () => {
       ('object:d','resource','📞 303-297-1815','CO','civic_object','held','ref-d','source-d','P10','sha-d','candidate-d','{"category":"cash_assistance_income","typed_ready":false}');
     insert into v_lighthouse_civic_object_current_v1 values
       ('d','ref-d','resource','📞 303-297-1815','📞 303-297-1815','source-d','CO',null,'run-d','sha-d','candidate-d','P10','cash_assistance_income');
+    update v_lighthouse_civic_object_current_v1 set typed_ready=false where civic_object_uid='d';
     insert into luminari_corpus_source_artifact_v1 values ('source-d','Denver source.docx');
     alter table luminari_corpus_source_artifact_v1 add column artifact_role text,add column semantic_family text,
       add column content_sha256 text,add column extraction_status text,add column bucket_id text,
@@ -195,11 +202,59 @@ describe("current object connection traversal", () => {
     const beyond = await read_current_graph_node_page({ node_type: "organization", limit: 1, offset: 99 });
     expect(beyond).toMatchObject({ total: 2, items: [] });
   });
+  it("reads one kind of record without the view that reads every record", async () => {
+    bridge.query.mockClear();
+    await read_current_graph_node_page({ node_type: "organization" });
+    await read_current_graph_node_page({ node_id: "object:a" });
+    for (const [query] of bridge.query.mock.calls) {
+      expect(query).not.toContain("v_lighthouse_graph_nodes_v1");
+      expect(query.match(/v_lighthouse_civic_object_current_v1/g)).toHaveLength(1);
+    }
+  });
+  it("asks the database to stop each read itself, before 10 seconds", async () => {
+    bridge.query.mockClear();
+    await read_current_graph_node_page({ node_type: "organization" });
+    await read_current_graph_edge_page({ node_id: "object:a" });
+    await read_current_unresolved_relationship_page({ node_id: "object:a" });
+    await read_current_graph_source("object:a");
+    expect(bridge.query).toHaveBeenCalledTimes(4);
+    for (const [, , options] of bridge.query.mock.calls) {
+      // query_with_diagnostics sets a limit inside the database for these labels.
+      expect(options.label).toMatch(/^canonical_core_/);
+      expect(options.query_timeout_ms).toBeLessThan(10_000);
+    }
+  });
   it("opens an exact identity without replacing it with a similar label", async () => {
     const page = await read_current_graph_node_page({ node_id: "object:b" });
     expect(page.total).toBe(1);
     expect(page.items[0]).toMatchObject({ node_id: "object:b", node_state: "held", source_locator: "P13" });
     expect((await read_current_graph_node_page({ node_id: "object:missing" })).items).toEqual([]);
+  });
+  it("gives a record whose stored name can't be read a name that can, in every list, on both ends of a link, and in search", async () => {
+    const ADDRESS = "made.up@office.example.org";
+    const records = [["m1", ADDRESS, "Made-up office"], ["m2", "<w:tc>made-up code</w:tc>", null]];
+    for (const [uid, name, organization] of records) {
+      await db.query(`insert into v_lighthouse_civic_object_current_v1 (civic_object_uid,object_ref,object_class,name,organization_name,typed_ready) values ($1,'ref-' || $1,'made_up_kind',$2,$3,true)`, [uid, name, organization]);
+      await db.query(`insert into v_lighthouse_graph_nodes_v1 (node_id,node_type,label,node_origin,node_state,object_ref) values ('object:' || $1,'made_up_kind',$2,'civic_object','ready','ref-' || $1)`, [uid, name]);
+    }
+    await db.exec(`insert into v_lighthouse_graph_relationship_edges_v1 values ('em','object:m1','object:m2','made_up_link','source_bound','hash-m','{}');
+      insert into v_lighthouse_graph_unresolved_relationships_v1 values ('um','object:m1','made_up_link','agency','nobody','unresolved',0,'uhm','{}')`);
+    const by_kind = ["Made-up office", "made_up_kind ref-m2"];
+    expect((await read_current_graph_node_page({ node_type: "made_up_kind" })).items.map(item => item.label)).toEqual(by_kind);
+    expect((await read_current_graph_edge_page({ node_id: "object:m1" })).items).toMatchObject([{ from_label: by_kind[0], to_label: by_kind[1] }]);
+    expect((await read_current_unresolved_relationship_page({ node_id: "object:m1" })).items).toMatchObject([{ from_label: by_kind[0] }]);
+    for (const query of [ADDRESS, "made-up code"]) {
+      expect((await read_current_graph_node_page({ query })).total).toBe(0);
+      expect((await read_current_graph_node_page({ query, node_type: "made_up_kind" })).total).toBe(0);
+    }
+    const everything = JSON.stringify([
+      await read_current_graph_node_page({}), await getCurrentGraphNodes({ nodeType: "made_up_kind" }),
+      await getCurrentGraphEdges({ edgeType: "made_up_link" }), await getCurrentUnresolvedRelationships({}),
+    ]);
+    expect(everything).toContain("Made-up office");
+    expect(everything).not.toMatch(/made\.up@office|w:tc/);
+    await db.exec(`delete from v_lighthouse_civic_object_current_v1 where object_class='made_up_kind'; delete from v_lighthouse_graph_nodes_v1 where node_type='made_up_kind';
+      delete from v_lighthouse_graph_relationship_edges_v1 where edge_id='em'; delete from v_lighthouse_graph_unresolved_relationships_v1 where declaration_id='um'`);
   });
   it("binds search text as a parameter", async () => {
     expect((await read_current_graph_node_page({ query: "CO", node_type: "organization" })).total).toBe(1);
@@ -333,7 +388,8 @@ describe("current object connection traversal", () => {
   it("withholds a review when the same current UID also identifies an unreviewed or held source", async () => {
     await db.exec(`insert into v_lighthouse_civic_object_current_v1 values
       ('d','ref-d-other','resource','Different held source',null,'source-other','CO',null,'run-other','sha-other','candidate-other','P999','other')`);
-    expect((await read_current_graph_node_page({ node_id: "object:d" })).items[0]).toMatchObject({ label: "📞 303-297-1815", presentation: null });
+    const both = await read_current_graph_node_page({ node_id: "object:d" });
+    expect(both.items.map(item => [item.label, item.presentation])).toEqual([["Different held source", null], ["📞 303-297-1815", null]]);
     expect((await read_current_graph_edge_page({ node_id: "object:d" })).items[0]).toMatchObject({ from_label: null, from_presentation: null });
     await db.exec("delete from v_lighthouse_civic_object_current_v1 where object_ref='ref-d-other'");
   });
