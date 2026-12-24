@@ -6,7 +6,7 @@
  */
 
 import { z } from "zod";
-import { router, publicProcedure, protectedProcedure, adminProcedure } from "../_core/trpc";
+import { assertGateContentAccess, router, publicProcedure, protectedProcedure, adminProcedure } from "../_core/trpc";
 import { getPool } from "../db";
 import {
   getPipelineCompletionState,
@@ -91,14 +91,20 @@ export const canonicalCoreRouter = router({
     .input(z.object({ node_id: z.string().trim().min(1).max(180) }))
     .query(async ({ input }) => read_current_graph_source(input.node_id)),
 
-  /** Asked for when a signed-in person opens the file, so the link is always fresh. */
+  /** Asked for when a signed-in person opens the file, so the link is always fresh. Public reading never opens it. */
   graph_node_source_link: protectedProcedure
     .input(z.object({ node_id: z.string().trim().min(1).max(180) }))
-    .query(async ({ input }) => open_current_graph_source(input.node_id)),
+    .query(async ({ ctx, input }) => {
+      assertGateContentAccess(ctx);
+      return open_current_graph_source(input.node_id);
+    }),
 
   registry_source_read_check: adminProcedure
     .input(z.object({ object_name: z.string().min(1).max(500) }))
-    .query(async ({ input }) => check_registry_source_read(input.object_name)),
+    .query(async ({ ctx, input }) => {
+      assertGateContentAccess(ctx);
+      return check_registry_source_read(input.object_name);
+    }),
 
   graph_edge_page: publicProcedure
     .input(z.object({
