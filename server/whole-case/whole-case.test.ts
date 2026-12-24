@@ -384,10 +384,15 @@ describe("a download that breaks off", () => {
     await expect(response.arrayBuffer()).rejects.toThrow();
     file_response.writeHead(200).end(LARGE);
     stall = null;
-    await vi.waitFor(async () => expect((await ask()).status).toBe(200), { timeout: 5_000, interval: 50 });
+    // Read to its end: a download nobody takes waits, and keeps the next one out.
+    await vi.waitFor(async () => {
+      const next = await ask();
+      await next.arrayBuffer();
+      expect(next.status).toBe(200);
+    }, { timeout: 20_000, interval: 50 });
     await vi.waitFor(() => expect(made_up.log_audit).toHaveBeenCalledTimes(1));
     expect(vi.mocked(console.error).mock.calls.flat().join(" ")).toContain("didn't finish");
-  });
+  }, 30_000);
 
   it("waits for a slow connection, so a large case never fills the server", async () => {
     // 40 files of 25 MB: 1,000 MB, 25 times the largest case on December 24, 2026 (39 MB).
@@ -398,6 +403,7 @@ describe("a download that breaks off", () => {
     const request = http.request(`${site}/api/export/whole-case`, { method: "POST", headers: { "content-type": "application/json" } });
     const response = await new Promise<http.IncomingMessage>((resolve, reject) => { request.on("response", resolve).on("error", reject).end('{"case_id":1}'); });
     // It asks, and takes nothing for a while.
+    await vi.waitFor(() => expect(read).toBe(1), { timeout: 10_000 });
     await new Promise(resolve => setTimeout(resolve, 1_000));
     expect(read).toBe(1);
     let size = 0;
