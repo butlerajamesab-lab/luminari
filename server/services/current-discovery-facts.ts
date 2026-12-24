@@ -1,4 +1,5 @@
 import { getPool } from "../db";
+import { shown_name, shown_name_sql, shown_text, shown_text_sql } from "./shown-entry";
 
 export type CurrentDiscoveryFactInput = {
   query?: string;
@@ -49,7 +50,7 @@ export async function connect_discovery_office_records<T extends Record<string, 
     .filter(record => record.source_lane === 'gov_offices' && /^gof_[a-f0-9]{16,32}$/i.test(record.source_id ?? ''))
     .map(record => String(record.source_id)))];
   const offices = office_ids.length ? (await pool.query(`
-    select office_id, source_id, source_hash8, provenance
+    select office_id, source_id, source_hash8, provenance, agency_key, office_type, city
       from public.gov_offices
      where office_id = any($1::text[])
        and superseded_by is null
@@ -60,6 +61,9 @@ export async function connect_discovery_office_records<T extends Record<string, 
     const office = record.source_lane === 'gov_offices' ? by_id.get(record.source_id) : undefined;
     return {
       ...record,
+      ...(typeof record.title === 'string' ? { title: shown_name(record.title, office) } : {}),
+      ...(typeof record.body === 'string' ? { body: shown_text(record.body) } : {}),
+      ...(typeof record.phone === 'string' ? { phone: shown_text(record.phone) } : {}),
       record_link: office ? {
         record_type: 'government_office' as const,
         record_id: office.office_id as string,
@@ -90,8 +94,8 @@ export async function readCurrentDiscoveryFacts(input: CurrentDiscoveryFactInput
     params.push(`%${query}%`);
     const p = `$${params.length}`;
     where.push(`(
-      coalesce(title,'') ilike ${p}
-      or coalesce(body,'') ilike ${p}
+      ${shown_name_sql("title")} ilike ${p}
+      or ${shown_text_sql("body")} ilike ${p}
       or coalesce(category,'') ilike ${p}
       or coalesce(jurisdiction_code,'') ilike ${p}
       or coalesce(source_lane,'') ilike ${p}

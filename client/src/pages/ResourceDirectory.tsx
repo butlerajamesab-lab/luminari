@@ -1,4 +1,4 @@
-import { NO_PHONE_NUMBER, PhoneNumbers } from "@/components/PhoneNumbers";
+import { NoPhone, PhoneNumbers } from "@/components/PhoneNumbers";
 import {
   Accessibility,
   ArrowLeft,
@@ -98,6 +98,9 @@ type DirectoryResource = {
   publication_source_reference?: string | null;
   publication_review_note?: string | null;
   contacts: Contact[];
+  /** The entry has a phone we can't show, which is not the same as having none. */
+  phone_not_shown?: boolean;
+  is_crisis_help?: boolean;
   locations: ResourceLocation[];
   location_resolution?: LocationResolution | null;
 };
@@ -524,7 +527,7 @@ function ResourceCard({ resource }: { resource: DirectoryResource }) {
         )}
 
       <div className="mt-auto pt-5">
-        {!visibleContacts.some(is_phone_contact) && <p className="mb-2 text-xs text-slate-400">{NO_PHONE_NUMBER}</p>}
+        {!visibleContacts.some(is_phone_contact) && <NoPhone entry={resource} className="mb-2 text-xs text-slate-400" />}
         {visibleContacts.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {visibleContacts.map((contact) => (
