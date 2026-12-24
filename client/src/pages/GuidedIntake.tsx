@@ -22,6 +22,8 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { getLoginUrl } from "@/const";
+import { server_refusal, type ServerRefusal } from "@/lib/server-refusal";
+import { WordsKeptNotice } from "@/components/WordsKeptNotice";
 import { hand_over_words } from "@/lib/typed-words";
 
 /* ─── Types ─── */
@@ -190,15 +192,19 @@ export default function GuidedIntake() {
   const [showAllSuggestions, setShowAllSuggestions] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [phase, setPhase] = useState<"questions" | "suggestions" | "confirm">(
-    restoredDraft?.phase ?? "questions",
+    restoredDraft?.detectResult ? restoredDraft.phase : "questions",
   );
   const [useSmartDetect, setUseSmartDetect] = useState(false);
+  const [refusal, set_refusal] = useState<ServerRefusal | null>(null);
   const [mapContextApplied, setMapContextApplied] = useState(false);
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const suggestionsRef = useRef<HTMLDivElement>(null);
   /** True once the person sends an answer or goes back to the questions, so a restored draft opens at the top. */
   const person_moved_on = useRef(false);
+  /** While the notice is up it scrolls itself into view, so the question under it doesn't. */
+  const is_refused = useRef(false);
+  is_refused.current = refusal !== null;
 
   // tRPC mutations
   const autoDetect = trpc.intake.autoDetect.useMutation();
@@ -322,12 +328,13 @@ export default function GuidedIntake() {
   // Focus textarea when question changes
   useEffect(() => {
     if (phase === "questions") {
-      setTimeout(() => focus_question(textareaRef.current, person_moved_on.current), 300);
+      setTimeout(() => focus_question(textareaRef.current, person_moved_on.current && !is_refused.current), 300);
     }
   }, [currentQuestion, phase]);
 
   // Run auto-detection after each answer
   const runDetection = useCallback(async (updatedAnswers: Record<string, string>) => {
+    set_refusal(null);
     setIsDetecting(true);
     try {
       const result = await autoDetect.mutateAsync({
@@ -344,8 +351,13 @@ export default function GuidedIntake() {
         setPhase("suggestions");
         setTimeout(() => suggestionsRef.current?.scrollIntoView({ behavior: "smooth" }), 300);
       }
-    } catch {
-      // Silently fail — detection is a helper, not a blocker
+    } catch (error) {
+      // Matching is a helper, not a blocker. With no answer at all, there is nothing to show as a finding.
+      const reason = server_refusal(error);
+      if (reason) {
+        set_refusal(reason);
+        setPhase("questions");
+      }
     } finally {
       setIsDetecting(false);
     }
@@ -377,14 +389,19 @@ export default function GuidedIntake() {
     const combinedText = Object.values(answers).join(". ");
     if (!combinedText.trim()) return;
 
+    set_refusal(null);
     setIsSmartDetecting(true);
     setUseSmartDetect(true);
     try {
       const result = await smartDetect.mutateAsync({ text: combinedText });
       setDetectResult(result);
       setPhase("suggestions");
-    } catch {
-      toast.error("Expanded rule matching failed. Using standard matching instead.");
+    } catch (error) {
+      const reason = server_refusal(error);
+      if (reason) {
+        set_refusal(reason);
+        setUseSmartDetect(false);
+      } else toast.error("Expanded rule matching failed. Using standard matching instead.");
     } finally {
       setIsSmartDetecting(false);
     }
@@ -415,6 +432,7 @@ export default function GuidedIntake() {
       return;
     }
 
+    set_refusal(null);
     setIsCreating(true);
     try {
       const caseName = `${suggestion.label} — ${new Date().toLocaleDateString()}`;
@@ -456,8 +474,10 @@ export default function GuidedIntake() {
       sessionStorage.removeItem(GUIDED_INTAKE_DRAFT_KEY);
       toast.success("Your case has been created. Let's start gathering your documents.");
       setLocation(`/guide/${result.id}`);
-    } catch {
-      toast.error("Could not create the case. Please try again.");
+    } catch (error) {
+      const reason = server_refusal(error);
+      if (reason) set_refusal(reason);
+      else toast.error("Could not create the case. Please try again.");
       setIsCreating(false);
     }
   };
@@ -506,6 +526,15 @@ export default function GuidedIntake() {
     setPhase("questions");
     setSelectedPipeline(null);
   };
+
+  const refusal_notice = refusal && (
+    <WordsKeptNotice
+      key={refusal}
+      reason={refusal}
+      return_path={window.location.pathname + window.location.search}
+      on_retry={phase === "questions" ? () => void runDetection(answers) : undefined}
+    />
+  );
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -584,6 +613,7 @@ export default function GuidedIntake() {
       {/* ─── Main Content ─── */}
       <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6">
         <div className="max-w-2xl mx-auto space-y-6">
+          {phase !== "questions" && refusal_notice}
 
           {/* ─── PHASE: Questions ─── */}
           {phase === "questions" && (
@@ -634,6 +664,8 @@ export default function GuidedIntake() {
                   )}
                 </div>
               )}
+
+              {refusal_notice}
 
               {/* Current question */}
               {currentQuestion && (
@@ -691,7 +723,15 @@ export default function GuidedIntake() {
               )}
 
               {/* No more questions — prompt to see suggestions */}
-              {!currentQuestion && answeredCount > 0 && (
+              {!currentQuestion && answeredCount > 0 && !refusal && !detectResult && !isDetecting && (
+                <div className="space-y-4 py-8 text-center">
+                  <p className="text-sm text-foreground">Your answers are still here.</p>
+                  <Button onClick={() => void runDetection(answers)} className="gap-2">
+                    Look for help that fits <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </div>
+              )}
+              {!currentQuestion && answeredCount > 0 && !refusal && detectResult && (
                 <div className="text-center py-8 space-y-4">
                   <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
                     <CheckCircle2 className="h-6 w-6 text-primary" />

@@ -150,7 +150,7 @@ export default function InviteLanding() {
               <div>
                 <p className="font-medium text-foreground">Invite Redeemed!</p>
                 <p className="text-sm text-muted-foreground mt-1">
-                  {access_added ? "Your account has been upgraded." : "Your account already had this access, so nothing changed."}
+                  {access_added ? "Your account now has this access." : "Your account already had this access, so nothing changed."}
                 </p>
               </div>
               <Button onClick={() => setLocation("/welcome")} className="w-full">
@@ -201,7 +201,7 @@ export default function InviteLanding() {
               ) : (
                 <div className="space-y-3">
                   <p className="text-sm text-muted-foreground text-center">
-                    Sign in to redeem this invite and unlock your upgraded access.
+                    Sign in to use this invite.
                   </p>
                   <Button onClick={handleLogin} className="w-full" size="lg">
                     Sign In to Redeem
