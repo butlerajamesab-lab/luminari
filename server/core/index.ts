@@ -32,6 +32,7 @@ import {
   requireExpressAdmin,
   requireExpressAdminOrSystemReadToken,
 } from "../_core/express-admin-middleware";
+import { refuse_typed_words_in_address } from "../_core/typed-words-in-body";
 import { systemVisibilityRouter } from "../routes/system-visibility-router";
 import { conveyorRouter } from "../routes/conveyor-router";
 import { civicMapRouter } from "../routes/civic-map-router";
@@ -98,9 +99,11 @@ async function startServer() {
   // tRPC API
   app.use(
     "/api/trpc",
+    refuse_typed_words_in_address,
     createExpressMiddleware({
       router: appRouter,
       createContext,
+      allowMethodOverride: true,
     })
   );
   // development mode uses Vite, production mode uses static files

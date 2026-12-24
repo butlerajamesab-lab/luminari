@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
+import { resolve } from "node:path";
 import { createTRPCClient, TRPCClientError } from "@trpc/client";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { DrizzleQueryError } from "drizzle-orm";
@@ -100,6 +102,14 @@ describe("typed words travel in the body", () => {
   it("still answers a lookup by GET when it carries no text", async () => {
     expect((await get("benefits.categories")).status).toBe(200);
     expect((await get("benefits.categories", { 0: superjson.serialize(undefined) }, true)).status).toBe(200);
+  });
+
+  it.each(["server/_core/index.ts", "server/core/index.ts"])("%s takes lookups the way the app sends them", (file) => {
+    const source = readFileSync(resolve(process.cwd(), file), "utf8");
+    const mount = source.slice(source.indexOf('"/api/trpc"'));
+    const adapter = mount.indexOf("createExpressMiddleware({");
+    expect(mount.slice(0, adapter)).toContain("refuse_typed_words_in_address,");
+    expect(mount.slice(adapter, mount.indexOf("})", adapter))).toContain("allowMethodOverride: true");
   });
 
   it("still refuses to change anything by GET", async () => {
