@@ -1,5 +1,6 @@
 import { deadline_jurisdiction_code } from "./resolution-deadline-contract";
 import { find_checked_offices } from "./find-help";
+import { get_reviewed_claim_reference } from "./reviewed-claim-references";
 import {
   FIND_HELP_BY_CATEGORY,
   FIND_HELP_PROBLEMS,
@@ -80,13 +81,21 @@ const PROBLEM_BY_CLAIM: Readonly<Record<string, FindHelpProblemKey>> = {
   emp_004_retaliation_all_employment_civil_rights: "employment_discrimination",
 };
 
+/** One name for a claim, whether it came as a catalog name or a source number such as BEN-003. */
+function claim_name(claim_type: string): string {
+  const claim = claim_type.trim();
+  return (get_reviewed_claim_reference(claim)?.claim_type_id ?? claim).toLowerCase();
+}
+
 /** The Find Help problem a claim belongs to, or null when none of the six fits. */
 export function claim_problem(claim_type: string, domain?: string): FindHelpProblemKey | null {
-  const claim = claim_type.trim().toLowerCase();
+  const claim = claim_name(claim_type);
   const category = (domain ?? "").trim().toLowerCase();
   if (Object.hasOwn(PROBLEM_BY_CLAIM, claim)) return PROBLEM_BY_CLAIM[claim];
   return Object.hasOwn(FIND_HELP_BY_CATEGORY, category) ? FIND_HELP_BY_CATEGORY[category] : null;
 }
+
+const DISCRIMINATION_OFFICES = ["discrimination_state", "state_fair_housing", "fair_housing_local"];
 
 /** Offices in a problem's checked list that don't handle this claim. */
 const NOT_FOR_CLAIM: Readonly<Record<string, string[]>> = {
@@ -98,13 +107,19 @@ const NOT_FOR_CLAIM: Readonly<Record<string, string[]>> = {
   hou_001_housing_discrimination_race_national_origin_fha: ["eviction_lawyer_screening"],
   hou_002_housing_discrimination_disability_reasonable_accommodation: ["eviction_lawyer_screening"],
   hou_003_source_of_income_discrimination_housing_voucher_section_8: ["eviction_lawyer_screening"],
+  eviction_unlawful: DISCRIMINATION_OFFICES,
+  retaliatory_eviction: DISCRIMINATION_OFFICES,
+  habitability_violation: DISCRIMINATION_OFFICES,
+  illegal_rent_increase: DISCRIMINATION_OFFICES,
+  hou_004_vawa_housing_protection_dv_sa_stalking: DISCRIMINATION_OFFICES,
+  hou_005_illegal_eviction_lockout: DISCRIMINATION_OFFICES,
 };
 
 /** The offices Find Help has checked for this claim in this state, or null when it has none. */
 export function checked_offices(claim_type: string, domain: string | undefined, state_code: string | null): CheckedOffices | null {
   const problem = claim_problem(claim_type, domain);
   if (!problem || !state_code) return null;
-  const claim = claim_type.trim().toLowerCase();
+  const claim = claim_name(claim_type);
   const left_out = Object.hasOwn(NOT_FOR_CLAIM, claim) ? NOT_FOR_CLAIM[claim] : [];
   return find_checked_offices(problem, state_code, role => !left_out.includes(role));
 }

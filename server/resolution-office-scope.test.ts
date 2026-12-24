@@ -90,6 +90,26 @@ describe("offices Find Help has checked", () => {
     expect(names("hou_001_housing_discrimination_race_national_origin_fha", "Housing")).toContain("Washington State Human Rights Commission");
   });
 
+  it("keeps the discrimination office for discrimination, not for an ordinary lockout", () => {
+    for (const claim of ["hou_005_illegal_eviction_lockout", "eviction_unlawful", "habitability_violation"]) {
+      const answer = checked_offices(claim, "housing", "WA");
+      expect(answer?.offices.map(office => office.name), claim).not.toContain("Washington State Human Rights Commission");
+      expect(answer?.has_deciding_office, claim).toBe(false);
+    }
+  });
+
+  it("reads a source number as the claim it names", () => {
+    for (const [number, claim] of [
+      ["BEN-003", "ben_003_social_security_disability_ssdi_ssi_denial"],
+      ["HOU-005", "hou_005_illegal_eviction_lockout"],
+      ["EMP-005", "emp_005_wage_theft_minimum_wage_violation"],
+    ]) {
+      for (const domain of ["Benefits", "Housing", "Employment"]) {
+        expect(checked_offices(number, domain, "WA")).toEqual(checked_offices(claim, domain, "WA"));
+      }
+    }
+  });
+
   it("matches what Find Help shows, in every place", () => {
     for (const { code } of ALL_PLACES) {
       const list = find_checked_step_list("wage_theft", code);
