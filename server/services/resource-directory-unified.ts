@@ -1,4 +1,4 @@
-import { is_crisis_help, is_raw_code, shown_name_sql, shown_text_sql } from "./shown-entry";
+import { is_raw_code, shown_name_sql, shown_text_sql } from "./shown-entry";
 import { getPool } from "../db";
 import { find_phone_numbers, main_phone_number, street_address } from "@shared/contact-details";
 
@@ -712,7 +712,6 @@ function map_catalog_row(
     object_class: row.resource_type ?? null,
     has_access_point: contacts.length > 0,
     phone_not_shown: stored_contacts.some(is_unreadable_phone),
-    is_crisis_help: is_crisis_help(row.resource_category, row.service_categories),
     person_facing_ready: true,
     contacts,
     locations,

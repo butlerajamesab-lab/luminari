@@ -96,10 +96,3 @@ export function shown_saved_help<T extends object>(row: T): T {
   const { resource_name } = row as { resource_name?: unknown };
   return typeof resource_name === "string" ? { ...row, resource_name: shown_name(resource_name) } : row;
 }
-
-const CRISIS_WORDS = /crisis|hotline|lifeline|suicid|domestic.?violence|sexual.?assault|\bdv\b|mental.?health/i;
-
-/** Whether the entry is filed as crisis help, by its own category and tags. Never by anything a person typed. */
-export function is_crisis_help(...filed_under: unknown[]): boolean {
-  return filed_under.flat().some(tag => typeof tag === "string" && CRISIS_WORDS.test(tag.replaceAll("_", " ")));
-}
