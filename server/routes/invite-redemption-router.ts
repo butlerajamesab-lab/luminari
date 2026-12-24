@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { createContext } from "../_core/context";
 import { getPool } from "../db";
+import { access_after_invite } from "../invite-access";
 
 export const invite_redemption_router = Router();
 
@@ -65,6 +66,16 @@ invite_redemption_router.post("/redeem", async (req, res) => {
       throw client_error(409, "This account has already redeemed this invite.");
     }
 
+    const account = await client.query<{ role: string; plan: string }>(
+      `select role, plan from public.users where id = $1 for update`,
+      [context.user.id],
+    );
+    if (!account.rows[0]) throw new Error("Authenticated user profile was not found.");
+    const { role, plan, changed } = access_after_invite(account.rows[0], {
+      role: invite.target_role,
+      plan: invite.target_plan,
+    });
+
     const now = Date.now();
     const user_update = await client.query(
       `update public.users
@@ -73,7 +84,7 @@ invite_redemption_router.post("/redeem", async (req, res) => {
            updated_at = $3
        where id = $4
        returning id`,
-      [invite.target_role, invite.target_plan, now, context.user.id],
+      [role, plan, now, context.user.id],
     );
     if (user_update.rowCount !== 1) {
       throw new Error("Authenticated user profile was not updated.");
@@ -100,6 +111,9 @@ invite_redemption_router.post("/redeem", async (req, res) => {
       ok: true,
       target_role: invite.target_role,
       target_plan: invite.target_plan,
+      role,
+      plan,
+      changed,
       invite_status: new_status,
       use_count: new_use_count,
       max_uses,
