@@ -33,7 +33,7 @@ it("finishes the typed pass when only excluded private Batch sources remain", as
     await database.exec(`INSERT INTO storage.objects VALUES('Batch','private.docx','{"size":3,"eTag":"v1"}',now(),now());`);
     const run = await queueFreshCorpusRebuild();
     expect(await runFreshCorpusRebuildBatch(run.run_id)).toEqual({ processed: 0, remaining: 0, finalized: true });
-    expect((await database.query("SELECT status FROM luminari_corpus_rebuild_run_v1 WHERE run_id=$1", [run.run_id])).rows[0].status).toBe("completed");
+    expect((await database.query("SELECT status FROM luminari_corpus_rebuild_run_v1 WHERE run_id=$1", [run.run_id])).rows[0].status).toBe("waiting_for_check");
   } finally { await database.close(); }
 }, 30_000);
 

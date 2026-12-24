@@ -214,6 +214,7 @@ export async function read_enforcement_pathways(input: enforcement_pathway_input
       select
         civic_object_uid,
         object_ref,
+        run_id,
         source_candidate_hash,
         artifact_key,
         source_locator,
@@ -237,12 +238,15 @@ export async function read_enforcement_pathways(input: enforcement_pathway_input
         p.payload
       from public.luminari_corpus_candidate_v1 p
       join (
-        select distinct source_candidate_hash, artifact_key
+        select distinct source_candidate_hash, artifact_key, run_id
         from current_objects
       ) c
         on c.source_candidate_hash = p.candidate_hash
        and c.artifact_key = p.artifact_key
-      order by p.candidate_hash, p.artifact_key, p.created_at desc
+      join public.luminari_corpus_rebuild_run_v1 r
+        on r.run_id = p.run_id
+       and r.status = 'completed'
+      order by p.candidate_hash, p.artifact_key, (p.run_id = c.run_id) desc, p.created_at desc
     ), source_rows as (
       select
         c.*,
