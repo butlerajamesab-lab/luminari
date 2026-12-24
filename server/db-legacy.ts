@@ -2346,7 +2346,7 @@ export async function createProvenanceAuditLog(entry: {
   targetId: number;
   details?: Record<string, unknown>;
 }): Promise<number> {
-  const [result] = await db.insert(provenanceAuditLogs).values({
+  const [saved] = await db.insert(provenanceAuditLogs).values({
     caseId: entry.caseId,
     userId: entry.userId,
     actionType: entry.actionType,
@@ -2354,8 +2354,8 @@ export async function createProvenanceAuditLog(entry: {
     targetId: entry.targetId,
     details: entry.details ?? null,
     createdAt: Date.now(),
-  });
-  return result.insertId;
+  }).returning({ id: provenanceAuditLogs.id });
+  return saved.id;
 }
 
 /**

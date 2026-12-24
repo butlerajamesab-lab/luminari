@@ -360,8 +360,8 @@ export const caseStateRouter = router({
 
   // Directory resources attach by reference (UUID or gof_ hash key), never
   // by row position. Identity is link_hash = sha256(case_id:resource_ref);
-  // a repeat commit is a no-op, and removal is a soft remove — the receipt
-  // stays on record.
+  // a repeat commit is a no-op. Removal is a soft remove: the row stays, and
+  // attaching the same resource again brings it back.
   commit_resource: protectedProcedure
     .input(z.object({
       case_id: z.number(),
@@ -375,8 +375,9 @@ export const caseStateRouter = router({
         `insert into public.case_resource_links
            (case_id, user_id, resource_ref, resource_name, source_lane, link_hash, created_at)
          values ($1, $2, $3, $4, $5,
-           encode(digest($1::text || ':' || $3, 'sha256'), 'hex'), $6)
-         on conflict (link_hash) do nothing`,
+           encode(digest($1::int::text || ':' || $3::text, 'sha256'), 'hex'), $6)
+         on conflict (link_hash) do update set removed_at = null, created_at = excluded.created_at
+           where case_resource_links.removed_at is not null`,
         [
           input.case_id,
           ctx.user.id,

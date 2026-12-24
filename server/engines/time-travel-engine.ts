@@ -164,9 +164,9 @@ export async function createSnapshot(
     status: "complete",
     createdAt: Date.now(),
     createdBy: createdBy ?? null,
-  });
+  }).returning({ id: dataSnapshots.id });
 
-  return { snapshotId: inserted.insertId, recordCount, metadata };
+  return { snapshotId: inserted.id, recordCount, metadata };
 }
 
 export async function listSnapshots(limit = 20) {

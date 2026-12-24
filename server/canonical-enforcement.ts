@@ -73,12 +73,13 @@ export async function appendSignalFlowLog(entry: {
   const check = enforceSignalFlowReadOnly("INSERT");
   if (!check.passed) throw new Error(check.message);
 
-  const { rows: result } = await pool.query(
+  const { rows: [saved] } = await pool.query(
     `INSERT INTO signal_flow_logs (signal_id_sfl, vector_path, flow_density, visibility_metadata, processed_at)
-     VALUES ($1, $2, $3, $4, $5)`,
+     VALUES ($1, $2, $3, $4, $5)
+     RETURNING id`,
     [entry.signalId, entry.vectorPath, entry.flowDensity, JSON.stringify(entry.visibilityMetadata), Date.now()]
   );
-  return { id: (result as any).insertId };
+  return { id: saved.id };
 }
 
 // ─── Rule 7: NO_DEAD_ENDS ───

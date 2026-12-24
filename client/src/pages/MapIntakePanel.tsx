@@ -65,7 +65,6 @@ export default function MapIntakePanel({
   const [showAllPipelines, setShowAllPipelines] = useState(false);
   const [showPrograms, setShowPrograms] = useState(false);
   const [showOversight, setShowOversight] = useState(false);
-  const [initiating, setInitiating] = useState(false);
 
   // Fetch pipeline suggestions for this location
   const queryInput = useMemo(() => ({ lat, lng, radiusKm: 50 }), [lat, lng]);
@@ -81,9 +80,6 @@ export default function MapIntakePanel({
     staleTime: 30_000,
   });
 
-  // Init from map mutation
-  const initFromMap = trpc.lighthouse.mapIntake.initFromMap.useMutation();
-
   const detectedState = suggestions?.detectedState;
   const pipelines = suggestions?.suggestions ?? [];
   const visiblePipelines = showAllPipelines ? pipelines : pipelines.slice(0, 4);
@@ -96,23 +92,14 @@ export default function MapIntakePanel({
     (r: any) => r.type === "oversight"
   );
 
-  const handleStartIntake = async () => {
+  const handleStartIntake = () => {
     if (!isAuthenticated) {
-      toast.info("Please sign in to start an intake session");
+      toast.info("Please sign in to start your intake");
       window.location.href = getLoginUrl();
       return;
     }
-    setInitiating(true);
-    try {
-      const result = await initFromMap.mutateAsync({ lat, lng, radiusKm: 50 });
-      toast.success("Intake session created");
-      // Navigate to guided intake with the session context
-      onNavigate(`/guided-intake?mapSession=${result.sessionId}&state=${detectedState ?? ""}`);
-    } catch (err: any) {
-      toast.error(err.message || "Failed to initialize intake session");
-    } finally {
-      setInitiating(false);
-    }
+    // Only the state goes along, for the help that fits it. The exact place isn't saved, and the person still says where it happened.
+    onNavigate(detectedState ? `/guided-intake?state=${detectedState}` : "/guided-intake");
   };
 
   return (
@@ -385,38 +372,27 @@ export default function MapIntakePanel({
       >
         <button
           onClick={handleStartIntake}
-          disabled={initiating || suggestionsLoading}
+          disabled={suggestionsLoading}
           style={{
             display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
             width: "100%",
             fontFamily: fontMono, fontSize: 11, fontWeight: 600,
-            color: initiating ? lh.muted : "#0a0806",
-            background: initiating
-              ? "rgba(212,175,55,0.2)"
-              : `linear-gradient(135deg, ${lh.gold}, #c5a028)`,
+            color: "#0a0806",
+            background: `linear-gradient(135deg, ${lh.gold}, #c5a028)`,
             border: "none", borderRadius: 8,
-            padding: "10px 16px", cursor: initiating ? "wait" : "pointer",
+            padding: "10px 16px", cursor: "pointer",
             letterSpacing: "0.05em", textTransform: "uppercase",
             transition: "all 0.15s ease",
             opacity: suggestionsLoading ? 0.5 : 1,
           }}
         >
-          {initiating ? (
-            <>
-              <Loader2 size={14} style={{ animation: "spin 1s linear infinite" }} />
-              Initializing Session...
-            </>
-          ) : (
-            <>
-              <Zap size={14} />
-              Initialize Intake Session
-              <ArrowRight size={14} />
-            </>
-          )}
+          <Zap size={14} />
+          Start my intake
+          <ArrowRight size={14} />
         </button>
         {!isAuthenticated && (
           <div style={{ fontFamily: fontMono, fontSize: 9, color: lh.coral, marginTop: 6, textAlign: "center" }}>
-            Sign in required to create intake sessions
+            Sign in to start your intake
           </div>
         )}
       </div>
