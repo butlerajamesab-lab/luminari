@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
+import { focus_question } from "@/lib/focus-question";
 import { QuietCrisisLine } from "@/components/benefits/QuietCrisisLine";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -319,7 +320,7 @@ export default function GuidedIntake() {
   // Focus textarea when question changes
   useEffect(() => {
     if (phase === "questions") {
-      setTimeout(() => textareaRef.current?.focus({ preventScroll: true }), 300);
+      setTimeout(() => focus_question(textareaRef.current, answeredCount), 300);
     }
   }, [currentQuestion, phase]);
 
