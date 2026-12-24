@@ -1,4 +1,5 @@
 import { correct_reference_entry } from "../services/reference-entry-corrections";
+import { shown_entry, shown_name_sql, shown_text_sql } from "../services/shown-entry";
 import { z } from "zod";
 import { router, publicProcedure } from "../_core/trpc";
 import { db, query_with_diagnostics } from "../db";
@@ -38,9 +39,9 @@ export const agencyMetricsRouter = router({
         params.push(`%${input.query}%`);
         const value = `$${params.length}`;
         conditions.push(`(
-          coalesce(name,'') ilike ${value}
-          or coalesce(organization_name,'') ilike ${value}
-          or coalesce(description,'') ilike ${value}
+          ${shown_name_sql("name")} ilike ${value}
+          or ${shown_name_sql("organization_name")} ilike ${value}
+          or ${shown_text_sql("description")} ilike ${value}
           or coalesce(category,'') ilike ${value}
           or coalesce(layer,'') ilike ${value}
           or coalesce(statutory_authority,'') ilike ${value}
@@ -108,7 +109,7 @@ export const agencyMetricsRouter = router({
 
       const hasMore = result.rows.length > limit;
       return {
-        items: result.rows.slice(0, limit).map(correct_reference_entry),
+        items: result.rows.slice(0, limit).map(correct_reference_entry).map(shown_entry),
         limit,
         has_more: hasMore,
         projection_contract: "lighthouse_workflow_accountability_catalog_v1",

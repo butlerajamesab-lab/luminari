@@ -1,4 +1,5 @@
 import { getPool } from "../db";
+import { NAME_NOT_LISTED } from "./shown-entry";
 import { street_address } from "@shared/contact-details";
 import { sanitize_office_families } from "@shared/office-families";
 import { CANONICAL_DIRECTORY_CATEGORIES } from "@shared/directory-categories";
@@ -201,12 +202,13 @@ export function build_place_other_resources_sql(): string {
       where placement_rank = 1
     ),
     -- The same name at the same address from two source families shows once.
+    -- Entries whose name isn't listed are never taken for each other.
     shown as (
-      select distinct on (lower(btrim(resource_name)), lower(coalesce(btrim(address_line1), '')))
+      select distinct on (lower(btrim(resource_name)), lower(coalesce(btrim(address_line1), '')), case when resource_name = '${NAME_NOT_LISTED}' then resource_entity_id end)
              *
       from placed
       where scope is not null
-      order by lower(btrim(resource_name)), lower(coalesce(btrim(address_line1), '')),
+      order by lower(btrim(resource_name)), lower(coalesce(btrim(address_line1), '')), case when resource_name = '${NAME_NOT_LISTED}' then resource_entity_id end,
                (category <> 'other') desc, resource_entity_id
     )
     select resource_entity_id::text as resource_entity_id, canonical_id, resource_name,

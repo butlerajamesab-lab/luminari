@@ -46,6 +46,21 @@ export const OFFICE_FAMILY_META: Record<string, OfficeFamilyMeta> = {
   law_enforcement: { label: "Law Enforcement", color: "#dc2626" },
 };
 
+/** What one office of each family is called. */
+export const OFFICE_FAMILY_ONE: Record<string, string> = {
+  veterans_affairs: "Veterans Affairs",
+  ssa: "Social Security",
+  hud: "HUD",
+  public_housing_authority: "Housing Authority",
+  american_job_center: "American Job Center",
+  apprenticeship: "Apprenticeship Office",
+  native_american: "Native American Services",
+  tribal_government: "Tribal Government",
+  hospital: "Hospital",
+  health_center: "Health Center",
+  law_enforcement: "Law Enforcement",
+};
+
 /** The anchored office families, in legend order. */
 export const OFFICE_FAMILY_KEYS = Object.keys(OFFICE_FAMILY_META);
 

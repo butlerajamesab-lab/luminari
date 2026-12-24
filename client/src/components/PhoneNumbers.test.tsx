@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
-import { PhoneNumbers } from "./PhoneNumbers";
+import { NoPhone, PhoneNumbers } from "./PhoneNumbers";
 
 const shown = (value: string | null) => renderToStaticMarkup(<PhoneNumbers value={value} className="pill" />);
 
@@ -17,6 +17,12 @@ it("links each number on its own when there are several, and keeps the words", (
 
 it("says there is no number instead of showing one nobody can dial", () => {
   for (const value of ["52644", "N/A", null]) expect(shown(value)).toBe('<span class="text-sm">No phone number on file</span>');
+});
+
+it("says when an entry's number can't be shown", () => {
+  const without = (entry: { phone_not_shown?: boolean }) => renderToStaticMarkup(<NoPhone entry={entry} />);
+  expect(without({})).toBe("<p>No phone number on file</p>");
+  expect(without({ phone_not_shown: true })).toMatch(/^<p>We don(&#x27;|')t have a working phone number for this entry yet\.<\/p>$/);
 });
 
 it("is the only way a page turns a stored phone into a call link", () => {

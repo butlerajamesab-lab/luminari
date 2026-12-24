@@ -1,9 +1,18 @@
 import type { ReactNode } from "react";
 import { find_phone_numbers, type PhoneChoice, type PhoneLink } from "@shared/contact-details";
 
-export const NO_PHONE_NUMBER = "No phone number on file";
-
 const SEPARATE_LINK = "underline underline-offset-2";
+
+export const NO_PHONE_NUMBER = "No phone number on file";
+export const PHONE_NOT_SHOWN = "We don't have a working phone number for this entry yet.";
+
+/** Said in place of a phone. */
+export function NoPhone({ entry, className }: {
+  entry: { phone_not_shown?: boolean };
+  className?: string;
+}) {
+  return <p className={className}>{entry.phone_not_shown ? PHONE_NOT_SHOWN : NO_PHONE_NUMBER}</p>;
+}
 
 /** A value with each number in it as its own link, and the words around them kept. */
 function linked_numbers(value: string, links: PhoneLink[]): ReactNode[] {
