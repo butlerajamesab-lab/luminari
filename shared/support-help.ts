@@ -26,5 +26,7 @@ export interface SupportHelp {
   federal_help: SupportGroup[];
   /** Kinds of help this topic needs that we have no entry for in this state. */
   nothing_for: string[];
+  /** Kinds with an office on file whose number isn't confirmed, so it isn't shown. */
+  unconfirmed_for: string[];
   find_help_path: string;
 }

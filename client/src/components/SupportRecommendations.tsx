@@ -101,6 +101,9 @@ export function SupportHelpCard({ help, loading, failed, on_retry }: {
               {place && help.nothing_for.length > 0 && (
                 <p className="text-sm text-muted-foreground">We have nothing on file in {place} for: {help.nothing_for.join("; ")}. Find Help below may show who to call.</p>
               )}
+              {place && help.unconfirmed_for.length > 0 && (
+                <p className="text-sm text-muted-foreground">We don't have a confirmed number yet in {place} for: {help.unconfirmed_for.join("; ")}. Find Help below may show who to call.</p>
+              )}
               {help.federal_help.length > 0 && (
                 <div className="space-y-4">
                   <h3 className="text-sm font-semibold">Anywhere in the country</h3>

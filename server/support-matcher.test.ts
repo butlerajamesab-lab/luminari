@@ -36,10 +36,14 @@ const STORED: StoredEntry[] = [
   { name: "Working Families Tax Credit", category: "benefits_office", state_code: "WA", phone: "", website: "https://workingfamiliescredit.wa.gov" },
   { name: "AARP", category: "senior_advocacy_organization", state_code: "national", phone: "888-687-2277", website: "https://www.aarp.org/" },
   { name: "LawHelp.org", category: "legal_resource_directory", state_code: "national", phone: "unresolved_public_phone", website: "https://www.lawhelp.org/" },
-  { name: "Community Legal Aid Society", category: "Legal Aid", state_code: "DE", phone: "302-575-0408", website: "https://clasi.org" },
-  { name: "Community Legal Aid Society (Delaware)", category: "legal_aid", state_code: "delaware", phone: "https://cladsociety.org", website: "https://cladsociety.org" },
+  { name: "Nevada Legal Services", category: "legal_aid", state_code: "NV", phone: "775-284-3491", website: "https://nlslaw.net" },
+  { name: "Office at health.state.md.us", category: "legal_aid", state_code: "MD", phone: "410-555-0100" },
   // These must never show.
-  ...[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map(table => ({ name: `luminari-delaware-registry.docx table ${table}`, category: "legal_aid", state_code: "DE", phone: `302-555-01${table}` })),
+  { source_table: "legal_aid_organizations", source_id: "30011", name: "Community Legal Aid Society", category: "Legal Aid", state_code: "DE", phone: "302-575-0408", website: "https://clasi.org" },
+  { source_table: "normalized_civic_resource", source_id: "58275d45-ef3d-4a2a-9eb5-7517dfa62dd7", name: "Community Legal Aid Society Delaware", category: "legal_aid", state_code: "DE", phone: "302-575-0408", website: "https://clasi.org" },
+  { source_table: "normalized_civic_resource", source_id: "b502c139-92f7-4d23-aae4-f1de1b013b7f", name: "Community Legal Aid Society Delaware", category: "legal_aid", state_code: "DE", phone: "302-575-0408", website: "https://clasi.org" },
+  { source_table: "registry_programs", source_id: "lmn_2a01658fed7fead035684aac", name: "Community Legal Aid Society (Delaware)", category: "legal_aid", state_code: "delaware", phone: "https://cladsociety.org", website: "https://cladsociety.org" },
+  ...["DE", "NV"].flatMap(state_code => [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map(table => ({ name: `luminari-registry.docx table ${table}`, category: "legal_aid", state_code, phone: `302-555-01${table}` }))),
   { source_table: "normalized_civic_resource", source_id: "cc1e93c8-ec71-4a11-a342-6cfc95db24b6", name: "Housing Justice Project Eviction Defense", category: "legal_aid", state_code: "WA", phone: "206-267-7090", website: "https://tenantlawcenter.org" },
   { source_table: "normalized_civic_resource", source_id: "d8aa7b5a-1928-4f3a-9073-e403734b71b3", name: "Housing Justice Project - Eviction Defense", category: "legal_aid", state_code: "WA", phone: "206-267-7090", website: "https://tenantlawcenter.org" },
   { source_table: "registry_programs", source_id: "lmn_92cfd5ca4deca2e22decf2c4", name: "Section 184 Indian Home Loan (WA)", category: "housing_rent", state_code: "wa-state", phone: "https://kcha.org", website: "https://kcha.org" },
@@ -195,13 +199,22 @@ describe("help chosen by state and kind", () => {
   });
 
   it("shows the real office, not entries named after an import file", async () => {
+    const legal_in = async (code: string, name: string) => names((await find_support("tenant_rights", { code, name })).state_help);
+    expect(await legal_in("NV", "Nevada")).toEqual([["Free legal help", "Nevada Legal Services"]]);
+    expect(await legal_in("MD", "Maryland")).toEqual([["Free legal help", "Office at health.state.md.us"]]);
+  });
+
+  it("says Delaware's legal aid is not confirmed, and shows neither of its stored numbers", async () => {
     for (const topic of ["tenant_rights", "domestic_violence"]) {
-      const { state_help } = await find_support(topic, { code: "DE", name: "Delaware" });
-      expect(names(state_help), topic).toEqual([["Free legal help", "Community Legal Aid Society"]]);
-      // Stored with two different websites, so neither shows until one is confirmed.
-      expect(state_help[0].entries[0], topic).toMatchObject({ phone: "302-575-0408", website: null });
-      expect(JSON.stringify(state_help), topic).not.toMatch(/clasi\.org|cladsociety/);
+      const help = await find_support(topic, { code: "DE", name: "Delaware" });
+      expect(help.state_help, topic).toEqual([]);
+      expect(help.unconfirmed_for, topic).toEqual(["Free legal help"]);
+      expect(help.nothing_for, topic).not.toContain("Free legal help");
+      expect(names(help.federal_help), topic).toContainEqual(["Free legal help", "LawHelp.org"]);
+      expect(help.find_help_path, topic).toMatch(/^\/find-help\?(problem=\w+&)?state=DE$/);
+      expect(JSON.stringify(help), topic).not.toMatch(/575-0|clasi|cladsociety/);
     }
+    expect((await find_support("tenant_rights", WASHINGTON)).unconfirmed_for).toEqual([]);
   });
 
   it("doesn't say nothing is on file when the office shows under another kind", () => {
