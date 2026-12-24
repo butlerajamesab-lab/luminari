@@ -102,7 +102,7 @@ const KINDS_BY_TOPIC: Readonly<Record<string, readonly HelpKindKey[]>> = {
   snap_denial: ["appeals", "food", "benefits", "legal"],
 };
 
-/** Legal help that says it takes one kind of problem is shown for that problem only. */
+/** Legal help that says it takes one kind of problem is shown for that problem only, and ahead of general help when it is the topic's main one. */
 const LEGAL_SPECIALTIES: ReadonlyArray<{ says: RegExp; needs: HelpKindKey }> = [
   { says: /renter|tenant|evict/i, needs: "housing_rights" },
   { says: /unemploy/i, needs: "jobs" },
@@ -206,6 +206,8 @@ function to_entry(row: ResourceRow): SupportEntry | null {
 const plain_name = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "");
 const plain_page = (website: string) => website.toLowerCase().replace(/^https?:\/\/(www\.)?|\/$/g, "");
 
+const takes_one_problem = ({ name, who_for }: SupportEntry, says: RegExp) => says.test(`${name} ${who_for ?? ""}`);
+
 /** Statewide before local, a phone before a website alone, then by name. Nothing is scored. */
 function in_order(a: SupportEntry, b: SupportEntry): number {
   return Number(a.place !== null) - Number(b.place !== null)
@@ -219,10 +221,14 @@ function group_entries(kinds: readonly HelpKindKey[], rows: ResourceRow[]): Supp
   return kinds.flatMap(kind => {
     const { label, category, one_per_phone } = HELP_KINDS[kind];
     const pattern = new RegExp(category, "i");
+    const main_problem = kind === "legal" ? LEGAL_SPECIALTIES.find(({ needs }) => needs === kinds[0]) : undefined;
+    const for_main_problem = (entry: SupportEntry) => Number(!!main_problem && takes_one_problem(entry, main_problem.says));
     const candidates = rows.filter(row => pattern.test(row.category)).flatMap(row => to_entry(row) ?? [])
       .filter(entry => kind !== "legal" || LEGAL_SPECIALTIES.every(({ says, needs }) =>
-        kinds.includes(needs) || !says.test(`${entry.name} ${entry.who_for ?? ""}`)))
-      .sort(in_order);
+        kinds.includes(needs) || !takes_one_problem(entry, says)))
+      .sort((a, b) => Number(a.place !== null) - Number(b.place !== null)
+        || for_main_problem(b) - for_main_problem(a)
+        || in_order(a, b));
     const names_on_page = new Map<string, Set<string>>();
     for (const { name, phone, website } of candidates) {
       if (phone || !website) continue;

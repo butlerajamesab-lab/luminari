@@ -12,7 +12,7 @@ vi.mock("./db", () => ({ pool: { query: state.query } }));
 
 import type { SupportGroup } from "@shared/support-help";
 import { ALL_PLACES } from "@shared/jurisdiction-substrate";
-import { find_support, HELD_BACK, HELP_KINDS, KINDS_BY_DOMAIN, kinds_for, PIPELINE_DOMAIN_MAP, state_spellings } from "./support-matcher";
+import { arrange_help, find_support, HELD_BACK, HELP_KINDS, KINDS_BY_DOMAIN, kinds_for, PIPELINE_DOMAIN_MAP, state_spellings } from "./support-matcher";
 
 const MIGRATION = "supabase/migrations/20260816063000_visibility_legacy_tables_foundation.sql";
 const WASHINGTON = { code: "WA", name: "Washington" };
@@ -140,6 +140,25 @@ describe("help chosen by state and kind", () => {
       expect(help.state_help.find(group => group.label === "Free legal help")?.entries[0], topic).toMatchObject({ name: "Northwest Justice Project", phone: "888-201-1014" });
       expect(help.find_help_path, topic).toMatch(/^\/find-help\?problem=\w+&state=WA$/);
     }
+  });
+
+  it("keeps the eviction office in view when general legal offices fill the list", () => {
+    const stored = [
+      ["Columbia Legal Services", "Washington"], ["Coordinated Legal Education Advice and Referral", "Washington"], ["Northwest Justice Project", "WA"],
+      ["CLEAR*Online / Washington Law Help", "WA"], ["Native American Rights Fund (NARF)", "WA"], ["Northwest Immigrant Rights Project (NWIRP)", "WA"],
+      ["Self-Help Washington (Courts)", "WA"], ["WSBA Modest Means Program", "WA"], ["Benefits Law Center", "wa-king-county"],
+      ["Eastside Legal Assistance Program (ELAP)", "wa-king-county"], ["Housing Justice Project (Eviction Defense)", "wa-king-county"],
+    ].map(([name, state_code], index) => ({
+      id: index + 1, name, state_code, category: "legal_aid", description: null, phone: null, website: `https://example.org/${index}`, email: null, eligibility_notes: null, apply_notes: null,
+    }));
+    const [legal] = arrange_help(["housing_rights", "legal"], stored).state_help;
+    expect(legal.entries).toHaveLength(10);
+    expect(legal.entries.slice(-2).map(entry => entry.name)).toEqual(["Housing Justice Project (Eviction Defense)", "Benefits Law Center"]);
+    const unemployment = { ...stored[0], id: 99, name: "Unemployment Law Project", website: "https://unemploymentlawproject.org" };
+    const for_wages = arrange_help(["work_rights", "legal", "jobs"], [unemployment, ...stored]).state_help[0].entries.map(entry => entry.name);
+    expect(for_wages[0]).toBe("CLEAR*Online / Washington Law Help");
+    expect(for_wages).toContain("Unemployment Law Project");
+    expect(for_wages).not.toContain("Housing Justice Project (Eviction Defense)");
   });
 
   it("opens an address stored without https, and no file name or sentence", async () => {
