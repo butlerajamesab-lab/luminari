@@ -221,6 +221,27 @@ export const CORPUS_SOURCE_CORRECTIONS: ReadonlyArray<source_correction> = [
       ["hr.wa.gov", "hum.wa.gov"],
     ],
   },
+  {
+    id: "washington-questionnaire",
+    // Follows washington-civil-rights-deadlines: it adds to the wording that entry writes.
+    authority: "Washington State Human Rights Commission: sending the questionnaire does not preserve filing rights; the charge must be drafted and signed within the limit. https://www.hum.wa.gov/employment, https://www.hum.wa.gov/fair-housing. Read December 24, 2026.",
+    source_document: "luminari-washington-ENRICHED-PASS3-2026",
+    jurisdiction_code: "WA",
+    replacements: [
+      ["6 months from the last act (1 year if pregnancy-related). WSHRC workshares",
+        "6 months from the last act (1 year if pregnancy-related). Start early. Sending the questionnaire does not save your place. The Commission has to finish its intake, and you have to sign the charge, before the limit runs out. WSHRC workshares"],
+      ["file a WSHRC complaint within 6 months of the last act (12 months if pregnancy-related).",
+        "file a WSHRC complaint within 6 months of the last act (12 months if pregnancy-related). Start early. Sending the questionnaire does not save your place. The Commission has to finish its intake, and you have to sign the charge, before the limit runs out."],
+      ["a WSHRC complaint must be filed within 6 months (1 year if pregnancy-related, RCW 49.60.230).",
+        "a WSHRC complaint must be filed within 6 months (1 year if pregnancy-related, RCW 49.60.230). Start early. Sending the questionnaire does not save your place. The Commission has to finish its intake, and you have to sign the charge, before the limit runs out."],
+      ["(WSHRC) must be filed within 6 months for most cases, or 1 year for housing or pregnancy discrimination (RCW 49.60.230).",
+        "(WSHRC) must be filed within 6 months for most cases, or 1 year for housing or pregnancy discrimination (RCW 49.60.230). Start early. Sending the questionnaire does not save your place. The Commission has to finish its intake, and you have to sign the charge, before the limit runs out."],
+      ["file a WSHRC housing complaint within 1 year of the discriminatory act.",
+        "file a WSHRC housing complaint within 1 year of the discriminatory act. Start early. Sending the questionnaire does not save your place. The Commission has to finish its intake, and you have to sign the charge, before the limit runs out."],
+      ["WA State Human Rights Commission (WSHRC): 800-233-3247 — 1-year deadline",
+        "WA State Human Rights Commission (WSHRC): 800-233-3247 — 1-year deadline. Start early. Sending the questionnaire does not save your place. The Commission has to finish its intake, and you have to sign the charge, before the limit runs out."],
+    ],
+  },
 ];
 
 const CORRECTED_FIELDS = ["name", "organization_name", "website_url", "address", "eligibility_summary", "apply_notes", "description", "excerptForJurisdiction"] as const;
