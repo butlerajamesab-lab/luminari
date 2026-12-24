@@ -8,6 +8,7 @@ import {
   can_view_estimate_scores,
   withhold_estimate_scores,
 } from "./estimate-score-gate";
+import { correct_number_in, is_a_persons_own_file } from "./corrected-number";
 
 const t = initTRPC.context<TrpcContext>().create({
   transformer: superjson,
@@ -34,7 +35,14 @@ const estimate_score_gate = t.middleware(async (opts) => {
   return { ...result, data: withhold_estimate_scores(opts.path, result.data) };
 });
 
-const base_procedure = t.procedure.use(estimate_score_gate);
+/** Every answer passes here, so no page or letter gives the wrong hotline number while stored rows still hold it. */
+const corrected_number = t.middleware(async (opts) => {
+  const result = await opts.next();
+  if (!result.ok || is_a_persons_own_file(opts.path)) return result;
+  return { ...result, data: correct_number_in(result.data) };
+});
+
+const base_procedure = t.procedure.use(estimate_score_gate).use(corrected_number);
 
 export const publicProcedure = base_procedure;
 

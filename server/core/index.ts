@@ -26,6 +26,7 @@ import { start_quarterly_export_timer } from "../quarterly-export-cron";
 import { initSunamExecutor, shutdownSunamExecutor } from "../sunam-executor";
 import { runIntegrityLockdown } from "../services/integrity-lockdown";
 import { createContext } from "./context";
+import { correct_number_in_json } from "../_core/corrected-number";
 import { sessionMiddleware } from "./session-middleware";
 import { serveStatic, setupVite } from "./vite";
 import {
@@ -69,6 +70,7 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   // Session middleware - MUST run before tRPC to populate req.session
   app.use(sessionMiddleware);
+  app.use("/api", correct_number_in_json);
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
   // Multipart upload route
