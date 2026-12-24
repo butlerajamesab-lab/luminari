@@ -27,7 +27,7 @@ corpus_footprint_router.get("/", async (_req, res) => {
           from public.luminari_corpus_candidate_v1
          where run_id in (
            select run_id from public.luminari_corpus_rebuild_run_v1
-            where status in ('completed','completed_with_failures')
+            where status='completed' and not result_json ? 'superseded_by_run_id'
          )
       `),
       pool.query(`

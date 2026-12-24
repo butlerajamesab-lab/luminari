@@ -14,7 +14,10 @@ const footprint_reader = readFileSync("server/routes/corpus-footprint-router.ts"
 const engine_version = "fresh_corpus_reconciliation_v1.2.7";
 const earlier_run = "00000000-0000-4000-8000-000000000001";
 const later_run = "00000000-0000-4000-8000-000000000002";
+const oldest_run = "00000000-0000-4000-8000-000000000000";
 const by = { changed_by: "user:1", note: "values compared" };
+const beside = { ...by, replace_earlier_imports: false };
+const replacing = { ...by, replace_earlier_imports: true };
 let database: PGlite;
 
 async function live_rows() {
@@ -25,15 +28,15 @@ async function run_status(run_id: string) {
   return (await database.query<{ status: string }>(
     "select status from public.luminari_corpus_rebuild_run_v1 where run_id=$1", [run_id])).rows[0].status;
 }
-async function add_run(run_id: string, status: string, completed_at: string, phone: string) {
+async function add_run(run_id: string, status: string, completed_at: string, phone: string, place = "1", hash = "a") {
   await database.query(`insert into public.luminari_corpus_rebuild_run_v1(run_id,engine_version,status,completed_at)
-    values($1,$2,$3,$4)`, [run_id, engine_version, status, completed_at]);
+    values($1,$2,$3,$4) on conflict do nothing`, [run_id, engine_version, status, completed_at]);
   await database.query(`insert into public.luminari_corpus_candidate_v1(candidate_key,run_id,artifact_key,candidate_type,source_locator,parser_version,candidate_hash,source_content_sha256,jurisdiction_resolution_state,candidate_state,payload,created_at)
-    values($1::text,$2,'bucket/file','resource','row:1','p',repeat('a',64),repeat('b',64),'content_consistent','identity_bound',jsonb_build_object('phone',$3::text),$4)`,
-  [`key_${run_id.slice(-1)}`, run_id, phone, completed_at]);
+    values($1::text,$2,'bucket/file','resource','row:'||$5::text,'p',repeat($6::text,64),repeat('b',64),'content_consistent','identity_bound',jsonb_build_object('phone',$3::text),$4)`,
+  [`key_${run_id.slice(-1)}_${place}`, run_id, phone, completed_at, place, hash]);
   await database.query(`insert into public.luminari_civic_object_reconciliation_v1(object_ref,source_object_type,object_class,target_surface,run_id,artifact_key,source_locator,parser_version,source_content_sha256,source_candidate_hash,candidate_state,jurisdiction_resolution_state,projection_state,has_access_point,source_created_at,name,phone)
-    values($1::text,'resource','resource','resources',$2,'bucket/file','row:1','p',repeat('b',64),repeat('a',64),'identity_bound','content_consistent','current',true,now(),'Legal help',$3)`,
-  [`key_${run_id.slice(-1)}`, run_id, phone]);
+    values($1::text,'resource','resource','resources',$2,'bucket/file','row:'||$4::text,'p',repeat('b',64),repeat($5::text,64),'identity_bound','content_consistent','current',true,now(),'Legal help',$3)`,
+  [`key_${run_id.slice(-1)}_${place}`, run_id, phone, place, hash]);
 }
 
 beforeAll(async () => {
@@ -71,15 +74,15 @@ describe("a finished import waits for a check", () => {
   it("changes no live page until it is released, and the undo returns to the import before it", async () => {
     await add_run(earlier_run, "completed", "2026-11-15T00:00:00Z", "corrected number");
     const before = await live_rows();
-    expect(before).toEqual([{ object_ref: "key_1", phone: "corrected number" }]);
+    expect(before).toEqual([{ object_ref: "key_1_1", phone: "corrected number" }]);
 
     await add_run(later_run, "waiting_for_check", "2026-12-25T00:00:00Z", "number from the import");
     expect(await live_rows()).toEqual(before);
 
-    const released = await release_checked_corpus_import({ run_id: later_run, ...by });
+    const released = await release_checked_corpus_import({ run_id: later_run, ...beside });
     expect(released).toMatchObject({ run_id: later_run, status: "completed" });
     expect(new Date(released.completed_at!).toISOString()).toBe("2026-12-25T00:00:00.000Z");
-    expect(await live_rows()).toEqual([{ object_ref: "key_2", phone: "number from the import" }]);
+    expect(await live_rows()).toEqual([{ object_ref: "key_2_1", phone: "number from the import" }]);
 
     const undone = await undo_corpus_import_release({ run_id: later_run, ...by });
     expect(undone.status).toBe("waiting_for_check");
@@ -87,7 +90,7 @@ describe("a finished import waits for a check", () => {
     expect(undone.release_log[0]).toMatchObject(by);
     expect(await live_rows()).toEqual(before);
 
-    expect((await release_checked_corpus_import({ run_id: later_run, ...by })).release_log).toHaveLength(3);
+    expect((await release_checked_corpus_import({ run_id: later_run, ...beside })).release_log).toHaveLength(3);
   });
 
   it("refuses to release an unfinished, stopped or failed import, or to take down one that never waited", async () => {
@@ -95,10 +98,57 @@ describe("a finished import waits for a check", () => {
     await expect(undo_corpus_import_release({ run_id: earlier_run, ...by })).rejects.toThrow("corpus_import_undo_refused:completed");
     for (const status of ["queued", "running", "stopped", "completed_with_failures"]) {
       await database.query("update public.luminari_corpus_rebuild_run_v1 set status=$1", [status]);
-      await expect(release_checked_corpus_import({ run_id: earlier_run, ...by })).rejects.toThrow(`corpus_import_release_refused:${status}`);
+      await expect(release_checked_corpus_import({ run_id: earlier_run, ...replacing })).rejects.toThrow(`corpus_import_release_refused:${status}`);
       expect(await run_status(earlier_run)).toBe(status);
     }
-    await expect(release_checked_corpus_import({ run_id: later_run, ...by })).rejects.toThrow("corpus_import_release_refused:not_found");
+    await expect(release_checked_corpus_import({ run_id: later_run, ...beside })).rejects.toThrow("corpus_import_release_refused:not_found");
+  });
+
+  it("shows a corrected row beside its older copy unless the release replaces the earlier imports", async () => {
+    // Both earlier imports hold the same row; the newer of them hides the older.
+    await add_run(oldest_run, "completed", "2026-08-27T00:00:00Z", "corrected number", "1", "a");
+    await add_run(earlier_run, "completed", "2026-11-15T00:00:00Z", "corrected number", "1", "a");
+    // The new import corrects the wording before it takes the hash, so its hash differs.
+    await add_run(later_run, "waiting_for_check", "2026-12-25T00:00:00Z", "corrected number", "1", "c");
+    const before = await live_rows();
+    expect(before).toHaveLength(1);
+
+    await release_checked_corpus_import({ run_id: later_run, ...beside });
+    expect((await live_rows()).map(row => row.object_ref)).toEqual(["key_1_1", "key_2_1"]);
+    await undo_corpus_import_release({ run_id: later_run, ...by });
+    expect(await live_rows()).toEqual(before);
+
+    const released = await release_checked_corpus_import({ run_id: later_run, ...replacing });
+    expect(released.release_log.at(-1)).toMatchObject({ action: "released", replaced_run_ids: [oldest_run, earlier_run] });
+    expect((await live_rows()).map(row => row.object_ref)).toEqual(["key_2_1"]);
+    const undone = await undo_corpus_import_release({ run_id: later_run, ...by });
+    expect(undone.release_log.at(-1)).toMatchObject({ action: "release_undone", replaced_run_ids: [oldest_run, earlier_run] });
+    expect(await live_rows()).toEqual(before);
+  });
+
+  it("keeps an entry the source no longer has, unless the release replaces the earlier imports", async () => {
+    await add_run(earlier_run, "completed", "2026-11-15T00:00:00Z", "still in the file", "1", "a");
+    await add_run(earlier_run, "completed", "2026-11-15T00:00:00Z", "gone from the file", "2", "d");
+    await add_run(later_run, "waiting_for_check", "2026-12-25T00:00:00Z", "still in the file", "1", "a");
+    const before = await live_rows();
+
+    await release_checked_corpus_import({ run_id: later_run, ...beside });
+    expect((await live_rows()).map(row => row.phone)).toEqual(["gone from the file", "still in the file"]);
+    await undo_corpus_import_release({ run_id: later_run, ...by });
+    await release_checked_corpus_import({ run_id: later_run, ...replacing });
+    expect((await live_rows()).map(row => row.phone)).toEqual(["still in the file"]);
+    await undo_corpus_import_release({ run_id: later_run, ...by });
+    expect(await live_rows()).toEqual(before);
+  });
+
+  it("leaves an import that was already replaced as it was", async () => {
+    await add_run(oldest_run, "completed", "2026-08-27T00:00:00Z", "older", "1", "a");
+    await database.query("update public.luminari_corpus_rebuild_run_v1 set result_json=jsonb_build_object('superseded_by_run_id','by hand')");
+    await add_run(later_run, "waiting_for_check", "2026-12-25T00:00:00Z", "newer", "1", "c");
+    await release_checked_corpus_import({ run_id: later_run, ...replacing });
+    await undo_corpus_import_release({ run_id: later_run, ...by });
+    expect((await database.query<any>("select result_json->>'superseded_by_run_id' as replaced_by from public.luminari_corpus_rebuild_run_v1 where run_id=$1", [oldest_run])).rows[0].replaced_by).toBe("by hand");
+    expect(await live_rows()).toEqual([]);
   });
 
   it("does not queue the same import again while one is waiting", async () => {
@@ -127,7 +177,7 @@ describe("readers of imported rows", () => {
     await add_run(earlier_run, "completed", "2026-11-15T00:00:00Z", "corrected number");
     await add_run(later_run, "waiting_for_check", "2026-12-25T00:00:00Z", "number from the import");
     expect(Number((await database.query<any>(typed_query)).rows[0].typed_candidates)).toBe(1);
-    await release_checked_corpus_import({ run_id: later_run, ...by });
+    await release_checked_corpus_import({ run_id: later_run, ...beside });
     expect(Number((await database.query<any>(typed_query)).rows[0].typed_candidates)).toBe(2);
   });
 

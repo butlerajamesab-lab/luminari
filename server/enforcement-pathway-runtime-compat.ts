@@ -245,7 +245,7 @@ export async function read_enforcement_pathways(input: enforcement_pathway_input
        and c.artifact_key = p.artifact_key
       join public.luminari_corpus_rebuild_run_v1 r
         on r.run_id = p.run_id
-       and r.status in ('completed','completed_with_failures')
+       and r.status = 'completed'
       order by p.candidate_hash, p.artifact_key, (p.run_id = c.run_id) desc, p.created_at desc
     ), source_rows as (
       select

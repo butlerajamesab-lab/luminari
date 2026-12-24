@@ -89,6 +89,7 @@ export const ingestionControlRouter = router({
   release_checked_corpus_import: adminProcedure
     .input(z.object({
       run_id: z.string().uuid(),
+      replace_earlier_imports: z.boolean(),
       note: z.string().trim().min(1).max(1000),
     }))
     .mutation(async ({ input, ctx }) => {
