@@ -144,6 +144,18 @@ describe("accepting an invitation", () => {
     expect(await accept("user", "free", "user", "advocacy")).toEqual({ role: "user", plan: "advocacy" });
   });
 
+  it("accepts one stored with no end date or no use limit on the invitation page, once", async () => {
+    await database.query(`insert into users (id, role, plan) values (80, 'user', 'free'), (81, 'user', 'free')`);
+    await database.query(`
+      insert into admin_invites (token, target_role, target_plan, max_uses, use_count, expires_at) values
+        ('blank-end-date', 'user', 'advocacy', 1, 0, null), ('blank-limit', 'user', 'advocacy', null, null, $1)`, [Date.now() + DAY]);
+    const redeem = (id: number, token: string) => redeem_by["the invitation page"]({ id, role: "user" }, token);
+    for (const token of ["blank-end-date", "blank-limit"]) {
+      expect([token, await redeem(80, token)]).toMatchObject([token, { status: 200, ok: true }]);
+      expect([token, await redeem(81, token)]).toMatchObject([token, { status: 404, error: INVITATION_NOT_OPENED }]);
+    }
+  });
+
   it("gives every code that can't be used the same answer, and changes nothing", async () => {
     await database.query(`insert into users (id, role, plan) values (90, 'user', 'free')`);
     await database.query(`

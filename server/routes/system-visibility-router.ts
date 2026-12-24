@@ -193,12 +193,14 @@ router.get("/routes", async (req: Request, res: Response) => {
     ...(PAGE_NOTES[path] ?? NO_NOTE),
     registered: isRegisteredClientRoute(path),
   }));
-  const mounts = mounted_addresses(req.app);
+  // The server's own addresses are for a signed-in admin. The read token is given the pages.
+  const is_admin = res.locals.runtime_user?.role === "admin";
+  const mounts = is_admin ? mounted_addresses(req.app) : [];
 
   res.json({
     timestamp: now(),
     frontend: { total: routes.length, routes },
-    backend: { total: mounts.length, mounts },
+    backend: { total: mounts.length, mounts, ...(!is_admin && { note: "Shown to an admin only." }) },
   });
 });
 

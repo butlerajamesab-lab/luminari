@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import express, { type Express } from "express";
+import express, { type Express, type RequestHandler } from "express";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 
 /** Builds the live server's own app, and never opens a port, a database or a timer. */
@@ -21,6 +21,7 @@ vi.mock("./services/fresh-corpus-atomic-sql-recovery-startup", () => ({}));
 
 import { IMPORT_IS_CONNECTED } from "../client/src/lib/not-ready-yet";
 import { REGISTERED_CLIENT_ROUTE_PATTERNS } from "../shared/client-route-registry";
+import { requireExpressAdminOrSystemReadToken } from "./_core/express-admin-middleware";
 import { mounted_addresses, type MountedAddress } from "./mounted-addresses";
 import { systemVisibilityRouter } from "./routes/system-visibility-router";
 
@@ -57,22 +58,43 @@ describe("the list of addresses", () => {
     expect(addresses.filter(({ path: mounted }) => !/^\/[\w/:.*-]+$/.test(mounted))).toEqual([]);
   });
 
-  it("is what Sovereign Control is shown, beside every page the site has", async () => {
-    const app = express().use("/api/system", systemVisibilityRouter).get("/api/made-up/:id", () => undefined);
+  /** Asks for the list the way a browser or the read token does. */
+  const ask = async (gate: RequestHandler, headers: Record<string, string> = {}) => {
+    const app = express().use("/api/system", gate, systemVisibilityRouter).get("/api/made-up/:id", () => undefined);
     const server = (await vi.importActual<typeof import("http")>("http")).createServer(app);
     await new Promise<void>(ready => server.listen(0, "127.0.0.1", ready));
     try {
-      const response = await fetch(`http://127.0.0.1:${(server.address() as { port: number }).port}/api/system/routes`);
-      const { frontend, backend } = await response.json();
-      expect(frontend.routes.map((route: { path: string }) => route.path)).toEqual([...REGISTERED_CLIENT_ROUTE_PATTERNS]);
-      expect(frontend.routes.every((route: any) => route.registered && route.component_slug && route.layer)).toBe(true);
-      expect(frontend.total).toBe(frontend.routes.length);
-      expect(backend.mounts).toContainEqual({ method: "GET", path: "/api/made-up/:id", source: "route" });
-      expect(backend.mounts).toContainEqual({ method: "GET", path: "/api/system/routes", source: "route" });
-      expect(backend.total).toBe(backend.mounts.length);
+      const response = await fetch(`http://127.0.0.1:${(server.address() as { port: number }).port}/api/system/routes`, { headers });
+      return { status: response.status, kept: response.headers.get("cache-control"), body: await response.json() };
     } finally {
       server.close();
     }
+  };
+  const signed_in_as = (role: string): RequestHandler => (_req, res, next) => { res.locals.runtime_user = { role }; next(); };
+
+  it("is what Sovereign Control is shown, beside every page the site has", async () => {
+    const { kept, body: { frontend, backend } } = await ask(signed_in_as("admin"));
+    expect(frontend.routes.map((route: { path: string }) => route.path)).toEqual([...REGISTERED_CLIENT_ROUTE_PATTERNS]);
+    expect(frontend.routes.every((route: any) => route.registered && route.component_slug && route.layer)).toBe(true);
+    expect(frontend.total).toBe(frontend.routes.length);
+    expect(backend.mounts).toContainEqual({ method: "GET", path: "/api/made-up/:id", source: "route" });
+    expect(backend.mounts).toContainEqual({ method: "GET", path: "/api/system/routes", source: "route" });
+    expect(backend.total).toBe(backend.mounts.length);
+    expect(kept).toContain("no-store");
+  });
+
+  it("is for the admin", async () => {
+    const no_list = { total: 0, mounts: [], note: "Shown to an admin only." };
+    expect((await ask(signed_in_as("user"))).body.backend).toEqual(no_list);
+
+    const token = "made-up-read-token-longer-than-32-characters";
+    vi.stubEnv("LIGHTHOUSE_SYSTEM_READ_TOKEN", token);
+    const with_token = await ask(requireExpressAdminOrSystemReadToken, { "x-lighthouse-system-read-token": token });
+    expect(with_token.body.backend).toEqual(no_list);
+    expect(with_token.body.frontend.total).toBe(REGISTERED_CLIENT_ROUTE_PATTERNS.length);
+    expect(with_token.kept).toContain("no-store");
+    expect((await ask(requireExpressAdminOrSystemReadToken)).status).toBe(401);
+    vi.unstubAllEnvs();
   });
 });
 

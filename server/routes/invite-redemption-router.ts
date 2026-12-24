@@ -10,9 +10,9 @@ type InviteRow = {
   id: number;
   target_role: string;
   target_plan: string;
-  max_uses: number;
-  use_count: number;
-  expires_at: number;
+  max_uses: number | null;
+  use_count: number | null;
+  expires_at: number | null;
   invite_status: string;
 };
 
@@ -44,11 +44,17 @@ invite_redemption_router.post("/redeem", async (req, res) => {
        for update`,
       [token],
     );
-    const invite = invite_result.rows[0];
+    const stored = invite_result.rows[0];
+    // An invitation stored with no end date doesn't run out, and one with no use limit can be used once.
+    const invite = stored && {
+      ...stored,
+      expires_at: stored.expires_at ?? Infinity,
+      max_uses: Number(stored.max_uses || 1),
+      use_count: Number(stored.use_count || 0),
+    };
 
     if (!invite_is_open(invite)) throw client_error(404, INVITATION_NOT_OPENED);
-    const max_uses = Number(invite.max_uses);
-    const use_count = Number(invite.use_count);
+    const { max_uses, use_count } = invite;
 
     const existing_redemption = await client.query(
       `select 1
