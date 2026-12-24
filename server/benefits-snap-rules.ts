@@ -49,7 +49,7 @@ const limit = (income_percent: number, savings = NO_SAVINGS_LIMIT): StateLimit =
 /** States USDA lists as setting their own limits. A state that is not here uses the federal rule. */
 export const STATE_FOOD_HELP_LIMITS: Partial<Record<StateCode, StateLimit>> = {
   AL: limit(130), AK: limit(200), AZ: limit(200),
-  AR: limit(130, "Countable savings can be up to $5,500 for 12 months, then $3,000, or $4,500 if someone is 60 or older or has a disability."),
+  AR: limit(130, "Countable savings can be up to $5,500 for 12 months in a row, once every five years. Outside those months the limit is $3,000, or $4,500 if someone is 60 or older or has a disability."),
   CA: limit(200), CO: limit(200), CT: limit(200), DE: limit(200), DC: limit(200), FL: limit(200),
   GA: limit(130), GU: limit(165), HI: limit(200), IL: limit(165), IA: limit(160), KY: limit(200),
   LA: limit(200, FEDERAL_SAVINGS),

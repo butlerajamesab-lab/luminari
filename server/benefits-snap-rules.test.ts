@@ -26,6 +26,7 @@ describe("food help rules by state", () => {
     const program = food_help("AR");
     expect(program.who_qualifies).toMatch(/165% .* 60 or older or has a disability, or 130% for other homes/);
     expect(program.income_threshold).toMatch(/165% .*130%/);
+    expect(program.who_qualifies).toMatch(/\$5,500 for 12 months in a row, once every five years/);
   });
 
   it("labels the 130% rule as federal when no state is chosen", () => {
