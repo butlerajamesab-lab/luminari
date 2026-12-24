@@ -172,7 +172,8 @@ export const NEEDS: Readonly<Record<string, Need>> = {
   },
   voucher_refused: {
     about: "a refused housing voucher",
-    said: words("(?:won't|will not|wouldn't|doesn't|does not|don't|didn't|refus\\w+(?: to)?|reject\\w+|den(?:ied|ies)|not)(?! (?:know|realize|mind|care|have|on|need|get|use|receive|qualify)\\b)(?: [\\w']+){0,6} (?:section 8|vouchers?)", "no section 8"),
+    // "I don't have a voucher" is about the person. "They don't have to take a voucher" is a refusal.
+    said: words("(?:won't|will not|wouldn't|doesn't|does not|don't|didn't|refus\\w+(?: to)?|reject\\w+|den(?:ied|ies)|not)(?! (?:know|realize|mind|care|get|receive|qualify|(?:have|need)(?! to\\b))\\b)(?! (?:use|on)\\b(?<=\\b(?:i|we|am|i'm|we're|we are)(?: do)? (?:don't|didn't|not) (?:use|on)))(?: [\\w']+){0,6} (?:section 8|vouchers?)", "no section 8"),
     and: words(HOME, "rent", "apartments?"),
     claims: ["hou_003_source_of_income_discrimination_housing_voucher_section_8"],
   },
