@@ -10,6 +10,8 @@ export type FileResult = {
   state: "same_as_uploaded" | "not_checked" | "changed" | "missing";
   /** The text Lighthouse read from it, kept for a file that is missing or changed. */
   text: string | null;
+  /** Whether a code of the person's that still works is in it. "not_searched" when it isn't plain text. */
+  link_code: "found" | "none" | "not_searched";
 };
 
 export const FILES_FOLDER = "Your files";
@@ -63,7 +65,7 @@ function size_in_words(size: number | null): string {
   return size < 1_048_576 ? `${(size / 1_024).toFixed(1)} KB` : `${(size / 1_048_576).toFixed(1)} MB`;
 }
 
-export function problems_in_words(files: readonly FileResult[], gathered: Pick<GatheredCase, "worked_out" | "unknown_tables">): string[] {
+export function problems_in_words(files: readonly FileResult[], gathered: Pick<GatheredCase, "worked_out" | "unknown_tables" | "intakes_held_back">): string[] {
   const names = (state: FileResult["state"]) => files.filter(file => file.state === state).map(file => file.original_name || "a file with no name");
   const missing = names("missing");
   const changed = names("changed");
@@ -72,8 +74,20 @@ export function problems_in_words(files: readonly FileResult[], gathered: Pick<G
   return [
     ...(missing.length ? [`${of_all(missing.length)} couldn't be read, so ${missing.length === 1 ? "it isn't" : "they aren't"} in here: ${missing.join(", ")}. If you still have ${missing.length === 1 ? "it" : "them"} somewhere else, keep that copy. You can also try this download again later.`] : []),
     ...(changed.length ? [`${of_all(changed.length)} ${changed.length === 1 ? "isn't" : "aren't"} the same as when uploaded: ${changed.join(", ")}. What Lighthouse has is in here. If you still have your own copy, keep it.`] : []),
-    ...(gathered.worked_out ? [] : ["What the intake worked out from your files (people, dates and connections) couldn't be read this time. Try this download again later."]),
+    ...(gathered.intakes_held_back ? ["Something shared with another person's case was left out. What the intake worked out together with it isn't in here either."] : []),
+    ...(gathered.worked_out || gathered.intakes_held_back ? [] : ["What the intake worked out from your files (people, dates and connections) couldn't be read this time. Try this download again later."]),
     ...(unknown ? [`${unknown} more ${unknown === 1 ? "record is" : "records are"} in a part of Lighthouse this download doesn't cover yet.`] : []),
+  ];
+}
+
+/** What a person should know before giving the zip to someone. Nothing is missing because of these. */
+export function notes_in_words(files: readonly FileResult[], gathered: Pick<GatheredCase, "working_codes" | "code_in_own_words" | "intakes_in_another_case">): string[] {
+  const not_searched = gathered.working_codes.length ? files.filter(file => file.name !== null && file.link_code === "not_searched").map(file => file.original_name || "a file with no name") : [];
+  const shared = gathered.intakes_in_another_case;
+  return [
+    ...(gathered.code_in_own_words || files.some(file => file.link_code === "found") ? ["A link you shared appears in your own text. Anyone with this file could use it until you turn the link off."] : []),
+    ...(not_searched.length ? [`You have a shared link that still works. Lighthouse couldn't search all of ${not_searched.length === 1 ? "this file" : "these files"} for it: ${not_searched.join(", ")}.`] : []),
+    ...(shared.length ? [`What came in through ${shared.length === 1 ? "one intake" : `${shared.length} intakes`} (${shared.map(when => in_words("created_at", when)).join(", ")}) also belongs to another of your cases. It is in here too.`] : []),
   ];
 }
 
@@ -101,6 +115,7 @@ function worked_out_rows(gathered: GatheredCase, part: string): Row[] {
 /** One page with no scripts and nothing fetched, so it opens on any device, offline. */
 export function render_first_page(gathered: GatheredCase, files: readonly FileResult[], made_at: Date): string {
   const problems = problems_in_words(files, gathered);
+  const notes = notes_in_words(files, gathered);
   const part = (title: string, count: number, items: string) => count === 0 ? "" :
     `<details${count <= 5 ? " open" : ""}><summary>${escape_html(title)} (${count})</summary>${items ? `<ul>${items}</ul>` : `<p>These are in "${DATA_FILE}".</p>`}</details>`;
   const section = (key: Section) => {
@@ -117,7 +132,7 @@ export function render_first_page(gathered: GatheredCase, files: readonly FileRe
   };
   const file_items = files.map(file => {
     const shown = escape_html(file.name ?? (file.original_name || "A file with no name"));
-    return `<li>${file.name ? `<a href="${encodeURIComponent(FILES_FOLDER)}/${encodeURIComponent(file.name).replace(/'/g, "%27")}">${shown}</a>` : `<b>${shown}</b>`} ${escape_html(size_in_words(file.size))}<div>${STATE_IN_WORDS[file.state]}.</div>${file.text ? `<details><summary>The text Lighthouse read from it</summary><pre>${escape_html(file.text)}</pre></details>` : ""}</li>`;
+    return `<li>${file.name ? `<a href="${encodeURIComponent(FILES_FOLDER)}/${encodeURIComponent(file.name).replace(/'/g, "%27")}">${shown}</a>` : `<b>${shown}</b>`} ${escape_html(size_in_words(file.size))}<div>${STATE_IN_WORDS[file.state]}.</div>${file.name !== null && file.name !== file.original_name ? `<div>Its name when it was uploaded: ${escape_html(file.original_name || "none")}</div>` : ""}${file.text ? `<details><summary>The text Lighthouse read from it</summary><pre>${escape_html(file.text)}</pre></details>` : ""}</li>`;
   }).join("");
   const name = in_words("name", gathered.case_row.name) || "Your case";
   const description = in_words("description", gathered.case_row.description);
@@ -133,6 +148,7 @@ summary{cursor:pointer;padding:.6rem 0;font-weight:600}a{display:inline-block;pa
 <h1>${escape_html(name)}</h1>
 <p>Everything Lighthouse holds in this case, as of ${made_at.toISOString().slice(0, 16).replace("T", " ")} UTC. This page works without the internet and without an account.</p>
 ${problems.length ? `<div class="problems"><h2 style="margin-top:.75rem">Something isn't here</h2><ul>${problems.map(problem => `<li>${escape_html(problem)}</li>`).join("")}</ul></div>` : ""}
+${notes.length ? `<div class="problems"><h2 style="margin-top:.75rem">Before you give this to anyone</h2><ul>${notes.map(note => `<li>${escape_html(note)}</li>`).join("")}</ul></div>` : ""}
 ${description ? `<h2>Your case</h2><p class="own">${escape_html(description)}</p>` : ""}
 <section><h2>Your files (${files.length})</h2>${files.length ? `<p>If a link doesn't open, unzip the whole download first, then open this page again.</p><ul>${file_items}</ul>` : "<p>There are no files in this case.</p>"}</section>
 ${(Object.keys(SECTIONS) as Section[]).map(section).join("\n")}
@@ -150,9 +166,9 @@ const cell = (value: string | number | null) => {
 
 export function render_list(gathered: GatheredCase, files: readonly FileResult[]): string {
   const lines: (string | number | null)[][] = [
-    ["What", "Name", "How many", "Size in bytes", "SHA-256", "State"],
-    ...files.map(file => ["File", file.name ?? file.original_name, 1, file.size, file.sha256, STATE_IN_WORDS[file.state]]),
-    ...gathered.tables.filter(({ rows }) => rows.length).map(({ source, rows }) => ["Records", source.title, rows.length, null, null, `In "${DATA_FILE}"`]),
+    ["What", "Name", "Name when uploaded", "How many", "Size in bytes", "SHA-256", "State"],
+    ...files.map(file => ["File", file.name ?? file.original_name, file.original_name, 1, file.size, file.sha256, STATE_IN_WORDS[file.state]]),
+    ...gathered.tables.filter(({ rows }) => rows.length).map(({ source, rows }) => ["Records", source.title, null, rows.length, null, null, `In "${DATA_FILE}"`]),
   ];
   return `\ufeff${lines.map(line => line.map(cell).join(",")).join("\r\n")}\r\n`;
 }

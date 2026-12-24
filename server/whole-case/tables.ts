@@ -1,5 +1,6 @@
 /**
- * Every table that holds something of a case is on one of these two lists.
+ * Every table that holds something of a case is on one of these two lists,
+ * a table that reaches the case through another one included.
  * whole-case.test.ts fails when a table is on neither, and the download itself
  * says so if the live database has one we don't know.
  */
@@ -39,6 +40,9 @@ const by = (key: CaseKey, section: Section, column: string) =>
 const cda = (table: string, title: string, show: string[]): CaseTable =>
   by("uuid", "found", "case_id")(table, title, show, { through: { table: "cda_runs", column: "id", own_column: "run_id" }, order: "created_at, id" });
 
+const analysis = (table: string, title: string, show: string[]): CaseTable =>
+  by("uuid", "found", "case_id")(table, title, show, { through: { table: "cda_analysis_runs", column: "id", own_column: "cda_analysis_run_id" }, order: "created_at, id" });
+
 const told = by("number", "told", "case_id");
 const to_do = by("number", "to_do", "case_id");
 const letters = by("number", "letters", "case_id");
@@ -67,6 +71,8 @@ export const IN_THE_DOWNLOAD: readonly CaseTable[] = [
   to_do("benefit_applications", "Benefit applications", ["program_name", "benefit_app_status", "applied_at", "next_deadline", "deadline_label", "documents_needed", "documents_submitted", "confirmation_number", "denial_reason", "notes"], { key: "text" }),
   to_do("deadlines", "Deadlines", ["deadline_label", "due_at"], { key: "uuid" }),
   to_do("strategy_paths", "Strategies", ["title", "description", "path_status"], { key: "uuid" }),
+  to_do("action_steps", "Steps in each strategy", ["action_text"], { key: "uuid", through: { table: "strategy_paths", column: "id", own_column: "strategy_path_id" }, order: "strategy_path_id, step_order, id" }),
+  to_do("luminari_case_reviewed_intake_selection_event_v1", "What you chose to do", ["display_label", "event_type", "selected_at"], { column: "legacy_case_id", order: "selected_at, event_id" }),
   to_do("eligibility_hints", "Programs that may fit", ["program_name", "reason"], { key: "uuid" }),
   to_do("gap_records", "What is still needed", ["required_item", "why_required", "how_to_obtain"], { key: "uuid" }),
 
@@ -85,12 +91,15 @@ export const IN_THE_DOWNLOAD: readonly CaseTable[] = [
   found("evidence", "Evidence notes", ["type", "content", "created_at"]),
   found("case_evidence", "Evidence for each point", ["description", "document_type", "source_url", "verification_status"], { key: "text", order: "created_at" }),
   found("case_viability_context", "Dates used to check the time limits", ["incident_date", "filing_date", "as_of"], { key: "text", order: "created_at" }),
+  found("claim_element_evaluations", "What must be shown, and where it stands", ["element_id", "evaluation_status"], { key: "text", through: { table: "case_viability_context", column: "id", own_column: "viability_context_id" }, order: "created_at, id" }),
   found("relationships", "Connections between people and organizations", ["relationship_type", "description"]),
   found("entity_roles", "What each person or organization did in a file", ["role"], { through: { table: "documents", column: "id", own_column: "document_id" } }),
   found("relationship_evidence", "What each connection rests on", ["explanation"], { through: { table: "relationships", column: "id", own_column: "relationship_id" } }),
   found("entity_merge_suggestions", "Names that may be the same", ["reason", "status"]),
   found("document_correlations", "Files that go together", ["correlation_type"]),
   found("evidence_graph_edges", "Links between pieces of evidence", []),
+  found("evidence_event_links", "Evidence linked to events", ["relationship"], { through: { table: "evidence", column: "id", own_column: "evidence_id" } }),
+  found("evidence_proof_links", "Evidence linked to what must be proven", [], { through: { table: "evidence", column: "id", own_column: "evidence_id" } }),
   found("signal_artifact_case_links_v1", "Outside records you linked", ["artifact_title_snapshot", "relationship_type", "reviewer_notes", "created_at"], { order: "created_at" }),
   later("events", "Events", ["event_type", "description", "event_date"], { order: "event_date" }),
   later("evidence_items", "Pieces of evidence", ["label", "evidence_type"]),
@@ -113,6 +122,12 @@ export const IN_THE_DOWNLOAD: readonly CaseTable[] = [
   cda("cda_comparison_matrix", "Claim denial: policy beside denial", ["linking_basis", "required_evidence", "missing_evidence", "conflict_evidence", "notes"]),
   cda("cda_evidence_gaps", "Claim denial: what is missing", ["description", "gap_type"]),
   cda("cda_contradictions", "Claim denial: what doesn't agree", ["explanation", "claim_reference", "denial_reference", "policy_reference"]),
+  analysis("cda_anomalies", "Claim denial: what looks unusual", ["anomaly_type", "description"]),
+  analysis("cda_correlations", "Claim denial: what goes together", ["correlation_type", "description"]),
+  analysis("cda_influence_paths", "Claim denial: how one thing led to another", ["path_description"]),
+  analysis("cda_structural_breaks", "Claim denial: where things changed", ["break_type", "description"]),
+  analysis("cda_features", "Claim denial: measurements", ["feature_name"]),
+  analysis("cda_vectors", "Claim denial: measurements for a computer", []),
 
   history("audit_trail", "Case history", ["action", "target_type", "created_at"]),
   history("provenance_audit_logs", "Checks on where things came from", ["action_type", "target_type", "created_at"]),
@@ -145,7 +160,13 @@ export const LEFT_OUT: Readonly<Record<string, string>> = {
   snapshots: RUN_RECORD,
   case_exit_guarantees: RUN_RECORD,
   lighthouse_prism_verification_requests: RUN_RECORD,
-  luminari_case_reviewed_intake_selection_event_v1: RUN_RECORD,
+  lighthouse_prism_verification_receipts: RUN_RECORD,
+  analysis_snapshots: RUN_RECORD,
+  determinism_checks: RUN_RECORD,
+  snapshot_integrity_checks: RUN_RECORD,
+  export_artifacts: RUN_RECORD,
+  backbone_update_runs: RUN_RECORD,
+  civic_genome_prism_verification_binding: RUN_RECORD,
   case_identity_bridge: LINK_RECORD,
   case_intake_links: LINK_RECORD,
   patterns: ACROSS_CASES,
@@ -154,6 +175,8 @@ export const LEFT_OUT: Readonly<Record<string, string>> = {
   correlation_matches: ACROSS_CASES,
   live_signals: ACROSS_CASES,
   strategy_memory: ACROSS_CASES,
+  pattern_feedback_loop: ACROSS_CASES,
+  signal_convergences: "Compares a point in your case with public records. The point itself is in the download.",
   intake_signals: "Repeats what was found in your case, which is in the download.",
   federal_litigation_cases: "Public court cases, not yours.",
   user_feedback: "Messages you sent to the Lighthouse team. They belong to your account, not to a case.",
@@ -161,7 +184,7 @@ export const LEFT_OUT: Readonly<Record<string, string>> = {
 
 /** The first page says these in one plain list. */
 export const LEFT_OUT_IN_WORDS = [
-  "The codes in links you shared. The dates and the kind of access are in here.",
+  "The codes of links you shared, from our own records. The dates and the kind of access are in here. Your own words and files are never changed.",
   "The addresses where Lighthouse stores your files. The files themselves are in here.",
   "Our own records of when each check ran. What the checks found is in here.",
   "Anything that compares your case with other people's cases.",

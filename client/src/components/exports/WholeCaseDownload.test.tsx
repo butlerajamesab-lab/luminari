@@ -5,7 +5,7 @@ import { fetch_whole_case, WHOLE_CASE_NOT_FINISHED } from "@/lib/whole-case";
 import { WholeCaseAnswer, WholeCaseDownload } from "./WholeCaseDownload";
 
 const words = (element: React.ReactElement) => renderToStaticMarkup(element).replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-const saved = (result: { files_in_case: number; files_included: number; problems: string[] }) => words(<WholeCaseAnswer shown={{ state: "saved", file_name: "my-files-2026-12-24.zip", result }} />);
+const saved = (result: { files_in_case: number; files_included: number; problems: string[]; notes?: string[] }) => words(<WholeCaseAnswer shown={{ state: "saved", file_name: "my-files-2026-12-24.zip", result: { notes: [], ...result } }} />);
 afterEach(() => vi.unstubAllGlobals());
 
 describe("the button for the whole case", () => {
@@ -22,6 +22,13 @@ describe("the button for the whole case", () => {
     const short = saved({ files_in_case: 3, files_included: 2, problems: ["1 of 3 files couldn't be read"] });
     expect(short).toContain("Something isn't in it: 1 of 3 files couldn't be read");
     expect(short).not.toContain("Everything");
+  });
+
+  it("says what to know before giving it to someone", () => {
+    const warned = saved({ files_in_case: 1, files_included: 1, problems: [], notes: ["A link you shared appears in your own text."] });
+    expect(warned).toContain("Everything in this case is in it, with your 1 file.");
+    expect(warned).toContain("Before you give it to anyone: A link you shared appears in your own text.");
+    expect(saved({ files_in_case: 1, files_included: 1, problems: [] })).not.toContain("Before you give it");
   });
 
   it("asks in the request body, so the case is in no address", async () => {

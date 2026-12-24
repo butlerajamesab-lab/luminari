@@ -21,6 +21,14 @@ export type GatheredCase = {
   worked_out: Record<string, unknown> | null;
   /** Tables of the live database that hold rows of this case and are on neither list. */
   unknown_tables: { table: string; count: number }[];
+  /** Intakes that also belong to a case of another account. Nothing from them is in the download. */
+  intakes_held_back: number;
+  /** When each intake came in that also belongs to another case of the same person. They are in the download. */
+  intakes_in_another_case: string[];
+  /** The codes of the owner's links that still open. They never leave the server. */
+  working_codes: string[];
+  /** Whether one of those codes is in the person's own words, which are never changed. */
+  code_in_own_words: boolean;
 };
 
 const WORKED_OUT_PARTS = [
@@ -52,6 +60,26 @@ export function without_addresses(value: unknown, column = ""): unknown {
   return value;
 }
 
+const CODE_LEFT_OUT = "[share code left out]";
+/** A sharing code right after its page's address, as it is in a copied link. */
+const COPIED_LINK = /((?:\/|%2f)(?:shared|invite)(?:\/|%2f))[0-9a-f]{64}/gi;
+/** Finds a code in capitals too, and written the way an address can write it (%63 for c). */
+const code_pattern = (code: string) => new RegExp(Array.from(code, mark =>
+  `(?:${mark.replace(/\W/g, "\\$&")}|%${mark.charCodeAt(0).toString(16)}|%${mark.toUpperCase().charCodeAt(0).toString(16)})`).join(""), "gi");
+
+/** Takes sharing codes out of what Lighthouse wrote. A person's own words and files are never changed. */
+export function without_codes<T>(value: T, codes: readonly string[]): T {
+  const patterns = codes.map(code_pattern);
+  const clean = (item: unknown): unknown => {
+    if (typeof item === "string") return patterns.reduce((kept, pattern) => kept.replace(pattern, CODE_LEFT_OUT), item.replace(COPIED_LINK, `$1${CODE_LEFT_OUT}`));
+    if (Array.isArray(item)) return item.map(clean);
+    if (item !== null && typeof item === "object") return Object.fromEntries(Object.entries(item).map(([name, inside]) => [clean(name), clean(inside)]));
+    return item;
+  };
+  return clean(value) as T;
+}
+export const holds_code = (text: string, codes: readonly string[]) => codes.some(code => code_pattern(code).test(text));
+
 const MATCH: Readonly<Record<CaseKey, (column: string) => string>> = {
   number: column => `${column} = $1::int`,
   text: column => `${column} in ($1::text, $2::text)`,
@@ -80,8 +108,8 @@ function case_file(name: unknown, size: unknown, sha256: unknown, text: unknown,
 }
 
 /** Reads the whole case at one moment, so nothing can change between counting and reading. Nothing is written. */
-export async function gather_case(case_row: { id: number } & Row): Promise<GatheredCase> {
-  const case_id = case_row.id;
+export async function gather_case(case_row: { id: number; userId: number } & Row): Promise<GatheredCase> {
+  const { id: case_id, userId: owner_id } = case_row;
   const client: PoolClient = await getPool().connect();
   try {
     await client.query("begin isolation level repeatable read read only");
@@ -97,10 +125,27 @@ export async function gather_case(case_row: { id: number } & Row): Promise<Gathe
       ? await client.query<{ case_uuid: string }>("select case_uuid from public.case_identity_bridge where legacy_case_id = $1", [case_id])
       : { rows: [] };
     const case_uuid = bridge?.case_uuid ?? null;
-    const { rows: links } = case_uuid && present.has("case_intake_links")
-      ? await client.query<{ intake_session_id: string }>("select distinct intake_session_id from public.case_intake_links where case_uuid = $1", [case_uuid])
+    // An intake can belong to two cases. When the other one is another account's, it may hold that person's words.
+    const { rows: all_links } = case_uuid && present.has("case_intake_links")
+      ? await client.query<{ intake_session_id: string; another_case: boolean; another_person: boolean }>(
+        `select l.intake_session_id,
+                bool_or(l.case_uuid <> $1::uuid) as another_case,
+                bool_or(l.case_uuid <> $1::uuid and c.user_id is distinct from $2::int) as another_person
+         from public.case_intake_links l
+         left join public.case_identity_bridge b on b.case_uuid = l.case_uuid
+         left join public.cases c on c.id = b.legacy_case_id
+         where l.intake_session_id in (select intake_session_id from public.case_intake_links where case_uuid = $1::uuid)
+         group by l.intake_session_id`, [case_uuid, owner_id])
       : { rows: [] };
+    const links = all_links.filter(link => !link.another_person);
+    const intakes_held_back = all_links.length - links.length;
     const keys = [case_id, case_uuid, links.map(link => link.intake_session_id)];
+    const { rows: shared } = present.has("share_links")
+      ? await client.query<{ token: string; still_opens: boolean }>(
+        `select s.token, s.revoked_at is null and s.expires_at::bigint > $2::bigint as still_opens
+         from public.share_links s join public.cases c on c.id = s.case_id where c.user_id = $1 and s.token <> ''`, [owner_id, Date.now()])
+      : { rows: [] };
+    const codes = shared.map(({ token }) => token);
 
     const read = async (table: string, condition: string, order: string) => {
       const { rows: [{ count }] } = await client.query<{ count: number }>(`select count(*)::int as count from public.${table} t where ${condition}`, keys);
@@ -110,13 +155,16 @@ export async function gather_case(case_row: { id: number } & Row): Promise<Gathe
       return rows.map(({ row }) => row);
     };
 
+    // What Lighthouse wrote about the case. The name a person gave a link is their own, and stays.
+    const clean_history = (source: CaseTable, row: Row): Row =>
+      source.section === "history" && source.table !== "share_links" ? without_codes(row, codes) : row;
     const tables: GatheredCase["tables"] = [];
     for (const source of IN_THE_DOWNLOAD) {
       if (!present.has(source.table) || (source.through && !present.has(source.through.table))) continue;
       const rows = await read(source.table, where(source), source.order);
       tables.push({
         source,
-        rows: rows.map(row => without_addresses(source.only ? Object.fromEntries(source.only.map(name => [name, row[name] ?? null])) : row) as Row),
+        rows: rows.map(row => clean_history(source, without_addresses(source.only ? Object.fromEntries(source.only.map(name => [name, row[name] ?? null])) : row) as Row)),
       });
     }
     const documents = await read(FILES_TABLE, `${KEYS} and t.case_id = $1::int`, "id");
@@ -127,19 +175,42 @@ export async function gather_case(case_row: { id: number } & Row): Promise<Gathe
       : [];
 
     const known = new Set([...IN_THE_DOWNLOAD.map(source => source.table), FILES_TABLE, ...Object.keys(LEFT_OUT)]);
+    const every_key = [String(case_id), case_uuid, ...links.map(link => link.intake_session_id)].filter(Boolean);
     const unknown_tables: GatheredCase["unknown_tables"] = [];
     for (const { table_name, column_name } of columns) {
       if (known.has(table_name) || !CASE_COLUMN.test(column_name) || !/^[a-z0-9_]+$/.test(table_name)) continue;
       const { rows: [{ count }] } = await client.query<{ count: number }>(
         `select count(*)::int as count from public.${table_name} t where t.${column_name}::text = any($1::text[])`,
-        [[String(case_id), case_uuid, ...links.map(link => link.intake_session_id)].filter(Boolean)],
+        [every_key],
       );
       if (count > 0) unknown_tables.push({ table: table_name, count });
+    }
+    // A table that names no case, but points at a table that does.
+    const { rows: pointing } = await client.query<{ child: string; own_column: string; parent: string; parent_column: string }>(
+      `select child.relname as child, own.attname as own_column, parent.relname as parent, target.attname as parent_column
+       from pg_constraint k
+       join pg_class child on child.oid = k.conrelid
+       join pg_class parent on parent.oid = k.confrelid
+       join pg_attribute own on own.attrelid = k.conrelid and own.attnum = k.conkey[1]
+       join pg_attribute target on target.attrelid = k.confrelid and target.attnum = k.confkey[1]
+       where k.contype = 'f' and cardinality(k.conkey) = 1 and k.connamespace = 'public'::regnamespace
+       order by 1, 2`,
+    );
+    for (const { child, own_column, parent, parent_column } of pointing) {
+      const key = columns.find(column => column.table_name === parent && CASE_COLUMN.test(column.column_name))?.column_name ?? (parent === "cases" ? "id" : null);
+      if (!key || known.has(child) || !present.has(child) || columns.some(column => column.table_name === child && CASE_COLUMN.test(column.column_name))) continue;
+      if (![child, own_column, parent, parent_column].every(name => /^[a-z0-9_]+$/.test(name))) continue;
+      const { rows: [{ count }] } = await client.query<{ count: number }>(
+        `select count(*)::int as count from public.${child} t where t.${own_column} in (select p.${parent_column} from public.${parent} p where p.${key}::text = any($1::text[]))`,
+        [every_key],
+      );
+      if (count > 0) unknown_tables.push({ table: child, count });
     }
     await client.query("commit");
 
     let worked_out: GatheredCase["worked_out"] = null;
-    try {
+    // The intake's results are worked out from all of the case's intakes together, so they can't be split.
+    if (intakes_held_back === 0) try {
       const projection = await loadCurrentCaseExportData(case_row, case_id) as unknown as Record<string, unknown>;
       worked_out = without_addresses(Object.fromEntries(WORKED_OUT_PARTS.map(part => [part, projection[part] ?? null]))) as Record<string, unknown>;
     } catch (error) {
@@ -147,17 +218,26 @@ export async function gather_case(case_row: { id: number } & Row): Promise<Gathe
       console.error(`[Whole case] what the intake worked out for case ${case_id} couldn't be read:`, name ?? "unknown", code ?? "no code");
     }
 
+    const files = [
+      ...documents.map(row => case_file(row.filename, row.file_size, row.sha256_hash, row.text_content, row.s3_key)),
+      ...only_in_intake.map(row => case_file(row.filename, row.byte_size, row.sha256, null,
+        row.storage_bucket ? `supabase://${row.storage_bucket}/${String(row.storage_object_path).replace(/^\/+/, "")}` : row.storage_object_path)),
+    ];
+    const file_rows = documents.map(row => without_addresses(row) as Row);
+    const working_codes = shared.filter(({ still_opens }) => still_opens).map(({ token }) => token);
+    const in_another_case = new Set(links.filter(link => link.another_case).map(link => link.intake_session_id));
     return {
       case_row: tables.find(({ source }) => source.table === "cases")?.rows[0] ?? {},
       tables,
-      file_rows: documents.map(row => without_addresses(row) as Row),
-      files: [
-        ...documents.map(row => case_file(row.filename, row.file_size, row.sha256_hash, row.text_content, row.s3_key)),
-        ...only_in_intake.map(row => case_file(row.filename, row.byte_size, row.sha256, null,
-          row.storage_bucket ? `supabase://${row.storage_bucket}/${String(row.storage_object_path).replace(/^\/+/, "")}` : row.storage_object_path)),
-      ],
+      file_rows,
+      files,
       worked_out,
       unknown_tables,
+      intakes_held_back,
+      intakes_in_another_case: (tables.find(({ source }) => source.table === "intake_sessions")?.rows ?? [])
+        .filter(row => in_another_case.has(String(row.intake_session_id))).map(row => String(row.created_at)),
+      working_codes,
+      code_in_own_words: holds_code(JSON.stringify([tables.map(({ rows }) => rows), file_rows, worked_out]), working_codes),
     };
   } catch (error) {
     await client.query("rollback").catch(() => undefined);

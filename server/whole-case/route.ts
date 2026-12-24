@@ -4,12 +4,14 @@ import type { Express, Request, Response } from "express";
 import { sdk } from "../_core/sdk";
 import * as db_helpers from "../db";
 import { storageGet } from "../storage";
-import { DATA_FILE, FILES_FOLDER, FIRST_PAGE, LIST_FILE, problems_in_words, render_first_page, render_list, type FileResult } from "./first-page";
-import { gather_case, type CaseFile, type GatheredCase } from "./gather";
+import { DATA_FILE, FILES_FOLDER, FIRST_PAGE, LIST_FILE, notes_in_words, problems_in_words, render_first_page, render_list, type FileResult } from "./first-page";
+import { gather_case, holds_code, type CaseFile, type GatheredCase } from "./gather";
 import { LEFT_OUT_IN_WORDS } from "./tables";
 
 export const WHOLE_CASE_CONTRACT = "lighthouse.whole-case.v1";
 const FILE_TIMEOUT_MS = 60_000;
+/** The next file is read only when less than this still waits to be sent. */
+const WAITING_TO_BE_SENT = 1_048_576;
 
 /** Reads one original. Null when it can't be read; the reason is logged without the file's name or address. */
 async function read_original(file: CaseFile): Promise<Buffer | null> {
@@ -26,12 +28,19 @@ async function read_original(file: CaseFile): Promise<Buffer | null> {
   }
 }
 
+function cut(text: string, characters: number, bytes: number): string {
+  const kept = Array.from(text).slice(0, characters);
+  while (Buffer.byteLength(kept.join("")) > bytes) kept.pop();
+  return kept.join("");
+}
+
 /** The file's own name, made safe for any computer, with a number when two are the same. */
 export function name_in_folder(original: string, taken: Set<string>): string {
   const plain = original.normalize("NFC").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069<>:"/\\|?*]/g, "_").replace(/^[\s.]+|[\s.]+$/g, "") || "file";
   const dot = plain.lastIndexOf(".");
   const ending = dot > 0 && plain.length - dot <= 12 ? plain.slice(dot) : "";
-  let stem = Array.from(ending ? plain.slice(0, dot) : plain).slice(0, 100).join("");
+  // Most devices stop at 255 bytes, and one letter can take four.
+  let stem = cut(ending ? plain.slice(0, dot) : plain, 100, 190);
   if (/^(?:con|prn|aux|nul|com\d|lpt\d)$/i.test(stem)) stem = `${stem}_`;
   let name = `${stem}${ending}`;
   for (let number = 2; taken.has(name.toLowerCase()); number += 1) name = `${stem} (${number})${ending}`;
@@ -39,10 +48,24 @@ export function name_in_folder(original: string, taken: Set<string>): string {
   return name;
 }
 
-function check(file: CaseFile, name: string, bytes: Buffer): FileResult {
+/** The words of a plain text file. Null for anything else: a picture, a PDF, a Word file. */
+function plain_text(bytes: Buffer): string | null {
+  if (bytes.includes(0)) return null;
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(bytes); } catch { return null; }
+}
+
+function look_for_code(file: CaseFile, bytes: Buffer, codes: readonly string[]): FileResult["link_code"] {
+  if (codes.length === 0) return "none";
+  if (holds_code(file.original_name, codes)) return "found";
+  const words = plain_text(bytes);
+  if (words === null || words.startsWith("%PDF")) return "not_searched";
+  return holds_code(words, codes) ? "found" : "none";
+}
+
+function check(file: CaseFile, name: string, bytes: Buffer, codes: readonly string[]): FileResult {
   const sha256 = createHash("sha256").update(bytes).digest("hex");
   const state = file.sha256 === null ? "not_checked" : file.sha256 === sha256 ? "same_as_uploaded" : "changed";
-  return { original_name: file.original_name, name, size: bytes.length, sha256, state, text: state === "changed" ? file.text : null };
+  return { original_name: file.original_name, name, size: bytes.length, sha256, state, text: state === "changed" ? file.text : null, link_code: look_for_code(file, bytes, codes) };
 }
 
 export function render_data(gathered: GatheredCase, files: readonly FileResult[], made_at: Date): string {
@@ -53,9 +76,10 @@ export function render_data(gathered: GatheredCase, files: readonly FileResult[]
       files_in_case: files.length,
       files_included: files.filter(file => file.name !== null).length,
       problems: problems_in_words(files, gathered),
+      notes: notes_in_words(files, gathered),
     },
     left_out: LEFT_OUT_IN_WORDS,
-    files: files.map(({ text: _text, ...file }) => file),
+    files: files.map(({ text: _text, link_code: _link_code, ...file }) => file),
     records: Object.fromEntries([
       ...gathered.tables.map(({ source, rows }) => [source.table, rows]),
       ["documents", gathered.file_rows],
@@ -89,7 +113,19 @@ async function send_whole_case(res: Response, gathered: GatheredCase): Promise<F
   });
   archive.pipe(res);
 
-  /** Waits until the zip has taken it, so only one file is held in memory. */
+  /** Waits for the person's connection, so a slow one never fills the server with files that are already read. */
+  const sent_so_far = async () => {
+    while (!stopped && archive.readableLength + res.writableLength > WAITING_TO_BE_SENT) {
+      await new Promise<void>(resolve => {
+        const go_on = () => { clearTimeout(timer); res.off("drain", go_on); res.off("close", go_on); resolve(); };
+        const timer = setTimeout(go_on, 250);
+        res.on("drain", go_on);
+        res.on("close", go_on);
+      });
+    }
+    if (stopped) throw stopped;
+  };
+  /** Waits until the zip has taken it. */
   const add = (content: Buffer | string, name: string, store = false) => new Promise<void>((resolve, reject) => {
     if (stopped) return reject(stopped);
     const done = () => { archive.off("entry", taken); res.off("close", closed); };
@@ -103,13 +139,14 @@ async function send_whole_case(res: Response, gathered: GatheredCase): Promise<F
   const names = new Set<string>();
   const files: FileResult[] = [];
   for (const file of gathered.files) {
+    await sent_so_far();
     const bytes = await read_original(file);
     if (bytes === null) {
-      files.push({ original_name: file.original_name, name: null, size: file.size, sha256: file.sha256, state: "missing", text: file.text });
+      files.push({ original_name: file.original_name, name: null, size: file.size, sha256: file.sha256, state: "missing", text: file.text, link_code: "none" });
       continue;
     }
     const name = name_in_folder(file.original_name, names);
-    files.push(check(file, name, bytes));
+    files.push(check(file, name, bytes, gathered.working_codes));
     await add(bytes, `${FILES_FOLDER}/${name}`, true);
   }
   await add(render_data(gathered, files, made_at), DATA_FILE);

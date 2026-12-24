@@ -9,13 +9,14 @@ type Shown = { state: "ready" } | { state: "making" } | { state: "saved"; file_n
 export function WholeCaseAnswer({ shown }: { shown: Shown }) {
   if (shown.state === "failed") return <p>{shown.why}</p>;
   if (shown.state !== "saved") return null;
-  const { files_in_case, problems } = shown.result;
+  const { files_in_case, problems, notes } = shown.result;
   return (
     <>
       <p>
         Saved as {shown.file_name}. {problems.length > 0 ? "Something isn't in it:" : files_in_case === 0 ? "Everything in this case is in it. There were no files to include." : `Everything in this case is in it, with ${files_in_case === 1 ? "your 1 file" : `all ${files_in_case} files`}.`}
       </p>
       {problems.length > 0 && <ul className="list-disc space-y-1 pl-5">{problems.map(problem => <li key={problem}>{problem}</li>)}</ul>}
+      {notes.length > 0 && <><p>Before you give it to anyone:</p><ul className="list-disc space-y-1 pl-5">{notes.map(note => <li key={note}>{note}</li>)}</ul></>}
       <p>Unzip it, then open the page named "Open this first".</p>
     </>
   );

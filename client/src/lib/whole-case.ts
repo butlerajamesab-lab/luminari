@@ -1,4 +1,4 @@
-export type WholeCaseResult = { files_in_case: number; files_included: number; problems: string[] };
+export type WholeCaseResult = { files_in_case: number; files_included: number; problems: string[]; notes: string[] };
 
 export const WHOLE_CASE_NOT_FINISHED = "The download didn't finish, so nothing was saved to your device. Your case hasn't changed. Try again.";
 
