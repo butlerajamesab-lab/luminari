@@ -41,10 +41,9 @@ export const unifiedRouter = router({
    * Mission Control) and are now protected. The public read of signals
    * is signalPublication.listPublished / getPublished — promoted and
    * published only, behind an explicit field whitelist. Both
-   * resolvers additionally assertGateContentAccess, so the
-   * single-operator public-read fallback (which lists the "unified."
-   * prefix) cannot carry candidate content to anonymous callers when
-   * that mode is enabled.
+   * resolvers additionally assertGateContentAccess, so public reading
+   * cannot carry candidate content to anonymous callers when that mode
+   * is enabled.
    */
   get_unified_signals: protectedProcedure
     .input(signal_input)

@@ -59,7 +59,7 @@ export default function PlatformDashboard() {
   const { user } = useAuth();
   const [, navigate] = useLocation();
   const isAdmin = user?.role === "admin";
-  const sections = [...allNavSections, adminSection];
+  const sections = isAdmin ? [...allNavSections, adminSection] : allNavSections;
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-6">

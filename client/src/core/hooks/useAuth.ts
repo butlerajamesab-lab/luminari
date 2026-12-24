@@ -6,16 +6,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import { clearPrivateQueryCache } from "@/core/privateQueryCache";
 import { clear_browser_private_intake_drafts } from "@/lib/intakeDraftPrivacy";
 
-const SINGLE_OPERATOR_PUBLIC_READ = import.meta.env.VITE_SINGLE_OPERATOR_PUBLIC_READ === "1";
-
-const SINGLE_OPERATOR_READ_USER = {
-  id: "single-operator-public-read",
-  email: "",
-  name: "Single Operator",
-  role: "admin",
-  authenticated: false,
-};
-
 type UseAuthOptions = {
   redirectOnUnauthenticated?: boolean;
   redirectPath?: string;
@@ -70,11 +60,13 @@ export function useAuth(_options?: UseAuthOptions) {
       name: session.user.email?.split("@")[0] ?? "User",
       role: auth_identity.data?.role ?? "user",
       authenticated: true,
-    } : SINGLE_OPERATOR_PUBLIC_READ ? SINGLE_OPERATOR_READ_USER : null,
+    } : null,
     loading,
+    // Signed in, but the server hasn't said yet whether this is the administrator.
+    role_loading: Boolean(session) && auth_identity.isLoading,
     error: null,
     isAuthenticated: Boolean(session),
-  }), [session, loading, auth_identity.data?.role]);
+  }), [session, loading, auth_identity.data?.role, auth_identity.isLoading]);
 
   return {
     ...state,

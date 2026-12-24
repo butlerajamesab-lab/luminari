@@ -7,11 +7,10 @@ import type { RuntimeUser } from "./user-resolver";
  * admin sign-in and are withheld from every other response.
  *
  * Why a real sign-in and not adminProcedure: when
- * SINGLE_OPERATOR_PUBLIC_READ=1, anonymous queries under the listed
- * prefixes run as a synthesized admin user (login_method
- * "single_operator_public_read"), so adminProcedure does not hold back
- * readers. This gate looks at the caller's own session before any
- * fallback user is attached.
+ * SINGLE_OPERATOR_PUBLIC_READ=1, a stand-in reader answers a few reference
+ * lookups for signed-out callers (login_method
+ * "single_operator_public_read"; never an admin). This gate looks at the
+ * caller's own session before that reader is attached.
  *
  * While LIGHTHOUSE_INVITE_ONLY is on, the invite-only gate in front of
  * /api already refuses anyone who is not signed in with an admitted role
