@@ -67,6 +67,8 @@ describe("what people say, on Benefits", () => {
     ["I can't get groceries", ["snap"]],
     ["can't get my medication", ["medicaid"]],
     ["Pregnancy", ["medicaid"]],
+    ["pregnant and homeless", ["medicaid", "section8"]],
+    ["homeless and pregnant", ["medicaid", "section8"]],
     ["homelessness", ["section8"]],
     ["I got pregnant", ["medicaid"]],
     ["I am not suicidal, I just need help with rent", ["section8", "211"]],
@@ -102,6 +104,12 @@ describe("what people say, on Benefits", () => {
   });
 });
 
+it("still shows New York's emergency help for an emergency, and not for an emergency room", () => {
+  const found = (words: string) => matchBenefits({ situation_text: words, state_code: "NY" }).map(match => match.program.id);
+  expect(found("I have an emergency")).toEqual(["ny_emergency_assistance"]);
+  expect(found("The emergency room sent me a bill")).toEqual([]);
+});
+
 describe("what people say, on What to File and Where", () => {
   it.each([
     ["My landlord will not fix the heat or the leak in my apartment", "habitability_violation"],
@@ -128,10 +136,17 @@ describe("what people say, on What to File and Where", () => {
   it("keeps a topic about being turned down for a person who was", () => {
     const voucher = "hou_003_source_of_income_discrimination_housing_voucher_section_8";
     expect(topics("I have a section 8 voucher and my landlord is nice")).not.toContain(voucher);
-    expect(topics("my landlord refused my section 8 voucher")).toContain(voucher);
+    for (const refused of [
+      "my landlord refused my section 8 voucher",
+      "my landlord says they don't have to accept section 8",
+      "the landlord said he does not have to take my section 8 voucher",
+      "the apartment told me they don't need to accept vouchers",
+      "landlord does not use section 8 vouchers",
+      "the apartment complex is not on the section 8 program and refused me",
+    ]) expect(topics(refused), refused).toContain(voucher);
   });
 
-  it.each(["the hospital didn't help me with my bill", "I didn't see the bill from the hospital", "my landlord does not know I have a section 8 voucher"])(
+  it.each(["the hospital didn't help me with my bill", "I didn't see the bill from the hospital", "my landlord does not know I have a section 8 voucher", "I don't have a section 8 voucher and my rent is high", "am not on section 8 and need an apartment", "I'm not on section 8 and need an apartment", "we do not use a section 8 voucher for our apartment", "I don't need a section 8 voucher for my apartment"])(
     "isn't about being turned away: %s", words => { expect(topics(words)).toEqual([]); });
 
   it.each(["the hospital wouldn't see me", "the emergency room turned my son away", "the ER sent me home", "the hospital refused me treatment", "the hospital won't help my mother"])(

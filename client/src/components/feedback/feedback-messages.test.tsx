@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Router } from "wouter";
 import { beforeEach, expect, it, vi } from "vitest";
-import { WHO_READS_FEEDBACK } from "@shared/feedback";
+import { FEEDBACK_NEEDS_SIGN_IN, WHO_READS_FEEDBACK } from "@shared/feedback";
 
 const shown = vi.hoisted(() => ({ role: "admin", answer: {} as Record<string, unknown>, asked: vi.fn() }));
 vi.mock("@/lib/supabase", () => ({ supabase: {} }));
@@ -46,4 +46,13 @@ it("says who reads a message before the box to type it in", () => {
   const helper = readFileSync("client/src/components/LuminariHelper.tsx", "utf8");
   expect(helper.indexOf("{WHO_READS_FEEDBACK}")).toBeGreaterThan(0);
   expect(helper.indexOf("{WHO_READS_FEEDBACK}")).toBeLessThan(helper.indexOf("<textarea"));
+});
+
+it("keeps the words on screen when the sign-in ran out, and says how to go on", () => {
+  expect(FEEDBACK_NEEDS_SIGN_IN).toContain("It's still in the box. Sign in from another tab, then send it again.");
+  const helper = readFileSync("client/src/components/LuminariHelper.tsx", "utf8");
+  expect(helper).toContain("meta: { keeps_words: true }");
+  expect(helper).toContain('server_refusal(error) === "sign_in" ? FEEDBACK_NEEDS_SIGN_IN : FEEDBACK_NOT_SAVED');
+  // The one place that sends a signed-out person to the sign-in page leaves this form alone.
+  expect(readFileSync("client/src/main.tsx", "utf8")).toContain("if (!event.mutation.meta?.keeps_words) redirectToLoginIfUnauthorized(error);");
 });

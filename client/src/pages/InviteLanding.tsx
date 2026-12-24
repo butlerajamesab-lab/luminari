@@ -135,15 +135,7 @@ export default function InviteLanding() {
           <CardDescription>You've been invited to join Luminari</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-          {!validation?.valid ? (
-            <div className="text-center space-y-4">
-              <div className="mx-auto h-12 w-12 rounded-full bg-destructive/10 flex items-center justify-center">
-                <XCircle className="h-6 w-6 text-destructive" />
-              </div>
-              <p className="text-muted-foreground">{is_our_fault ? "Something went wrong on our side. Your invitation may still be good, so please try again in a few minutes." : INVITATION_NOT_OPENED}</p>
-              <Button variant="outline" onClick={() => setLocation("/welcome")}>Go to Luminari</Button>
-            </div>
-          ) : redeemed ? (
+          {redeemed ? (
             <div className="text-center space-y-4">
               <div className="mx-auto h-12 w-12 rounded-full bg-green-500/10 flex items-center justify-center">
                 <CheckCircle2 className="h-6 w-6 text-green-500" />
@@ -158,6 +150,14 @@ export default function InviteLanding() {
                 <Sparkles className="mr-2 h-4 w-4" />
                 Get Started
               </Button>
+            </div>
+          ) : !validation?.valid ? (
+            <div className="text-center space-y-4">
+              <div className="mx-auto h-12 w-12 rounded-full bg-destructive/10 flex items-center justify-center">
+                <XCircle className="h-6 w-6 text-destructive" />
+              </div>
+              <p className="text-muted-foreground">{is_our_fault ? "Something went wrong on our side. Your invitation may still be good, so please try again in a few minutes." : INVITATION_NOT_OPENED}</p>
+              <Button variant="outline" onClick={() => setLocation("/welcome")}>Go to Luminari</Button>
             </div>
           ) : (
             <div className="space-y-4">

@@ -274,7 +274,7 @@ export function matchBenefits(input: BenefitMatchInput): BenefitMatch[] {
 
     // 2. Safety and crisis words show what they always have. What help appears for them isn't decided here.
     for (const signal of SAFETY_SIGNALS[program.id] ?? []) {
-      if (story_text.includes(signal)) {
+      if (story_text.replace(/emergency (?:room|department|care|surgery|contact)/g, "").includes(signal)) {
         score += 3;
         reasons.push(`Matches your situation: "${signal}"`);
       }
@@ -341,10 +341,11 @@ export function matchBenefits(input: BenefitMatchInput): BenefitMatch[] {
   return matches.sort((a, b) => b.relevance_score - a.relevance_score);
 }
 
-/** Words that have always shown the domestic violence hotline and 211. */
+/** Words that have always shown the domestic violence hotline, 211 and New York's emergency help. */
 const SAFETY_SIGNALS: Readonly<Record<string, readonly string[]>> = {
   national_dv_hotline: ["domestic_violence", "safety_concern", "stalking", "abuse"],
   "211": ["crisis"],
+  ny_emergency_assistance: ["emergency"],
 };
 
 /** Facts that count only when the caller gives them, never when guessed from a word such as "kids" or "old". */
