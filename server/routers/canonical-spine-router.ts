@@ -14,7 +14,7 @@
  */
 
 import { z } from "zod";
-import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
+import { router, publicProcedure, adminProcedure } from "../_core/trpc";
 import { pool } from "../db";
 
 import {
@@ -92,7 +92,7 @@ export const canonicalSpineRouter = router({
   }),
 
   // ─── Ingest ───
-  ingest: protectedProcedure
+  ingest: adminProcedure
     .input(z.object({
       datasetId: z.string(),
       sourceRecordId: z.string(),
@@ -127,7 +127,7 @@ export const canonicalSpineRouter = router({
     }),
 
   // ─── Detect ───
-  detect: protectedProcedure
+  detect: adminProcedure
     .input(z.object({
       signalId: z.string(),
       signalType: z.string(),
@@ -163,7 +163,7 @@ export const canonicalSpineRouter = router({
     }),
 
   // ─── Flow Logs ───
-  flowLog: protectedProcedure
+  flowLog: adminProcedure
     .input(z.object({
       signalId: z.string(),
       vectorPath: z.string(),
@@ -243,7 +243,7 @@ export const canonicalSpineRouter = router({
         };
       }),
 
-    create: protectedProcedure
+    create: adminProcedure
       .input(worldNodeCreateSchema)
       .mutation(async ({ input }) => {
         // Enforce Rule 8: validate metadata
@@ -263,7 +263,7 @@ export const canonicalSpineRouter = router({
         return { id: result[0].id, validated: true };
       }),
 
-    update: protectedProcedure
+    update: adminProcedure
       .input(worldNodeUpdateSchema)
       .mutation(async ({ input }) => {
         if (input.metadataL10) {
@@ -296,7 +296,7 @@ export const canonicalSpineRouter = router({
 
   // ─── Remedy Paths (Canonical) ───
   remedyPaths: router({
-    create: protectedProcedure
+    create: adminProcedure
       .input(remedyPathCreateSchema)
       .mutation(async ({ input }) => {
         // Enforce Rule 8: if LATERAL, validate target node
@@ -353,7 +353,7 @@ export const canonicalSpineRouter = router({
   }),
 
   // ─── Proof Stream ───
-  runProofStream: protectedProcedure
+  runProofStream: adminProcedure
     .input(z.object({ liveSignalId: z.number() }))
     .mutation(async ({ input }) => {
       const { runProofStream } = await import("../proof-stream");

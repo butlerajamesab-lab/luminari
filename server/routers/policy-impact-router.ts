@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { router, protectedProcedure } from "../_core/trpc";
+import { router, protectedProcedure, adminProcedure } from "../_core/trpc";
 import {
   getPolicyEvents,
   getPolicyEventById,
@@ -33,7 +33,7 @@ export const policyImpactRouter = router({
       return getPolicyEventById(input.policyId);
     }),
 
-  createEvent: protectedProcedure
+  createEvent: adminProcedure
     .input(z.object({
       policyName: z.string(),
       policyType: z.string(),
@@ -50,7 +50,7 @@ export const policyImpactRouter = router({
     }),
 
   // ─── Impact Measurement ────────────────────────────────────────────
-  measureImpact: protectedProcedure
+  measureImpact: adminProcedure
     .input(z.object({
       policyId: z.string(),
       patternId: z.string(),

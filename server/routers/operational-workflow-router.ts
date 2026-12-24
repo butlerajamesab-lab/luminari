@@ -6,7 +6,7 @@ const Report = async (..._args: any[]) => ({ success: true, data: null });
  * No direct DB writes, service calls, or calculations.
  */
 import { z } from "zod";
-import { router, protectedProcedure } from "../_core/trpc";
+import { router, protectedProcedure, adminProcedure } from "../_core/trpc";
 import { runRead, runAction } from "../lib/constitutional-enforce";
 
 export const operationalWorkflowRouter = router({
@@ -17,19 +17,19 @@ export const operationalWorkflowRouter = router({
       return await runRead(input.caseId);
     }),
 
-  approveStrategy: protectedProcedure
+  approveStrategy: adminProcedure
     .input(z.object({ pathId: z.string(), caseId: z.number() }))
     .mutation(async ({ input }) => {
       return await runAction(input.caseId, "approveStrategy", input);
     }),
 
-  rejectStrategy: protectedProcedure
+  rejectStrategy: adminProcedure
     .input(z.object({ pathId: z.string(), reason: z.string() }))
     .mutation(async ({ input }) => {
       return await runAction(input.pathId, "rejectStrategy", input);
     }),
 
-  modifyStrategy: protectedProcedure
+  modifyStrategy: adminProcedure
     .input(z.object({ pathId: z.string(), modifications: z.record(z.string(), z.any()) }))
     .mutation(async ({ input }) => {
       return await runAction(input.pathId, "modifyStrategy", input);
@@ -108,19 +108,19 @@ export const operationalWorkflowRouter = router({
       return { message: "Policy dashboard available through interpretation-service" };
     }),
 
-  generatePolicyRecommendation: protectedProcedure
+  generatePolicyRecommendation: adminProcedure
     .input(z.object({ patternId: z.string() }))
     .mutation(async ({ input }) => {
       return await runAction(input.patternId, "generatePolicyRecommendation", input);
     }),
 
-  generatePolicyBrief: protectedProcedure
+  generatePolicyBrief: adminProcedure
     .input(z.object({ recommendationId: z.number(), caseId: z.number() }))
     .mutation(async ({ input }) => {
       return await Report(input.caseId, input);
     }),
 
-  generateLegislativeMemo: protectedProcedure
+  generateLegislativeMemo: adminProcedure
     .input(z.object({ recommendationId: z.number(), caseId: z.number() }))
     .mutation(async ({ input }) => {
       return await Report(input.caseId, input);
@@ -167,12 +167,12 @@ export const operationalWorkflowRouter = router({
       return { message: "Feedback scheduler status available through interpretation-service" };
     }),
 
-  triggerFeedbackLoop: protectedProcedure
+  triggerFeedbackLoop: adminProcedure
     .mutation(async () => {
       return await runAction("system", "triggerFeedbackLoop", {});
     }),
 
-  triggerFeedback: protectedProcedure
+  triggerFeedback: adminProcedure
     .mutation(async () => {
       return await runAction("system", "triggerFeedback", {});
     }),
@@ -183,7 +183,7 @@ export const operationalWorkflowRouter = router({
     }),
 
   // ─── Memory Engine ──────────────────────────────────────────────────────
-  captureMemory: protectedProcedure
+  captureMemory: adminProcedure
     .input(z.object({
       outcomeId: z.string(), caseId: z.string(), patternType: z.string(),
       claimType: z.string(), jurisdiction: z.string(), strategyId: z.string(),
@@ -196,7 +196,7 @@ export const operationalWorkflowRouter = router({
       return await runAction(input.caseId, "captureMemory", input);
     }),
 
-  aggregateMemory: protectedProcedure
+  aggregateMemory: adminProcedure
     .mutation(async () => {
       return await runAction("system", "aggregateMemory", {});
     }),
@@ -232,7 +232,7 @@ export const operationalWorkflowRouter = router({
       return { message: "Reform candidates available through interpretation-service" };
     }),
 
-  createReform: protectedProcedure
+  createReform: adminProcedure
     .input(z.object({
       patternId: z.string().optional(),
       patternType: z.string(), harmDomain: z.string(), jurisdiction: z.string(),
@@ -245,7 +245,7 @@ export const operationalWorkflowRouter = router({
       return await runAction(input.jurisdiction, "createReform", input);
     }),
 
-  updateReformStatus: protectedProcedure
+  updateReformStatus: adminProcedure
     .input(z.object({
       reformId: z.string(),
       status: z.enum(['draft', 'under_review', 'approved', 'published', 'archived']),
@@ -270,7 +270,7 @@ export const operationalWorkflowRouter = router({
       return { message: "Reform dashboard available through interpretation-service" };
     }),
 
-  reformPolicyBrief: protectedProcedure
+  reformPolicyBrief: adminProcedure
     .input(z.object({ reformId: z.string(), caseId: z.string() }))
     .mutation(async ({ input }) => {
       return await Report(input.caseId, input);

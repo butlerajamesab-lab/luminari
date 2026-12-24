@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { protectedProcedure, router } from "../_core/trpc";
+import { protectedProcedure, router, adminProcedure } from "../_core/trpc";
 import {
   getTrendDashboard,
   getTrendDetail,
@@ -43,7 +43,7 @@ export const trendEngineRouter = router({
   }),
 
   /** Update trend for a single pattern */
-  updatePattern: protectedProcedure
+  updatePattern: adminProcedure
     .input(z.object({ patternId: z.string() }))
     .mutation(async ({ input }) => {
       return withEngineTracking({ engineId: ENGINE_IDS.TREND, caseId: 0 }, async () => {
@@ -52,7 +52,7 @@ export const trendEngineRouter = router({
     }),
 
   /** Run batch update for all active patterns */
-  updateAll: protectedProcedure.mutation(async () => {
+  updateAll: adminProcedure.mutation(async () => {
     return withEngineTracking({ engineId: ENGINE_IDS.TREND, caseId: 0 }, async () => {
       return updateAllTrends();
     });

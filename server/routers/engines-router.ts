@@ -6,7 +6,7 @@
  * removal (2026-11-19).
  */
 import { z } from "zod";
-import { publicProcedure, protectedProcedure, router } from "../_core/trpc";
+import { publicProcedure, protectedProcedure, router, adminProcedure } from "../_core/trpc";
 import { withEngineTracking, ENGINE_IDS } from "../engine-entrypoint-wrapper";
 
 // Engine imports
@@ -19,7 +19,7 @@ import { findMatchingAttorneys, addAttorney, getAttorneyRegistry, recordOutcome,
 export const enginesRouter = router({
   // ─── Engine 2: Litigation Correlation ───
   litigation: router({
-    runCorrelation: protectedProcedure.mutation(async () => {
+    runCorrelation: adminProcedure.mutation(async () => {
       return withEngineTracking({ engineId: ENGINE_IDS.LITIGATION_CORRELATION, caseId: 0 }, async () => {
         return await runLitigationCorrelation();
       });
@@ -36,7 +36,7 @@ export const enginesRouter = router({
 
   // ─── Engine 3: Systemic Risk Forecast ───
   riskForecast: router({
-    generate: protectedProcedure
+    generate: adminProcedure
       .input(z.object({ horizonDays: z.number().default(30) }).optional())
       .mutation(async ({ input }) => {
         return withEngineTracking({ engineId: ENGINE_IDS.RISK_FORECAST, caseId: 0 }, async () => {
@@ -141,7 +141,7 @@ export const enginesRouter = router({
           return await findMatchingAttorneys(input);
         });
       }),
-    addAttorney: protectedProcedure
+    addAttorney: adminProcedure
       .input(z.object({
         name: z.string(),
         firmName: z.string().nullable().optional(),

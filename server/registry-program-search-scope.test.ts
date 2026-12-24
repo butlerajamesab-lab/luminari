@@ -6,7 +6,7 @@ vi.mock('./db', () => ({ pool: { query } }));
 vi.mock('./registry-db', () => ({}));
 vi.mock('./_core/trpc', () => {
   const t = initTRPC.create();
-  return { router: t.router, publicProcedure: t.procedure, protectedProcedure: t.procedure };
+  return { router: t.router, publicProcedure: t.procedure, protectedProcedure: t.procedure, adminProcedure: t.procedure };
 });
 import { registryRouter } from './routers/registry-router';
 

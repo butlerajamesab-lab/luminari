@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { protectedProcedure, router } from "../_core/trpc";
+import { protectedProcedure, router, adminProcedure } from "../_core/trpc";
 import {
   evaluateSignalsForPatterns,
   getPatternDashboard,
@@ -51,27 +51,27 @@ export const patternRegistryRouter = router({
     }),
 
   /** Trigger pattern evaluation from existing signals */
-  evaluate: protectedProcedure
+  evaluate: adminProcedure
     .mutation(async () => {
       return evaluateSignalsForPatterns();
     }),
 
   /** Trigger decay lifecycle check */
-  runDecay: protectedProcedure
+  runDecay: adminProcedure
     .mutation(async () => {
       const decayed = await runDecayLifecycle(Date.now());
       return { decayed };
     }),
 
   /** Trigger relationship discovery */
-  discoverRelationships: protectedProcedure
+  discoverRelationships: adminProcedure
     .mutation(async () => {
       const discovered = await discoverRelationships();
       return { discovered };
     }),
 
   /** Check if a dormant pattern should be reactivated */
-  checkReactivation: protectedProcedure
+  checkReactivation: adminProcedure
     .input(z.object({ patternId: z.string() }))
     .mutation(async ({ input }) => {
       const reactivated = await checkReactivation(input.patternId, Date.now());

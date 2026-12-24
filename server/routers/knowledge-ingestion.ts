@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { router, protectedProcedure, publicProcedure } from "../_core/trpc";
+import { router, protectedProcedure, publicProcedure, adminProcedure } from "../_core/trpc";
 import { TRPCError } from "@trpc/server";
 import { db, getPool } from "../db";
 import { sql } from "drizzle-orm";
@@ -24,12 +24,6 @@ import {
   patternRegistry,
   settlementFormulas,
 } from "../../drizzle/schema";
-
-/* ─── Admin guard ─── */
-const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
-  if (ctx.user.role !== "admin") throw new TRPCError({ code: "FORBIDDEN", message: "Admin only" });
-  return next({ ctx });
-});
 
 /* ─── Shared bulk insert helper ─── */
 async function bulkInsert<T extends Record<string, any>>(

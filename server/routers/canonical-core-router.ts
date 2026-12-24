@@ -6,7 +6,7 @@
  */
 
 import { z } from "zod";
-import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
+import { router, publicProcedure, adminProcedure } from "../_core/trpc";
 import { getPool } from "../db";
 import {
   getPipelineCompletionState,
@@ -153,7 +153,7 @@ export const canonicalCoreRouter = router({
     return getPipelineCompletionState();
   }),
 
-  finalize: protectedProcedure
+  finalize: adminProcedure
     .input(
       z.object({
         pipelineSource: z.string(),
@@ -173,7 +173,7 @@ export const canonicalCoreRouter = router({
       });
     }),
 
-  reconnect: protectedProcedure.mutation(async () => {
+  reconnect: adminProcedure.mutation(async () => {
     return reconnectAllSectors();
   }),
 });

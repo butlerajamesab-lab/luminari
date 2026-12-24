@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { router, protectedProcedure } from "../_core/trpc";
+import { router, protectedProcedure, adminProcedure } from "../_core/trpc";
 import {
   generateReformPackage,
   exportReformPackage,
@@ -32,7 +32,7 @@ import {
 export const reformPackageRouter = router({
   // ── Core CRUD ──────────────────────────────────────────────────────
 
-  generate: protectedProcedure
+  generate: adminProcedure
     .input(z.object({ patternId: z.string() }))
     .mutation(async ({ input, ctx }) => {
       const pkg = await generateReformPackage(input.patternId);
@@ -57,7 +57,7 @@ export const reformPackageRouter = router({
     return getReformPackageDashboard();
   }),
 
-  updateStatus: protectedProcedure
+  updateStatus: adminProcedure
     .input(z.object({
       packageId: z.string(),
       newStatus: z.enum(["draft", "review", "submitted", "under_consideration", "adopted", "rejected"]),
@@ -123,7 +123,7 @@ export const reformPackageRouter = router({
       return compareVersions(input.packageId, input.versionA, input.versionB);
     }),
 
-  regenerate: protectedProcedure
+  regenerate: adminProcedure
     .input(z.object({ packageId: z.string() }))
     .mutation(async ({ input, ctx }) => {
       return regenerateReformPackage(input.packageId, ctx.user.id.toString());
@@ -143,7 +143,7 @@ export const reformPackageRouter = router({
       return getStrategyEffectivenessSummary(input.patternId);
     }),
 
-  recordAction: protectedProcedure
+  recordAction: adminProcedure
     .input(z.object({
       patternId: z.string(),
       reformPackageId: z.string(),
@@ -160,7 +160,7 @@ export const reformPackageRouter = router({
       });
     }),
 
-  updateOutcome: protectedProcedure
+  updateOutcome: adminProcedure
     .input(z.object({
       actionId: z.number(),
       outcomeFeedback: z.string(),

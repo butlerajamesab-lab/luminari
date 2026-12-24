@@ -1,4 +1,4 @@
-import { router, protectedProcedure } from '../_core/trpc';
+import { router, protectedProcedure, adminProcedure } from '../_core/trpc';
 import { z } from 'zod';
 import { db } from '../db';
 import { businessBaselines } from '../../drizzle/schema';
@@ -38,7 +38,7 @@ export const businessRouter = router({
   /**
    * Create or update a baseline
    */
-  upsertBaseline: protectedProcedure
+  upsertBaseline: adminProcedure
     .input(z.object({
       entityType: z.enum(['product', 'expense_category']),
       entityId: z.string(),

@@ -1,6 +1,6 @@
 import { resolve_legal_reference } from "../legal-reference-runtime";
 import { z } from "zod";
-import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
+import { router, publicProcedure, adminProcedure } from "../_core/trpc";
 import {
   createStatute, getStatuteById, countStatutes, updateStatute, deleteStatute,
   createCaseLaw, getCaseLawById, countCaseLaw,
@@ -53,7 +53,7 @@ export const legalLibraryRouter = router({
       return getStatuteById(input.id);
     }),
 
-  createStatute: protectedProcedure
+  createStatute: adminProcedure
     .input(z.object({
       jurisdiction: z.string(),
       citation: z.string(),
@@ -72,7 +72,7 @@ export const legalLibraryRouter = router({
       return { id };
     }),
 
-  updateStatute: protectedProcedure
+  updateStatute: adminProcedure
     .input(z.object({
       id: legalRecordId,
       citation: z.string().optional(),
@@ -90,7 +90,7 @@ export const legalLibraryRouter = router({
       return { success: true };
     }),
 
-  deleteStatute: protectedProcedure
+  deleteStatute: adminProcedure
     .input(z.object({ id: legalRecordId }))
     .mutation(async ({ input }) => {
       await deleteStatute(input.id);
@@ -117,7 +117,7 @@ export const legalLibraryRouter = router({
       return getCaseLawById(input.id);
     }),
 
-  createCaseLaw: protectedProcedure
+  createCaseLaw: adminProcedure
     .input(z.object({
       jurisdiction: z.string(),
       citation: z.string(),
@@ -155,7 +155,7 @@ export const legalLibraryRouter = router({
       return getEnforcementRecordById(input.id);
     }),
 
-  createEnforcement: protectedProcedure
+  createEnforcement: adminProcedure
     .input(z.object({
       jurisdiction: z.string(),
       agency_name: z.string(),
@@ -193,7 +193,7 @@ export const legalLibraryRouter = router({
       return getWeakJointById(input.id);
     }),
 
-  createWeakJoint: protectedProcedure
+  createWeakJoint: adminProcedure
     .input(z.object({
       jurisdiction: z.string(),
       statute_citation: z.string(),
@@ -229,7 +229,7 @@ export const legalLibraryRouter = router({
       return getContradictionById(input.id);
     }),
 
-  createContradiction: protectedProcedure
+  createContradiction: adminProcedure
     .input(z.object({
       title: z.string(),
       doctrineA: z.string(),

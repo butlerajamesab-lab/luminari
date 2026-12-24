@@ -5,7 +5,7 @@
  */
 
 import { z } from "zod";
-import { protectedProcedure, router } from "../_core/trpc";
+import { protectedProcedure, router, adminProcedure } from "../_core/trpc";
 import {
   getAllFreshnessRecords,
   getFreshnessSummary,
@@ -28,11 +28,11 @@ export const knowledgeHealthRouter = router({
     return getFreshnessSummary();
   }),
 
-  runFreshnessCheck: protectedProcedure.mutation(async () => {
+  runFreshnessCheck: adminProcedure.mutation(async () => {
     return runFreshnessCheck();
   }),
 
-  initializeFreshness: protectedProcedure.mutation(async () => {
+  initializeFreshness: adminProcedure.mutation(async () => {
     await initializeFreshness();
     return { success: true };
   }),
@@ -42,7 +42,7 @@ export const knowledgeHealthRouter = router({
     return getCoverageMetrics();
   }),
 
-  calculateCoverage: protectedProcedure.mutation(async () => {
+  calculateCoverage: adminProcedure.mutation(async () => {
     return calculateCoverage();
   }),
 
@@ -56,7 +56,7 @@ export const knowledgeHealthRouter = router({
     }),
 
   // ── Quarterly Backbone Refresh Prompt Generator ──
-  generateQuarterlyRefreshPrompt: protectedProcedure.mutation(async () => {
+  generateQuarterlyRefreshPrompt: adminProcedure.mutation(async () => {
     const freshness = await runFreshnessCheck();
     const today = new Date().toISOString().split('T')[0];
     const overallScore = (freshness as any).summary?.overallScore ?? 0;

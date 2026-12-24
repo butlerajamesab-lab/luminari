@@ -5,7 +5,7 @@
  * algorithm comparison, earliest detection, and report generation.
  */
 import { z } from "zod";
-import { protectedProcedure, router } from "../_core/trpc";
+import { protectedProcedure, router, adminProcedure } from "../_core/trpc";
 import {
   createSnapshot,
   listSnapshots,
@@ -27,7 +27,7 @@ export const timeTravelRouter = router({
     .query(() => getAlgorithmVersions()),
 
   // ── Snapshots ────────────────────────────────────────────────────
-  createSnapshot: protectedProcedure
+  createSnapshot: adminProcedure
     .input(z.object({
       sourceTable: z.enum(["ingested_records", "detected_signals", "pattern_registry"]),
       dateRange: z.object({
@@ -48,7 +48,7 @@ export const timeTravelRouter = router({
     .query(async ({ input }) => getSnapshot(input.id)),
 
   // ── Historical Replay ────────────────────────────────────────────
-  runHistoricalReplay: protectedProcedure
+  runHistoricalReplay: adminProcedure
     .input(z.object({
       snapshotId: z.number().optional(),
       algorithmVersion: z.string(),
@@ -62,7 +62,7 @@ export const timeTravelRouter = router({
     ),
 
   // ── Counterfactual Replay ────────────────────────────────────────
-  runCounterfactualReplay: protectedProcedure
+  runCounterfactualReplay: adminProcedure
     .input(z.object({
       snapshotId: z.number().optional(),
       algorithmVersion: z.string(),
@@ -82,7 +82,7 @@ export const timeTravelRouter = router({
     ),
 
   // ── Algorithm Comparison ─────────────────────────────────────────
-  compareAlgorithms: protectedProcedure
+  compareAlgorithms: adminProcedure
     .input(z.object({
       versionA: z.string(),
       versionB: z.string(),
@@ -100,7 +100,7 @@ export const timeTravelRouter = router({
     ),
 
   // ── Earliest Detection ───────────────────────────────────────────
-  detectEarliest: protectedProcedure
+  detectEarliest: adminProcedure
     .input(z.object({
       patternType: z.string(),
       entityName: z.string().optional(),

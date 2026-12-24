@@ -1746,7 +1746,7 @@ const provenanceRouter = router({
     }),
 
   // ─── Batch Re-Run Endpoints ───
-  startBatchRerun: protectedProcedure
+  startBatchRerun: adminProcedure
     .mutation(async ({ ctx }) => {
       // Gate enforcement: batch re-run is a provenance drill-down action
       // startBatchRerun operates across all findings — no single caseId scope
@@ -1762,7 +1762,7 @@ const provenanceRouter = router({
       }
     }),
 
-  abortBatchRerun: protectedProcedure
+  abortBatchRerun: adminProcedure
     .input(z.object({ batchId: z.number() }))
     .mutation(async ({ input }) => {
       const run = await db_helpers.getBatchRunById(input.batchId);
@@ -1772,7 +1772,7 @@ const provenanceRouter = router({
       return { success: true };
     }),
 
-  resumeBatchRerun: protectedProcedure
+  resumeBatchRerun: adminProcedure
     .input(z.object({ batchId: z.number() }))
     .mutation(async ({ ctx, input }) => {
       // Gate enforcement: batch resume is a provenance drill-down action
@@ -1821,7 +1821,7 @@ const provenanceRouter = router({
       return listAlertEvents(input.limit ?? 20);
     }),
 
-  checkThresholds: protectedProcedure
+  checkThresholds: adminProcedure
     .input(z.object({ caseId: z.number().optional() }))
     .mutation(async ({ input }) => {
       const { checkProvenanceThresholds } = await import("./provenance-alerting");

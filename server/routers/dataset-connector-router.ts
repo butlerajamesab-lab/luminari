@@ -14,7 +14,7 @@
  */
 
 import { z } from "zod";
-import { protectedProcedure, router } from "../_core/trpc";
+import { protectedProcedure, router, adminProcedure } from "../_core/trpc";
 import {
   listDatasets,
   getDatasetById,
@@ -114,7 +114,7 @@ export const datasetConnectorRouter = router({
     return getIngestionJobs();
   }),
 
-  updateIngestionJob: protectedProcedure
+  updateIngestionJob: adminProcedure
     .input(z.object({
       datasetId: z.string(),
       enabled: z.boolean().optional(),

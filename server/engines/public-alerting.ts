@@ -1,5 +1,10 @@
 import { db } from "../db";
-import { eq, desc, sql, and, gte } from "drizzle-orm";
+import { eq, desc, sql, and, gte, inArray } from "drizzle-orm";
+import {
+  EVERY_OWNER,
+  within_owner_scope,
+  type SubscriptionOwnerScope,
+} from "../alerting/subscription-owner";
 import {
   alertSubscriptions,
   alertEvents,
@@ -70,17 +75,31 @@ export async function listUserSubscriptions(userId: string): Promise<AlertSubscr
 
 // ─── Toggle Subscription ─────────────────────────────────────────────
 
-export async function toggleSubscription(subscriptionId: number, isActive: boolean): Promise<void> {
+/** Returns false when no subscription in the caller's scope has that id. */
+export async function toggleSubscription(
+  subscriptionId: number,
+  isActive: boolean,
+  owner_scope: SubscriptionOwnerScope,
+): Promise<boolean> {
   // isPaused is the inverse of isActive: active=not-paused, inactive=paused.
-  await db.update(alertSubscriptions)
+  const changed = await db.update(alertSubscriptions)
     .set({ isPaused: isActive ? 0 : 1, updatedAt: Date.now() })
-    .where(eq(alertSubscriptions.id, subscriptionId));
+    .where(and(eq(alertSubscriptions.id, subscriptionId), within_owner_scope(owner_scope)))
+    .returning({ id: alertSubscriptions.id });
+  return changed.length > 0;
 }
 
 // ─── Delete Subscription ─────────────────────────────────────────────
 
-export async function deleteSubscription(subscriptionId: number): Promise<void> {
-  await db.delete(alertSubscriptions).where(eq(alertSubscriptions.id, subscriptionId));
+/** Returns false when no subscription in the caller's scope has that id. */
+export async function deleteSubscription(
+  subscriptionId: number,
+  owner_scope: SubscriptionOwnerScope,
+): Promise<boolean> {
+  const removed = await db.delete(alertSubscriptions)
+    .where(and(eq(alertSubscriptions.id, subscriptionId), within_owner_scope(owner_scope)))
+    .returning({ id: alertSubscriptions.id });
+  return removed.length > 0;
 }
 
 // ─── Check Alert Triggers ────────────────────────────────────────────
@@ -247,10 +266,24 @@ export async function getUserNotifications(userId: string, limit: number = 50): 
 
 // ─── Mark Notification Read ──────────────────────────────────────────
 
-export async function markNotificationRead(eventId: number): Promise<void> {
-  await db.update(alertEvents)
+/** Returns false when no notification in the caller's scope has that id. */
+export async function markNotificationRead(
+  eventId: number,
+  owner_scope: SubscriptionOwnerScope,
+): Promise<boolean> {
+  const in_scope = owner_scope === EVERY_OWNER
+    ? undefined
+    : inArray(
+        alertEvents.subscriptionId,
+        db.select({ id: alertSubscriptions.id })
+          .from(alertSubscriptions)
+          .where(within_owner_scope(owner_scope)),
+      );
+  const changed = await db.update(alertEvents)
     .set({ sentAt: Date.now() })
-    .where(eq(alertEvents.id, eventId));
+    .where(and(eq(alertEvents.id, eventId), in_scope))
+    .returning({ id: alertEvents.id });
+  return changed.length > 0;
 }
 
 // ─── Alerting Stats ──────────────────────────────────────────────────

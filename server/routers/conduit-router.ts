@@ -7,7 +7,7 @@ import { db } from '../db';
  */
 
 import { z } from "zod";
-import { router, protectedProcedure } from "../_core/trpc";
+import { router, protectedProcedure, adminProcedure } from "../_core/trpc";
 import { sql } from "drizzle-orm";
 import { scanSchema, detectDrift, validateMetadataCompleteness, generateOutput, logConduitEvent } from "../metadata-conduit";
 import { enforceAllRules } from "../enforcement-rules";
@@ -74,11 +74,11 @@ export const conduitRouter = router({
     };
   }),
 
-  scanSchema: protectedProcedure.mutation(async () => {
+  scanSchema: adminProcedure.mutation(async () => {
     return await scanSchema();
   }),
 
-  detectDrift: protectedProcedure.mutation(async () => {
+  detectDrift: adminProcedure.mutation(async () => {
     return await detectDrift();
   }),
 
@@ -138,7 +138,7 @@ export const conduitRouter = router({
     };
   }),
 
-  enforceRules: protectedProcedure
+  enforceRules: adminProcedure
     .input(z.object({ runId: z.string() }))
     .mutation(async ({ input }) => {
       return await enforceAllRules(input.runId);
@@ -197,7 +197,7 @@ export const conduitRouter = router({
     };
   }),
 
-  generateAlphaExport: protectedProcedure
+  generateAlphaExport: adminProcedure
     .input(z.object({ snapshot_id: z.number() }))
     .mutation(async ({ input }) => {
       return await generateOutput(input.snapshot_id);
@@ -205,7 +205,7 @@ export const conduitRouter = router({
 
   // ─── Validate metadata completeness for a run ───
 
-  validateCompleteness: protectedProcedure
+  validateCompleteness: adminProcedure
     .input(z.object({ runId: z.string() }))
     .mutation(async ({ input }) => {
       return await validateMetadataCompleteness(input.runId);

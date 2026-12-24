@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { router, protectedProcedure } from "../_core/trpc";
+import { router, protectedProcedure, adminProcedure } from "../_core/trpc";
 import {
   getEndpointsFiltered,
   getEndpointById,
@@ -83,7 +83,7 @@ export const interventionNetworkRouter = router({
       return getSubmissionsForCase(input.caseId);
     }),
 
-  createSubmission: protectedProcedure
+  createSubmission: adminProcedure
     .input(z.object({
       endpointId: z.string(),
       patternId: z.string().optional(),
@@ -101,7 +101,7 @@ export const interventionNetworkRouter = router({
       });
     }),
 
-  updateSubmissionStatus: protectedProcedure
+  updateSubmissionStatus: adminProcedure
     .input(z.object({
       submissionId: z.string(),
       status: z.string(),
@@ -112,7 +112,7 @@ export const interventionNetworkRouter = router({
     }),
 
   // ─── Action Builder ────────────────────────────────────────────────
-  buildAction: protectedProcedure
+  buildAction: adminProcedure
     .input(z.object({
       actionType: z.enum(INTERVENTION_ACTION_TYPES),
       endpointId: z.string(),
@@ -123,7 +123,7 @@ export const interventionNetworkRouter = router({
       return buildInterventionAction(input);
     }),
 
-  executeIntervention: protectedProcedure
+  executeIntervention: adminProcedure
     .input(z.object({
       actionType: z.enum(INTERVENTION_ACTION_TYPES),
       endpointId: z.string(),

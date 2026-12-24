@@ -9,7 +9,7 @@
  *   - Pattern candidate management (promote, reject, dormant)
  */
 import { z } from "zod";
-import { protectedProcedure, router } from "../_core/trpc";
+import { protectedProcedure, router, adminProcedure } from "../_core/trpc";
 import {
   runCasePatternBridge,
   getCaseSignals,
@@ -60,7 +60,7 @@ export const casePatternBridgeRouter = router({
 
   // Update pattern candidate status (promote, reject, dormant)
   // GOVERNED: Pattern candidate status is a control-plane decision
-  updateCandidateStatus: protectedProcedure
+  updateCandidateStatus: adminProcedure
     .input(z.object({
       candidateId: z.number(),
       status: z.enum(["candidate", "active", "dormant", "rejected"]),

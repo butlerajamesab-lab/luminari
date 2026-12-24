@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { router, protectedProcedure } from "../_core/trpc";
+import { router, protectedProcedure, adminProcedure } from "../_core/trpc";
 import { db } from "../db";
 import { sql } from "drizzle-orm";
 import {
@@ -28,7 +28,7 @@ export const coalitionAdvocacyRouter = router({
     }),
 
   // Activate coalition outreach
-  activate: protectedProcedure
+  activate: adminProcedure
     .input(z.object({
       patternId: z.string(),
       coalitionIds: z.array(z.string()),
@@ -42,14 +42,14 @@ export const coalitionAdvocacyRouter = router({
     }),
 
   // Generate advocacy package
-  generatePackage: protectedProcedure
+  generatePackage: adminProcedure
     .input(z.object({ patternId: z.string() }))
     .mutation(async ({ input }) => {
       return generateAdvocacyPackage(input.patternId);
     }),
 
   // Record an advocacy outcome
-  recordOutcome: protectedProcedure
+  recordOutcome: adminProcedure
     .input(z.object({
       patternId: z.string(),
       coalitionId: z.string().nullable(),

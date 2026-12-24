@@ -9,7 +9,7 @@
  */
 
 import { z } from "zod";
-import { router, protectedProcedure } from "../_core/trpc";
+import { router, protectedProcedure, adminProcedure } from "../_core/trpc";
 import { db } from "../db";
 import { sql } from "drizzle-orm";
 
@@ -384,7 +384,7 @@ export const memoryStrategyOverlayRouter = router({
   /**
    * T5: Apply memory-informed strategy — analyst picks a historical alternative
    */
-  applyHistoricalStrategy: protectedProcedure
+  applyHistoricalStrategy: adminProcedure
     .input(z.object({
       pathId: z.string(),
       newStrategyId: z.string(),

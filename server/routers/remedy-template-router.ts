@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { router, protectedProcedure } from "../_core/trpc";
+import { router, protectedProcedure, adminProcedure } from "../_core/trpc";
 import {
   listTemplates,
   getTemplate,
@@ -116,7 +116,7 @@ export const remedyTemplateRouter = router({
     }),
 
   // Process generation queue
-  processQueue: protectedProcedure
+  processQueue: adminProcedure
     .input(z.object({ limit: z.number().optional() }).optional())
     .mutation(async ({ input }) => {
       return processQueue(input?.limit);
