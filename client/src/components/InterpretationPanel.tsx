@@ -108,6 +108,10 @@ export function InterpretationPanel({ caseId }: InterpretationPanelProps) {
     );
   }
 
+  if (interpretationError?.data?.code === "PRECONDITION_FAILED") {
+    return <Card><CardContent className="p-6"><p role="status">This part isn't working yet. Your case is saved.</p></CardContent></Card>;
+  }
+
   if (interpretationError || !interpretation) {
     return (
       <Card>

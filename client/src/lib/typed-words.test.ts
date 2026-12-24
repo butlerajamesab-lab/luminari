@@ -70,6 +70,12 @@ describe("words handed from one page to the next", () => {
     expect(held_words("benefits")).toBeNull();
   });
 
+  it("carry the state typed on Resolve to Structural Diagnostics without the address", () => {
+    const resolve_page = readFileSync("client/src/pages/CaseResolutionLens.tsx", "utf8");
+    expect(resolve_page).toContain('hand_over_words("diagnostics", jurisdiction)');
+    expect(resolve_page).not.toMatch(/\.set\("jurisdiction"/);
+  });
+
   it("are never put in saved storage", () => {
     const code = readFileSync("client/src/lib/typed-words.ts", "utf8");
     expect(code).not.toMatch(/localStorage|sessionStorage|document\.cookie|indexedDB/);

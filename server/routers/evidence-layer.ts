@@ -12,6 +12,7 @@ import { case_access, only_open_evidence } from "../_core/case-access";
 import { TRPCError } from "@trpc/server";
 import * as dbHelpers from "../db";
 import { EVIDENCE_TYPES } from "../../drizzle/schema";
+import { EVIDENCE_CAN_BE_SAVED } from "../../shared/case-evidence";
 
 export const evidenceLayerRouter = router({
   // ═══════════════════════════════════════════════════════════════════════
@@ -32,6 +33,7 @@ export const evidenceLayerRouter = router({
       metadata: z.record(z.string(), z.unknown()).optional(),
     }))
     .mutation(async ({ ctx, input }) => {
+      if (!EVIDENCE_CAN_BE_SAVED) throw new TRPCError({ code: "PRECONDITION_FAILED", message: "Evidence can't be saved here yet." });
       await dbHelpers.verifyCaseOwnership(input.caseId, ctx.user.id);
       return dbHelpers.createEvidenceItem(input);
     }),
