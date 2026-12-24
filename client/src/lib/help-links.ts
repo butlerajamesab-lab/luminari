@@ -59,6 +59,12 @@ export function welcome_link_path(situation: string): string {
     ?? (find_help_link(situation) ? `/help/${situation}` : `/intake?situation=${situation}`);
 }
 
+/** The topic's own page of offices, opened on the case's state, or null when it has none. */
+export function topic_help(topic: string | null, state_code: string | null): { href: string; label: string } | null {
+  const help = topic && !find_help_path(topic) ? find_help_link(topic) : null;
+  return help && { href: `/help/${topic}${state_code ? `?state=${state_code}` : ""}`, label: help.label };
+}
+
 /** The office's closure notice, until the day it opens again. */
 export function closed_note(office: HelpOffice, today: string): string | null {
   return office.closed_note && office.closed_until && today < office.closed_until ? office.closed_note : null;

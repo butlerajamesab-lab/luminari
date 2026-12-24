@@ -8,7 +8,7 @@ export interface SupportEntry {
   phone: string | null;
   website: string | null;
   email: string | null;
-  /** The city or county it serves, when it isn't the whole state. */
+  /** The place it serves, when that isn't clear from the heading it is under. */
   place: string | null;
 }
 
@@ -22,6 +22,8 @@ export interface SupportHelp {
   /** False when we hold no kinds of help for this topic. */
   topic_known: boolean;
   state: { code: string; name: string } | null;
+  /** Offices that take this complaint, the nationwide one and the state's own together. */
+  start_with: SupportGroup[];
   state_help: SupportGroup[];
   federal_help: SupportGroup[];
   /** Kinds of help this topic needs that we have no entry for in this state. */
