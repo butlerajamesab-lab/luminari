@@ -16,6 +16,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import textwrap
 import unittest
 
 import psycopg
@@ -156,6 +157,30 @@ class Workflow(unittest.TestCase):
         self.assertGreaterEqual(len(steps), 7)
         for step in steps:
             self.assertRegex(step, r"run_quietly\.py|quietly --name|>/dev/null 2>&1")
+
+    def test_a_report_that_cannot_be_stored_fails_the_run(self):
+        """Runs both storing steps as GitHub does, with a stand-in for rclone."""
+        steps = re.findall(r"- name: Store the .*?\n\s+run: \|\n(.*?)(?=\n +- name:|\n\n)", workflow.read_text(), re.S)
+        self.assertEqual(len(steps), 2)
+        for script in steps:
+            script = textwrap.dedent(re.sub(r"\$\{\{.*?\}\}", "stamp", script))
+            for uploads_work in (True, False):
+                with self.subTest(script=script, uploads_work=uploads_work), tempfile.TemporaryDirectory() as folder:
+                    folder = pathlib.Path(folder)
+                    (folder / "backup").mkdir()
+                    files = ["backup/restore_report_7.json", "restore_log_7.txt", "dump_log_7.txt"]
+                    for name in files:
+                        (folder / name).write_text(made_up_value)
+                    rclone = folder / "rclone"
+                    rclone.write_text(f'#!/bin/sh\necho "$2" >> "{folder}/tried"\nexit {0 if uploads_work else 1}\n')
+                    rclone.chmod(0o755)
+                    done = subprocess.run(
+                        ["bash", "-e", "-c", script], capture_output=True, text=True,
+                        env={"PATH": f"{folder}:{os.environ['PATH']}", "RUNNER_TEMP": str(folder), "run_name": "7", "stamp": "stamp", "drive_remote": "drive", "drive_folder": "backups"},
+                    )
+                    self.assertEqual(done.returncode == 0, uploads_work, done.stdout + done.stderr)
+                    self.assertEqual(len((folder / "tried").read_text().splitlines()), script.count('"$RUNNER_TEMP/'))
+                    self.assertNotIn(made_up_value, done.stdout + done.stderr)
 
     def test_the_scratch_database_is_always_removed(self):
         self.assertRegex(workflow.read_text(), r"if: always\(\)\n\s+run: \|\n\s+docker rm --force --volumes scratch")

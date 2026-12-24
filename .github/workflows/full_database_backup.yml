@@ -86,7 +86,7 @@ jobs:
           log="$RUNNER_TEMP/dump_log_$run_name.txt"
           test -f "$log" || exit 0
           rclone copyto "$log" "$drive_remote:$drive_folder/${{ steps.stamp.outputs.stamp }}/dump_log_$run_name.txt" >/dev/null 2>&1 \
-            || echo "The full output could not be stored in Google Drive."
+            || { echo "The full output could not be stored in Google Drive."; exit 1; }
 
   restore_test:
     needs: dump_and_store
@@ -144,13 +144,16 @@ jobs:
       - name: Store the restore report and the full output next to the backup
         if: always()
         run: |
+          # These are the only kept copies, so a lost one fails the run. Both are tried.
+          not_stored=0
           store() {
             test -f "$1" || return 0
             rclone copyto "$1" "$drive_remote:$drive_folder/$stamp/$(basename "$1")" >/dev/null 2>&1 \
-              || echo "$(basename "$1") could not be stored in Google Drive."
+              || { echo "$(basename "$1") could not be stored in Google Drive."; not_stored=1; }
           }
           store "$RUNNER_TEMP/backup/restore_report_$run_name.json"
           store "$RUNNER_TEMP/restore_log_$run_name.txt"
+          exit "$not_stored"
       - name: Remove the scratch database and the fetched copy
         if: always()
         run: |
