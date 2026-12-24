@@ -28,7 +28,7 @@ import * as schema from "../../drizzle/schema";
 import * as cda_schema from "../../drizzle/cda-schema";
 import { read_whole_case, WHOLE_CASE_NOT_FINISHED } from "../../client/src/lib/whole-case";
 import { name_in_folder, register_whole_case_download } from "./route";
-import { holds_any_code, without_addresses, without_codes } from "./gather";
+import { find_codes, without_addresses, without_codes } from "./gather";
 import { CASE_COLUMN, FILES_TABLE, IN_THE_DOWNLOAD, LEFT_OUT } from "./tables";
 
 const MINE = { id: 1, uuid: "11111111-1111-4111-8111-111111111111", intake: "aaaaaaaa-1111-4111-8111-111111111111", word: "mine" };
@@ -377,12 +377,48 @@ describe("the whole case", () => {
       }
     });
 
-    it("is found quickly in a large file of nothing but such letters", () => {
+    describe("in a very large file", () => {
       const many = new Set(Array.from({ length: 5_000 }, (_, at) => createHash("sha256").update(String(at)).digest("hex")));
-      const started = performance.now();
-      expect(holds_any_code("ab12".repeat(2_500_000), many)).toBe(false);
-      expect(holds_any_code(`${"ab12".repeat(2_500_000)}${[...many][4_999]}`, many)).toBe(true);
-      expect(performance.now() - started).toBeLessThan(20_000);
+      const [wanted] = many;
+      const codes = { working_codes: [CODE], others_codes: many };
+      const as_address = (code: string) => Array.from(code, mark => `%${mark.charCodeAt(0).toString(16)}`).join("");
+
+      it.each([
+        ["letters a to f and digits", "ab12".repeat(5_000_000)],
+        ["letters written as an address can write them", "%61".repeat(6_000_000)],
+        ["the end of a code, over and over", wanted.slice(-32).repeat(600_000)],
+        ["ordinary words", "the quick brown fox ".repeat(1_000_000)],
+      ])("of %s, never holds up anyone else's request for long", async (_what, text) => {
+        let longest = 0;
+        let watching = true;
+        let before = performance.now();
+        const watch = () => { const now = performance.now(); longest = Math.max(longest, now - before); before = now; if (watching) setImmediate(watch); };
+        setImmediate(watch);
+        const started = performance.now();
+        expect(await find_codes(text, codes)).toEqual({ own: false, others: false });
+        const took = performance.now() - started;
+        watching = false;
+        // About 10 thousandths of a second on an ordinary computer. A busy one gets room.
+        expect(longest).toBeLessThan(400);
+        expect(took).toBeLessThan(6_000);
+      }, 20_000);
+
+      it("finds a code wherever the pieces are cut, however it is written", async () => {
+        for (const written of [wanted, wanted.toUpperCase(), as_address(wanted), `%6${wanted}`]) {
+          for (let before_cut = 0; before_cut <= written.length + 1; before_cut += 1) {
+            const text = `${"-".repeat(999_900 - before_cut)}${"b".repeat(100)}${written}zz`;
+            expect((await find_codes(text, codes)).others, `${before_cut} before the cut`).toBe(true);
+          }
+        }
+        for (const before_cut of [0, 1, 63, 64, 65, 190, 191, 192]) {
+          expect(await find_codes(`${"-".repeat(1_000_000 - before_cut)}${as_address(CODE)}`, codes)).toEqual({ own: true, others: false });
+        }
+      }, 60_000);
+
+      it("doesn't take a code with one letter wrong, or a piece of one", async () => {
+        const wrong = `${wanted[0] === "a" ? "b" : "a"}${wanted.slice(1)}`;
+        expect(await find_codes(`x${wrong}x ${wanted.slice(0, 63)} ${wanted.slice(1)}`, codes)).toEqual({ own: false, others: false });
+      });
     });
   });
 

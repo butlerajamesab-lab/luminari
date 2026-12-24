@@ -82,20 +82,68 @@ export function without_codes<T>(value: T, codes: readonly string[]): T {
   };
   return clean(value) as T;
 }
-export const holds_code = (text: string, codes: readonly string[]) => codes.some(code => code_pattern(code).test(text));
+const holds_code = (text: string, codes: readonly string[]) => codes.some(code => code_pattern(code).test(text));
 
 const CODE_LENGTH = 64;
-/** The same search for many codes at once: every run of 64 letters and digits a code is made of is looked up. */
-export function holds_any_code(text: string, codes: ReadonlySet<string>): boolean {
-  if (codes.size === 0) return false;
-  const plain = text.replace(/%(?:3\d|[46][1-6])/g, mark => String.fromCharCode(parseInt(mark.slice(1), 16))).toLowerCase();
-  let run = 0;
-  for (let at = 0; at < plain.length; at += 1) {
-    const mark = plain.charCodeAt(at);
-    run = (mark >= 48 && mark <= 57) || (mark >= 97 && mark <= 102) ? run + 1 : 0;
-    if (run >= CODE_LENGTH && codes.has(plain.slice(at + 1 - CODE_LENGTH, at + 1))) return true;
+/** 0 to 15 for a letter or digit a code is made of, in capitals or not. 16 for anything else. */
+const digit_of = (mark: number) => mark >= 48 && mark <= 57 ? mark - 48 : mark >= 97 && mark <= 102 ? mark - 87 : mark >= 65 && mark <= 70 ? mark - 55 : 16;
+
+/** Looks for many codes at once in one pass, however they are written. Each place is checked by its last few marks before anything longer is compared. */
+function finder(codes: ReadonlySet<string>): (text: string, reads_marks: boolean) => boolean {
+  const endings = new Set<number>();
+  const may_end_here = new Uint8Array(65_536);
+  for (const code of codes) {
+    if (!/^[0-9a-f]{64}$/.test(code)) continue;
+    const ending = parseInt(code.slice(-8), 16);
+    endings.add(ending);
+    may_end_here[ending & 0xffff] = 1;
   }
-  return false;
+  return (text, reads_marks) => {
+    if (endings.size === 0) return false;
+    const last = new Uint8Array(CODE_LENGTH);
+    let run = 0;
+    let ending = 0;
+    for (let at = 0; at < text.length; at += 1) {
+      let digit = digit_of(text.charCodeAt(at));
+      // An address can write "a" as %61.
+      if (reads_marks && text.charCodeAt(at) === 37 && at + 2 < text.length) {
+        const high = digit_of(text.charCodeAt(at + 1));
+        const low = digit_of(text.charCodeAt(at + 2));
+        if ((high === 3 || high === 4 || high === 6) && low < 16) {
+          digit = digit_of(high * 16 + low);
+          if (digit < 16) at += 2;
+        }
+      }
+      if (digit === 16) { run = 0; continue; }
+      last[run % CODE_LENGTH] = digit;
+      run += 1;
+      ending = ((ending << 4) | digit) >>> 0;
+      if (run < CODE_LENGTH || may_end_here[ending & 0xffff] === 0 || !endings.has(ending)) continue;
+      let written = "";
+      for (let back = 0; back < CODE_LENGTH; back += 1) written += last[(run + back) % CODE_LENGTH].toString(16);
+      if (codes.has(written)) return true;
+    }
+    return false;
+  };
+}
+
+const PIECE = 1_000_000;
+/** One mark can take three (%61), so a code that starts at the end of a piece still fits in what follows. */
+const OVERLAP = CODE_LENGTH * 3 - 1;
+
+/** Looks through a text of any size in pieces, and lets everyone else's requests run between them. */
+export async function find_codes(text: string, { working_codes, others_codes }: { working_codes: readonly string[]; others_codes: ReadonlySet<string> }): Promise<{ own: boolean; others: boolean }> {
+  const holds_others = finder(others_codes);
+  const found = { own: false, others: false };
+  if (working_codes.length === 0 && others_codes.size === 0) return found;
+  for (let start = 0; start < text.length; start += PIECE) {
+    const piece = text.slice(start, start + PIECE + OVERLAP);
+    found.own ||= holds_code(piece, working_codes);
+    // Read both ways, because "%6" right before a code would otherwise take its first letter.
+    found.others ||= holds_others(piece, false) || (piece.includes("%") && holds_others(piece, true));
+    if (start + PIECE < text.length) await new Promise<void>(resolve => { setImmediate(resolve); });
+  }
+  return found;
 }
 
 const MATCH: Readonly<Record<CaseKey, (column: string) => string>> = {
@@ -250,6 +298,7 @@ export async function gather_case(case_row: { id: number; userId: number } & Row
     const file_rows = documents.map(row => without_addresses(row) as Row);
     const working_codes = shared.filter(({ still_opens }) => still_opens).map(({ token }) => token);
     const every_word = JSON.stringify([tables.map(({ rows }) => rows), file_rows, worked_out]);
+    const in_own_words = await find_codes(every_word, { working_codes, others_codes });
     const in_another_case = new Set(links.filter(link => link.another_case).map(link => link.intake_session_id));
     return {
       case_row: tables.find(({ source }) => source.table === "cases")?.rows[0] ?? {},
@@ -262,9 +311,9 @@ export async function gather_case(case_row: { id: number; userId: number } & Row
       intakes_in_another_case: (tables.find(({ source }) => source.table === "intake_sessions")?.rows ?? [])
         .filter(row => in_another_case.has(String(row.intake_session_id))).map(row => String(row.created_at)),
       working_codes,
-      code_in_own_words: holds_code(every_word, working_codes),
+      code_in_own_words: in_own_words.own,
       others_codes,
-      others_code_in_own_words: holds_any_code(every_word, others_codes),
+      others_code_in_own_words: in_own_words.others,
     };
   } catch (error) {
     await client.query("rollback").catch(() => undefined);

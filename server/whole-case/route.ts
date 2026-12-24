@@ -5,7 +5,7 @@ import { sdk } from "../_core/sdk";
 import * as db_helpers from "../db";
 import { storageGet } from "../storage";
 import { DATA_FILE, FILES_FOLDER, FIRST_PAGE, LIST_FILE, notes_in_words, problems_in_words, render_first_page, render_list, type FileResult } from "./first-page";
-import { gather_case, holds_any_code, holds_code, type CaseFile, type GatheredCase } from "./gather";
+import { find_codes, gather_case, type CaseFile, type GatheredCase } from "./gather";
 import { LEFT_OUT_IN_WORDS } from "./tables";
 
 export const WHOLE_CASE_CONTRACT = "lighthouse.whole-case.v1";
@@ -56,21 +56,22 @@ function plain_text(bytes: Buffer): string | null {
 
 type Codes = Pick<GatheredCase, "working_codes" | "others_codes">;
 
-function look_for_codes(file: CaseFile, bytes: Buffer, { working_codes, others_codes }: Codes): Pick<FileResult, "link_code" | "others_link_code"> {
+async function look_for_codes(file: CaseFile, bytes: Buffer, { working_codes, others_codes }: Codes): Promise<Pick<FileResult, "link_code" | "others_link_code">> {
   if (working_codes.length === 0 && others_codes.size === 0) return { link_code: "none", others_link_code: false };
   const words = plain_text(bytes);
   const searched = words !== null && !words.startsWith("%PDF");
   const text = searched ? `${file.original_name}\n${words}` : file.original_name;
+  const found = await find_codes(text, { working_codes, others_codes });
   return {
-    link_code: holds_code(text, working_codes) ? "found" : searched || working_codes.length === 0 ? "none" : "not_searched",
-    others_link_code: holds_any_code(text, others_codes),
+    link_code: found.own ? "found" : searched || working_codes.length === 0 ? "none" : "not_searched",
+    others_link_code: found.others,
   };
 }
 
-function check(file: CaseFile, name: string, bytes: Buffer, codes: Codes): FileResult {
+async function check(file: CaseFile, name: string, bytes: Buffer, codes: Codes): Promise<FileResult> {
   const sha256 = createHash("sha256").update(bytes).digest("hex");
   const state = file.sha256 === null ? "not_checked" : file.sha256 === sha256 ? "same_as_uploaded" : "changed";
-  return { original_name: file.original_name, name, size: bytes.length, sha256, state, text: state === "changed" ? file.text : null, ...look_for_codes(file, bytes, codes) };
+  return { original_name: file.original_name, name, size: bytes.length, sha256, state, text: state === "changed" ? file.text : null, ...await look_for_codes(file, bytes, codes) };
 }
 
 export function render_data(gathered: GatheredCase, files: readonly FileResult[], made_at: Date): string {
@@ -151,7 +152,7 @@ async function send_whole_case(res: Response, gathered: GatheredCase): Promise<F
       continue;
     }
     const name = name_in_folder(file.original_name, names);
-    files.push(check(file, name, bytes, gathered));
+    files.push(await check(file, name, bytes, gathered));
     await add(bytes, `${FILES_FOLDER}/${name}`, true);
   }
   await add(render_data(gathered, files, made_at), DATA_FILE);
