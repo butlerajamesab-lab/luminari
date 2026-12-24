@@ -51,7 +51,11 @@ const STORED: StoredEntry[] = [
   { name: "Nevada Legal Services", category: "legal_aid", state_code: "NV", phone: "775-284-3491", website: "https://nlslaw.net" },
   { name: "Office at health.state.md.us", category: "legal_aid", state_code: "MD", phone: "410-555-0100" },
   { name: "Hawaii Civil Rights Commission", category: "housing", state_code: "hi", phone: "https://labor.hawaii.gov/hcrc/", website: "https://labor.hawaii.gov/hcrc/" },
+  { name: "VT Attorney General — Civil Rights Unit (Private Employment Discrimination)    ★", category: "resource", state_code: "VERMONT", phone: "802-828-3171 (general) │ 888-745-9195 (VT toll-free)", website: "https://ago.vermont.gov/divisions/civil-rights" },
+  { name: "VT Human Rights Commission (VHRC) — Housing, Public Accommodations, State Employment    ★", category: "resource", state_code: "VERMONT", website: "https://hrc.vermont.gov/" },
   // These must never show.
+  { source_table: "registry_programs", source_id: "lmn_582942820df056b10d23115b", name: "Tennessee Human Rights Commission", category: "employment_and_housing_discrimination", state_code: "tn", website: "https://www.tn.gov/humanrights.html" },
+  { source_table: "registry_programs", source_id: "lmn_f6379b55f429c1541d779728", name: "Puerto Rico Anti-Discrimination Unit (UAD) -- FEPA Civil Rights Gateway    ★", category: "resource", state_code: "PUERTO RICO", phone: "787-754-5806 | Not published -- use website" },
   { source_table: "legal_enforcement_records", source_id: "345", name: "Hawaii Civil Rights Commission", category: "enforcement", state_code: "Hawaii (HI)", website: "https://labor.hawaii.gov/" },
   { source_table: "legal_aid_organizations", source_id: "30011", name: "Community Legal Aid Society", category: "Legal Aid", state_code: "DE", phone: "302-575-0408", website: "https://clasi.org" },
   { source_table: "normalized_civic_resource", source_id: "58275d45-ef3d-4a2a-9eb5-7517dfa62dd7", name: "Community Legal Aid Society Delaware", category: "legal_aid", state_code: "DE", phone: "302-575-0408", website: "https://clasi.org" },
@@ -318,10 +322,23 @@ describe.each(["workplace_discrimination", "lgbtq_workplace_harassment"])("%s", 
     expect(JSON.stringify([help.state_help, help.federal_help])).not.toMatch(/Oregon Bureau|Equal Employment/);
   });
 
-  it("finds an office filed under another category, and leaves out a time limit nobody has checked", async () => {
-    const [group] = (await find_support(topic, { code: "ID", name: "Idaho" })).start_with;
-    expect(group.entries[1]).toMatchObject({ name: "Idaho Human Rights Commission (IHRC)", website: "https://humanrights.idaho.gov", who_for: null });
-    expect(JSON.stringify(group)).not.toContain("1-year");
+  it("finds an office filed under another category", async () => {
+    const office_in = async (code: string, name: string) => (await find_support(topic, { code, name })).start_with[0].entries.slice(1);
+    expect(await office_in("ID", "Idaho")).toMatchObject([{ name: "Idaho Human Rights Commission (IHRC)", website: "https://humanrights.idaho.gov" }]);
+    expect(await office_in("VT", "Vermont")).toMatchObject([{ name: "VT Attorney General — Civil Rights Unit (Private Employment Discrimination)", website: "https://ago.vermont.gov/divisions/civil-rights" }]);
+  });
+
+  it("leaves out the stored words, which name only some complaints or an unchecked time limit", async () => {
+    for (const place of [WASHINGTON, { code: "ID", name: "Idaho" }]) {
+      for (const entry of (await find_support(topic, place)).start_with[0].entries) expect(entry).toMatchObject({ about: null, who_for: null, how_to_apply: null });
+    }
+  });
+
+  it.each([["TN", "Tennessee"], ["PR", "Puerto Rico"]])("says the office in %s isn't confirmed, and still shows the EEOC", async (code, name) => {
+    const help = await find_support(topic, { code, name });
+    expect(names(help.start_with)).toEqual([JOB_DISCRIMINATION.slice(0, 2)]);
+    expect(help.unconfirmed_for).toEqual(["Job discrimination complaints"]);
+    expect(help.nothing_for).not.toContain("Job discrimination complaints");
   });
 
   it("opens the commission's own page in Hawaii, not the labor department's", async () => {

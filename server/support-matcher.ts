@@ -89,7 +89,7 @@ export const HELP_KINDS = {
     label: "Job discrimination complaints",
     category: "^civil_rights_enforcement$|employment_([a-z_]*_)?(discrimination|civil_rights)|^age_and_disability_discrimination$",
     one_per_phone: true,
-    also_named: "^(alaska state commission for human rights|hawaii civil rights commission|idaho human rights commission)",
+    also_named: "^(alaska state commission for human rights|hawaii civil rights commission|idaho human rights commission|vt attorney general . civil rights unit)",
     starts_the_list: true,
   },
   work_rights: { label: "Workers' rights complaints", category: "^wage|labor_(board|enforcement|relations)|_labor_enforcement|workplace_|employment_discrimination|employment_and_|_and_employment|employment_rights", one_per_phone: true },
@@ -141,9 +141,6 @@ const LEGAL_SPECIALTIES: ReadonlyArray<{ says: RegExp; needs: HelpKindKey }> = [
   { says: /unemploy/i, needs: "jobs" },
 ];
 
-/** A time limit written into a stored entry. Nobody has checked these against the office's own page. */
-const TIME_LIMIT = /\bSOL\b|\b\d+[ -]?(calendar )?(day|month|year)/i;
-
 const FEDERAL_SPELLINGS = ["us", "federal", "national", "united states", "us-federal"];
 
 /** Entries for one city or county, told apart from the ones for the whole state. */
@@ -173,6 +170,8 @@ export const HELD_BACK: ReadonlyArray<{
   { source_table: "registry_programs", source_ids: ["lmn_92cfd5ca4deca2e22decf2c4"], name: "Section 184 Indian Home Loan (WA)", reason: "Its website is a county housing authority's, not the loan program's." },
   { source_table: "registry_programs", source_ids: ["lmn_cdee12933cf663a582ccabf6"], name: "Working Families Tax Credit", reason: "Filed as food. The same credit is also stored under benefits, where it shows." },
   { source_table: "legal_enforcement_records", source_ids: ["345"], name: "Hawaii Civil Rights Commission", reason: "Its website is the labor department's front page. Another entry has the commission's own page, and shows." },
+  { source_table: "registry_programs", source_ids: ["lmn_582942820df056b10d23115b"], name: "Tennessee Human Rights Commission", reason: "Which Tennessee office takes these complaints now isn't confirmed on the state's own page.", unconfirmed: { state: "TN", kind: "discrimination" } },
+  { source_table: "registry_programs", source_ids: ["lmn_f6379b55f429c1541d779728"], name: "Puerto Rico Anti-Discrimination Unit", reason: "Its phone field also says the number isn't published, and it has no website.", unconfirmed: { state: "PR", kind: "discrimination" } },
   ...[
     { source_table: "legal_aid_organizations", source_ids: ["30011"] },
     { source_table: "normalized_civic_resource", source_ids: ["58275d45-ef3d-4a2a-9eb5-7517dfa62dd7", "b502c139-92f7-4d23-aae4-f1de1b013b7f"] },
@@ -253,7 +252,7 @@ function to_entry(row: ResourceRow): SupportEntry | null {
   const about = row.description?.trim() || null;
   return {
     id: row.id,
-    name: row.name.trim(),
+    name: row.name.replace(/[\s★]+$/, "").trim(),
     about: about === who_for ? null : about,
     who_for,
     how_to_apply: row.apply_notes?.trim() || null,
@@ -281,11 +280,9 @@ function in_order(a: SupportEntry, b: SupportEntry): number {
 function candidates_for(kind: HelpKindKey, kinds: readonly HelpKindKey[], rows: ResourceRow[]): SupportEntry[] {
   const { category, also_named, starts_the_list } = help_kind(kind);
   const is_kind = (row: ResourceRow) => new RegExp(category, "i").test(row.category) || (!!also_named && new RegExp(also_named, "i").test(row.name));
-  const without_limit = (words: string | null) => words && TIME_LIMIT.test(words) ? null : words;
   return rows.filter(is_kind).flatMap(row => to_entry(row) ?? [])
-    .map(entry => starts_the_list
-      ? { ...entry, about: without_limit(entry.about), who_for: without_limit(entry.who_for), how_to_apply: without_limit(entry.how_to_apply) }
-      : entry)
+    // The heading says what these offices take. The stored words name only some of it, and some give a time limit nobody checked.
+    .map(entry => starts_the_list ? { ...entry, about: null, who_for: null, how_to_apply: null } : entry)
     .filter(entry => kind !== "legal" || LEGAL_SPECIALTIES.every(({ says, needs }) =>
       kinds.includes(needs) || !takes_one_problem(entry, says)));
 }
