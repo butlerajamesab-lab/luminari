@@ -3,6 +3,7 @@ import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/core/hooks/useAuth";
 import { useWorldIndex } from "@/hooks/useWorldIndex";
 import { diagnosticsView } from "@/lib/diagnosticsView";
+import { use_handed_words } from "@/lib/typed-words";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -173,7 +174,9 @@ export default function StructuralDiagnosticsLens() {
   // ─── Context from Case Resolution handoff ───
   const { user } = useAuth();
   const handoffClaimType = params.get("claimType") || "";
-  const handoffJurisdiction = params.get("jurisdiction") || "";
+  const state_from_resolve = use_handed_words("diagnostics");
+  const [handed_state, set_handed_state] = useState(state_from_resolve);
+  const handoffJurisdiction = params.get("jurisdiction") || handed_state;
   const handoffDomain = params.get("domain") || "";
   const hasHandoff = !!(handoffClaimType || handoffJurisdiction);
 
@@ -224,6 +227,7 @@ export default function StructuralDiagnosticsLens() {
   function clearFilters() {
     setFilterClaimType("");
     setFilterJurisdiction("");
+    set_handed_state("");
     setFilterDomain("");
     setDoctrineSearch("");
     setDoctrineSearchQuery("");

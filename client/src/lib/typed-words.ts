@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
  * The words are held in memory only: not in the address, and not in saved storage.
  * The page they were meant for takes them once, and then they are gone from here.
  */
-export type WordsFor = "benefits" | "resolve" | "intake" | "lumensend";
+export type WordsFor = "benefits" | "resolve" | "intake" | "lumensend" | "diagnostics";
 let held: { page: WordsFor; words: string } | null = null;
 
 export function hand_over_words(page: WordsFor, words: string): void {
