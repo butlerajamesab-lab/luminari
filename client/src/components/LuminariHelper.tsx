@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { find_registered_client_route } from "@shared/client-route-registry";
 import { FEEDBACK_NOT_SAVED, WHO_READS_FEEDBACK } from "@shared/feedback";
 
 const FEEDBACK_TYPES = [
@@ -76,7 +77,7 @@ export function LuminariHelper() {
     submitFeedback.mutate({
       feedbackType,
       message: message.trim(),
-      currentPage: window.location.pathname,
+      currentPage: find_registered_client_route(window.location.pathname) ?? undefined,
     });
   };
 

@@ -11,6 +11,8 @@ vi.mock("./pg-config", async original => ({
   get_database_host_label: () => "made-up-feedback",
 }));
 
+import { readFileSync } from "node:fs";
+import { REGISTERED_CLIENT_ROUTE_PATTERNS } from "../shared/client-route-registry";
 import { FEEDBACK_NOT_SAVED } from "../shared/feedback";
 import { appRouter } from "./routers";
 
@@ -63,6 +65,26 @@ describe("a message from the helper button", () => {
     } finally {
       await database.exec("alter table user_feedback drop constraint refuse_all");
     }
+  });
+
+  it("keeps the kind of page it was sent from, and nothing else from the address", async () => {
+    const sent: [string, string | null][] = [
+      ["/cases", "/cases"],
+      ["/documents/made-up-part", "/documents/:id"],
+      ["/documents/made-up-part/?q=made-up-part#made-up-part", "/documents/:id"],
+      ["/made-up-part", null],
+      ["/documents/made-up-part/more", null],
+      ["https://example.test/documents/made-up-part", null],
+      [`/documents/${"made-up-part".repeat(50)}`, "/documents/:id"],
+      ["", null],
+      ...REGISTERED_CLIENT_ROUTE_PATTERNS.map(page => [page.replace(/:\w+/g, "made-up-part"), page] as [string, string]),
+    ];
+    for (const [currentPage] of sent) await feedback(person).submit({ feedbackType: "other", message: "hello", currentPage });
+    const { rows } = await database.query<{ current_page: string | null }>("select current_page from user_feedback order by id");
+    expect(rows.map(row => row.current_page)).toEqual(sent.map(([, kept]) => kept));
+    expect(JSON.stringify(rows)).not.toContain("made-up-part");
+    // The browser doesn't send the rest either.
+    expect(readFileSync("client/src/components/LuminariHelper.tsx", "utf8")).toContain("currentPage: find_registered_client_route(window.location.pathname)");
   });
 
   it("is read by an admin only, newest first, with who sent it", async () => {

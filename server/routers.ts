@@ -3,6 +3,7 @@ import { z } from "zod";
 import { signalExtractionRouter } from "./routers/signal-extraction-router";
 import { router, publicProcedure, protectedProcedure, authenticatedProcedure, adminProcedure } from "./_core/trpc";
 import { case_access, only_open_cases, require_case_delete } from "./_core/case-access";
+import { find_registered_client_route } from "../shared/client-route-registry";
 import { FEEDBACK_NOT_SAVED } from "../shared/feedback";
 import { INVITATION_NOT_OPENED, SHARED_LINK_NOT_OPENED } from "../shared/shared-link";
 import { invite_is_open } from "./invite-access";
@@ -1959,7 +1960,8 @@ const feedbackRouter = router({
     .input(z.object({
       feedbackType: z.enum(["suggestion", "question", "bug_report", "praise", "other"]),
       message: z.string().trim().min(1).max(5000),
-      currentPage: z.string().max(256).optional(),
+      // The kind of page, such as "/cases/:id", never the address itself. Anything else is dropped.
+      currentPage: z.string().optional().transform(page => (page && find_registered_client_route(page)) || undefined),
       caseId: z.number().optional(),
       pipelineType: z.string().max(64).optional(),
     }))
