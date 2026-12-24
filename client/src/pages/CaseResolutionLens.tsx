@@ -345,6 +345,7 @@ export default function CaseResolutionLens() {
             <Card className="max-w-2xl mx-auto border-primary/20">
               <CardContent className="pt-6 space-y-4">
                 <Textarea
+                  aria-label="What happened, in your own words"
                   placeholder="Example: My landlord refused to rent to me because I use a wheelchair. I applied for an apartment and was told they don't accommodate disabled tenants..."
                   value={problem_text}
                   onChange={(e) => set_problem_text(e.target.value)}
@@ -355,6 +356,7 @@ export default function CaseResolutionLens() {
                   <div className="flex-1 relative" ref={jurisdictionRef}>
                     <div className="relative">
                       <Input
+                        aria-label="State or jurisdiction"
                         placeholder="State or jurisdiction (e.g., WA, California, Federal)"
                         value={jurisdiction}
                         onChange={(e) => update_jurisdiction(e.target.value)}

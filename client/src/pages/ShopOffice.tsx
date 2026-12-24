@@ -176,9 +176,9 @@ export default function ShopOffice() {
           </button>
           <div style={{ width: 1, height: 20, background: so.cardBorder }} />
           <FileText size={16} color={so.gold} />
-          <span style={{ fontFamily: fontSerif, fontSize: 18, fontWeight: 600, color: so.cream }}>
+          <h1 style={{ margin: 0, fontFamily: fontSerif, fontSize: 18, fontWeight: 600, color: so.cream }}>
             Shop Office
-          </span>
+          </h1>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           {currentCase && (

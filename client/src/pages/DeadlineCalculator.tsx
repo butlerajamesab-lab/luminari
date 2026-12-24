@@ -34,6 +34,8 @@ function localTodayDateOnly() {
   return `${year}-${month}-${day}`;
 }
 
+const focus_ring = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2dd4bf]";
+
 export default function DeadlineCalculator() {
   const [incidentDate, setIncidentDate] = useState("");
   const [selectedAgency, setSelectedAgency] = useState<string>("");
@@ -74,10 +76,13 @@ export default function DeadlineCalculator() {
         }}>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
             <div>
-              <label style={{ display: "block", fontSize: 11, fontFamily: fontMono, color: c.teal, textTransform: "uppercase", marginBottom: 8 }}>
+              <label htmlFor="incident-date" style={{ display: "block", fontSize: 11, fontFamily: fontMono, color: c.teal, textTransform: "uppercase", marginBottom: 8 }}>
                 Incident Date
               </label>
               <input
+                id="incident-date"
+                aria-describedby="incident-date-help"
+                className={focus_ring}
                 type="date"
                 value={incidentDate}
                 max={today}
@@ -85,24 +90,26 @@ export default function DeadlineCalculator() {
                 style={{
                   width: "100%", padding: "10px 14px", background: c.surfaceAlt,
                   border: `1px solid ${c.border}`, borderRadius: 8, color: c.paper,
-                  fontSize: 14, fontFamily: fontMono, outline: "none",
+                  fontSize: 14, fontFamily: fontMono,
                 }}
               />
-              <p style={{ fontSize: 11, color: c.dim, marginTop: 4 }}>
+              <p id="incident-date-help" style={{ fontSize: 11, color: c.dim, marginTop: 4 }}>
                 Date of the discriminatory act, safety violation, or consumer harm
               </p>
             </div>
             <div>
-              <label style={{ display: "block", fontSize: 11, fontFamily: fontMono, color: c.teal, textTransform: "uppercase", marginBottom: 8 }}>
+              <label htmlFor="agency-filter" style={{ display: "block", fontSize: 11, fontFamily: fontMono, color: c.teal, textTransform: "uppercase", marginBottom: 8 }}>
                 Agency Filter (Optional)
               </label>
               <select
+                id="agency-filter"
+                className={focus_ring}
                 value={selectedAgency}
                 onChange={e => setSelectedAgency(e.target.value)}
                 style={{
                   width: "100%", padding: "10px 14px", background: c.surfaceAlt,
                   border: `1px solid ${c.border}`, borderRadius: 8, color: c.paper,
-                  fontSize: 14, outline: "none",
+                  fontSize: 14,
                 }}
               >
                 <option value="">All Agencies</option>
