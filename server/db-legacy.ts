@@ -670,14 +670,11 @@ export async function verifyCaseOwnership(
   userId: number,
   systemActor?: 'INGESTION_ENGINE' | 'PHOENIX_DETECTOR' | 'SUNAM_GATE'
 ): Promise<Case & { _accessLevel: 'OWNER' | 'READ_ONLY' | 'WRITE' | 'SYSTEM' }> {
-  console.log("[verifyCaseOwnership] caseId:", caseId, "userId:", userId);
   // Check ownership first
   const row = await getCase(caseId, userId);
-  console.log("[verifyCaseOwnership] getCase result:", row ? { id: row.id, userId: row.userId } : null);
   if (row) return { ...row, _accessLevel: 'OWNER' as const };
   // Check collaborator access
   const collab = await getCollaboratorAccess(caseId, userId);
-  console.log("[verifyCaseOwnership] collaborator result:", collab ? { caseId: collab.caseId, userId: collab.userId } : null);
   if (collab) {
     // Fetch the case without userId filter
     const caseRow = await getCaseInternal(caseId);

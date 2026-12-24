@@ -606,7 +606,6 @@ const discoveryRouter = router({
 // ─── Cases Router ───
 const casesRouter = router({
   list: protectedProcedure.query(async ({ ctx }) => {
-    console.log("CTX USER ID:", ctx.user?.id);
     return db_helpers.listCases(ctx.user.id);
   }),
 
@@ -699,24 +698,8 @@ const documentsRouter = router({
   list: protectedProcedure
     .input(z.object({ caseId: z.number() }))
     .query(async ({ ctx, input }) => {
-      console.log("[DOCUMENTS.LIST] ctx.user.id:", ctx.user?.id);
-      console.log("[DOCUMENTS.LIST] input.caseId:", input.caseId, "(type:", typeof input.caseId + ")");
-      
-      try {
-        await db_helpers.verifyCaseOwnership(input.caseId, ctx.user.id);
-        console.log("[DOCUMENTS.LIST] Case ownership verified");
-      } catch (err) {
-        console.log("[DOCUMENTS.LIST] Case ownership check failed:", String(err));
-        throw err;
-      }
-      
-      const result = await db_helpers.listDocuments(input.caseId);
-      console.log("[DOCUMENTS.LIST] DB query result count:", result.length);
-      if (result.length > 0) {
-        console.log("[DOCUMENTS.LIST] First result:", result[0]);
-      }
-      
-      return result;
+      await db_helpers.verifyCaseOwnership(input.caseId, ctx.user.id);
+      return db_helpers.listDocuments(input.caseId);
     }),
 
   get: protectedProcedure
