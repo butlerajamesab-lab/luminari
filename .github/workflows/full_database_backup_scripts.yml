@@ -1,0 +1,23 @@
+name: Full database backup scripts
+
+# Tests the backup scripts on a throwaway database with made-up values.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/full_database_backup/**'
+      - '.github/workflows/full_database_backup*.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    # The same image and psycopg as the backup itself.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet "psycopg[binary]==3.2.3"
+      - run: python3 scripts/full_database_backup/test_public_log.py

@@ -6,6 +6,10 @@ rows inside the held transaction, so the source counts and the dump describe
 exactly the same moment. Also counts the rows written into each dump data
 file. Large files are split into pieces and every piece gets a sha256.
 
+Standard output is public (see run_quietly.py): it says only whether the dump
+passed. Names and counts go to manifest.json, and errors to standard error,
+which the workflow keeps private.
+
 Usage: python dump_full_database.py --output DIR [--jobs 2] [--piece-mb 1900]
 Env:   LUMINARI_BACKUP_DATABASE_URL (session pooler URL, port 5432)
 """
@@ -136,18 +140,21 @@ def main():
         cursor.execute("set statement_timeout = 0")
         cursor.execute("select pg_export_snapshot(), version(), pg_database_size(current_database()), now()")
         snapshot_id, server_version, database_bytes, snapshot_at = cursor.fetchone()
-        print(f"snapshot {snapshot_id} at {snapshot_at}", flush=True)
+        print(f"snapshot {snapshot_id} at {snapshot_at}", file=sys.stderr, flush=True)
 
         dump_started = time.monotonic()
-        subprocess.run(
+        dump = subprocess.run(
             [
                 "pg_dump", "--format=directory", f"--jobs={args.jobs}", "--compress=6",
                 f"--snapshot={snapshot_id}", "--no-sync", f"--file={dump_dir}", database_url,
             ],
-            check=True,
         )
+        # Not check=True: that error would print the whole command, password included.
+        if dump.returncode != 0:
+            print("Dump failed: pg_dump stopped with an error.", flush=True)
+            sys.exit(1)
         dump_seconds = round(time.monotonic() - dump_started)
-        print(f"pg_dump finished in {dump_seconds}s", flush=True)
+        print(f"pg_dump finished in {dump_seconds}s", file=sys.stderr, flush=True)
 
         tables = list_tables(cursor)
         extension_tables = list_extension_tables(cursor)
@@ -192,9 +199,10 @@ def main():
         "files": pieces,
     }
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True))
-    print(json.dumps({k: manifest[k] for k in ("table_count", "total_rows", "dump_bytes", "dump_seconds", "count_seconds")}))
+    print(json.dumps({k: manifest[k] for k in ("table_count", "total_rows", "dump_bytes", "dump_seconds", "count_seconds")}), file=sys.stderr)
     if mismatches:
         print(f"source vs dump mismatches: {json.dumps(mismatches, indent=2)}", file=sys.stderr)
+        print(f"Dump failed: {len(mismatches)} errors.", flush=True)
         sys.exit(1)
 
 
