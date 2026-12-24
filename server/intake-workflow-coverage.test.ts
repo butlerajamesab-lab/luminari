@@ -9,7 +9,6 @@ vi.mock('./db', () => ({ getPool: () => ({ query }) }));
 vi.mock('./intake-spine-orchestrator', () => ({ execute_intake_spine_session: vi.fn(), INTAKE_SPINE_LAYER_NAMES: [] }));
 vi.mock('./intake-case-layer-reader', () => ({ read_canonical_case_layer_outputs: vi.fn() }));
 vi.mock('./intake-case-integrity-projection', () => ({ read_case_intake_integrity_projection: vi.fn() }));
-vi.mock('./intake-signal-promotion', () => ({ promoteCaseIntakeSignals: vi.fn() }));
 
 import { read_workflow_coverage, project_workflow_coverage } from './intake-workflow-coverage';
 import { load_governed_legal_registry } from './intake-governed-legal-registry';

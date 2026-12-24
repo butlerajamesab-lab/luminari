@@ -1,6 +1,11 @@
 /**
  * Domain 1 (case intake) signal promotion.
  *
+ * NOT IN USE. A review's results stay in the person's own case, so nothing on
+ * the site calls this any more (review-results-stay-in-case.test.ts holds that).
+ * It is kept, with its table, function and delete guard, because the earlier
+ * rows are kept.
+ *
  * The Universal Intake Spine already produces sealed, receipt-bound layer
  * outputs. Until now nothing promoted those outputs into public.intake_signals,
  * which left Domain 1 permanently empty and made three-domain convergence

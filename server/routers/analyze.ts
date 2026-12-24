@@ -7,7 +7,6 @@ import { execute_intake_spine_session, INTAKE_SPINE_LAYER_NAMES } from '../intak
 import { read_canonical_case_layer_outputs } from '../intake-case-layer-reader';
 import { read_case_intake_integrity_projection } from '../intake-case-integrity-projection';
 import { read_case_source_semantic_coverage } from '../intake-source-semantic-coverage';
-import { promoteCaseIntakeSignals } from '../intake-signal-promotion';
 import { resolve_intake_review_status } from '../intake-review-status';
 import type { VerificationRecord } from '../engines/intake-spine/layer-5-verification_gate';
 import type { DetectedPattern } from '../engines/intake-spine/layer-10-pattern_registry';
@@ -17,6 +16,7 @@ import type { ActionPath } from '../engines/intake-spine/layer-14-action_paths';
 import { read_case_foothold } from '../case-foothold';
 import { read_case_intake_continuity } from '../intake-case-continuity';
 import { read_case_pipeline_candidate_projection } from '../case-pipeline-candidate-projection';
+import { REVIEW_RESULTS_STAY_NOTE } from '@shared/review-results-in-case';
 
 const SHA256_RE = /^[0-9a-f]{64}$/;
 
@@ -68,8 +68,8 @@ export const analyzeRouter = router({
   /**
    * Execute the governed Universal Intake Spine for the one live upload session
    * bound to this case. Preservation remains separate; this is an explicit
-   * analysis action. After a governed execution completes, its sealed outputs
-   * are promoted into Domain 1 intake signals so convergence can fire.
+   * analysis action. The sealed outputs stay in the case; they are not copied
+   * into a table shared with other cases.
    */
   runIntakeSpine: protectedProcedure
     .input(z.object({
@@ -109,10 +109,6 @@ export const analyzeRouter = router({
         jurisdiction: input.jurisdiction,
         as_of: input.asOf,
       });
-      const promotion = await promoteCaseIntakeSignals(
-        input.caseId,
-        input.jurisdiction.trim().toUpperCase(),
-      );
       await db_helpers.logAudit({
         caseId: input.caseId,
         userId: ctx.user.id,
@@ -126,16 +122,14 @@ export const analyzeRouter = router({
           source_artifact_count: result.source_artifact_count,
           sealed_receipt_count: result.receipts.length,
           receipt_hashes: result.receipts.map(receipt => receipt.receipt_hash),
-          promoted_signal_count: promotion.new_signal_count,
         },
       });
-      return { ...result, promotion };
+      return result;
     }),
 
   /**
-   * Promote sealed intake spine outputs into Domain 1 intake signals without
-   * re-running the engines. Backfills cases whose governed execution already
-   * completed before the promotion writer existed. Idempotent by signal_hash.
+   * Kept so an older page that still calls it gets a plain answer. It writes
+   * nothing: a review's results stay in the case.
    */
   promoteIntakeSignals: protectedProcedure
     .input(z.object({
@@ -144,24 +138,7 @@ export const analyzeRouter = router({
     }))
     .mutation(async ({ ctx, input }) => {
       await db_helpers.verifyCaseWriteAccess(input.caseId, ctx.user.id);
-      const promotion = await promoteCaseIntakeSignals(
-        input.caseId,
-        input.jurisdiction?.trim().toUpperCase(),
-      );
-      await db_helpers.logAudit({
-        caseId: input.caseId,
-        userId: ctx.user.id,
-        action: 'promote_intake_signals',
-        targetType: 'case',
-        targetId: input.caseId,
-        details: {
-          candidate_count: promotion.candidate_count,
-          new_signal_count: promotion.new_signal_count,
-          existing_signal_count: promotion.existing_signal_count,
-          promoted_layers: promotion.promoted_layers,
-        },
-      });
-      return promotion;
+      return { caseId: input.caseId, copied: false as const, message: REVIEW_RESULTS_STAY_NOTE };
     }),
 
   /**

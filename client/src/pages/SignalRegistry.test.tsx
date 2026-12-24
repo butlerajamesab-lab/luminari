@@ -88,3 +88,17 @@ it("shows a blocking error when there is no saved result", () => {
   expect(html).toContain("Unavailable");
   expect(html).not.toContain("Showing the last successful results");
 });
+
+it("says when Domain 1 stopped counting and why, on its card and in its history", () => {
+  state.search = "domain=case_intake";
+  state.architecture.data.domains = ["case_intake", "legal_pattern"].map(domain_code => ({
+    domain_code, domain_label: domain_code, description: "", source_owner: "", canonical_relation: "", source_boundary: "",
+    severity_policy: "", confidence_policy: "", total_record_count: 6019, current_record_count: 5, latest_record_at: null,
+  }));
+  const html = renderToStaticMarkup(<SignalRegistry />);
+  expect(html.split("This count stopped on December 24, 2026.")).toHaveLength(3);
+  expect(html).toContain("now stay in that person&#x27;s own case");
+  expect(html).toContain("6,019");
+  const legal_card = html.slice(html.indexOf("Domain 2</div>"));
+  expect(legal_card.slice(0, legal_card.indexOf("</article>"))).not.toContain("This count stopped");
+});
