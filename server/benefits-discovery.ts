@@ -12,6 +12,7 @@
  *   - Contextual: when a user has a case, spotlights match their situation
  */
 
+import { crisis_phone, ways_to_reach } from "../shared/crisis-numbers";
 import { BENEFIT_PROGRAMS, type BenefitCategory, type BenefitProgram } from "./benefits-navigator";
 
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -336,8 +337,8 @@ const SPOTLIGHTS: DiscoverySpotlight[] = [
     headline: "The DV hotline can help you create a safety plan — even if you're not ready to leave",
     explanation: "The National Domestic Violence Hotline provides 24/7 confidential support. They don't just help people leave — they help with safety planning, legal options, housing, and emotional support. You can call, text, or chat online.",
     common_misconception: "People think they have to be ready to leave to call the hotline. You can call just to talk, ask questions, or make a plan — there's no pressure to do anything you're not ready for.",
-    action_step: "Call 1-800-799-7233, text START to 88788, or chat at TheHotline.org. It's free, confidential, and available 24/7.",
-    action_contact: "1-800-799-7233",
+    action_step: `${ways_to_reach("dv_hotline")}, or chat at TheHotline.org. It's free, confidential, and available 24/7.`,
+    action_contact: crisis_phone("dv_hotline"),
     category: "domestic_violence",
     context_tags: ["abuse", "domestic_violence", "safety", "partner", "spouse", "fear", "control"],
     icon: "💛"
@@ -347,8 +348,8 @@ const SPOTLIGHTS: DiscoverySpotlight[] = [
     headline: "VAWA protects abuse survivors regardless of immigration status",
     explanation: "The Violence Against Women Act provides legal protections for domestic violence survivors including restraining orders, housing protections, and immigration relief. Undocumented immigrants can self-petition for legal status under VAWA without their abuser's knowledge.",
     common_misconception: "Despite its name, VAWA protects all genders. And critically, it provides a path to legal status for undocumented abuse survivors — many people don't know this exists.",
-    action_step: "Call the National DV Hotline at 1-800-799-7233 for confidential help. For immigration-specific VAWA questions, contact a legal aid organization that handles immigration cases.",
-    action_contact: "1-800-799-7233",
+    action_step: `Call the National DV Hotline at ${crisis_phone("dv_hotline")} for confidential help. For immigration-specific VAWA questions, contact a legal aid organization that handles immigration cases.`,
+    action_contact: crisis_phone("dv_hotline"),
     category: "domestic_violence",
     context_tags: ["abuse", "immigration", "undocumented", "legal_status", "restraining_order", "protection"],
     icon: "🔒"
@@ -368,8 +369,8 @@ const SPOTLIGHTS: DiscoverySpotlight[] = [
     program_id: "sexual_assault_hotline",
     headline: "RAINN provides free, confidential support 24/7 — and can connect you to local help",
     explanation: "The RAINN hotline connects you to a trained staff member from a local sexual assault service provider. They can help with crisis support, safety planning, medical advocacy, and navigating the legal system.",
-    action_step: "Call 1-800-656-4673 or chat online at RAINN.org. Everything is confidential.",
-    action_contact: "1-800-656-4673",
+    action_step: `${ways_to_reach("rainn")}, or chat online at RAINN.org. Everything is confidential.`,
+    action_contact: crisis_phone("rainn"),
     category: "domestic_violence",
     context_tags: ["sexual_assault", "rape", "abuse", "trauma", "counseling"],
     icon: "🌸"
@@ -404,8 +405,8 @@ const SPOTLIGHTS: DiscoverySpotlight[] = [
     program_id: "veterans_crisis_line",
     headline: "The Veterans Crisis Line is for any veteran in emotional distress — not just suicidal thoughts",
     explanation: "You don't have to be suicidal to call. The Veterans Crisis Line supports veterans experiencing anxiety, depression, grief, relationship problems, or any emotional distress. They also support family members and friends of veterans.",
-    action_step: "Call 988 and press 1, text 838255, or chat at VeteransCrisisLine.net. Available 24/7.",
-    action_contact: "988 (press 1)",
+    action_step: `${ways_to_reach("veterans_crisis_line")}, or chat at VeteransCrisisLine.net. Available 24/7.`,
+    action_contact: crisis_phone("veterans_crisis_line"),
     category: "veterans",
     context_tags: ["veteran", "crisis", "suicide", "depression", "anxiety", "ptsd", "mental_health"],
     icon: "🫡"
@@ -465,8 +466,8 @@ const SPOTLIGHTS: DiscoverySpotlight[] = [
     headline: "Abuse survivors can self-petition for immigration status without their abuser knowing",
     explanation: "Under VAWA, immigrants who are abused by a U.S. citizen or permanent resident spouse, parent, or adult child can self-petition for legal status. The abuser is never notified. This also applies to U-visa and T-visa applicants.",
     common_misconception: "Many immigrants stay in abusive situations because they think deportation is the only alternative. VAWA provides a confidential path to legal status that the abuser cannot control or interfere with.",
-    action_step: "Call the National DV Hotline at 1-800-799-7233 for confidential help, or contact a legal aid organization that handles immigration-based VAWA cases.",
-    action_contact: "1-800-799-7233",
+    action_step: `Call the National DV Hotline at ${crisis_phone("dv_hotline")} for confidential help, or contact a legal aid organization that handles immigration-based VAWA cases.`,
+    action_contact: crisis_phone("dv_hotline"),
     category: "immigration",
     context_tags: ["immigration", "abuse", "undocumented", "visa", "legal_status", "deportation"],
     icon: "🗽"
@@ -491,8 +492,8 @@ const SPOTLIGHTS: DiscoverySpotlight[] = [
     headline: "988 isn't just for suicide — it's for any mental health crisis",
     explanation: "The 988 Suicide and Crisis Lifeline provides free, confidential support for anyone in emotional distress. You don't have to be suicidal — anxiety attacks, grief, overwhelming stress, and substance use crises all count. They also have a Spanish-language line and options for deaf/hard of hearing.",
     common_misconception: "Many people think 988 is only for people about to attempt suicide. It's for anyone having a hard time — you can call just to talk.",
-    action_step: "Call or text 988. Available 24/7, free, and confidential.",
-    action_contact: "988",
+    action_step: `${ways_to_reach("lifeline_988")}. Available 24/7, free, and confidential.`,
+    action_contact: crisis_phone("lifeline_988"),
     category: "crisis_hotline",
     context_tags: ["suicide", "crisis", "mental_health", "depression", "anxiety", "overwhelmed"],
     icon: "💚"
@@ -515,8 +516,8 @@ const SPOTLIGHTS: DiscoverySpotlight[] = [
     headline: "The Trevor Project provides 24/7 crisis support for LGBTQ+ youth",
     explanation: "If you're a young person who is LGBTQ+ and struggling — whether it's about identity, bullying, family rejection, or anything else — The Trevor Project is there 24/7. Trained counselors understand what you're going through because they specialize in LGBTQ+ youth.",
     common_misconception: "You don't have to be suicidal to reach out. The Trevor Project helps with any emotional distress — coming out anxiety, bullying, family conflict, depression, or just needing someone who gets it.",
-    action_step: "Call 1-866-488-7386, text START to 678-678, or chat at TheTrevorProject.org. Available 24/7.",
-    action_contact: "1-866-488-7386",
+    action_step: `${ways_to_reach("trevor")}, or chat at TheTrevorProject.org. Available 24/7.`,
+    action_contact: crisis_phone("trevor"),
     category: "lgbtq",
     context_tags: ["lgbtq", "gay", "lesbian", "transgender", "bisexual", "queer", "youth", "coming_out", "bullying"],
     icon: "🏳️‍🌈"
@@ -526,8 +527,8 @@ const SPOTLIGHTS: DiscoverySpotlight[] = [
     headline: "Trans Lifeline is staffed entirely by trans people — they understand",
     explanation: "Trans Lifeline is the only crisis hotline in the U.S. staffed entirely by transgender people. They provide peer support for trans people in crisis, including help with name changes, ID updates, and navigating healthcare. They will never contact police without your consent.",
     common_misconception: "Many trans people avoid crisis lines because they've had bad experiences with counselors who don't understand. Trans Lifeline was created specifically to solve this problem.",
-    action_step: "Call 877-565-8860 (English) or 877-330-6366 (Spanish). They also have a microgrants program for name and gender marker changes.",
-    action_contact: "877-565-8860",
+    action_step: `${ways_to_reach("trans_lifeline")}. For Spanish, press 2. They also have a microgrants program for name and gender marker changes.`,
+    action_contact: crisis_phone("trans_lifeline"),
     category: "lgbtq",
     context_tags: ["transgender", "trans", "nonbinary", "gender", "transition", "name_change", "crisis"],
     icon: "🏳️‍⚧️"
