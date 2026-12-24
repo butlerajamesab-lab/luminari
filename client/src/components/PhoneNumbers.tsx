@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { find_phone_numbers, type PhoneLink } from "@shared/contact-details";
+import { find_phone_numbers, type PhoneChoice, type PhoneLink } from "@shared/contact-details";
 
 export const NO_PHONE_NUMBER = "No phone number on file";
 
@@ -39,5 +39,28 @@ export function PhoneNumbers({ value, className, style, icon, children }: {
     <span className={className} style={style} onClick={event => event.stopPropagation()}>
       {icon}<span className="min-w-0 break-words">{linked_numbers(value, links)}</span>{children}
     </span>
+  );
+}
+
+/**
+ * Several numbers in one field, each as its own link with its own words, for a
+ * place too small for the whole field. See phone_choices for the order.
+ */
+export function PhoneChoices({ choices, className = "flex flex-col gap-1.5", link_class = "underline underline-offset-2", link_style }: {
+  choices: PhoneChoice[];
+  className?: string;
+  link_class?: string;
+  link_style?: React.CSSProperties;
+}) {
+  return (
+    <ul className={className} aria-label="Phone numbers">
+      {choices.map(({ href, label, text }) => (
+        <li key={href} className="min-w-0">
+          <a href={href} className={link_class} style={link_style} onClick={event => event.stopPropagation()}>
+            <span className="min-w-0 break-words">{label ? `${label} ` : ""}<span className="whitespace-nowrap">{text}</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }

@@ -1,4 +1,5 @@
-import { main_phone_number } from "@shared/contact-details";
+import { PhoneChoices } from "@/components/PhoneNumbers";
+import { main_phone_number, phone_choices } from "@shared/contact-details";
 import { useState, useMemo } from "react";
 import { trpc } from "@/lib/trpc";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -589,7 +590,7 @@ function ResourceList() {
                       </td>
                       <td className="p-3">
                         <div className="flex gap-1.5">
-                          {main_phone_number(r.phone) && (
+                          {phone_choices(r.phone).length < 2 && main_phone_number(r.phone) && (
                             <a
                               href={main_phone_number(r.phone)?.href}
                               className="text-muted-foreground hover:text-foreground"
@@ -619,6 +620,13 @@ function ResourceList() {
                             </a>
                           )}
                         </div>
+                        {phone_choices(r.phone).length > 1 && (
+                          <PhoneChoices
+                            choices={phone_choices(r.phone)}
+                            className="mt-1.5 flex max-w-[250px] flex-col gap-1 text-xs"
+                            link_class="text-muted-foreground underline underline-offset-2 hover:text-foreground"
+                          />
+                        )}
                       </td>
                       <td className="p-3">
                         <div className="flex gap-1 justify-end">

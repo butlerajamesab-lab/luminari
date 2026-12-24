@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { find_phone_numbers, main_phone_number, street_address } from "./contact-details";
+import { find_phone_numbers, main_phone_number, phone_choices, street_address } from "./contact-details";
 
 const links = (value: string | null) => find_phone_numbers(value).map(link => link.href);
 
@@ -84,4 +84,56 @@ describe("what can't be dialed", () => {
 it("keeps an address and drops a stray number", () => {
   for (const kept of ["516 Third Ave", "105 S 225 E", "I-20 W", "PO Box 9"]) expect(street_address(kept)).toBe(kept);
   for (const stray of ["40910", "1", "", null]) expect(street_address(stray)).toBeNull();
+});
+
+/** Phone fields copied from stored entries of offices and public lines. */
+describe("each number with its own words", () => {
+  const choices = (value: string) => phone_choices(value).map(({ label, text, href }) => [label, text, href]);
+
+  it.each([
+    ["334-242-3454 · Crisis line: 800-273-8255 (988)", [
+      ["Crisis line", "800-273-8255", "tel:+18002738255"], [null, "334-242-3454", "tel:+13342423454"], [null, "988", "tel:988"]]],
+    ["Admin 517-347-7000 | MI DV hotline 800-799-7233 (National) | Crisis text: text HOME to 741741", [
+      ["MI DV hotline (National)", "800-799-7233", "tel:+18007997233"], ["Crisis text: text HOME to", "741741", "sms:741741"], ["Admin", "517-347-7000", "tel:+15173477000"]]],
+    ["503-230-1951 (office) · 800-799-7233 (national DV hotline)", [
+      ["national DV hotline", "800-799-7233", "tel:+18007997233"], ["office", "503-230-1951", "tel:+15032301951"]]],
+    ["311 │ NYC DV Hotline 800-621-HOPE (4673)", [
+      ["NYC DV Hotline", "800-621-HOPE", "tel:+18006214673"], [null, "311", "tel:311"]]],
+    ["787-721-7676 | DV Hotline 787-722-2977 (24 hrs) | Toll-Free 800-981-4055 | OPM PR", [
+      ["DV Hotline (24 hrs)", "787-722-2977", "tel:+17877222977"], [null, "787-721-7676", "tel:+17877217676"], ["Toll-Free", "800-981-4055", "tel:+18009814055"]]],
+    ["671-647-5440 (front desk/clinical services) | 671-647-8833/4 (24-hour Crisis Hotline); 988 (Suicide & Crisis Lifeline)", [
+      ["24-hour Crisis Hotline", "671-647-8833/4", "tel:+16716478833"], ["Suicide & Crisis Lifeline", "988", "tel:988"], ["front desk/clinical services", "671-647-5440", "tel:+16716475440"]]],
+    ["St. Croix: (340) 712-0096 | St. John: (340) 776-6400; 988 Suicide & Crisis Lifeline", [
+      ["Suicide & Crisis Lifeline", "988", "tel:988"], ["St. Croix", "(340) 712-0096", "tel:+13407120096"], ["St. John", "(340) 776-6400", "tel:+13407766400"]]],
+    ["808-433-0600 | Toll-free 800-214-1306 | Mental health crisis: 988 (press 1)", [
+      ["Mental health crisis (press 1)", "988", "tel:988"], [null, "808-433-0600", "tel:+18084330600"], ["Toll-free", "800-214-1306", "tel:+18002141306"]]],
+    ["LSEM: 314-534-4200 · BHR Crisis: 314-469-6644 · 211", [
+      ["BHR Crisis", "314-469-6644", "tel:+13144696644"], ["LSEM", "314-534-4200", "tel:+13145344200"], [null, "211", "tel:211"]]],
+    ["410-767-7109 | Child abuse hotline 800-332-6347 (24 hrs) | Benefits 800-332-6347", [
+      ["Child abuse hotline (24 hrs), Benefits", "800-332-6347", "tel:+18003326347"], [null, "410-767-7109", "tel:+14107677109"]]],
+  ])("%s", (value, expected) => expect(choices(value)).toEqual(expected));
+
+  it("never gives an office the words of the line beside it", () => {
+    expect(choices("206-555-0100 main, 800-555-0111 crisis")).toEqual([["crisis", "800-555-0111", "tel:+18005550111"], ["main", "206-555-0100", "tel:+12065550100"]]);
+    expect(choices("206-555-0100, Crisis 800-555-0111")).toEqual([["Crisis", "800-555-0111", "tel:+18005550111"], [null, "206-555-0100", "tel:+12065550100"]]);
+    expect(choices("Non-crisis 206-555-0100 | Crisis 206-555-0111").map(([label]) => label)).toEqual(["Crisis", "Non-crisis"]);
+  });
+
+  it("guesses nothing: a number with no words is the number alone, and 988 isn't moved up for being 988", () => {
+    expect(choices("206-555-0100 | 988 | 211")).toEqual([[null, "206-555-0100", "tel:+12065550100"], [null, "988", "tel:988"], [null, "211", "tel:211"]]);
+  });
+
+  it("keeps extensions apart, a text line a text line, and a text telephone last", () => {
+    expect(choices("206-555-0100 ext. 12 | 206-555-0100 ext. 14").map(([, , href]) => href)).toEqual(["tel:+12065550100,12", "tel:+12065550100,14"]);
+    expect(choices("800-799-7233 | Text START to 88788")).toEqual([[null, "800-799-7233", "tel:+18007997233"], ["Text START to", "88788", "sms:88788"]]);
+    expect(choices("TTY crisis line 800-787-3224 | 800-799-7233").map(([label]) => label)).toEqual([null, "TTY crisis line"]);
+    // A text number that is cut short is no number at all.
+    for (const cut of ["Text START to 887", "Text START to 887…"]) expect(choices(cut)).toEqual([]);
+  });
+
+  it("leaves out a fax, and finds nothing in a field with no number", () => {
+    expect(choices("Fax 206-555-0101 | 206-555-0100")).toEqual([[null, "206-555-0100", "tel:+12065550100"]]);
+    expect(phone_choices("Not published")).toEqual([]);
+    expect(phone_choices(null)).toEqual([]);
+  });
 });

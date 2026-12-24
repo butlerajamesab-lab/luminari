@@ -10,7 +10,8 @@
  * 3. Nearest programs and oversight bodies
  * 4. Action to initialize a full intake session
  */
-import { main_phone_number } from "@shared/contact-details";
+import { PhoneChoices } from "@/components/PhoneNumbers";
+import { main_phone_number, phone_choices } from "@shared/contact-details";
 import { useState, useMemo } from "react";
 import { useAuth } from "@/core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
@@ -120,7 +121,7 @@ export default function MapIntakePanel({
         position: "absolute",
         bottom: 20,
         right: 16,
-        width: 360,
+        width: "min(360px, calc(100vw - 32px))",
         maxHeight: "calc(100vh - 120px)",
         background: "rgba(15,12,8,0.97)",
         backdropFilter: "blur(16px)",
@@ -283,8 +284,16 @@ export default function MapIntakePanel({
                       <div style={{ fontFamily: fontMono, fontSize: 9, color: lh.muted }}>
                         {r.stateCode} · {r.category || r.type}
                       </div>
+                      {phone_choices(r.phone).length > 1 && (
+                        <PhoneChoices
+                          choices={phone_choices(r.phone)}
+                          className="mt-1 flex flex-col"
+                          link_class="inline-block py-1.5"
+                          link_style={{ fontFamily: fontSans, fontSize: 11, color: lh.teal, textDecoration: "underline" }}
+                        />
+                      )}
                     </div>
-                    {main_phone_number(r.phone) && (
+                    {phone_choices(r.phone).length < 2 && main_phone_number(r.phone) && (
                       <a href={main_phone_number(r.phone)?.href} style={{ color: lh.muted, flexShrink: 0 }} title={r.phone}>
                         <Phone size={10} />
                       </a>
