@@ -75,6 +75,8 @@ export interface WorkflowSourceBinding {
   content_hash: string;
   verification_status: string | null;
   deadline_state: 'source_text_only';
+  /** Set when the steps are the checked list that replaces this stored one. */
+  checked_steps?: { date_checked: string; official_sources: string[]; not_confirmed: string[] };
 }
 
 export interface WorkflowRegistryHold {
