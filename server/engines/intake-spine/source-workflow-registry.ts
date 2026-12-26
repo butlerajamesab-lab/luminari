@@ -104,17 +104,26 @@ export const MISFILED_WORKFLOW_IDS: ReadonlySet<string> = new Set([
   'sdw_vi_wage_theft', // housing, health and other problems mixed in
 ]);
 
+/** The checked list that replaces a stored one, as Find Help shows it. */
+export interface CheckedStepList {
+  steps: unknown;
+  date_checked: string;
+  official_sources: string[];
+  not_confirmed: string[];
+}
+
 /**
- * Lists of this type were read against the law and found wrong (first deadline
- * "SAME DAY" in Washington), so one connects only when its stored steps are the
- * checked ones. Until the stored copies are corrected they are held.
+ * Stored lists of this type were read against the law and found wrong (first
+ * deadline "SAME DAY" in Washington). A case gets the checked steps in their
+ * place, the same ones Find Help shows. A stored list without checked steps is
+ * held.
  */
 const CHECKED_STEPS_REQUIRED_TYPE = 'housing_violation';
 
 /** Source text is a procedural candidate, never a verified deadline or legal conclusion. */
 export function connectSourceWorkflows(
   rows: SourceWorkflowRow[],
-  checkedSteps: ReadonlyMap<string, unknown> = new Map(),
+  checked_step_lists: ReadonlyMap<string, CheckedStepList> = new Map(),
 ): {
   workflows: GovernedWorkflowRecord[];
   holds: WorkflowRegistryHold[];
@@ -126,7 +135,8 @@ export function connectSourceWorkflows(
   for (const [id, matches] of [...groups].sort(([a], [b]) => a.localeCompare(b))) {
     const row = matches[0];
     const hold = (reason: string) => holds.push({ source_table: 'workflow_registry', source_id: id, reason });
-    if (MISFILED_WORKFLOW_IDS.has(id)) { hold('steps_answer_another_problem'); continue; }
+    const checked = row.workflow_type === CHECKED_STEPS_REQUIRED_TYPE ? checked_step_lists.get(id) : undefined;
+    if (MISFILED_WORKFLOW_IDS.has(id) && !checked) { hold('steps_answer_another_problem'); continue; }
     if (matches.length !== 1) { hold('ambiguous_promotion_binding'); continue; }
     if (!row.candidate_group_id || !row.run_id || row.disposition !== 'inserted') {
       hold('missing_source_workflow_binding'); continue;
@@ -147,15 +157,12 @@ export function connectSourceWorkflows(
     if (!text(row.workflow_type) || row.workflow_type !== row.promoted_workflow_type) {
       hold('workflow_type_binding_mismatch'); continue;
     }
-    const steps = stepsFromSource(row.preferred_steps, id);
+    if (row.workflow_type === CHECKED_STEPS_REQUIRED_TYPE && !checked) { hold('steps_not_checked'); continue; }
+    const steps = stepsFromSource(checked ? checked.steps : row.preferred_steps, id);
     const registrySteps = stepsFromSource(row.registry_steps, id);
     const sourceSteps = stepsFromSource(row.preferred_source_steps, id);
-    if (!steps || !registrySteps || !sourceSteps) { hold('invalid_or_missing_ordered_steps'); continue; }
-    if (computeHash(steps) !== computeHash(registrySteps) || computeHash(steps) !== computeHash(sourceSteps)) { hold('source_steps_conflict'); continue; }
-    if (row.workflow_type === CHECKED_STEPS_REQUIRED_TYPE) {
-      const checked = stepsFromSource(checkedSteps.get(id), id);
-      if (!checked || computeHash(steps) !== computeHash(checked)) { hold('steps_not_checked'); continue; }
-    }
+    if (!steps || (!checked && (!registrySteps || !sourceSteps))) { hold('invalid_or_missing_ordered_steps'); continue; }
+    if (!checked && (computeHash(steps) !== computeHash(registrySteps) || computeHash(steps) !== computeHash(sourceSteps))) { hold('source_steps_conflict'); continue; }
     workflows.push({
       registry_id: id,
       workflow_key: `workflow_registry:${id}`,
@@ -180,6 +187,9 @@ export function connectSourceWorkflows(
         content_hash: computeHash({ id, jurisdiction, workflow_type: row.workflow_type, steps, sourceIds, stageIds, sourceFiles, verification_status: row.verification_status }),
         verification_status: row.verification_status,
         deadline_state: 'source_text_only',
+        ...(checked ? { checked_steps: {
+          date_checked: checked.date_checked, official_sources: checked.official_sources, not_confirmed: checked.not_confirmed,
+        } } : {}),
       },
     });
   }

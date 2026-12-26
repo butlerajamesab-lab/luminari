@@ -146,7 +146,22 @@ export function CaseActionPaths() {
             </CardHeader>
 
             <CardContent className="space-y-4">
-              {path.workflow_source_binding && (
+              {path.workflow_source_binding?.checked_steps ? (
+                <div className="rounded-md border border-border/60 p-3 text-xs space-y-1">
+                  <p className="font-medium">
+                    Steps for {path.workflow_jurisdiction}, written from official pages read on {path.workflow_source_binding.checked_steps.date_checked}
+                  </p>
+                  <p className="text-muted-foreground">Whether they fit your case, and your exact last day, still need to be checked with someone who can help.</p>
+                  {path.workflow_source_binding.checked_steps.not_confirmed.length > 0 && (
+                    <>
+                      <p className="font-medium">Not confirmed yet for {path.workflow_jurisdiction}</p>
+                      <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
+                        {path.workflow_source_binding.checked_steps.not_confirmed.map((fact: string) => <li key={fact}>{fact}</li>)}
+                      </ul>
+                    </>
+                  )}
+                </div>
+              ) : path.workflow_source_binding && (
                 <div className="rounded-md border border-border/60 p-3 text-xs space-y-1">
                   <p className="font-medium">{path.workflow_jurisdiction} source workflow · {humanize(path.workflow_source_binding.verification_status)}</p>
                   <p className="text-muted-foreground">{path.workflow_source_binding.source_files.join(", ")}</p>
@@ -181,10 +196,10 @@ export function CaseActionPaths() {
                         {step.step_number}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-medium">{step.action}</p>
+                        <p className="whitespace-pre-line break-words text-sm font-medium">{step.action}</p>
                         <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted-foreground">
-                          {step.owner && <span>Owner: {step.owner}</span>}
-                          {step.due_rule && <span>{path.workflow_source_binding ? "Source deadline text" : "Due"}: {step.due_rule}</span>}
+                          {step.owner && <span>{path.workflow_source_binding?.checked_steps ? "Who" : "Owner"}: {step.owner}</span>}
+                          {step.due_rule && <span>{path.workflow_source_binding?.checked_steps ? "When" : path.workflow_source_binding ? "Source deadline text" : "Due"}: {step.due_rule}</span>}
                           {step.required_document && <span>Requires: {step.required_document}</span>}
                         </div>
                         {step.failure_route && (
