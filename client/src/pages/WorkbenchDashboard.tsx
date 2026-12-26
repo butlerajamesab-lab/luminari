@@ -2549,6 +2549,11 @@ function CaseLinkPanel({ caseId }: { caseId: number }) {
           {generateLink.isPending ? <Loader2 size={14} style={{ animation: "spin 1s linear infinite", marginRight: 4 }} /> : <Link2 size={14} style={{ marginRight: 4 }} />}
           Generate Link
         </Button>
+        {generateLink.error && (
+          <p role="alert" style={{ fontFamily: fontSans, fontSize: 14, color: wb.cream, marginTop: 12 }}>
+            {generateLink.error.data?.code === "FORBIDDEN" ? generateLink.error.message : "No link was made. Please try again."}
+          </p>
+        )}
       </div>
 
       {/* Existing Links */}

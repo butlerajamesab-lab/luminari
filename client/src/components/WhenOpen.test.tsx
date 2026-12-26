@@ -72,3 +72,9 @@ it("lets the Workbench's tab bar scroll by itself, so a sentence stays on a phon
   const bar = source("pages/WorkbenchDashboard.tsx").split("Tab Navigation")[1].slice(0, 200);
   expect(bar).toContain('overflowX: "auto"');
 });
+
+it("says so when a share link is refused", () => {
+  const page = source("pages/WorkbenchDashboard.tsx");
+  expect(page).toMatch(/\{generateLink\.error && \(\s*<p role="alert"/);
+  expect(page).toContain('generateLink.error.data?.code === "FORBIDDEN" ? generateLink.error.message : "No link was made. Please try again."');
+});
