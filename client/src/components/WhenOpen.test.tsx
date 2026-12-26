@@ -49,6 +49,10 @@ it("picks the case the Workbench's address names, when it is the person's own", 
   expect(case_opened_by_address(Number.NaN, 31, own_cases)).toBeNull();
 });
 
+it("picks the addressed case again if the first case in the list was picked at the same moment", () => {
+  expect(source("pages/WorkbenchDashboard.tsx")).toContain("if (case_to_pick) setCurrentCaseId(case_to_pick);\n  }, [case_to_pick, currentCaseId]);");
+});
+
 it("only links to pages that exist", () => {
   const pages = source("App.tsx");
   for (const { link } of Object.values(CLOSED_PARTS)) if (link) expect(pages).toContain(`path="${link.href}"`);

@@ -2937,10 +2937,11 @@ function AuthenticatedWorkbenchDashboard() {
   const caseId = Number.isFinite(routeCaseId) ? routeCaseId : currentCaseId ?? currentCase?.id;
 
   // Other pages, such as Exports, work on the last case picked. Opening a case here picks it.
+  // It asks again when the pick changes, because the first case in the list is picked on its own at the same moment.
   const case_to_pick = case_opened_by_address(routeCaseId, currentCaseId, userCases);
   useEffect(() => {
     if (case_to_pick) setCurrentCaseId(case_to_pick);
-  }, [case_to_pick]);
+  }, [case_to_pick, currentCaseId]);
 
   // If no caseId, show case selector
   if (!caseId) {
