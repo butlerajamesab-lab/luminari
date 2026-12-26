@@ -1,3 +1,4 @@
+import { AfterSignIn } from "@/components/SignInNotice";
 import { useCase } from "@/contexts/CaseContext";
 import { trpc } from "@/lib/trpc";
 import { CASE_DELETE_NOT_READY } from "@/lib/not-ready-yet";
@@ -129,10 +130,12 @@ export default function Cases() {
           <CardContent className="p-8 flex flex-col items-center gap-4 text-center">
             <Briefcase className="h-10 w-10 text-muted-foreground" />
             <div>
-              <h3 className="font-medium text-foreground">No cases yet</h3>
-              <p className="text-sm text-muted-foreground mt-1">
-                Create your first case to start uploading and analyzing evidence.
-              </p>
+              <AfterSignIn to_see="your cases">
+                <h3 className="font-medium text-foreground">No cases yet</h3>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Create your first case to start uploading and analyzing evidence.
+                </p>
+              </AfterSignIn>
             </div>
           </CardContent>
         </Card>

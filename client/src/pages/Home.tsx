@@ -1,3 +1,4 @@
+import { AfterSignIn } from "@/components/SignInNotice";
 import { useCase } from "@/contexts/CaseContext";
 import { trpc } from "@/lib/trpc";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -24,15 +25,17 @@ export default function Home() {
   if (!currentCaseId) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-6">
-        <div className="text-center space-y-2">
-          <h2 className="text-2xl font-semibold text-foreground">No Case Selected</h2>
-          <p className="text-muted-foreground max-w-md">
-            Create a new case or select an existing one to begin your investigation.
-          </p>
-        </div>
-        <Button onClick={() => setLocation("/cases")}>
-          Manage Cases
-        </Button>
+        <AfterSignIn to_see="your cases">
+          <div className="text-center space-y-2">
+            <h2 className="text-2xl font-semibold text-foreground">No Case Selected</h2>
+            <p className="text-muted-foreground max-w-md">
+              Create a new case or select an existing one to begin your investigation.
+            </p>
+          </div>
+          <Button onClick={() => setLocation("/cases")}>
+            Manage Cases
+          </Button>
+        </AfterSignIn>
       </div>
     );
   }

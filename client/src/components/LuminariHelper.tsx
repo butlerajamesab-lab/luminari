@@ -2,7 +2,8 @@ import { useState, useRef, useEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/core/hooks/useAuth";
 import { useClickToRead } from "@/contexts/ClickToReadContext";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
+import { use_ways_back } from "@/lib/way-back";
 import {
   MessageCircleQuestion,
   X,
@@ -14,7 +15,7 @@ import {
   MessageSquare,
   Sparkles,
   ChevronDown,
-  LayoutDashboard,
+  Briefcase,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -43,7 +44,8 @@ const QUICK_TIPS = [
 
 export function LuminariHelper() {
   const { user } = useAuth();
-  const [location, navigate] = useLocation();
+  const [location] = useLocation();
+  const ways_back = use_ways_back();
   const { enabled: readAloudEnabled, toggle: toggleReadAloud } = useClickToRead();
   const [isOpen, setIsOpen] = useState(false);
   const [view, setView] = useState<"menu" | "form" | "tips">("menu");
@@ -85,12 +87,10 @@ export function LuminariHelper() {
 
   const nextTip = () => setTipIndex((i) => (i + 1) % QUICK_TIPS.length);
 
-  const onDashboard = location === "/dashboard";
-
   return (
     <>
       {/* The ONE floating button (owner direction 2026-11-22: less is more).
-          Everything it used to share the corner with — the Dashboard escape
+          Everything it used to share the corner with — the way back
           and the read-aloud toggle — now lives as rows inside its panel.
           Below md it sits at bottom-20, above the mobile bottom nav,
           instead of covering its items. */}
@@ -117,7 +117,7 @@ export function LuminariHelper() {
             </div>
             <p className="text-xs text-muted-foreground mt-0.5">
               {view === "menu" && "How can I help you today?"}
-              {view === "form" && `Send ${FEEDBACK_TYPES.find((t) => t.id === feedbackType)?.label}`}
+              {view === "form" && FEEDBACK_TYPES.find((t) => t.id === feedbackType)?.label}
               {view === "tips" && "Quick Tips"}
             </p>
           </div>
@@ -129,25 +129,24 @@ export function LuminariHelper() {
               <div className="space-y-1.5">
                 {!user && (
                   <p className="rounded-lg border border-primary/20 bg-primary/5 px-3 py-2 text-xs text-muted-foreground">
-                    Public browsing is open. Sign in only when you need to submit feedback or make a change.
+                    You can look around without an account. Your cases, the libraries and sending a message need you to sign in.
                   </p>
                 )}
                 {/* Global control escape. The helper is mounted outside
-                    individual page shells, so Dashboard stays reachable even
-                    when a page has no local nav — as this panel's first row
-                    rather than a second floating button. */}
-                {!onDashboard && (
-                  <button
-                    onClick={() => {
-                      navigate("/dashboard");
-                      setIsOpen(false);
-                    }}
+                    individual page shells, so the way back stays reachable
+                    even when a page has no local nav, as this panel's first
+                    row rather than a second floating button. */}
+                {ways_back.filter(way => way.href !== location).map(way => (
+                  <Link
+                    key={way.href}
+                    href={way.href}
+                    onClick={() => setIsOpen(false)}
                     className="w-full flex items-center gap-3 p-2.5 rounded-lg hover:bg-muted/50 transition-colors text-left group"
                   >
-                    <LayoutDashboard className="h-4 w-4 text-cyan-300 shrink-0" />
-                    <span className="text-sm group-hover:text-foreground">Return to Dashboard</span>
-                  </button>
-                )}
+                    <Briefcase className="h-4 w-4 text-cyan-300 shrink-0" />
+                    <span className="text-sm group-hover:text-foreground">{way.label}</span>
+                  </Link>
+                ))}
                 {/* Read-aloud (click-to-read) toggle — the same control that
                     used to float at bottom-left over page text. While speech
                     is playing, the Stop reading pill still floats; nothing

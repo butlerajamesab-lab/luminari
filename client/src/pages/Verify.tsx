@@ -11,6 +11,7 @@
  * 4. Export — Download Governance Log (JSONL)
  * 5. Verifier Script — Downloadable verify.js
  */
+import { AfterSignIn } from "@/components/SignInNotice";
 import { useState, useCallback } from "react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
@@ -326,7 +327,7 @@ function RecentEntriesSection({ onSelectEntry }: { onSelectEntry: (seqNo: number
           </div>
         ) : !data?.items?.length ? (
           <div className="text-center text-muted-foreground py-8">
-            No governance entries recorded yet.
+            <AfterSignIn to_see="the entries">No governance entries recorded yet.</AfterSignIn>
           </div>
         ) : (
           <div className="space-y-3">

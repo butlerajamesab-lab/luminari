@@ -1,3 +1,4 @@
+import { AfterSignIn } from "@/components/SignInNotice";
 import { useState, useMemo } from "react";
 import { useLocation, Link } from "wouter";
 import { trpc } from "@/lib/trpc";
@@ -828,16 +829,18 @@ export default function MyApplications() {
           /* Empty state */
           <div className="text-center py-16">
             <Sparkles className="w-12 h-12 text-primary/30 mx-auto mb-4" />
-            <h2 className="text-lg font-semibold text-foreground mb-2">No Applications Yet</h2>
-            <p className="text-sm text-muted-foreground mb-6 max-w-md mx-auto">
-              Use the Benefits Navigator to find programs you may be eligible for,
-              then track your applications here, with the documents each one needs
-              and the dates you add. Lighthouse doesn't send reminders yet.
-            </p>
-            <Button onClick={() => navigate("/benefits")}>
-              <Search className="w-4 h-4 mr-1.5" />
-              Find Benefits
-            </Button>
+            <AfterSignIn to_see="your applications">
+              <h2 className="text-lg font-semibold text-foreground mb-2">No Applications Yet</h2>
+              <p className="text-sm text-muted-foreground mb-6 max-w-md mx-auto">
+                Use the Benefits Navigator to find programs you may be eligible for,
+                then track your applications here, with the documents each one needs
+                and the dates you add. Lighthouse doesn't send reminders yet.
+              </p>
+              <Button onClick={() => navigate("/benefits")}>
+                <Search className="w-4 h-4 mr-1.5" />
+                Find Benefits
+              </Button>
+            </AfterSignIn>
           </div>
         )}
       </div>

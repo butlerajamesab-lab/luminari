@@ -1,3 +1,4 @@
+import { AfterSignIn } from "@/components/SignInNotice";
 import { Reviewed_claim_references } from "@/components/ReviewedClaimReferences";
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
@@ -157,7 +158,7 @@ export default function ProofFrameworks() {
           <Card className="border-white/10">
             <CardContent className="p-8 text-center">
               <Scale className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
-              <p className="text-muted-foreground">No proof frameworks found.</p>
+              <AfterSignIn to_see="the proof frameworks"><p className="text-muted-foreground">No proof frameworks found.</p></AfterSignIn>
             </CardContent>
           </Card>
         )}

@@ -1,3 +1,4 @@
+import { AfterSignIn } from "@/components/SignInNotice";
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -354,11 +355,13 @@ function AuthenticatedPatterns() {
           <CardContent className="p-12 flex flex-col items-center gap-4 text-center">
             <Network className="h-12 w-12 text-muted-foreground/30" />
             <div>
-              <h3 className="font-medium text-foreground">No patterns detected yet</h3>
-              <p className="text-sm text-muted-foreground mt-1 max-w-md">
-                Cross-case patterns are detected automatically when evidence is processed across multiple cases.
-                As you add more cases and run analyses, patterns will appear here.
-              </p>
+              <AfterSignIn to_see="patterns">
+                <h3 className="font-medium text-foreground">No patterns detected yet</h3>
+                <p className="text-sm text-muted-foreground mt-1 max-w-md">
+                  Cross-case patterns are detected automatically when evidence is processed across multiple cases.
+                  As you add more cases and run analyses, patterns will appear here.
+                </p>
+              </AfterSignIn>
             </div>
           </CardContent>
         </Card>

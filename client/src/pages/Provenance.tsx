@@ -1,3 +1,4 @@
+import { AfterSignIn } from "@/components/SignInNotice";
 import { useState, useMemo, useEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import { useCase } from "@/contexts/CaseContext";
@@ -65,6 +66,8 @@ export default function Provenance() {
   });
 
   const markSynthesis = trpc.provenance.markSynthesis.useMutation({
+    // The reason a person wrote stays in the box when it isn't saved.
+    meta: { keeps_words: true },
     onSuccess: () => {
       toast.success("Finding classified as valid synthesis");
       setSynthesisDialog(null);
@@ -153,8 +156,10 @@ export default function Provenance() {
   if (!currentCaseId) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
-        <p className="text-muted-foreground">Select a case first</p>
-        <Button variant="outline" onClick={() => setLocation("/cases")}>Manage Cases</Button>
+        <AfterSignIn to_see="your cases">
+          <p className="text-muted-foreground">Select a case first</p>
+          <Button variant="outline" onClick={() => setLocation("/cases")}>Manage Cases</Button>
+        </AfterSignIn>
       </div>
     );
   }

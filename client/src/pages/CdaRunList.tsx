@@ -5,6 +5,7 @@
  * Shows: run_id, created_at, status, failure_flags count, spec_version, download icon.
  */
 
+import { AfterSignIn } from "@/components/SignInNotice";
 import { trpc } from "@/lib/trpc";
 import { useLocation } from "wouter";
 import { useAuth } from "@/core/hooks/useAuth";
@@ -88,12 +89,14 @@ export default function CdaRunList() {
         </div>
         <div className="border border-dashed border-border rounded-lg p-12 text-center">
           <FileSearch className="h-10 w-10 text-muted-foreground mx-auto mb-4" />
-          <p className="text-muted-foreground text-sm">
-            No CDA runs yet. Runs are created when you trigger a Claim Denial Analysis from the case documents.
-          </p>
-          <Button variant="outline" size="sm" className="gap-1.5 mt-4" onClick={() => setLocation("/documents")}>
-            <FileSearch className="h-3.5 w-3.5" /> View Documents
-          </Button>
+          <AfterSignIn to_see="your claim denial reviews">
+            <p className="text-muted-foreground text-sm">
+              No CDA runs yet. Runs are created when you trigger a Claim Denial Analysis from the case documents.
+            </p>
+            <Button variant="outline" size="sm" className="gap-1.5 mt-4" onClick={() => setLocation("/documents")}>
+              <FileSearch className="h-3.5 w-3.5" /> View Documents
+            </Button>
+          </AfterSignIn>
         </div>
       </div>
     );

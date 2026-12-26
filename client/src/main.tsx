@@ -1,3 +1,7 @@
+import { SignInNotice } from "@/components/SignInNotice";
+import { forget_sign_in_refusal, note_page_refusal } from "@/lib/page-refusal";
+import { plain_refusal_words } from "@/lib/refusal-words";
+import { server_refusal } from "@/lib/server-refusal";
 import { should_forward_session } from "@/lib/session-forwarding";
 import { trpc } from "@/lib/trpc";
 import { trpc_links } from "@/lib/trpc-links";
@@ -43,6 +47,8 @@ const queryClient = new QueryClient({
         if (error instanceof TRPCClientError) {
           if (error.message === UNAUTHED_ERR_MSG) return false;
           if (error.message?.includes('cancel')) return false;
+          // Asking again can't help until the person signs in.
+          if (["sign_in", "not_admitted"].includes(server_refusal(error) ?? "")) return false;
         }
         // Replaying database saturation multiplies pressure on the same pool
         // and keeps read-only screens in a misleading loading state. Surface
@@ -94,6 +100,8 @@ queryClient.getQueryCache().subscribe(event => {
     // the protected record or turning a background query into a login wall.
     // Don't log cancel/abort errors as they're benign
     if (error?.message?.includes('cancel') || error?.name === 'AbortError') return;
+    // Only a lookup the page in front of the person is waiting for.
+    if (event.query.getObserversCount() > 0) note_page_refusal(error, window.location.pathname);
     console.error("[API Query Error]", error);
   }
 });
@@ -167,6 +175,10 @@ async function getFreshSessionToken(): Promise<string | null> {
  * origin (see should_forward_session).
  */
 const nativeFetch = globalThis.fetch.bind(globalThis);
+
+supabase.auth.onAuthStateChange(event => {
+  if (event === "SIGNED_IN") forget_sign_in_refusal();
+});
 
 function shouldForwardSupabaseSession(input: RequestInfo | URL): boolean {
   return should_forward_session(input, window.location.origin);
@@ -243,13 +255,14 @@ async function trpcSessionFetch(input: RequestInfo | URL, init?: RequestInit): P
   }
 }
 
-const trpcClient = trpc.createClient({ links: trpc_links(trpcSessionFetch) });
+const trpcClient = trpc.createClient({ links: [plain_refusal_words, ...trpc_links(trpcSessionFetch)] });
 
 function AppWithProviders({ RuntimeApp }: { RuntimeApp: ComponentType }) {
   return (
     <QueryClientProvider client={queryClient}>
       <trpc.Provider client={trpcClient} queryClient={queryClient}>
         <ClickToReadProvider>
+          <SignInNotice />
           <RuntimeApp />
           <CivicGenomeExportDock />
         </ClickToReadProvider>
