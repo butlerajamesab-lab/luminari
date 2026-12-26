@@ -3195,6 +3195,7 @@ function WorkbenchContent({ caseId }: { caseId: number }) {
         <div style={{
           display: "flex",
           gap: 2,
+          overflowX: "auto",
           marginBottom: 24,
           borderBottom: `1px solid ${wb.cardBorder}`,
           paddingBottom: 0,
@@ -3230,6 +3231,8 @@ function WorkbenchContent({ caseId }: { caseId: number }) {
                 padding: "10px 16px",
                 cursor: "pointer",
                 display: "flex",
+                flexShrink: 0,
+                whiteSpace: "nowrap",
                 alignItems: "center",
                 gap: 6,
                 transition: "all 0.15s",

@@ -67,3 +67,8 @@ it.each([
   expect(page).toContain(`<WhenOpen part="${part}"><${panel} /></WhenOpen>`);
   expect(page.split(`<${panel} `)).toHaveLength(2);
 });
+
+it("lets the Workbench's tab bar scroll by itself, so a sentence stays on a phone's screen", () => {
+  const bar = source("pages/WorkbenchDashboard.tsx").split("Tab Navigation")[1].slice(0, 200);
+  expect(bar).toContain('overflowX: "auto"');
+});
