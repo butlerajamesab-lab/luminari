@@ -26,6 +26,7 @@ import {
   ArrowUpRight, Landmark, ListChecks, Brain, Workflow, GitBranch,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { WhenOpen } from "@/components/WhenOpen";
 
 /* ═══════════════════════════════════════════════════════════════════════
    WORKBENCH DASHBOARD — Unified Case Workspace
@@ -2547,6 +2548,11 @@ function CaseLinkPanel({ caseId }: { caseId: number }) {
           {generateLink.isPending ? <Loader2 size={14} style={{ animation: "spin 1s linear infinite", marginRight: 4 }} /> : <Link2 size={14} style={{ marginRight: 4 }} />}
           Generate Link
         </Button>
+        {generateLink.error && (
+          <p role="alert" style={{ fontFamily: fontSans, fontSize: 14, color: wb.cream, marginTop: 12 }}>
+            {generateLink.error.data?.code === "FORBIDDEN" ? generateLink.error.message : "No link was made. Please try again."}
+          </p>
+        )}
       </div>
 
       {/* Existing Links */}
@@ -3606,7 +3612,7 @@ function WorkbenchContent({ caseId }: { caseId: number }) {
         {activeTab === "memory" && <MemoryPanel caseId={caseId} />}
 
         {/* REFORM ENGINE TAB */}
-        {activeTab === "reform" && <ReformPanel />}
+        {activeTab === "reform" && <WhenOpen part="workbench_reform"><ReformPanel /></WhenOpen>}
 
         {/* POLICY CHANGE ENGINE TAB */}
         {activeTab === "policy" && <PolicyChangePanel />}

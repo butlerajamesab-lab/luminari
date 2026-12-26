@@ -103,6 +103,7 @@ import { StrategyProjectionPanel } from "@/components/lighthouse/StrategyProject
 import { PipelineHealthPanel } from "@/components/lighthouse/PipelineHealthPanel";
 import { LiveIntakeOperationsPanel } from "@/components/lighthouse/LiveIntakeOperationsPanel";
 import { use_settled } from "@/lib/typed-words";
+import { WhenOpen } from "@/components/WhenOpen";
 
 /* ═══════════════════════════════════════════════════════════════════════
    LUMINARI — MISSION CONTROL (Admin Operational Dashboard)
@@ -3352,6 +3353,10 @@ function ReformProposalsPanel() {
                     <Download className="h-3.5 w-3.5 mr-1" /> {exportQ.isLoading ? "Loading..." : "Download"}
                   </Button>
                 </div>
+                {exportQ.isError && <p role="alert" className="text-sm text-amber-300">This report couldn't be put together, so there is nothing to download.</p>}
+                {exportQ.data?.history_saved === false && (
+                  <p role="status" className="text-sm text-amber-300">You can download this report, but it couldn't be added to its history.</p>
+                )}
 
                 {/* Export Preview */}
                 {exportQ.data?.content && (
@@ -3365,6 +3370,8 @@ function ReformProposalsPanel() {
                   <h4 className="text-xs font-semibold text-muted-foreground mb-2 flex items-center gap-1"><History className="h-3.5 w-3.5" /> Export History</h4>
                   {exportHistoryQ.isLoading ? (
                     <div className="flex justify-center py-4"><Loader2 className="h-4 w-4 animate-spin text-muted-foreground" /></div>
+                  ) : exportHistoryQ.isError ? (
+                    <p className="text-sm text-muted-foreground">The export history can't be read right now, so past exports may be missing here.</p>
                   ) : (exportHistoryQ.data?.length ?? 0) === 0 ? (
                     <p className="text-sm text-muted-foreground">No exports recorded yet.</p>
                   ) : (
@@ -7351,25 +7358,25 @@ export default function MissionControl() {
             <RiskForecastPanel />
           </TabsContent>}
           {shouldRenderPanel("front-door") && <TabsContent value="front-door" className="space-y-6">
-            <FrontDoorPanel />
+            <WhenOpen part="front_door"><FrontDoorPanel /></WhenOpen>
           </TabsContent>}
           {shouldRenderPanel("time-travel") && <TabsContent value="time-travel" className="space-y-6">
-            <TimeTravelPanel />
+            <WhenOpen part="time_travel"><TimeTravelPanel /></WhenOpen>
           </TabsContent>}
           {shouldRenderPanel("transparency") && <TabsContent value="transparency" className="space-y-6">
             <TransparencyPanel />
           </TabsContent>}
           {shouldRenderPanel("ext-collab") && <TabsContent value="ext-collab" className="space-y-6">
-            <ExtCollabPanel />
+            <WhenOpen part="outside_partners"><ExtCollabPanel /></WhenOpen>
           </TabsContent>}
           {shouldRenderPanel("entity-transparency") && <TabsContent value="entity-transparency" className="space-y-6">
-            <EntityTransparencyPanel />
+            <WhenOpen part="entity_transparency"><EntityTransparencyPanel /></WhenOpen>
           </TabsContent>}
           {shouldRenderPanel("alerting") && <TabsContent value="alerting" className="space-y-6">
             <AlertingPanel />
           </TabsContent>}
           {shouldRenderPanel("investigative-query") && <TabsContent value="investigative-query" className="space-y-6">
-            <InvestigativeQueryPanel />
+            <WhenOpen part="investigative_query"><InvestigativeQueryPanel /></WhenOpen>
           </TabsContent>}
           {shouldRenderPanel("metadata-health") && <TabsContent value="metadata-health" className="space-y-6">
             <Card><CardContent className="pt-6"><MetadataHealthPanel /></CardContent></Card>

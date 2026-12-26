@@ -45,7 +45,9 @@ import {
 } from "lucide-react";
 import { CommunityBoardClosed } from "@/components/lighthouse/CommunityBoardClosed";
 import { DomesticViolenceHelp } from "@/components/lighthouse/DomesticViolenceHelp";
+import { CLOSED_PARTS } from "@shared/closed-parts";
 import { COMMUNITY_BOARD_CLOSED_MESSAGE, COMMUNITY_BOARD_OPEN } from "@shared/community-board";
+import { JobBoardClosed } from "@/components/lighthouse/JobBoardClosed";
 import { toast } from "sonner";
 import { useWorldIndex } from "@/hooks/useWorldIndex";
 import { StationNav } from "@/components/station-nav";
@@ -198,7 +200,8 @@ export const stations: StationCard[] = [
     icon: Briefcase,
     title: "Job Board",
     subtitle: "Opportunities & Apprenticeships",
-    description: "Vetted job postings, trade apprenticeships, and workforce development programs. Especially strong in skilled trades.",
+    description: CLOSED_PARTS.job_board?.words
+      ?? "Vetted job postings, trade apprenticeships, and workforce development programs. Especially strong in skilled trades.",
     color: lh.teal,
     items: [
       { label: "Trade Apprenticeships", description: "HVAC, electrical, plumbing, welding", icon: GraduationCap },
@@ -2323,8 +2326,9 @@ export default function Lighthouse() {
       )}
 
       {/* Job Board modal (live DB) */}
-      {showJobBoard && (
-        <JobBoardPanel onClose={() => setShowJobBoard(false)} />
+      {showJobBoard && (CLOSED_PARTS.job_board
+        ? <JobBoardClosed onClose={() => setShowJobBoard(false)} />
+        : <JobBoardPanel onClose={() => setShowJobBoard(false)} />
       )}
 
       {/* Community Board modal (live DB) */}

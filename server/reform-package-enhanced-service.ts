@@ -10,6 +10,7 @@
 
 import { db } from "./db";
 import { sql } from "drizzle-orm";
+import { error_kind } from "./_core/error-words";
 
 // ── Types ──────────────────────────────────────────────────────────────
 
@@ -407,24 +408,32 @@ export async function regenerateReformPackage(
 
 /**
  * T5.1: Export a reform package and log the export event.
+ * The report is still given when its history can't be written, and `history_saved` says which.
  */
 export async function exportWithLogging(
   packageId: string,
   format: "markdown" | "html" | "json",
   userId: string
-): Promise<{ content: string; mimeType: string; filename: string }> {
+): Promise<{ content: string; mimeType: string; filename: string; history_saved: boolean }> {
   const { exportReformPackage } = await import("./reform-package-export-service");
   const result = await exportReformPackage(packageId, format);
 
-  // Record the export
-  await recordExport(packageId, format, userId, undefined, result.content.length);
-
-  // Record in strategy memory
-  const [rows] = await db.execute(
-    sql`SELECT pattern_id FROM reform_packages WHERE package_id = ${packageId} LIMIT 1`
-  );
-  const pkg = (rows as unknown as any[])[0];
-  if (pkg) {
+  const keep = async (write: () => Promise<unknown>) => {
+    try {
+      await write();
+      return true;
+    } catch (error) {
+      console.error("[ReformPackage] An export wasn't added to its history:", error_kind(error));
+      return false;
+    }
+  };
+  const export_kept = await keep(() => recordExport(packageId, format, userId, undefined, result.content.length));
+  const action_kept = await keep(async () => {
+    const [rows] = await db.execute(
+      sql`SELECT pattern_id FROM reform_packages WHERE package_id = ${packageId} LIMIT 1`
+    );
+    const pkg = (rows as unknown as any[])[0];
+    if (!pkg) return;
     await recordReformAction({
       patternId: pkg.pattern_id,
       reformPackageId: packageId,
@@ -432,7 +441,7 @@ export async function exportWithLogging(
       actionData: { format, fileSize: result.content.length },
       userId,
     });
-  }
+  });
 
-  return result;
+  return { ...result, history_saved: export_kept && action_kept };
 }

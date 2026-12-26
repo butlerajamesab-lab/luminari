@@ -5,9 +5,11 @@
  * were removed with their Mission Control panels in the Gate A
  * removal (2026-11-19).
  */
+import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { publicProcedure, protectedProcedure, router, adminProcedure } from "../_core/trpc";
 import { case_access } from "../_core/case-access";
+import { ENV } from "../_core/env";
 import { withEngineTracking, ENGINE_IDS } from "../engine-entrypoint-wrapper";
 
 // Engine imports
@@ -96,6 +98,7 @@ export const enginesRouter = router({
       }))
       .use(case_access("owner"))
       .mutation(async ({ ctx, input }) => {
+        if (!ENV.collaborationEnabled) throw new TRPCError({ code: "FORBIDDEN", message: "Sharing a case isn't open yet, so no link was made." });
         return withEngineTracking({ engineId: ENGINE_IDS.CASE_LINK, caseId: input.caseId, userId: ctx.user?.id }, async () => {
           return await generateShareableLink(
             input.caseId, ctx.user.id, input.accessLevel, input.expiresInDays, input.permissions
@@ -105,6 +108,8 @@ export const enginesRouter = router({
     access: publicProcedure
       .input(z.object({ token: z.string() }))
       .query(async ({ input, ctx }) => {
+        // The same words as for a link that was never made.
+        if (!ENV.collaborationEnabled) return { error: "Invalid or expired link" };
         const ip = ctx.req?.ip || null;
         const ua = ctx.req?.headers?.["user-agent"] || null;
         return await accessSharedCase(input.token, ip, ua);
