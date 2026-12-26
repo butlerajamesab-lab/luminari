@@ -1,0 +1,83 @@
+{
+  "contract": "intake-existing-production-evidence-v1",
+  "observed_date": "2026-12-03",
+  "mode": "read_only",
+  "requirements": {
+    "I11": {
+      "records": 38,
+      "by_jurisdiction": [
+        {
+          "jurisdiction": "MO",
+          "records": 22,
+          "recorded_removed_nuls": 731,
+          "exact_stored_hash": 22
+        },
+        {
+          "jurisdiction": "DC",
+          "records": 16,
+          "recorded_removed_nuls": 35854,
+          "exact_stored_hash": 16
+        }
+      ],
+      "original_sha256_present": 38,
+      "independent_original_replay": false,
+      "examples": [
+        {
+          "source_content_id": "27c5aa93-1623-4a76-9631-13f875e9d711",
+          "docket_key": "text:2065904:3300883",
+          "url": "https://documents.house.mo.gov/billtracking/bills261/hlrbillspdf/6442H.01I.pdf",
+          "original_sha256": "d65ce7d0f32f12737207c7b9281b82d9acbd3082f1d213fd942ede58cec15c80",
+          "stored_text_sha256": "b2d7e8e11d869100d49e87811fcb0c0245e0a356b02a3f5fd84733ae394d6dd4",
+          "provider_md5": "f116c99adc17d2cccfacd5353db9a184",
+          "provider_size": 98603,
+          "recorded_nuls": 2
+        },
+        {
+          "source_content_id": "a3c4bdf2-aec3-486d-99da-67dd314cd513",
+          "docket_key": "text:2029279:3231174",
+          "url": "https://lims.dccouncil.gov/downloads/LIMS/57672/Introduction/PR26-0189-Introduction.pdf",
+          "original_sha256": "a338d6bf25ff48261cfb00eb28e0f6cbcc10e5642b749965a2cce97fb8d58fd5",
+          "stored_text_sha256": "e55fc61c74d9db38a141e0679462d0a69ecfc49f88a1e1267a4d00b6fb3a715f",
+          "provider_md5": "4da1a6026e9a71117311070b536501f8",
+          "provider_size": 8644487,
+          "recorded_nuls": 175
+        }
+      ]
+    },
+    "I12": {
+      "records": 9420,
+      "dual_sha256_present": 9420,
+      "identical_original_alternate_hash": 0,
+      "derived_url_matches": 9420,
+      "exact_stored_hash": 9420,
+      "independent_legal_equivalence": false,
+      "examples": [
+        {
+          "source_content_id": "93599821-d120-4e0e-a9e3-d67ee1bbf1f3",
+          "docket_key": "text:2079775:3316811",
+          "pdf_url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/2496.pdf",
+          "pdf_sha256": "eb2ddf63661b3fd88899c2a16e1b0c368cc9d07a30820f4d7e37e726d735a4db",
+          "html_url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/House%20Bills/2496.htm",
+          "html_sha256": "f3ce13aa2e9eb2d7d0dbac9bf6350b6050ad066f4f257b9dfc81b11d94c55bd0",
+          "stored_text_sha256": "c2872520677a4b0b942d61514e6226fa224599828c13c63b001d35bdd15e5d0b"
+        },
+        {
+          "source_content_id": "a48da7a8-d16f-4058-aa83-3f8ac58d6cc8",
+          "docket_key": "text:2079775:3348724",
+          "pdf_url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/House%20Bills/2496-S.pdf",
+          "pdf_sha256": "b184a05b36c17c9cb525586f67d5ea6553407172fe054a868667893ab2e5ba4c",
+          "html_url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/House%20Bills/2496-S.htm",
+          "html_sha256": "163ed359a6fd49ef1a9938acc17aa4e6b0dad4162e91a40d99d7b533f7a97667",
+          "stored_text_sha256": "34d3167c30df1d37da71329e890e04e0ff759f305e608e5bda40f018f17f7d9d"
+        }
+      ]
+    }
+  },
+  "readback_queries": [
+    "select source_metadata->>'jurisdiction' jurisdiction,count(*) n,sum((source_metadata->>'extracted_nul_character_count')::int) removed,count(*) filter(where encode(sha256(convert_to(source_text,'UTF8')),'hex')=source_content_hash) exact_hash,count(*) filter(where source_byte_hash ~ '^[a-f0-9]{64}$') original_hash_present from public.source_document_content where source_metadata ? 'extracted_nul_character_count' group by 1 order by 1",
+    "select count(*) total,count(*) filter(where source_byte_hash ~ '^[a-f0-9]{64}$' and source_metadata->>'extraction_text_byte_hash' ~ '^[a-f0-9]{64}$') dual_hash_present,count(*) filter(where source_metadata->>'extraction_text_byte_hash'=source_byte_hash) same_hash,count(*) filter(where source_metadata->>'extraction_text_url'=regexp_replace(regexp_replace(source_url,'/Pdf/','/Htm/','i'),'\\.pdf$','.htm','i')) derived_url_matches,count(*) filter(where encode(sha256(convert_to(source_text,'UTF8')),'hex')=source_content_hash) exact_text_hash from public.source_document_content where source_version like '%wa-official-legislative-version-html%' and source_metadata->>'extraction_text_url' is distinct from source_url and source_metadata ? 'extraction_text_byte_hash'"
+  ],
+  "canonical_admission": false,
+  "production_mutations": 0,
+  "limitations": "Historical receipt counts and current stored-text hashes, not re-extraction from original bytes. NUL counts are recorded metadata; WA alternate hashes do not prove same-version text or mark equivalence. No register closure or promotion asserted."
+}

@@ -1,0 +1,35 @@
+name: Pinned original intake source replay
+on:
+  pull_request:
+    paths:
+      - 'scripts/intake/replay_pinned_originals.py'
+      - 'server/official-source-response.test.ts'
+      - 'server/fixtures/official-source-transport/intake-i11-i12-production-readback-20261203.json'
+      - '.github/workflows/pinned-intake-source-replay.yml'
+permissions:
+  contents: read
+jobs:
+  source-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - name: Acquire exact official originals without paid fallback
+        run: python3 scripts/intake/replay_pinned_originals.py /tmp/pinned-intake-originals
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pinned-intake-acquisition-receipts
+          path: /tmp/pinned-intake-originals/acquisition.json
+      - run: pnpm install --frozen-lockfile
+        if: always()
+      - name: Verify actual extraction replay on acquired originals; missing originals fail
+        if: always()
+        env:
+          INTAKE_PINNED_ORIGINALS_DIR: /tmp/pinned-intake-originals
+        run: pnpm exec vitest run server/official-source-response.test.ts --reporter=verbose
