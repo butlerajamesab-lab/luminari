@@ -1,3 +1,4 @@
+import { AfterSignIn } from "@/components/SignInNotice";
 import { PhoneNumbers } from "@/components/PhoneNumbers";
 import { useState, useMemo } from "react";
 import { useLocation } from "wouter";
@@ -675,10 +676,12 @@ export default function AgencyMetrics() {
             borderRadius: 10, padding: "48px 32px", textAlign: "center",
           }}>
             <BarChart3 size={32} color={c.muted} style={{ marginBottom: 16 }} />
-            <h3 style={{ fontFamily: fontSerif, fontSize: 18, color: c.paper, marginBottom: 8 }}>No Agency Data Yet</h3>
-            <p style={{ fontFamily: fontSans, fontSize: 13, color: c.muted, lineHeight: 1.6 }}>
-              Agency performance metrics will appear here as the system tracks enforcement data.
-            </p>
+            <AfterSignIn to_see="agency numbers">
+              <h3 style={{ fontFamily: fontSerif, fontSize: 18, color: c.paper, marginBottom: 8 }}>No Agency Data Yet</h3>
+              <p style={{ fontFamily: fontSans, fontSize: 13, color: c.muted, lineHeight: 1.6 }}>
+                Agency performance metrics will appear here as the system tracks enforcement data.
+              </p>
+            </AfterSignIn>
           </div>
         )}
 

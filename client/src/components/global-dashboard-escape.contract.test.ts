@@ -38,12 +38,12 @@ describe("global dashboard escape", () => {
     expect(source).toContain('navigate("/architecture")');
   });
 
-  it("keeps Dashboard reachable beside the globally mounted helper", () => {
+  it("offers the administrator the Dashboard in the helper, on every page", () => {
     const source = readFileSync("client/src/components/LuminariHelper.tsx", "utf8");
-    expect(source).toContain('navigate("/dashboard")');
-    expect(source).toContain('const onDashboard = location === "/dashboard"');
-    expect(source).not.toContain('navigate("/mission-control")');
+    expect(source).toContain("use_ways_back()");
+    expect(source).not.toContain('"/mission-control"');
     expect(source).toContain("Global control escape");
+    expect(readFileSync("client/src/lib/way-back.ts", "utf8")).toContain('href: "/dashboard"');
   });
 
   it("keeps Dashboard reachable even when the page tree crashes", () => {
@@ -53,9 +53,7 @@ describe("global dashboard escape", () => {
     expect(source).toContain("Dashboard");
   });
 
-  it("keeps the not-found Dashboard action on the same canonical route", () => {
-    const source = readFileSync("client/src/pages/NotFound.tsx", "utf8");
-    expect(source).toContain('setLocation("/dashboard")');
-    expect(source).toContain("Return to Dashboard");
+  it("offers the same ways back on the wrong-address page", () => {
+    expect(readFileSync("client/src/pages/NotFound.tsx", "utf8")).toContain("use_ways_back()");
   });
 });

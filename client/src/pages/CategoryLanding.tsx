@@ -1,3 +1,4 @@
+import { AfterSignIn } from "@/components/SignInNotice";
 import { useState, useMemo } from "react";
 import { useLocation, useRoute } from "wouter";
 import { category_find_help_path } from "@shared/find-help";
@@ -246,8 +247,10 @@ export default function CategoryLanding() {
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center space-y-4">
           <AlertTriangle className="w-12 h-12 text-muted-foreground mx-auto" />
-          <h2 className="text-xl font-semibold">Category Not Found</h2>
-          <p className="text-muted-foreground">The category "{categoryId}" does not exist.</p>
+          <AfterSignIn to_see="this category">
+            <h2 className="text-xl font-semibold">Category Not Found</h2>
+            <p className="text-muted-foreground">The category "{categoryId}" does not exist.</p>
+          </AfterSignIn>
           <Button onClick={() => setLocation("/welcome")} variant="outline">
             <ArrowLeft className="w-4 h-4 mr-2" /> Back to Home
           </Button>

@@ -150,7 +150,7 @@ export default function DashboardLayout({
 /* ─── Mobile Layout ─── */
 function MobileLayout({ children }: { children: React.ReactNode }) {
   const [location, setLocation] = useLocation();
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const { currentCase, currentCaseId } = useCase();
 
   const allMenuItems = allNavSections.flatMap(section => section.items);
@@ -185,6 +185,9 @@ function MobileLayout({ children }: { children: React.ReactNode }) {
           <span className="text-[10px] font-mono text-muted-foreground truncate max-w-[40%]">
             {currentCase.name}
           </span>
+        )}
+        {!user && !loading && (
+          <a href={getLoginUrl()} className="flex h-11 shrink-0 items-center px-2 text-sm font-medium text-primary underline-offset-4 hover:underline">Sign in</a>
         )}
       </header>
 
