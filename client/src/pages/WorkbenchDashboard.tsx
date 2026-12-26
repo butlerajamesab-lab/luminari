@@ -1,6 +1,6 @@
 // @ts-nocheck — pre-existing type drift, to be resolved in UI type alignment pass
 import { AfterSignIn } from "@/components/SignInNotice";
-import { useState, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocation, useParams } from "wouter";
 import { useCase } from "@/contexts/CaseContext";
 import { useAuth } from "@/core/hooks/useAuth";
@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { WhenOpen } from "@/components/WhenOpen";
+import { case_opened_by_address } from "@/lib/open-case";
 
 /* ═══════════════════════════════════════════════════════════════════════
    WORKBENCH DASHBOARD — Unified Case Workspace
@@ -2935,6 +2936,13 @@ function AuthenticatedWorkbenchDashboard() {
   const routeCaseId = params.caseId ? parseInt(params.caseId, 10) : null;
   const caseId = Number.isFinite(routeCaseId) ? routeCaseId : currentCaseId ?? currentCase?.id;
 
+  // Other pages, such as Exports, work on the last case picked. Opening a case here picks it.
+  // It asks again when the pick changes, because the first case in the list is picked on its own at the same moment.
+  const case_to_pick = case_opened_by_address(routeCaseId, currentCaseId, userCases);
+  useEffect(() => {
+    if (case_to_pick) setCurrentCaseId(case_to_pick);
+  }, [case_to_pick, currentCaseId]);
+
   // If no caseId, show case selector
   if (!caseId) {
     return (
@@ -3024,6 +3032,7 @@ function AuthenticatedWorkbenchDashboard() {
 function WorkbenchContent({ caseId }: { caseId: number }) {
   const [, navigate] = useLocation();
   const [activeTab, setActiveTab] = useState("summary");
+  const { currentCaseId } = useCase();
 
   const overviewQuery = trpc.workbench.overview.useQuery({ caseId });
   const checklistQuery = trpc.workbench.checklist.useQuery({ caseId });
@@ -3192,6 +3201,7 @@ function WorkbenchContent({ caseId }: { caseId: number }) {
         <div style={{
           display: "flex",
           gap: 2,
+          overflowX: "auto",
           marginBottom: 24,
           borderBottom: `1px solid ${wb.cardBorder}`,
           paddingBottom: 0,
@@ -3227,6 +3237,8 @@ function WorkbenchContent({ caseId }: { caseId: number }) {
                 padding: "10px 16px",
                 cursor: "pointer",
                 display: "flex",
+                flexShrink: 0,
+                whiteSpace: "nowrap",
                 alignItems: "center",
                 gap: 6,
                 transition: "all 0.15s",
@@ -3600,31 +3612,31 @@ function WorkbenchContent({ caseId }: { caseId: number }) {
         )}
 
         {/* STRATEGY REVIEW TAB */}
-        {activeTab === "strategy" && <StrategyReviewPanel caseId={caseId} />}
+        {activeTab === "strategy" && <WhenOpen part="workbench_strategy"><StrategyReviewPanel caseId={caseId} /></WhenOpen>}
 
         {/* ESCALATION TAB */}
-        {activeTab === "escalation" && <EscalationPanel caseId={caseId} />}
+        {activeTab === "escalation" && <WhenOpen part="workbench_escalation"><EscalationPanel caseId={caseId} /></WhenOpen>}
 
         {/* REMEDY GENERATOR TAB */}
-        {activeTab === "remedy" && <RemedyGeneratorPanel caseId={caseId} />}
+        {activeTab === "remedy" && <WhenOpen part="workbench_remedy"><RemedyGeneratorPanel caseId={caseId} /></WhenOpen>}
 
         {/* MEMORY ENGINE TAB */}
-        {activeTab === "memory" && <MemoryPanel caseId={caseId} />}
+        {activeTab === "memory" && <WhenOpen part="workbench_memory"><MemoryPanel caseId={caseId} /></WhenOpen>}
 
         {/* REFORM ENGINE TAB */}
         {activeTab === "reform" && <WhenOpen part="workbench_reform"><ReformPanel /></WhenOpen>}
 
         {/* POLICY CHANGE ENGINE TAB */}
-        {activeTab === "policy" && <PolicyChangePanel />}
+        {activeTab === "policy" && <WhenOpen part="workbench_policy"><PolicyChangePanel /></WhenOpen>}
 
         {/* CASE LINK / SHARE TAB */}
-        {activeTab === "case-link" && <CaseLinkPanel caseId={caseId} />}
+        {activeTab === "case-link" && <WhenOpen part="workbench_share" with_link={currentCaseId === caseId}><CaseLinkPanel caseId={caseId} /></WhenOpen>}
 
         {/* ATTORNEY MATCH TAB */}
-        {activeTab === "attorney" && <AttorneyMatchPanel caseId={caseId} />}
+        {activeTab === "attorney" && <WhenOpen part="workbench_attorney"><AttorneyMatchPanel caseId={caseId} /></WhenOpen>}
 
         {/* CASE → PATTERN BRIDGE TAB */}
-        {activeTab === "pattern-bridge" && <CasePatternBridgePanel caseId={caseId} />}
+        {activeTab === "pattern-bridge" && <WhenOpen part="workbench_patterns"><CasePatternBridgePanel caseId={caseId} /></WhenOpen>}
 
         {/* NEXT STEPS TAB */}
         {activeTab === "next" && (

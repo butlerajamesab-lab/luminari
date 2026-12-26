@@ -18,6 +18,7 @@ import {
   CASE_TO_PATTERN_IS_OFF, checkPatternTriggers, linkCaseToPatterns, normalizeAndStoreSignals,
   runCaseToPatternPipeline,
 } from "./case-to-pattern-pipeline";
+import { evaluatePatternCandidates, runCasePatternBridge, storeCaseSignals } from "./case-pattern-bridge";
 import { appRouter } from "./routers";
 
 const CASE = 4_071;
@@ -69,6 +70,14 @@ it("refuses at every function that writes, so another caller can't start it eith
   await expect(normalizeAndStoreSignals(CASE, signals)).rejects.toMatchObject(off);
   await expect(checkPatternTriggers("deposit_violation", "WA")).rejects.toMatchObject(off);
   await expect(linkCaseToPatterns(CASE, ["1"])).rejects.toMatchObject(off);
+});
+
+it("refuses the Workbench's two Patterns buttons, for one case and for all of them", async () => {
+  await expect(as(10).casePatternBridge.runBridge({ caseId: CASE })).rejects.toMatchObject(off);
+  await expect(as(10).casePatternBridge.bulkRunBridge()).rejects.toMatchObject(off);
+  await expect(runCasePatternBridge(CASE, 10)).rejects.toMatchObject(off);
+  await expect(storeCaseSignals(CASE, 10, [])).rejects.toMatchObject(off);
+  await expect(evaluatePatternCandidates([], CASE)).rejects.toMatchObject(off);
 });
 
 it("leaves every table but the case's own as it was, a close deadline included", async () => {

@@ -18,6 +18,7 @@ import {
   getPatternCandidateDashboard,
   getPatternSupportingCases,
 } from "../case-pattern-bridge";
+import { refuse_while_case_to_pattern_is_off } from "../case-to-pattern-pipeline";
 import { db } from "../db";
 import { caseSignals, patternCandidates, casePatternLinks } from "../../drizzle/schema";
 import { eq, and, desc, sql } from "drizzle-orm";
@@ -128,6 +129,7 @@ export const casePatternBridgeRouter = router({
   // Bulk run bridge on all cases for a user
   bulkRunBridge: protectedProcedure
     .mutation(async ({ ctx }) => {
+      refuse_while_case_to_pattern_is_off();
       const { cases } = await import("../../drizzle/schema");
       const userCases = await db.select({ id: cases.id })
         .from(cases)
