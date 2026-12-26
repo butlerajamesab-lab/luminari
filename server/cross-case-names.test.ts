@@ -19,6 +19,12 @@ vi.mock("./pg-config", async (importOriginal) => ({
   get_database_host_label: () => "made-up-patterns",
 }));
 
+/** Joining cases into patterns is off. These tests make patterns, to check who sees whose names, so it's on here. */
+vi.mock("./case-to-pattern-pipeline", async (importOriginal) => ({
+  ...await importOriginal<typeof import("./case-to-pattern-pipeline")>(),
+  refuse_while_case_to_pattern_is_off: () => {},
+}));
+
 import * as schema from "../drizzle/schema";
 import { adminProcedure } from "./_core/trpc";
 import { evaluatePatternCandidates, storeCaseSignals, type ExtractedSignal } from "./case-pattern-bridge";

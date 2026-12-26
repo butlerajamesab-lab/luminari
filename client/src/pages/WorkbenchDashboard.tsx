@@ -1,6 +1,6 @@
 // @ts-nocheck — pre-existing type drift, to be resolved in UI type alignment pass
 import { AfterSignIn } from "@/components/SignInNotice";
-import { useState, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocation, useParams } from "wouter";
 import { useCase } from "@/contexts/CaseContext";
 import { useAuth } from "@/core/hooks/useAuth";
