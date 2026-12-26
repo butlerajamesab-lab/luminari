@@ -35,3 +35,9 @@ it.each([
   expect(page).toContain(`<WhenOpen part="${part}"><${panel} /></WhenOpen>`);
   expect(page.split(`<${panel} `)).toHaveLength(2);
 });
+
+it("says so when a share link is refused", () => {
+  const page = source("pages/WorkbenchDashboard.tsx");
+  expect(page).toMatch(/\{generateLink\.error && \(\s*<p role="alert"/);
+  expect(page).toContain('generateLink.error.data?.code === "FORBIDDEN" ? generateLink.error.message : "No link was made. Please try again."');
+});
